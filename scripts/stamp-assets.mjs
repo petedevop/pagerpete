@@ -230,6 +230,7 @@ export async function buildStampedFiles(opts = {}) {
 		"404.html",
 		"status/index.html",
 		"security/index.html",
+		"recruiters/index.html",
 		"dev/template.html",
 	];
 	for (const rel of htmlTargets) {

@@ -10,6 +10,7 @@ import {
 	countedPath,
 	isCountableView,
 	recordPageView,
+	sanitizeRecruiterRef,
 	sourceBucket,
 } from "../src/analytics.ts";
 import {
@@ -329,8 +330,17 @@ describe("page-view analytics", () => {
 	it("counts only known pages", () => {
 		expect(countedPath("/")).toBe("/");
 		expect(countedPath("/status")).toBe("/status/");
+		expect(countedPath("/recruiters")).toBe("/recruiters/");
 		expect(countedPath("/css/home.css")).toBeNull();
 		expect(countedPath("/wp-admin/")).toBeNull();
+	});
+
+	it("sanitises recruiter ref slugs", () => {
+		expect(sanitizeRecruiterRef("Acme-Staffing")).toBe("acme-staffing");
+		expect(sanitizeRecruiterRef("ok123")).toBe("ok123");
+		expect(sanitizeRecruiterRef("a".repeat(41))).toBeNull();
+		expect(sanitizeRecruiterRef("bad_slug")).toBeNull();
+		expect(sanitizeRecruiterRef("../evil")).toBeNull();
 	});
 
 	it("skips bots, prefetch, non-documents and non-GET", () => {
@@ -354,6 +364,24 @@ describe("page-view analytics", () => {
 		expect(isCountableView(req({ "sec-purpose": "prefetch" }), url)).toBeNull();
 		expect(isCountableView(req({}, "HEAD"), url)).toBeNull();
 		expect(isCountableView(req({ "x-pp-tour": "1" }), url)).toBeNull();
+	});
+
+	it("buckets /recruiters/?ref= as ref slug source", async () => {
+		const res = await fetchWorker(`${SITE}/recruiters/?ref=acme-staffing`, {
+			headers: {
+				"user-agent": BROWSER_UA,
+				"sec-fetch-dest": "document",
+				"cf-connecting-ip": "203.0.113.8",
+			},
+		});
+		expect(res.status).toBe(200);
+		const rows = await env.DB.prepare("SELECT * FROM page_views").all();
+		expect(rows.results).toHaveLength(1);
+		expect(rows.results[0]).toMatchObject({
+			path: "/recruiters/",
+			source: "ref:acme-staffing",
+			n: 1,
+		});
 	});
 
 	it("records a browser page view with its source, without IP or UA", async () => {
