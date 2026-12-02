@@ -47,7 +47,8 @@ describe("recruiters page", () => {
 		assert.match(html, /href="\/cv\/Peter-Gilham-CV\.pdf"/);
 	});
 
-	it("is listed in sitemap.xml", () => {
-		assert.match(sitemap, /https:\/\/pagerpete\.com\/recruiters\//);
+	it("is noindex and kept out of sitemap.xml", () => {
+		assert.match(html, /<meta name="robots" content="noindex/);
+		assert.doesNotMatch(sitemap, /recruiters/);
 	});
 });

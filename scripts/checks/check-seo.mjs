@@ -19,7 +19,6 @@ export async function checkSeoAssets(ctx) {
 		"https://pagerpete.com/",
 		"https://pagerpete.com/status/",
 		"https://pagerpete.com/security/",
-		"https://pagerpete.com/recruiters/",
 	];
 	for (const u of mustUrls) {
 		if (!sitemap.includes(u)) ctx.fail(`sitemap.xml missing ${u}`);
