@@ -2184,3 +2184,14 @@ html:has(.page-home) {
     transform: none;
   }
 }
+
+/* Touch screens: the hero glow stays still and unblurred. A full-width blurred
+   layer that animates forever behind the text makes mobile Safari repaint it on
+   every scroll tick, which makes the paragraph over it drop out and come back. */
+@media (max-width: 899px), (hover: none) {
+  .page-home .hero-backdrop {
+    animation: none;
+    filter: none;
+    will-change: auto;
+  }
+}
