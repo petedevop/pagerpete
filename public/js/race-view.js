@@ -2,7 +2,7 @@
 import { escapeHtml } from "./escape.js?v=83de26f862d2";
 import { prefersReducedMotion } from "./motion.js?v=439279e0bba4";
 
-export { oddsLabel as formatOdds } from "./race-engine.js?v=5d1777640d07";
+export { oddsLabel as formatOdds } from "./race-engine.js?v=168e8508a8cc";
 
 /** @param {number} ms */
 export function formatCountdown(ms) {
