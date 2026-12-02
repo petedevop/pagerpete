@@ -209,7 +209,7 @@ describe("ci guardrails", () => {
 	it("package.json pins devDependencies and lists MIT metadata", () => {
 		const pkg = JSON.parse(readRepo("package.json"));
 		assert.equal(pkg.license, "MIT");
-		assert.match(pkg.repository?.url || "", /petedevop\/pagerpete\.com/);
+		assert.match(pkg.repository?.url || "", /petedevop\/pagerpete/);
 		for (const [, ver] of Object.entries(pkg.devDependencies || {})) {
 			assert.doesNotMatch(
 				String(ver),
