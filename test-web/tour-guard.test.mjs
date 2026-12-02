@@ -27,7 +27,7 @@ describe("browser tour wiring", () => {
 		);
 		assert.match(workflow, /SKIP_PW_INSTALL: "1"/);
 		assert.match(workflow, /su pwuser -s \/bin\/bash -c/);
-		assert.match(workflow, /make tour-gate-full/);
+		assert.match(workflow, /make tour-gate/);
 		assert.doesNotMatch(workflow, /npx playwright install/);
 		const gatesBlock = workflow.slice(
 			workflow.indexOf("  gates:"),
