@@ -118,6 +118,17 @@
   .page-home #cv {
     scroll-margin-bottom: calc(2rem + var(--safe-bottom));
   }
+
+  /* Give the PDF pill breathing room above the tagline: a slimmer pill and a
+     little more space under the CV title so the glow never crowds the text. */
+  .page-home .cv-header .scene-section-title {
+    margin-bottom: var(--space-2);
+  }
+
+  .page-home .cv-wrap > .cv-download-pill {
+    min-height: 2.25rem;
+    padding: 0.45rem 0.8rem;
+  }
 }
 
 /* ==================================================================
