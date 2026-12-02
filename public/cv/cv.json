@@ -207,7 +207,7 @@
       ],
       "highlights": [
         "Stood up production infrastructure in a 40-strong sysadmin team and ran it at 99.99% uptime, including on-call rota, ticketing and the KPIs that kept operations visible.",
-        "Responded to production incidents and ran overnight infrastructure and database migrations for a global investment bank with on the order of thirty thousand employees.",
+        "For a global investment bank with on the order of thirty thousand employees, ran overnight infrastructure and database migrations and responded to production incidents.",
         "Optimised SQL and database performance and automated server builds with Ansible playbooks."
       ],
       "links": [

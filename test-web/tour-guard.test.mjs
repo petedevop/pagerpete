@@ -15,7 +15,7 @@ describe("browser tour wiring", () => {
 	it("pre-push runs make check then the tour gate", () => {
 		const hook = read(".githooks/pre-push");
 		assert.match(hook, /make check/);
-		assert.match(hook, /make tour-gate/);
+		assert.match(hook, /make tour-gate-full/);
 	});
 
 	it("CI browser job: pinned Playwright image, image browsers, tour gate", () => {
@@ -27,7 +27,7 @@ describe("browser tour wiring", () => {
 		);
 		assert.match(workflow, /SKIP_PW_INSTALL: "1"/);
 		assert.match(workflow, /su pwuser -s \/bin\/bash -c/);
-		assert.match(workflow, /make tour-gate/);
+		assert.match(workflow, /make tour-gate-full/);
 		assert.doesNotMatch(workflow, /npx playwright install/);
 		const gatesBlock = workflow.slice(
 			workflow.indexOf("  gates:"),

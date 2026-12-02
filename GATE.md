@@ -7,7 +7,7 @@ GitHub Actions runs **three jobs** on **pushes to `main`** and on **pull request
 | Job | Environment | What it runs |
 |-----|-------------|--------------|
 | **`gates`** | `ubuntu-24.04` | Docs scan through size report, hook smoke tests, history scan, security.txt expiry (no Playwright) |
-| **`browser`** | `ubuntu-24.04` + **`mcr.microsoft.com/playwright:v1.64.1-noble`** (digest-pinned) | `make tour-gate` (Chromium) after `gates` succeeds — **pull requests and manual runs only** (pushes to `main` skip it so deploys stay fast) |
+| **`browser`** | `ubuntu-24.04` + **`mcr.microsoft.com/playwright:v1.64.1-noble`** (digest-pinned) | `make tour-gate-full` (Chromium + iPhone) after `gates` succeeds — **pull requests and manual runs only** (pushes to `main` skip it so deploys stay fast) |
 | **`workflow-lint`** | `ubuntu-24.04` | actionlint, zizmor; dependency review on public-repo PRs only |
 | **`live-checks`** (`.github/workflows/live-checks.yml`) | `ubuntu-24.04` | Scheduled / manual read-only `scripts/live-posture.mjs` against production (no secrets) |
 | **`Deploy`** (`.github/workflows/deploy.yml`) | `ubuntu-24.04` | After green **CI** on **`main`** push (or `workflow_dispatch`); skips docs/tests-only; needs Environment **`production`** Cloudflare secrets |

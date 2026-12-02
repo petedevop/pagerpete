@@ -99,6 +99,7 @@ test.describe("@local race game", () => {
 			).trim();
 			await expect(page.locator("#race-live"), label).toContainText(
 				`1. ${winnerName}`,
+				{ timeout: 15000 },
 			);
 			const liveOutcome =
 				want.outcome === "lost"
@@ -108,7 +109,7 @@ test.describe("@local race game", () => {
 						: want.outcome;
 			await expect(page.locator("#race-live"), label).toContainText(
 				liveOutcome,
-				{ ignoreCase: true },
+				{ ignoreCase: true, timeout: 15000 },
 			);
 			const after = before - stake + want.payout;
 			const expected = after > 0 ? after : START_BALANCE; // broke → top-up

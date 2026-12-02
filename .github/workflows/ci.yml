@@ -131,7 +131,7 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/.browser-verify"
           chown -R pwuser:pwuser "$GITHUB_WORKSPACE/.browser-verify"
           set -o pipefail
-          su pwuser -s /bin/bash -c "cd '$GITHUB_WORKSPACE' && export CI=\"$CI\" SKIP_PW_INSTALL=\"$SKIP_PW_INSTALL\" WRANGLER_SEND_METRICS=\"$WRANGLER_SEND_METRICS\" PLAYWRIGHT_BROWSERS_PATH=\"$PLAYWRIGHT_BROWSERS_PATH\" PATH=\"$PATH\" && make tour-gate" 2>&1 | tee "$GITHUB_WORKSPACE/.browser-verify/ci-tour-gate.log"
+          su pwuser -s /bin/bash -c "cd '$GITHUB_WORKSPACE' && export CI=\"$CI\" SKIP_PW_INSTALL=\"$SKIP_PW_INSTALL\" WRANGLER_SEND_METRICS=\"$WRANGLER_SEND_METRICS\" PLAYWRIGHT_BROWSERS_PATH=\"$PLAYWRIGHT_BROWSERS_PATH\" PATH=\"$PATH\" && make tour-gate-full" 2>&1 | tee "$GITHUB_WORKSPACE/.browser-verify/ci-tour-gate.log"
           if grep -qiE 'downloading (chromium|webkit)|playwright install' "$GITHUB_WORKSPACE/.browser-verify/ci-tour-gate.log"; then
             echo "FAIL: tour gate attempted a Playwright browser download (expected image browsers)" >&2
             exit 1
