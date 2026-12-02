@@ -1,0 +1,69 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
+import {
+	buildPrintHtml,
+	normalizePdfText,
+	REQUIRED_SNIPPETS,
+	validatePdfText,
+} from "../scripts/gen-cv-pdf.mjs";
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const CV_JSON = path.join(ROOT, "public/cv/cv.json");
+
+/** @returns {import('../scripts/gen-cv-pdf.mjs').CvJson} */
+function loadCv() {
+	return JSON.parse(readFileSync(CV_JSON, "utf8"));
+}
+
+describe("gen-cv-pdf.mjs", () => {
+	it("buildPrintHtml inlines print CSS and uses EXPERIENCE heading", () => {
+		const html = buildPrintHtml(loadCv());
+		assert.match(html, /<style>[\s\S]*system-ui[\s\S]*<\/style>/);
+		assert.doesNotMatch(html, /<link[^>]+cv-print\.css/i);
+		assert.match(html, /<h2>EXPERIENCE<\/h2>/);
+		assert.doesNotMatch(html, /<strong>Roles:<\/strong>/);
+		assert.match(html, /<strong>Cloud &amp; hosting:<\/strong>/);
+		assert.match(html, /<p class="cv-job-title">Senior DevOps Engineer<\/p>/);
+		assert.doesNotMatch(html, /<p class="cv-headline">/);
+	});
+
+	it("normalizePdfText collapses whitespace and normalizes dashes", () => {
+		const norm = normalizePdfText("Jun 2024 \u2013 Oct 2026\n\nRemote");
+		assert.equal(norm, "Jun 2024 - Oct 2026 Remote");
+	});
+
+	it("validatePdfText accepts normalized Paradigm date range", () => {
+		const sample = [
+			"Peter Gilham",
+			...REQUIRED_SNIPPETS,
+			"MEV-protection and block-building",
+		].join("\n");
+		assert.doesNotThrow(() => validatePdfText(sample));
+	});
+
+	it("validatePdfText rejects hobbies and living in Mexico", () => {
+		const base = ["Peter Gilham", ...REQUIRED_SNIPPETS, "MEV-protection"].join(
+			"\n",
+		);
+		assert.throws(() => validatePdfText(`${base} hobbies`), /hobb/i);
+		assert.throws(
+			() => validatePdfText(`${base} living in Mexico`),
+			/living in Mexico/i,
+		);
+	});
+
+	it("validatePdfText rejects missing EXPERIENCE", () => {
+		const sample = REQUIRED_SNIPPETS.filter((s) => s !== "EXPERIENCE").join(
+			" ",
+		);
+		assert.throws(() => validatePdfText(sample), /EXPERIENCE/);
+	});
+
+	it("importing gen-cv-pdf does not run main", () => {
+		assert.equal(typeof buildPrintHtml, "function");
+		assert.equal(typeof validatePdfText, "function");
+	});
+});

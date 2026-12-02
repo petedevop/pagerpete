@@ -1,0 +1,1614 @@
+/* RPC race game (home live board + status page).
+ *
+ *   1. Game        container
+ *   2. Clock       minute clock to the next race (top left, above the track)
+ *   3. Info        how-the-race-works cards
+ *   4. Track       layout, PICK gutter, track surface
+ *   5. Lanes       grid, heat colours, names, odds, chip piles, rails, horses, finish flags
+ *   6. PICK pill   the draggable bank + PICK arrow (gutter on all widths)
+ *   7. Form panel  selected runner form (beside track when wide; under track when narrow)
+ *   8. Stages      running, result podium, win confetti, closed track
+ *   9. Motion      keyframes; reduced motion
+ *
+ * Markup is rendered by public/js/race-view.js. Breakpoints: 380 / 480 / 600 / 900.
+ */
+
+/* ==================================================================
+   1. Game
+   ================================================================== */
+
+.race-game {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  /* The track is a 2-D game layout (WCAG 1.4.10 exception): at very large text it
+     scrolls inside its own box rather than pushing the whole page sideways. */
+  max-width: 100%;
+  /* Horizontal scroll only. overflow-y must stay clip (not the default auto that
+     pairs with overflow-x:auto) — otherwise this box becomes a vertical scrollport
+     and a both-axes overscroll contain eats the first trackpad scroll-up so
+     readers get stuck on the derby instead of reaching the offer above. */
+  overflow-x: auto;
+  overflow-y: clip;
+  overscroll-behavior-x: contain;
+  /* overflow-x: auto + overflow-y: clip still clips vertically: pad so glows
+     (PICK, clock) fit, cancel with a negative margin so layout is unchanged. */
+  --race-glow-room: 2.25rem;
+  padding-block: var(--race-glow-room);
+  margin-block: calc(-1 * var(--race-glow-room));
+  /* Room for the PICK pill's left overhang so the scroll box never clips the balance. */
+  --race-pad-start: 1.25rem;
+  padding-inline-start: var(--race-pad-start);
+  /* Touch: don't let long-press text selection steal lane / PICK taps. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* ==================================================================
+   2. Clock
+   A minute clock: the gold wedge is the time left before the next race and
+   the hand sweeps down to 12. At zero the race starts and any chips on the
+   lanes ride it (no Place bet button). Green while racing.
+   ================================================================== */
+
+.race-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1_5);
+  color: var(--accent);
+}
+
+.race-clock-face {
+  display: block;
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  overflow: visible;
+}
+
+.race-clock-rim {
+  fill: color-mix(in srgb, var(--surface) 88%, var(--bg));
+  stroke: color-mix(in srgb, currentColor 55%, var(--hairline-strong));
+  stroke-width: 1.5;
+}
+
+/* r = 9.5 with stroke 19 fills the dial as a pie wedge (dasharray = seconds of 60). */
+.race-clock-left {
+  fill: none;
+  stroke: color-mix(in srgb, currentColor 34%, transparent);
+  stroke-width: 19;
+}
+
+.race-clock-ticks line {
+  stroke: color-mix(in srgb, var(--text) 55%, transparent);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.race-clock-hand {
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  transform-box: view-box;
+  transform-origin: 22px 22px;
+}
+
+.race-clock-pin {
+  fill: currentColor;
+}
+
+.race-clock-label {
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+/* Last ten seconds: the dial warms up. */
+.race-clock.is-final .race-clock-left {
+  stroke: color-mix(in srgb, currentColor 55%, transparent);
+}
+
+.race-clock.is-racing {
+  color: var(--race-green-bright);
+}
+
+.race-clock.is-racing .race-clock-label {
+  color: var(--race-green-bright);
+}
+
+.race-clock.is-closed {
+  color: var(--text-muted);
+}
+
+/* “About the race” under the track: label + chevron, centred. */
+.race-info-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  /* Centre on the board, not on .race-game's padded content box. */
+  margin: 0 0 0 calc(-1 * var(--race-pad-start, 0px));
+  padding: 0.35rem 0.6rem 0.35rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--hairline));
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) ease,
+    background var(--dur-fast) ease;
+}
+
+.race-info-toggle:hover,
+.race-info-toggle:focus-visible {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+
+.race-info-toggle:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Chevron: points down while closed (more below), up while the info is open */
+.race-info-arrow {
+  display: block;
+  box-sizing: content-box;
+  width: 1rem;
+  height: 1rem;
+  padding: 0.2rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+  transition: transform var(--dur-base) var(--ease-emphasis);
+}
+
+.race-info-toggle[aria-expanded="true"] .race-info-arrow {
+  transform: rotate(180deg);
+}
+
+/* ==================================================================
+   3. Info
+   ================================================================== */
+
+.race-info {
+  margin: 0;
+  animation: race-info-in 280ms var(--ease-emphasis);
+}
+
+.race-info[hidden] {
+  display: none;
+}
+
+.race-info-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--space-2);
+}
+
+@media (min-width: 600px) {
+  .race-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.race-info-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-2);
+  border: 1px solid var(--hairline);
+  border-block-start: 2px solid color-mix(in srgb, var(--accent) 65%, var(--hairline));
+  border-radius: var(--radius-m);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+}
+
+.race-info-title {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  line-height: var(--leading-tight);
+  color: var(--text);
+}
+
+.race-info-card p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: var(--leading-body);
+  color: var(--text-muted);
+}
+
+/* ==================================================================
+   4. Track
+   Hollow gold PICK frame slides over the runner names (no left gutter),
+   so the marker rail keeps a real mid-track between names and form.
+   ================================================================== */
+
+.race-layout {
+  position: relative;
+  display: grid;
+  grid-template-areas:
+    "track"
+    "form";
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 14rem;
+}
+
+.race-track-panel {
+  /* Gutter so the bank tab can hang outside the track border. */
+  --race-pointer-gutter: 2.85rem;
+  position: relative;
+  grid-area: track;
+  min-width: 0;
+  min-height: 14rem;
+  padding-inline-start: var(--race-pointer-gutter);
+}
+
+.race-runner-form {
+  grid-area: form;
+  display: none;
+  grid-template-columns: minmax(4.5rem, 5.25rem) minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
+  align-self: start;
+  gap: 0.08rem var(--space-1_5);
+  min-height: 0;
+  margin: 0;
+  padding: var(--space-1_5) var(--space-2) var(--space-1_5);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-m);
+  background: color-mix(in srgb, var(--surface) 92%, var(--bg));
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent) inset;
+  font-family: var(--font-meta);
+  line-height: var(--leading-tight);
+}
+
+/* Settle board: same shell as the runner form, denser type. */
+.race-runner-form.is-scorecard {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.15rem var(--space-1_5);
+  border-color: color-mix(in srgb, var(--accent) 28%, var(--hairline-strong));
+}
+
+.race-runner-form.is-scorecard .race-score-k {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--text-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.race-score-winner-name {
+  grid-column: 1 / -1;
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: var(--type-text);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  color: var(--accent);
+}
+
+.race-score-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr) auto;
+  gap: var(--space-1);
+  align-items: baseline;
+  padding: 0.22rem 0;
+  border-bottom: 1px dashed color-mix(in srgb, var(--hairline-strong) 65%, transparent);
+  font-size: var(--text-meta);
+}
+
+.race-score-row:last-of-type {
+  border-bottom: 0;
+}
+
+.race-score-place {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.race-score-row[data-outcome="won"] .race-score-place {
+  color: var(--status-ok);
+}
+
+.race-score-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.race-score-money {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.race-score-row[data-outcome="won"] .race-score-money,
+.race-score-net[data-sign="up"] .race-score-money {
+  color: var(--status-ok);
+}
+
+.race-score-row[data-outcome="lost"] .race-score-money,
+.race-score-net[data-sign="down"] .race-score-money {
+  color: var(--status-crit);
+}
+
+.race-score-net {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.race-score-net .race-score-k {
+  grid-column: auto;
+  margin: 0;
+}
+
+@media not (prefers-reduced-motion: reduce) {
+  .race-runner-form.is-scorecard {
+    animation: race-scorecard-in 0.28s var(--ease-emphasis);
+  }
+}
+
+@keyframes race-scorecard-in {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.race-game.has-runner-form .race-runner-form:not([hidden]) {
+  display: grid;
+}
+
+@media (min-width: 700px) {
+  .race-layout {
+    grid-template-areas: "track form";
+    grid-template-columns: minmax(0, 1fr) minmax(11.5rem, 15rem);
+    align-items: start;
+  }
+
+  .race-runner-form {
+    max-height: 100%;
+    overflow: auto;
+  }
+}
+
+.race-track-pointer-rail {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.race-track-pointer-rail .race-raise-pill {
+  pointer-events: auto;
+}
+
+.race-track {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: var(--space-1);
+  min-height: 13rem;
+  margin-inline-start: 0;
+  padding: var(--space-2) var(--space-1);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-m);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--surface) 92%, transparent), color-mix(in srgb, var(--surface) 80%, transparent)),
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--status-ok) 7%, transparent) 0 12px,
+      transparent 12px 24px
+    );
+}
+
+/* Starting gate down the left edge */
+.race-track::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--space-2);
+  inset-inline-start: var(--space-1);
+  width: 10px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-s);
+  background: repeating-linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--text-muted) 55%, transparent) 0 5px,
+    color-mix(in srgb, var(--surface) 70%, transparent) 5px 10px
+  );
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+@media (max-width: 479px) {
+  .race-track-panel {
+    --race-pointer-gutter: 2.4rem;
+  }
+
+  .race-track::before {
+    display: none;
+  }
+}
+
+/* ==================================================================
+   5. Lanes
+   ================================================================== */
+
+/* Columns: name | chip pile (fixed) | odds | track (PICK sits at end of longest name) */
+.race-lane {
+  --race-stake-width: 2.05rem;
+  --heat: var(--status-ok);
+  position: relative;
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-areas: "name stake odds track";
+  grid-template-columns: minmax(6.75rem, 8.25rem) var(--race-stake-width) 4.25ch minmax(4.5rem, 1fr);
+  align-items: center;
+  gap: 0.08rem;
+  min-height: 2.75rem;
+  padding-block: calc(var(--space-1) * 0.65);
+  padding-inline: 3px var(--space-1);
+  border-block-end: 1px solid var(--hairline);
+  border-inline-start: 3px solid transparent;
+}
+
+@media (max-width: 699px) {
+  .race-lane {
+    /* Keep names + PICK; shrink the mid-track on phones. */
+    grid-template-columns: minmax(5.75rem, 7.25rem) var(--race-stake-width) 4.25ch minmax(2.75rem, 1fr);
+  }
+}
+
+.race-lane:last-child {
+  border-block-end: none;
+}
+
+/* Form heat: green (best chance) to red (worst), from the live odds. */
+.race-lane[data-heat="1"] {
+  --heat: color-mix(in oklab, var(--status-ok) 50%, var(--status-warn));
+}
+
+.race-lane[data-heat="2"] {
+  --heat: var(--status-warn);
+}
+
+.race-lane[data-heat="3"] {
+  --heat: color-mix(in oklab, var(--status-warn) 50%, var(--status-crit));
+}
+
+.race-lane[data-heat="4"] {
+  --heat: var(--status-crit);
+}
+
+.race-lane-pick {
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease;
+}
+
+.race-lane-pick .race-lane-name-wrap,
+.race-lane-pick .race-lane-odds,
+.race-lane-pick .race-lane-track {
+  cursor: pointer;
+}
+
+.race-lane-pick:focus-visible {
+  border-radius: var(--radius-s);
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.race-lane-pick:hover:not(.is-selected) {
+  background: color-mix(in srgb, var(--heat) 6%, var(--surface));
+}
+
+.race-lane.is-selected,
+.race-lane-aim.race-lane-pick {
+  border-inline-start-color: var(--heat, var(--accent));
+  background: color-mix(in srgb, var(--heat, var(--accent)) 10%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--heat, var(--accent)) 22%, transparent);
+}
+
+/* Down RPCs stay at the start and read as scratched, not racing. */
+.race-lane-out {
+  opacity: 0.42;
+  filter: grayscale(0.35);
+}
+
+.race-lane-out .race-marker-rail {
+  opacity: 0.35;
+}
+
+/* Runner name: condensed ticket print */
+.race-lane-name-wrap {
+  position: relative;
+  display: flex;
+  grid-area: name;
+  align-items: center;
+  align-self: center;
+  min-width: 0;
+  padding-block: 0.14em;
+  padding-inline-start: 10px;
+}
+
+.race-lane-name {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  padding-block: 0.08em;
+  font-family: var(--font-meta);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  font-synthesis: none;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--heat);
+}
+
+.race-lane-form-tip {
+  display: none;
+}
+
+/* Odds */
+.race-lane-odds {
+  grid-area: odds;
+  align-self: center;
+  width: 4.25ch;
+  min-width: 4.25ch;
+  overflow: hidden;
+  font-family: var(--font-meta);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--heat);
+}
+
+/* Chip piles: compact, between name and odds; click to take back. */
+.race-lane-stake {
+  display: inline-flex;
+  grid-area: stake;
+  align-items: flex-end;
+  justify-content: center;
+  justify-self: center;
+  width: var(--race-stake-width);
+  max-width: var(--race-stake-width);
+  min-height: 1.6rem;
+  margin: 0;
+  padding: 0.05rem 0;
+  border: none;
+  background: transparent;
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--race-chip-10);
+  animation: race-stake-pop var(--dur-fast) var(--ease-emphasis);
+}
+
+.race-lane-stake[hidden] {
+  display: none;
+}
+
+.race-lane-stake:not(.has-stake) {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.race-lane-stake.is-returnable {
+  cursor: pointer;
+  transition:
+    transform var(--dur-fast) ease,
+    filter var(--dur-fast) ease;
+}
+
+.race-lane-stake.is-returnable:hover {
+  filter: brightness(1.12);
+  transform: translateX(2px);
+}
+
+.race-lane-stake.is-next-race {
+  color: color-mix(in srgb, var(--race-chip-10) 82%, var(--text-muted));
+  opacity: 0.68;
+}
+
+.race-lane-stake.is-next-race .race-stake-disc {
+  filter: saturate(0.75) drop-shadow(0 0 2px color-mix(in srgb, var(--race-chip-10) 22%, transparent));
+  opacity: 0.78;
+}
+
+/* Coins landing on a stake that is already showing: squash and bounce. */
+.race-lane-stake.is-bump {
+  animation: race-stake-bump 360ms cubic-bezier(0.34, 1.56, 0.5, 1);
+}
+
+.race-lane-stake-coins {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.1rem;
+  width: 100%;
+  min-height: 1.55rem;
+  max-height: 2.15rem;
+}
+
+.race-stake-pile-group {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: 0.06rem;
+}
+
+/* Vertical stack: bottom disc first in DOM; heavy overlap keeps it in-lane. */
+.race-stake-pile {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column-reverse;
+  align-items: center;
+}
+
+/* Discs: silver 1 (small) / gold 10. Silvers stack ≤5; two stacks for 6–9. */
+.race-stake-disc {
+  position: relative;
+  z-index: 1;
+  display: block;
+  flex: 0 0 auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--race-coin-ink) 35%, transparent));
+  color: var(--race-chip-1);
+}
+
+.race-stake-disc + .race-stake-disc {
+  z-index: 2;
+  margin-block-end: -0.34rem;
+}
+
+.race-stake-disc .race-token-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.race-stake-disc.is-landing {
+  animation: race-chip-land 380ms cubic-bezier(0.34, 1.45, 0.45, 1) both;
+}
+
+.race-stake-pile[data-value="1"] .race-token-face {
+  fill: var(--race-chip-1-face);
+}
+
+.race-stake-pile[data-value="10"] .race-stake-disc {
+  width: 1.05rem;
+  height: 1.05rem;
+  filter: drop-shadow(0 1px 3px color-mix(in srgb, var(--race-bet) 40%, transparent));
+  color: var(--race-chip-10);
+}
+
+.race-stake-pile[data-value="10"] .race-stake-disc + .race-stake-disc {
+  margin-block-end: -0.78rem;
+}
+
+.race-stake-pile[data-value="10"] .race-token-face {
+  fill: var(--race-chip-10-face);
+}
+
+/* Lane rail: the horse runs along it; clipped so lanes never scroll sideways. */
+.race-lane-track {
+  position: relative;
+  grid-area: track;
+  align-self: center;
+  min-width: 0;
+  height: 2rem;
+  min-height: 2rem;
+  overflow-x: clip;
+  overflow-y: visible;
+  border-inline-start: 2px solid color-mix(in srgb, var(--accent) 55%, var(--hairline));
+  border-radius: var(--radius-s);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--status-ok) 16%, transparent) 0 8px,
+      color-mix(in srgb, var(--status-ok) 6%, transparent) 8px 16px
+    ),
+    linear-gradient(90deg, color-mix(in srgb, var(--heat) 12%, transparent), transparent 72%);
+}
+
+/* Start stripes (left) and chequered finish (right) */
+.race-lane-track::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 6px;
+  background: repeating-linear-gradient(
+    180deg,
+    var(--hairline-strong) 0 3px,
+    color-mix(in srgb, var(--surface) 80%, transparent) 3px 6px
+  );
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.race-lane-track::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 0;
+  width: 5px;
+  border-inline-start: 1px solid var(--hairline-strong);
+  background: repeating-linear-gradient(180deg, var(--text) 0 3px, var(--surface) 3px 6px);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.race-marker-rail {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 0;
+  z-index: 2;
+  width: 100%;
+  height: 0;
+  transform: translateY(-50%) translateX(calc(0.3rem + var(--s, 0) * (100% - 2.6rem)));
+  transition: transform var(--dur-slow) var(--ease-emphasis);
+  pointer-events: none;
+}
+
+.race-marker {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  z-index: 2;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--heat, var(--accent));
+  transform: translateY(-50%);
+}
+
+.race-marker-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1);
+}
+
+.race-marker-lead {
+  box-shadow: var(--race-lead-glow);
+}
+
+/* Phones: the name column is sized from the viewport, so every row lines up
+   and the longest name fits on common phones; ellipsis is the last resort. */
+@media (min-width: 381px) {
+  .race-lane {
+    --race-stake-width: 2.15rem;
+    grid-template-columns: clamp(3.5rem, 23vw, 5.75rem) var(--race-stake-width) 4.25ch minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 480px) {
+  .race-lane {
+    --race-stake-width: 2.35rem;
+    grid-template-columns: clamp(3.5rem, 23vw, 5.75rem) var(--race-stake-width) 4.5ch minmax(2.5rem, 1fr);
+  }
+
+  .race-lane-odds {
+    width: 4.5ch;
+    min-width: 4.5ch;
+    font-size: var(--text-meta);
+  }
+}
+
+/* Wide: fixed name column, odds as a notched ticket, flags overhang the border. */
+@media (min-width: 900px) {
+  .race-lane {
+    --race-stake-width: 2.75rem;
+    grid-template-columns: 6.5rem var(--race-stake-width) 5.5ch minmax(0, 1fr);
+  }
+
+  /* Lanes stay unclipped so finish flags can overlay the track border. */
+  .race-lane-track {
+    z-index: 1;
+  }
+
+  .race-lane-stake {
+    position: relative;
+    z-index: 2;
+  }
+
+  .race-lane-name {
+    display: inline;
+    max-width: none;
+    overflow: visible;
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+  }
+
+  .race-lane-odds {
+    justify-self: start;
+    width: auto;
+    min-width: 0;
+    margin-inline-start: 0;
+    padding: 0.18rem 0.55rem;
+    border: 1px solid color-mix(in srgb, var(--heat, var(--status-warn)) 48%, var(--hairline));
+    border-radius: 2px;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--status-warn) 14%, var(--surface)),
+      color-mix(in srgb, var(--status-warn) 6%, var(--surface))
+    );
+    box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--heat, var(--status-warn)) 18%, transparent);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--heat, var(--text));
+    -webkit-mask:
+      radial-gradient(circle at 0 50%, transparent 0.24rem, var(--portrait-mask-opaque) 0.25rem) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 50%, transparent 0.24rem, var(--portrait-mask-opaque) 0.25rem) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle at 0 50%, transparent 0.24rem, var(--portrait-mask-opaque) 0.25rem) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 50%, transparent 0.24rem, var(--portrait-mask-opaque) 0.25rem) right / 51% 100% no-repeat;
+  }
+
+}
+
+/* ==================================================================
+   6. PICK frame
+   Bank hangs left of the gold border; hollow spans to the longest name;
+   vertical PICK sits on that trailing letter so the track starts after.
+   ================================================================== */
+
+.race-back-pointer.race-raise-pill {
+  position: absolute;
+  top: 0;
+  inset-inline-start: var(--pill-x, 0px);
+  z-index: 8;
+  display: flex;
+  align-items: stretch;
+  width: var(--pill-w, 8.5rem);
+  height: var(--pill-h, 2.45rem);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--race-bet);
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  transform: translateY(calc(var(--pill-y, 1.75rem) - 50%));
+  /* No width / inset transitions: the motion policy (tour motion.spec) only
+     allows transform and opacity to animate. */
+}
+
+.race-raise-pill[hidden] {
+  display: none;
+}
+
+.race-raise-pill.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.race-raise-pill:focus-visible {
+  border-radius: var(--radius-s);
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.race-raise-pill-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  color: var(--on-accent);
+}
+
+.race-raise-pill-frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--race-bet) 92%, var(--n-0));
+  border-radius: var(--radius-s);
+  background: transparent;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--race-bet) 35%, transparent),
+    0 0 16px color-mix(in srgb, var(--race-bet) 45%, transparent),
+    0 0 28px color-mix(in srgb, var(--race-bet) 22%, transparent);
+  transition:
+    transform var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    filter var(--dur-fast) ease,
+    border-color var(--dur-fast) ease;
+}
+
+.race-raise-pill:hover .race-raise-pill-frame {
+  filter: brightness(1.08);
+  border-color: var(--race-bet);
+}
+
+.race-raise-pill:active:not(.is-dragging) .race-raise-pill-frame {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--race-bet) 35%, transparent),
+    0 0 10px color-mix(in srgb, var(--race-bet) 30%, transparent);
+}
+
+.race-raise-pill.is-dragging .race-raise-pill-frame {
+  transform: scale(1.03);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--race-bet) 45%, transparent),
+    0 0 22px color-mix(in srgb, var(--race-bet) 55%, transparent);
+}
+
+.race-game.has-pending-stakes .race-raise-pill:not(.is-dragging) .race-raise-pill-frame {
+  border-color: color-mix(in srgb, var(--race-bet) 78%, var(--hairline));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--race-bet) 28%, transparent),
+    0 0 12px color-mix(in srgb, var(--race-bet) 28%, transparent);
+}
+
+/* Hollow window — runner name shows through */
+.race-raise-pill-window {
+  min-width: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* Bank hung off the left of the gold border (outside the frame).
+   Non-interactive: taps hit the PICK button; no mobile text highlight. */
+.race-bank-amount {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: 0;
+  margin-inline-end: -2px;
+  padding: 0.15rem 0.4rem 0.15rem 0.45rem;
+  border: 2px solid color-mix(in srgb, var(--race-bet) 92%, var(--n-0));
+  border-inline-end: 0;
+  border-radius: var(--radius-s) 0 0 var(--radius-s);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--race-bet) 92%, var(--n-0)),
+    var(--race-bet) 52%,
+    var(--race-bet-deep)
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--n-0) 45%, transparent),
+    0 0 14px color-mix(in srgb, var(--race-bet) 35%, transparent);
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.race-bank-amount *,
+.race-credits-num,
+.race-bank-icon {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.race-bank-icon {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-synthesis: weight;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--on-accent);
+  -webkit-text-stroke: 0.035em currentColor;
+  paint-order: stroke fill;
+}
+
+/* CSS content keeps "$" / "PICK" out of axe label-content text (digits stay). */
+.race-bank-icon::before {
+  content: "$";
+}
+
+.race-credits-num {
+  min-width: 1ch;
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 0.88rem + 0.2vw, 1.15rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  font-synthesis: weight;
+  line-height: 1;
+  letter-spacing: 0;
+  text-shadow: 0 0 8px color-mix(in srgb, var(--on-accent) 30%, transparent);
+  color: var(--on-accent);
+  -webkit-text-stroke: 0.035em currentColor;
+  paint-order: stroke fill;
+}
+
+.race-raise-pill-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.1rem 0.2rem;
+  line-height: 1;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--race-bet) 88%, var(--n-0)),
+    var(--race-bet) 55%,
+    var(--race-bet-deep)
+  );
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--n-0) 40%, transparent);
+}
+
+.race-raise-word {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 800;
+  font-synthesis: weight;
+  letter-spacing: 0.14em;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  text-transform: uppercase;
+  color: var(--on-accent);
+  -webkit-text-stroke: 0.03em currentColor;
+  paint-order: stroke fill;
+  transform: rotate(180deg);
+}
+
+.race-raise-word::before {
+  content: "PICK";
+}
+
+.race-raise-pill.is-idle {
+  cursor: default;
+  /* Stay solid during LOCKED/RUNNING — just not interactive. */
+  pointer-events: none;
+}
+
+/* ==================================================================
+   7. Form card and dock
+   ================================================================== */
+
+.race-runner-form[data-heat="0"] {
+  --heat: var(--status-ok);
+  border-color: color-mix(in srgb, var(--heat) 42%, var(--hairline-strong));
+}
+
+.race-runner-form[data-heat="1"] {
+  --heat: color-mix(in oklab, var(--status-ok) 50%, var(--status-warn));
+  border-color: color-mix(in srgb, var(--heat) 42%, var(--hairline-strong));
+}
+
+.race-runner-form[data-heat="2"] {
+  --heat: var(--status-warn);
+  border-color: color-mix(in srgb, var(--heat) 42%, var(--hairline-strong));
+}
+
+.race-runner-form[data-heat="3"] {
+  --heat: color-mix(in oklab, var(--status-warn) 50%, var(--status-crit));
+  border-color: color-mix(in srgb, var(--heat) 42%, var(--hairline-strong));
+}
+
+.race-runner-form[data-heat="4"] {
+  --heat: var(--status-crit);
+  border-color: color-mix(in srgb, var(--heat) 42%, var(--hairline-strong));
+}
+
+/* Card content */
+.race-card-eyebrow,
+.race-card-title,
+.race-card-host,
+.race-card-note {
+  grid-column: 1 / -1;
+}
+
+.race-card-eyebrow {
+  margin: 0 0 0.35rem;
+  padding: 0;
+  font-family: var(--font-meta);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.race-card-title {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  overflow-wrap: anywhere;
+  color: var(--heat, var(--accent));
+}
+
+.race-card-title:not(:has(+ .race-card-host)),
+.race-card-host {
+  margin-bottom: var(--space-1);
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.race-card-host {
+  margin-top: 0.15rem;
+  padding-top: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-micro);
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+  color: var(--text-muted);
+}
+
+.race-card-note {
+  margin-top: var(--space-1);
+  font-family: var(--font-body);
+  font-size: var(--text-micro);
+  letter-spacing: var(--tracking-meta);
+  color: var(--accent);
+}
+
+.race-card-k {
+  position: relative;
+  display: flex;
+  align-items: center;
+  align-self: center;
+  min-height: 1.25em;
+  padding-block: 0.12rem;
+  padding-inline-start: calc(var(--space-1) + 0.2rem);
+  font-family: var(--font-meta);
+  font-size: var(--text-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Short tone tick, vertically centred on the label (not a full-cell border). */
+.race-card-k::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  width: 2px;
+  height: 0.85em;
+  border-radius: 1px;
+  background: transparent;
+  transform: translateY(-50%);
+}
+
+/* Toned labels keep the muted ink; only the tick carries the tone. */
+.race-card-k.race-tone-ok,
+.race-card-k.race-tone-warn,
+.race-card-k.race-tone-crit {
+  color: var(--text-muted);
+}
+
+.race-card-k.race-tone-ok::before {
+  background: color-mix(in srgb, var(--status-ok) 70%, transparent);
+}
+
+.race-card-k.race-tone-warn::before {
+  background: color-mix(in srgb, var(--status-warn) 70%, transparent);
+}
+
+.race-card-k.race-tone-crit::before {
+  background: color-mix(in srgb, var(--status-crit) 70%, transparent);
+}
+
+.race-card-v {
+  align-self: center;
+  padding-block: 0.12rem;
+  font-family: var(--font-body);
+  font-size: var(--text-meta);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+
+/* Tone colours (after .race-card-v, which they colour) */
+.race-tone-ok {
+  color: var(--status-ok);
+}
+
+.race-tone-warn {
+  color: var(--status-warn);
+}
+
+.race-tone-crit {
+  color: var(--status-crit);
+}
+
+.race-card-explain {
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, var(--text-muted) 55%, transparent);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+/* Dock above the track: the clock sits top left, inset a little from the
+   track's left edge. */
+.race-controls-dock {
+  display: flex;
+  align-items: center;
+  /* .race-game's row gap already sits under it. */
+  margin: 0 0 0 var(--space-2);
+}
+
+/* Form column: the selected runner's form, then Clear bets tucked in the
+   space under it (bottom of the column when it sits beside the track). */
+.race-side {
+  grid-area: form;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.race-side .race-runner-form {
+  grid-area: auto;
+  align-self: stretch;
+}
+
+.race-cancel-bet {
+  align-self: center;
+  /* A whisker left of true centre so it sits under the form, not the gap. */
+  margin: 0 0 0 -0.55rem;
+  min-height: 2.5rem;
+  padding-inline: 0.85rem;
+  border-color: color-mix(in srgb, var(--hairline) 85%, transparent);
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--text-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.race-cancel-bet:hover,
+.race-cancel-bet:focus-visible {
+  border-color: color-mix(in srgb, var(--text-muted) 45%, var(--hairline));
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  box-shadow: none;
+  color: var(--text);
+  transform: none;
+}
+
+.race-cancel-bet[hidden] {
+  display: none;
+}
+
+@media (min-width: 700px) {
+  .race-side {
+    align-self: stretch;
+  }
+
+  .race-cancel-bet {
+    margin-top: auto;
+  }
+}
+
+@media (pointer: coarse) {
+  .race-back-pointer.race-raise-pill {
+    /* Slightly taller grab area for vertical drag on phones. */
+    min-height: 2.85rem;
+  }
+
+  .race-raise-word {
+    font-size: 0.7rem;
+  }
+}
+
+/* Coin that flies to the bank on a win */
+.race-coin-fly {
+  position: absolute;
+  z-index: 20;
+  width: 1.1rem;
+  height: 1.1rem;
+  filter: drop-shadow(0 2px 4px color-mix(in srgb, var(--status-warn) 45%, transparent));
+  color: var(--status-warn);
+  pointer-events: none;
+}
+
+.race-coin-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ==================================================================
+   8. Stages
+   ================================================================== */
+
+/* Running: horses gallop; track chrome stays put (no glow). */
+.race-game[data-stage="RUNNING"] .race-marker-svg {
+  animation: race-gallop 380ms ease-in-out infinite;
+}
+
+.race-game[data-stage="RUNNING"] .race-lane:nth-child(3n + 2) .race-marker-svg {
+  animation-delay: -130ms;
+}
+
+.race-game[data-stage="RUNNING"] .race-lane:nth-child(3n) .race-marker-svg {
+  animation-duration: 460ms;
+  animation-delay: -270ms;
+}
+
+.race-game[data-stage="RUNNING"] .race-lane-out .race-marker-svg {
+  animation: none;
+}
+
+/* Result: gold / silver / bronze lanes */
+.race-game[data-stage="RESULT"] .race-lane-podium-1::after,
+.race-game[data-stage="RESULT"] .race-lane-podium-2::after,
+.race-game[data-stage="RESULT"] .race-lane-podium-3::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline: -2px 0;
+  z-index: -1;
+  border-radius: var(--radius-s);
+  pointer-events: none;
+}
+
+.race-game[data-stage="RESULT"] .race-lane-podium-1 {
+  border-inline-start-color: var(--status-warn);
+}
+
+.race-game[data-stage="RESULT"] .race-lane-podium-1::after {
+  background: color-mix(in srgb, var(--status-warn) 14%, transparent);
+}
+
+.race-game[data-stage="RESULT"] .race-lane-podium-1 .race-marker {
+  color: var(--status-warn);
+}
+
+.race-game[data-stage="RESULT"] .race-lane-podium-2 {
+  border-inline-start-color: var(--n-300);
+}
+
+.race-game[data-stage="RESULT"] .race-lane-podium-2::after {
+  background: color-mix(in srgb, var(--text-muted) 12%, transparent);
+}
+
+.race-game[data-stage="RESULT"] .race-lane-podium-3 {
+  border-inline-start-color: color-mix(in srgb, var(--status-warn) 45%, var(--status-ok));
+}
+
+.race-game[data-stage="RESULT"] .race-lane-podium-3::after {
+  background: color-mix(in srgb, var(--status-warn) 8%, var(--status-ok) 6%);
+}
+
+/* Bank flash when any ticket pays; lane chips animate per stakeSettle. */
+.race-game.race-outcome-win .race-bank-amount.is-payout,
+.race-game.race-bank-payout .race-bank-amount {
+  color: var(--status-warn);
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--status-warn) 55%, transparent));
+  transform: scale(1.08);
+  transition:
+    color var(--dur-fast) ease,
+    filter var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-emphasis);
+}
+
+/* Win/void: pile gathers toward the PICK bank (flyCoins also land there). */
+@media not (prefers-reduced-motion: reduce) {
+  .race-lane-stake.has-stake[data-settle="won"],
+  .race-lane-stake.has-stake[data-settle="void"] {
+    animation: race-stake-collect 0.9s var(--ease-emphasis) forwards;
+  }
+
+  /* Loss: pile skates onto the track and vanishes (flyCoins aim at the marker). */
+  .race-lane-stake.has-stake[data-settle="lost"] {
+    animation: race-stake-sweep 0.95s var(--ease-emphasis) forwards;
+  }
+}
+
+/* Closed track: no picks (PICK stays solid; lanes dim) */
+.race-game.race-closed .race-raise-pill {
+  pointer-events: none;
+}
+
+.race-game.race-closed .race-lane-pick {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* ==================================================================
+   9. Motion
+   ================================================================== */
+
+/* The whole $ + PICK pill wears a gold halo that breathes (opacity only), so
+   it always reads as the thing to press while chips can still go down. */
+.race-raise-pill-body::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border-radius: var(--radius-s);
+  box-shadow:
+    0 0 18px 4px color-mix(in srgb, var(--race-bet) 60%, transparent),
+    0 0 36px 10px color-mix(in srgb, var(--race-bet) 28%, transparent);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.race-raise-pill.is-empty .race-raise-pill-body::after,
+.race-game[data-stage="RUNNING"] .race-raise-pill-body::after {
+  opacity: 0;
+}
+
+@media not (prefers-reduced-motion: reduce) {
+  .race-raise-pill:not(.is-empty):not(.is-dragging) .race-raise-pill-body::after {
+    animation: race-pick-glow 1.6s ease-in-out infinite alternate;
+  }
+
+  .race-game[data-stage="RUNNING"] .race-raise-pill-body::after {
+    animation: none;
+  }
+}
+
+@keyframes race-pick-glow {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+/* Idle temptation: the PICK pill pulses, and on desktop nudges twice. */
+@media not (prefers-reduced-motion: reduce) {
+  .race-raise-pill.is-tempting:not(.is-idle):not(.is-dragging):not(.is-empty) .race-raise-pill-frame {
+    animation: race-bet-tempt 1.8s var(--ease-emphasis) infinite;
+  }
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .race-raise-pill.is-tempting:not(.is-idle):not(.is-dragging):not(.is-empty) {
+    animation: race-bet-nudge 2.8s var(--ease-emphasis) 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .race-info,
+  .race-info-arrow,
+  .race-info-toggle,
+  .race-raise-pill,
+  .race-raise-pill-body,
+  .race-raise-pill-frame,
+  .race-runner-form,
+  .race-lane-stake,
+  .race-lane-stake.is-bump,
+  .race-marker-rail,
+  .race-game[data-stage="RUNNING"] .race-marker-svg,
+  .race-coin-fly,
+  .race-stake-disc.is-landing {
+    animation: none;
+    transition: none;
+  }
+}
+
+@keyframes race-info-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes race-stake-pop {
+  0% { opacity: 0; transform: scale(0.6); }
+  60% { opacity: 1; transform: scale(1.15); }
+  80% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+@keyframes race-stake-bump {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.18, 0.86); }
+  65% { transform: scale(0.94, 1.08) translateY(-2px); }
+  100% { transform: scale(1); }
+}
+
+@keyframes race-chip-land {
+  0% { opacity: 0.35; transform: translateY(-0.55rem) scale(1.15, 0.85); }
+  55% { opacity: 1; transform: translateY(0.08rem) scale(0.92, 1.08); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes race-tag-in {
+  from { opacity: 0; transform: translate(-8px, -50%); }
+  to { opacity: 1; transform: translate(0, -50%); }
+}
+
+@keyframes race-gallop {
+  0%,
+  50%,
+  100% { transform: scaleX(-1) translateY(0) rotate(0deg); }
+  25% { transform: scaleX(-1) translateY(-14%) rotate(-7deg); }
+  75% { transform: scaleX(-1) translateY(-6%) rotate(5deg); }
+}
+
+@keyframes race-stake-collect {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  55% { opacity: 1; transform: translate(-0.55rem, -0.85rem) scale(1.1); }
+  100% { opacity: 0; transform: translate(-1.6rem, -1.65rem) scale(0.45); }
+}
+
+@keyframes race-stake-sweep {
+  0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+  40% { opacity: 1; transform: translate(1.4rem, -0.1rem) scale(0.96) rotate(8deg); }
+  100% { opacity: 0; transform: translate(4.75rem, 0.45rem) scale(0.4) rotate(22deg); }
+}
+
+@keyframes race-bet-tempt {
+  0%,
+  100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.92; transform: scale(1.06); }
+}
+
+@keyframes race-bet-nudge {
+  0%,
+  70%,
+  86%,
+  100% {
+    transform: translateY(calc(var(--pill-y, 1.75rem) - 50%));
+  }
+  78% {
+    transform: translateY(calc(var(--pill-y, 1.75rem) - 50% - 3px));
+  }
+}

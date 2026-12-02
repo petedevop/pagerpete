@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Live uptime, latency and SLO burn for public Ethereum RPC endpoints, probed every minute, plus the live RPC board.">
+  <title>Status — Pager Pete</title>
+  <link rel="canonical" href="https://pagerpete.com/status/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pager Pete">
+  <meta property="og:title" content="Status — Pager Pete">
+  <meta property="og:description" content="Live uptime, latency and SLO burn for public Ethereum RPC endpoints, probed every minute, plus the live RPC board.">
+  <meta property="og:url" content="https://pagerpete.com/status/">
+  <meta name="twitter:title" content="Status — Pager Pete">
+  <meta name="twitter:description" content="Live uptime, latency and SLO burn for public Ethereum RPC endpoints, probed every minute, plus the live RPC board.">
+  <meta property="og:image" content="https://pagerpete.com/og.png">
+  <meta property="og:image:alt" content="Pager Pete: Peter Gilham, Infrastructure &amp; DevOps Engineer. On call 24/7.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://pagerpete.com/og.png">
+  <meta name="twitter:image:alt" content="Pager Pete: Peter Gilham, Infrastructure &amp; DevOps Engineer. On call 24/7.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pager Pete","item":"https://pagerpete.com/"},{"@type":"ListItem","position":2,"name":"Status","item":"https://pagerpete.com/status/"}]}</script>
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/site-display-400.v1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/css/site.css?v=182f4c159dd3" as="style">
+  <link rel="stylesheet" href="/css/tokens.css?v=b015e492f61e">
+  <link rel="stylesheet" href="/css/site.css?v=182f4c159dd3">
+  <link rel="stylesheet" href="/css/pages.css?v=ea015d949f34">
+  <link rel="stylesheet" href="/css/race.css?v=44fd3113c82d">
+  <link rel="stylesheet" href="/css/status.css?v=ed697a05bc51">
+  <script src="/js/scroll-boot.js?v=27a4aae72a2a"></script>
+</head>
+<body class="page-status page-shell">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="banner-fixture" class="banner banner-fixture" hidden>FIXTURE DATA — not live production metrics.</div>
+  <div id="banner-stale" class="banner banner-stale" hidden>Data may be stale — snapshot older than 6 minutes or unavailable.</div>
+  <div id="banner-quota" class="banner banner-quota" hidden>SEV1: PagerPete pager out of quota.</div>
+  <div id="aria-status" class="visually-hidden" aria-live="polite"></div>
+
+  <header class="site-header" aria-label="Pager Pete">
+    <nav aria-label="Primary">
+      <a href="/#page" aria-label="Page Pete — send me a message">Page Pete</a>
+      <a href="/#cv" aria-label="CV — experience and download">CV</a>
+      <a href="/#board" aria-label="Derby — Ethereum Server Derby race game">Derby</a>
+      <a aria-current="page" href="/status/">Status</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="toggle-beeps" class="btn header-beeps" aria-label="Sound alert off" aria-pressed="false">Sound</button>
+    </div>
+  </header>
+
+  <main id="main" class="status-main">
+    <section class="status-race-scene" aria-labelledby="status-race-label">
+      <h2 id="status-race-label" class="visually-hidden">Ethereum Server Derby</h2>
+      <div id="race-game" class="race-game"></div>
+      <div id="race-info" class="race-info" hidden>
+        <div class="race-info-grid">
+          <section class="race-info-card" aria-labelledby="race-info-rpc">
+            <h3 id="race-info-rpc" class="race-info-title">The runners</h3>
+            <p>Eight public Ethereum servers, the same kind wallets, exchanges and trading bots hit every second to read the chain and send trades.</p>
+          </section>
+          <section class="race-info-card" aria-labelledby="race-info-why">
+            <h3 id="race-info-why" class="race-info-title">Why speed pays</h3>
+            <p>A slow server costs you the trade, the fill or the price. I build fast, reliable ones for trading desks and the teams behind them.</p>
+          </section>
+          <section class="race-info-card" aria-labelledby="race-info-score">
+            <h3 id="race-info-score" class="race-info-title">The race</h3>
+            <p>Every 60 seconds each server gets the same live request. Fastest answer wins. Steady servers are favourites; erratic ones pay more.</p>
+          </section>
+          <section class="race-info-card" aria-labelledby="race-info-play">
+            <h3 id="race-info-play" class="race-info-title">How to play</h3>
+              <p>Slide PICK to a horse and tap for chips: silver is 1, gold is 10. When the clock hits zero, they race. Play money, topped up to 100 daily.</p>
+          </section>
+        </div>
+      </div>
+      <p id="race-live" class="visually-hidden" aria-live="polite"></p>
+    </section>
+
+    <section class="scene status-verdict-scene" aria-labelledby="status-verdict-label">
+      <h1 id="status-verdict-label" class="visually-hidden">Board verdict</h1>
+      <div id="status-verdict" class="status-verdict">
+        <p class="micro">Loading board…</p>
+      </div>
+      <p id="status-caption" class="micro caption">Public third-party Ethereum RPCs, not my clients’ systems · one vantage point · probed every minute</p>
+      <p id="status-banner" class="status-banner banner-ok micro">Loading…</p>
+    </section>
+
+    <div class="status-sections">
+      <details class="status-panel" open>
+        <summary class="status-panel-summary">
+          <h2 id="svc-title" class="status-section-head">Services</h2>
+        </summary>
+        <div class="status-panel-body">
+          <div class="table-wrap">
+            <table class="svc-table table">
+              <thead>
+                <tr>
+                  <th>Status</th><th>Service</th><th>Latency</th><th>Uptime 30d</th><th>90d</th>
+                </tr>
+              </thead>
+              <tbody id="svc-rows"><tr><td colspan="5">Enable JavaScript for live service rows.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details class="status-panel" id="pipeline" open>
+        <summary class="status-panel-summary">
+          <h2 id="pipe-title" class="status-section-head">Pipeline</h2>
+        </summary>
+        <div class="status-panel-body">
+          <p id="pipeline-slo" class="micro">—</p>
+        </div>
+      </details>
+
+    </div>
+    <p class="micro doc-crosslink"><a href="/security/">Security</a></p>
+  </main>
+
+  <div id="keys-help" class="keys-help" role="dialog" aria-label="Keyboard shortcuts">
+    <p class="micro"><strong>?</strong> help · p page · b beeps</p>
+    <button type="button" class="keys-close btn">Close</button>
+  </div>
+  <footer class="site-footer">
+    <p class="meta"><a href="/#page" aria-label="Page Pete — send me a message">Page Pete</a> · <a href="/security/">Security</a> · <a href="mailto:pete@pagerpete.com?subject=Hello%20Pete" data-mailto>Email</a> · <a href="https://t.me/pagerpete" data-telegram target="_blank" rel="noopener">Telegram</a> · <a href="https://www.linkedin.com/in/mr-devops/">LinkedIn</a> · <a href="https://github.com/petedevop">GitHub</a></p>
+  </footer>
+
+
+  <script type="module" src="/js/status-main.js?v=f50398b0eaa5"></script>
+</body>
+</html>

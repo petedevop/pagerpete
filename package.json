@@ -1,0 +1,37 @@
+{
+	"name": "pagerpete",
+	"description": "Cloudflare Worker personal site — static assets, D1 analytics, contact leads, and browser/a11y gates.",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"license": "MIT",
+	"author": "Peter Gilham",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/petedevop/pagerpete.git"
+	},
+	"engines": {
+		"node": ">=26"
+	},
+	"scripts": {
+		"lint": "biome check .",
+		"typecheck": "tsc --noEmit",
+		"test": "vitest run"
+	},
+	"devDependencies": {
+		"@axe-core/playwright": "4.14.1",
+		"@biomejs/biome": "2.6.9",
+		"@cloudflare/vitest-plugin": "1.10.0",
+		"@cloudflare/workers-types": "5.20261128.1",
+		"@msw/cloudflare": "0.2.0",
+		"@playwright/test": "1.65.1",
+		"@vitest/coverage-istanbul": "5.1.2",
+		"esbuild": "0.28.2",
+		"html-minifier-terser": "7.2.0",
+		"msw": "3.0.8",
+		"playwright": "1.65.1",
+		"typescript": "7.0.2",
+		"vitest": "5.1.2",
+		"wrangler": "4.169.0"
+	}
+}

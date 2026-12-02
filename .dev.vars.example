@@ -1,0 +1,16 @@
+# Local Cloudflare / gate secrets template (there is no classic `.env` in this repo —
+# pre-commit blocks `.env*`). Copy to `.dev.vars` (git-ignored) for `wrangler dev`.
+# Never commit real secrets or production values. Node: see `.nvmrc` (26+).
+# Optional font rebuild (`scripts/build-fonts.py`): Python 3 + fonttools + brotli.
+
+# Worker secrets (see src/api/lead.ts) — optional unless testing Telegram lead delivery.
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
+
+# Script and gate env (not Worker bindings — use in shell, CI secrets, or `.local/banned-hashes.json`).
+# BANNED_WORD_HASHES=         # comma-separated SHA-256 hex for docs/ai scans
+# PRIVATE_REPO_SLUG=          # owner/repo slug to flag in docs (e.g. private fork name)
+# REPO_ROOT=                  # scan-history repo root override
+# SEED_SCENARIO=ok            # seed-local.mjs scenario
+# SCAN_HISTORY_SCANNER_CRASH= # test-only crash hook for scan-history-scan.mjs
+# PP_CV_PDF_INSTALL_CHROMIUM= # gen-cv-pdf.mjs optional browser install

@@ -1,0 +1,78 @@
+/* Content pages (security, status shell) and the 404 page. */
+
+.page-shell .content-page,
+.page-shell .status-main {
+  width: 100%;
+  max-width: 704px;
+  margin-inline: auto;
+}
+
+/* Docs: 68ch of Site Sans at 16px, in rem so the web-font swap can't widen it. */
+.page-docs.content-page,
+.page-docs .content-page {
+  max-width: 45.084rem;
+}
+
+.page-docs h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  color: var(--text);
+}
+
+.docs-compact .doc-section-title {
+  margin: var(--space-3) 0 var(--space-1);
+  font-family: var(--font-display);
+  font-size: var(--text-l);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  color: var(--text);
+}
+
+.doc-crosslink {
+  margin-top: var(--space-3);
+}
+
+/* Long URLs and commands wrap instead of widening the page (200% text, small phones). */
+.page-docs code,
+.content-page code,
+.content-page a {
+  overflow-wrap: anywhere;
+}
+
+/* 404 */
+.page-404.page-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.page-404-scene {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--grid-margin);
+  text-align: center;
+}
+
+.page-404-title {
+  max-width: 20ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+}
+
+.page-404-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+}

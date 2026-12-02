@@ -1,0 +1,292 @@
+{
+  "rpc": [
+    {
+      "id": "publicnode",
+      "name": "PublicNode",
+      "url": "https://ethereum-rpc.publicnode.com",
+      "provider": "PublicNode (Allnodes)",
+      "tos_url": "https://www.publicnode.com/terms",
+      "polling_verdict": "OK — public endpoint; 1-min cron (2 req/min/endpoint, +2 gas calls/min on one endpoint) is within typical fair use",
+      "keyless": true,
+      "verified_at": "2026-11-01T19:17:18.877Z",
+      "notes": ""
+    },
+    {
+      "id": "publicnode_com",
+      "name": "PublicNode (ethereum.publicnode.com)",
+      "url": "https://ethereum.publicnode.com",
+      "provider": "PublicNode (Allnodes)",
+      "tos_url": "https://www.publicnode.com/terms",
+      "polling_verdict": "UNCLEAR — same PublicNode operator/terms as publicnode; disabled to avoid double-weighting head/lag",
+      "enabled": false,
+      "keyless": null,
+      "verified_at": null,
+      "notes": "Disabled: same PublicNode operator and likely shared backend as publicnode; avoids double-weighting agreed head/lag."
+    },
+    {
+      "id": "llamarpc",
+      "name": "LlamaRPC",
+      "url": "https://eth.llamarpc.com",
+      "provider": "LlamaNodes",
+      "tos_url": "https://llamanodes.com/",
+      "polling_verdict": "UNCLEAR — site ToS silent on bots; Cloudflare challenge blocked datacenter probe (Worker colo may differ)",
+      "enabled": false,
+      "keyless": null,
+      "verified_at": null,
+      "notes": "Disabled. Datacenter probe: Cloudflare challenge (not key-only); Worker colo may differ."
+    },
+    {
+      "id": "1rpc",
+      "name": "1RPC",
+      "url": "https://1rpc.io/eth",
+      "provider": "1RPC / Lifinance",
+      "tos_url": "https://docs.1rpc.io/",
+      "polling_verdict": "UNCLEAR — eth_blockNumber OK but eth_chainId returned plain \"forbidden\" from datacenter probe",
+      "enabled": false,
+      "keyless": null,
+      "verified_at": null,
+      "notes": "Disabled. Datacenter probe: eth_chainId plain \"forbidden\" (not key-only); Worker colo may differ."
+    },
+    {
+      "id": "drpc",
+      "name": "dRPC",
+      "url": "https://eth.drpc.org",
+      "provider": "dRPC",
+      "tos_url": "https://drpc.org/terms-of-service",
+      "polling_verdict": "OK — public shared endpoints; stay within published rate limits",
+      "keyless": true,
+      "verified_at": "2026-11-01T19:17:18.877Z",
+      "notes": ""
+    },
+    {
+      "id": "flashbots_protect",
+      "name": "Flashbots Protect",
+      "url": "https://rpc.flashbots.net",
+      "provider": "Flashbots",
+      "tos_url": "https://docs.flashbots.net/flashbots-protect/overview",
+      "polling_verdict": "UNCLEAR — Flashbots Protect overview docs, not a standalone terms page; read probes OK keyless",
+      "keyless": true,
+      "verified_at": "2026-11-01T19:17:18.877Z",
+      "notes": "Protect RPC; read probes OK without tx submission"
+    },
+    {
+      "id": "mevblocker",
+      "name": "MEV Blocker",
+      "url": "https://rpc.mevblocker.io",
+      "provider": "CoW / MEV Blocker",
+      "tos_url": "https://docs.cow.fi/mevblocker",
+      "polling_verdict": "UNCLEAR — product documentation URL, not standalone RPC terms; low-frequency reads assumed polite",
+      "keyless": true,
+      "verified_at": "2026-11-01T19:17:18.877Z",
+      "notes": ""
+    },
+    {
+      "id": "blastapi",
+      "name": "BlastAPI public",
+      "url": "https://eth-mainnet.public.blastapi.io",
+      "provider": "Blast (Bware Labs)",
+      "tos_url": "https://blastapi.io/terms-and-conditions",
+      "polling_verdict": "OK — public tier intended for community use; cron within Blast fair-use",
+      "keyless": true,
+      "verified_at": "2026-11-01T19:17:18.877Z",
+      "notes": "Plan alternate slot (Nov 2026 product-owner exclusion of prior candidate)"
+    },
+    {
+      "id": "meowrpc",
+      "name": "MeowRPC",
+      "url": "https://eth.meowrpc.com",
+      "provider": "MeowRPC",
+      "tos_url": "https://www.meowrpc.com/terms-of-use",
+      "polling_verdict": "UNCLEAR — no dedicated published ToS found; treat as best-effort public RPC with polite polling",
+      "keyless": true,
+      "verified_at": "2026-11-01T19:17:18.877Z",
+      "notes": "Swapped in for payload.de (NXDOMAIN / dead)"
+    },
+    {
+      "id": "tenderly",
+      "name": "Tenderly Gateway",
+      "url": "https://mainnet.gateway.tenderly.co",
+      "provider": "Tenderly",
+      "tos_url": "https://tenderly.co/terms-of-service",
+      "polling_verdict": "OK — gateway usable for read methods; keep sub-minute aggregate rate",
+      "keyless": true,
+      "verified_at": "2026-11-01T19:17:18.877Z",
+      "notes": ""
+    },
+    {
+      "id": "zan",
+      "name": "ZAN public",
+      "url": "https://api.zan.top/eth-mainnet",
+      "provider": "ZAN (Ant Digital)",
+      "tos_url": "https://zan.top/en/terms",
+      "polling_verdict": "OK — public mainnet path; keep aggregate rate low",
+      "keyless": true,
+      "verified_at": "2026-11-01T19:17:18.877Z",
+      "notes": "Swapped in for Ankr/BlockPI/Cloudflare gateway (keyed or retired)"
+    }
+  ],
+  "relays": [
+    {
+      "id": "flashbots",
+      "name": "Flashbots",
+      "base_url": "https://boost-relay.flashbots.net",
+      "tos_url": "https://docs.flashbots.net/flashbots-mev-boost/relay",
+      "polling_verdict": "UNCLEAR — relay documentation, not a terms/usage page",
+      "enabled": false,
+      "verified_at": null,
+      "limit_max": 200,
+      "notes": "unused in plan v2 (MEV desk cut)"
+    },
+    {
+      "id": "ultrasound",
+      "name": "Ultrasound",
+      "base_url": "https://relay.ultrasound.money",
+      "tos_url": "https://docs.ultrasound.money/",
+      "polling_verdict": "UNCLEAR — documentation site only; no standalone relay ToS URL",
+      "enabled": false,
+      "verified_at": null,
+      "limit_max": 200,
+      "notes": "unused in plan v2 (MEV desk cut)"
+    },
+    {
+      "id": "btcs",
+      "name": "BTCS relay",
+      "base_url": "https://relay.btcs.com",
+      "tos_url": "https://www.btcs.com/privacy-policy",
+      "polling_verdict": "UNCLEAR — no relay-specific ToS published; corporate privacy policy only",
+      "enabled": false,
+      "verified_at": null,
+      "limit_max": 200,
+      "notes": "unused in plan v2 (MEV desk cut)"
+    },
+    {
+      "id": "bloxroute_regulated",
+      "name": "bloXroute regulated",
+      "base_url": "https://bloxroute.regulated.blxrbdn.com",
+      "tos_url": "https://docs.bloxroute.com/legal/privacy-policy",
+      "polling_verdict": "UNCLEAR — privacy policy URL, not relay usage terms",
+      "enabled": false,
+      "verified_at": null,
+      "limit_max": 100,
+      "notes": "unused in plan v2 (MEV desk cut)"
+    },
+    {
+      "id": "agnostic",
+      "name": "Agnostic",
+      "base_url": "https://agnostic-relay.net",
+      "tos_url": "https://github.com/Agnostic-Gnosis/agnostic-relay/blob/main/README.md",
+      "polling_verdict": "UNCLEAR — no standalone ToS; open-source relay README only",
+      "enabled": false,
+      "verified_at": null,
+      "limit_max": 200,
+      "notes": "unused in plan v2 (MEV desk cut)"
+    },
+    {
+      "id": "aestus",
+      "name": "Aestus",
+      "base_url": "https://aestus.live",
+      "tos_url": "https://aestus.live/legal",
+      "polling_verdict": "UNCLEAR — no relay ToS page reachable; legal landing only",
+      "enabled": false,
+      "verified_at": null,
+      "limit_max": 200,
+      "notes": "unused in plan v2 (MEV desk cut)"
+    },
+    {
+      "id": "titan",
+      "name": "Titan",
+      "base_url": "https://titanrelay.xyz",
+      "tos_url": "https://www.titanbuilder.xyz/terms",
+      "polling_verdict": "OK — builder terms page published",
+      "enabled": false,
+      "verified_at": null,
+      "limit_max": 200,
+      "notes": "unused in plan v2 (MEV desk cut)"
+    },
+    {
+      "id": "ethgas",
+      "name": "ETHGas",
+      "base_url": "https://relay.ethgas.com",
+      "tos_url": "https://www.ethgas.com/terms-of-service/",
+      "polling_verdict": "UNCLEAR — replaced wenmerge after datacenter WAF; live API OK from probe but edge/WAF behavior may differ",
+      "enabled": false,
+      "verified_at": null,
+      "limit_max": 200,
+      "notes": "unused in plan v2 (MEV desk cut). Historical: swapped in for wenmerge after datacenter WAF on alternate."
+    }
+  ],
+  "builder_labels": [
+    {
+      "pubkey": "0x945fc51bf63613257792926c9155d7ae32db73155dc13bdfe61cd476f1fd2297b66601e8721b723cef11e4e6682e9d87",
+      "label": "rsync",
+      "source": "community-list"
+    },
+    {
+      "pubkey": "0x978a35c39c41aadbe35ea29712bccffb117cc6ebcad4d86ea463d712af1dc80131d0c650dc29ba29ef27c881f43bd587",
+      "label": "rsync",
+      "source": "community-list"
+    },
+    {
+      "pubkey": "0x96a59d355b1f65e270b29981dd113625732539e955a1beeecbc471dd0196c4804574ff871d47ed34ff6d921061e9fc27",
+      "label": "beaverbuild",
+      "source": "community-list"
+    },
+    {
+      "pubkey": "0x8dde59a0d40b9a77b901fc40bee1116acf643b2b60656ace951a5073fe317f57a086acf1eac7502ea32edcca1a900521",
+      "label": "beaverbuild",
+      "source": "community-list"
+    },
+    {
+      "pubkey": "0x81babeec8c9f2bb9c329fd8a3b176032fe0ab5f3b92a3f44d4575a231c7bd9c31d10b6328ef68ed1e8c02a3dbc8e80f9",
+      "label": "flashbots",
+      "source": "community-list"
+    },
+    {
+      "pubkey": "0xa1dead01e65f0a0eee7b5170223f20c8f0cbf122eac3324d61afbdb33a8885ff8cab2ef514ac2c7698ae0d6289ef27fc",
+      "label": "flashbots",
+      "source": "community-list"
+    },
+    {
+      "pubkey": "0xb67eaa5efcfa1d17319c344e1e5167811afbfe7922a2cf01c9a361f465597a5dc3a5472bd98843bac88d2541a78eab08",
+      "label": "titan",
+      "source": "community-list"
+    },
+    {
+      "pubkey": "0x94a076b27f294dc44b9fd44d8e2b063fb129bc85ed047da1cefb82d16e1a13e6b50de31a86f5b233d1e6bbaca3c69173",
+      "label": "titan",
+      "source": "community-list"
+    },
+    {
+      "pubkey": "0x850b00e055388c1b56f137e0852bc02d8b05534e9f96dd1d11cff8cf0481b800ecc2e708cdc158cd95b7cfdaa6840ee7",
+      "label": "BuilderNet",
+      "source": "buildernet.org/docs/public-identity"
+    },
+    {
+      "pubkey": "0x853b0078c722ade5dd089dd9ce2eea3890dcc825213231600b3023ab92aa3e835c5325f31515b82a9a0559c881a14cde",
+      "label": "BuilderNet",
+      "source": "buildernet.org/docs/public-identity"
+    },
+    {
+      "pubkey": "0x857b00388fc623b52cec21b5dde4f0e543dd824db41d30480bbd6d1885f9c69833745a0396573aa1013ecacda3c118d7",
+      "label": "BuilderNet",
+      "source": "buildernet.org/docs/public-identity"
+    },
+    {
+      "pubkey": "0xa4fb63c2ceeee73d1f1711fadf1c5357ac98cecb999d053be613f469a48f7416999a4da35dd60a7824478661399e6772",
+      "label": "builder0x69",
+      "source": "community-list"
+    },
+    {
+      "pubkey": "0x88510a78794b69e07f73b2f3ee309f78fc372dcb2ed85d5f80bbe7ebc579778f2a7d6aafbb8b00c00cb7241e1c800d65",
+      "label": "Quasar",
+      "source": "relayscan-extra_data"
+    },
+    {
+      "pubkey": "0x80ad903b80e6e662eb5e039afa278ebbcba6867e987795d634fa1fcc393385bd311d184bc2266ad1f6a5260c99a527dc",
+      "label": "bobTheBuilder.xyz",
+      "source": "relayscan-extra_data"
+    }
+  ],
+  "builder_labels_source": "https://www.relayscan.io/builder-profit/json (extra_data names); https://hackmd.io/@Taori/flashbots-list-of-builders (pubkey map); https://buildernet.org/docs/public-identity (BuilderNet BLS keys)",
+  "builder_labels_as_of": "2026-11-01"
+}

@@ -1,0 +1,35 @@
+{
+	"v": 2,
+	"generated_at": "2026-11-02T12:00:00.000Z",
+	"colo": "DFW",
+	"head": {
+		"block": 21000000,
+		"agree": 8
+	},
+	"summary": {
+		"status": "degraded",
+		"up": 8,
+		"total": 8
+	},
+	"services": [
+		{
+			"id": "publicnode",
+			"name": "PublicNode",
+			"host": "ethereum-rpc.publicnode.com",
+			"status": "up",
+			"latency_ms": 120,
+			"lag": 0,
+			"chain_ok": true,
+			"err": null,
+			"uptime_pct": 90,
+			"days": [],
+			"recent": []
+		}
+	],
+	"pipeline": {
+		"target_pct": 99,
+		"runs_expected_24h": 1440,
+		"runs_ok_24h": 1440,
+		"last_ok_at": "2026-11-02T12:00:00.000Z"
+	}
+}

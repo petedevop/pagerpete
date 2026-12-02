@@ -1,0 +1,6 @@
+# Dropped from `git archive` exports (public mirror); kept in this private repo.
+AGENTS.md export-ignore
+CLAUDE.md export-ignore
+docs/ai/ export-ignore
+.cursor/ export-ignore
+.claude/ export-ignore

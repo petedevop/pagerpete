@@ -1,0 +1,149 @@
+name: Dependabot auto-merge
+# Weekly sweep (Mondays): squash-merges open Dependabot *minor/patch group* PRs
+# (npm-minor-patch + github-actions, per .github/dependabot.yml) once every check
+# on the PR head commit has passed. npm-major and Playwright stay manual.
+# On red or empty checks: open/update a dependabot-automerge-failed issue (live-check style).
+# Native auto-merge needs branch protection on the default branch. Runs on a
+# schedule (no PR-triggered privileged context) and never checks out PR code.
+on:
+  schedule:
+    - cron: "23 14 * * 1"
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: dependabot-automerge
+  cancel-in-progress: true
+jobs:
+  merge:
+    # Keep name == "merge": the check-run wait below excludes this job by name.
+    name: merge
+    runs-on: ubuntu-24.04
+    # Wait for PR CI (gates ~15m; browser may add more) before deciding.
+    timeout-minutes: 45
+    permissions:
+      contents: write # squash-merge and delete the Dependabot branch
+      pull-requests: write # list and merge Dependabot PRs
+      checks: read # wait for every other check run to be green
+      issues: write # open, comment on and close dependabot-automerge-failed
+    steps:
+      - name: Merge green Dependabot group PRs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SERVER: ${{ github.server_url }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          # jq filters use $vars of their own; single quotes are intended.
+          # shellcheck disable=SC2016
+          mapfile -t pr_lines < <(
+            gh pr list -R "$REPO" --state open --author app/dependabot \
+              --json number,headRefName,headRefOid,isCrossRepository,url,title \
+              --jq '.[] | select(.isCrossRepository | not)
+                        | select(.headRefName | test("^dependabot/(npm_and_yarn/npm-minor-patch|github_actions/github-actions)-"))
+                        | select(.headRefName | test("npm-major") | not)
+                        | "\(.number)\t\(.headRefOid)\t\(.url)\t\(.title)"'
+          )
+
+          merged=0
+          blocked_body="$RUNNER_TEMP/dependabot-blocked.md"
+          : > "$blocked_body"
+          blocked=0
+
+          classify_checks() {
+            local sha="$1"
+            # shellcheck disable=SC2016
+            gh api "repos/$REPO/commits/$sha/check-runs?per_page=100" \
+              --jq '[.check_runs[] | select(.name != "merge")] as $c
+                    | {
+                        total: ($c | length),
+                        ok: ($c | map(select(.status == "completed" and (.conclusion == "success" or .conclusion == "skipped" or .conclusion == "neutral"))) | length),
+                        failed: ($c | map(select(.status == "completed" and (.conclusion == "failure" or .conclusion == "cancelled" or .conclusion == "timed_out" or .conclusion == "action_required"))) | length),
+                        pending: ($c | map(select(.status != "completed")) | length)
+                      }
+                    | "\(.total) \(.ok) \(.failed) \(.pending)"'
+          }
+
+          wait_for_checks() {
+            local sha="$1"
+            local deadline=$((SECONDS + 35 * 60))
+            local total ok failed pending
+            while (( SECONDS < deadline )); do
+              read -r total ok failed pending <<<"$(classify_checks "$sha")"
+              if (( failed > 0 )); then
+                echo "$total $ok $failed $pending"
+                return 1
+              fi
+              if (( total > 0 && pending == 0 && total == ok )); then
+                echo "$total $ok $failed $pending"
+                return 0
+              fi
+              # total==0: Actions may not have started yet (or billing blocked jobs).
+              echo "Waiting on checks for $sha (total=$total ok=$ok failed=$failed pending=$pending)…" >&2
+              sleep 30
+            done
+            read -r total ok failed pending <<<"$(classify_checks "$sha")"
+            echo "$total $ok $failed $pending"
+            return 1
+          }
+
+          for line in "${pr_lines[@]+"${pr_lines[@]}"}"; do
+            [[ -z "$line" ]] && continue
+            IFS=$'\t' read -r pr sha url title <<<"$line"
+            echo "Evaluating PR #$pr ($title)"
+            set +e
+            checks_out="$(wait_for_checks "$sha")"
+            wait_rc=$?
+            set -e
+            read -r total ok failed pending <<<"$checks_out"
+            if (( wait_rc == 0 )); then
+              echo "Merging PR #$pr ($ok/$total checks green)"
+              gh pr merge -R "$REPO" "$pr" --squash --delete-branch --match-head-commit "$sha"
+              merged=$((merged + 1))
+              continue
+            fi
+            blocked=$((blocked + 1))
+            {
+              echo "- [#$pr]($url) — $title"
+              echo "  - head: \`$sha\`"
+              echo "  - checks: total=$total ok=$ok failed=$failed pending=$pending"
+            } >> "$blocked_body"
+            echo "::warning::PR #$pr blocked (total=$total ok=$ok failed=$failed pending=$pending)"
+          done
+
+          echo "Merged=$merged blocked=$blocked eligible=${#pr_lines[@]}"
+
+          if (( blocked == 0 )); then
+            mapfile -t nums < <(gh issue list --repo "$REPO" --label dependabot-automerge-failed --state open --json number --jq '.[].number')
+            for n in "${nums[@]+"${nums[@]}"}"; do
+              [[ -z "$n" ]] && continue
+              gh issue close "$n" --repo "$REPO" --comment "Dependabot auto-merge sweep recovered ($(date -u +%Y-%m-%dT%H:%MZ)); no blocked minor/patch group PRs."
+            done
+            exit 0
+          fi
+
+          gh label create dependabot-automerge-failed --repo "$REPO" --force --color B60205 --description "Scheduled Dependabot auto-merge found red or empty checks on a minor/patch group PR"
+          body="$RUNNER_TEMP/issue-body.md"
+          {
+            echo "Dependabot auto-merge could not land one or more **minor/patch group** PRs (npm-minor-patch / github-actions)."
+            echo
+            echo "Majors and Playwright stay manual and are ignored by this sweep."
+            echo
+            echo "## Blocked PRs"
+            echo
+            cat "$blocked_body"
+            echo
+            echo "Workflow run: ${SERVER}/${REPO}/actions/runs/${RUN_ID}"
+          } > "$body"
+          {
+            echo "## Dependabot auto-merge blocked"
+            echo
+            cat "$blocked_body"
+          } >> "$GITHUB_STEP_SUMMARY"
+          existing="$(gh issue list --repo "$REPO" --label dependabot-automerge-failed --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$REPO" --body-file "$body"
+          else
+            gh issue create --repo "$REPO" --title "Dependabot auto-merge blocked" --label dependabot-automerge-failed --body-file "$body"
+          fi
+          exit 1

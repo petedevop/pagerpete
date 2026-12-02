@@ -1,0 +1,5 @@
+Contact: mailto:pete@pagerpete.com
+Expires: 2027-05-01T00:00:00Z
+Preferred-Languages: en
+Canonical: https://pagerpete.com/.well-known/security.txt
+Policy: https://pagerpete.com/security/
