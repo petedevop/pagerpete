@@ -1,5 +1,7 @@
 # pagerpete
 
+**Status: maintenance mode (Dec 2026).** No new features planned; only security and dependency updates.
+
 [![CI](https://github.com/petedevop/pagerpete/actions/workflows/ci.yml/badge.svg)](https://github.com/petedevop/pagerpete/actions/workflows/ci.yml) [![CodeQL](https://github.com/petedevop/pagerpete/actions/workflows/codeql.yml/badge.svg)](https://github.com/petedevop/pagerpete/actions/workflows/codeql.yml) [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/petedevop/pagerpete/badge)](https://scorecard.dev/viewer/?uri=github.com/petedevop/pagerpete)
 
 Source for [pagerpete.com](https://pagerpete.com): the site of Peter Gilham, a freelance DevOps engineer offering 24/7 on-call cover, incident rescue and platform builds.
