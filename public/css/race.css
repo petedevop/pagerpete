@@ -777,6 +777,9 @@
   z-index: 0;
   width: 5px;
   border-inline-start: 1px solid var(--hairline-strong);
+  /* Same right-hand rounding as the track, in every stage (podium lanes included). */
+  border-start-end-radius: var(--radius-s);
+  border-end-end-radius: var(--radius-s);
   background: repeating-linear-gradient(180deg, var(--text) 0 3px, var(--surface) 3px 6px);
   opacity: 0.75;
   pointer-events: none;
