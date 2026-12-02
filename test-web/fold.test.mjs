@@ -23,10 +23,11 @@ describe("home scene folds (main.js)", () => {
 		assert.match(foldSrc, /openFold\("board"\)/);
 	});
 
-	it("eases hero upward on desktop only (no other chapter snap)", () => {
-		assert.match(foldSrc, /innerHeight \/ 5/);
-		assert.match(foldSrc, /#screen-hero/);
-		assert.match(foldSrc, /min-width:900px/);
+	it("does no hero snap or automated scrolling (no other chapter snap)", () => {
+		assert.doesNotMatch(
+			foldSrc,
+			/innerHeight \/ 5|#screen-hero|pinTopOnRefresh/,
+		);
 		assert.doesNotMatch(foldSrc, /services-chapter/);
 		assert.doesNotMatch(foldSrc, /faq-item\[open\]/);
 		assert.doesNotMatch(foldSrc, /race-raise-pill/);

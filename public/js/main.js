@@ -5,16 +5,6 @@ import { bindKeys, initHelpOverlay } from "./keys.js?v=3d9324feafa5";
 import { bindComposer, openComposer } from "./pager-form.js?v=607dbaf67d64";
 import { summaryBanner } from "./render.js?v=954da3a373fc";
 
-// scroll-boot.js (classic head) disables the browser scroll restorer early.
-// Pin top after load so any late restore still loses to refresh-at-top.
-function pinTopOnRefresh() {
-	if (location.hash) return;
-	const nav = /** @type {PerformanceNavigationTiming | undefined} */ (performance.getEntriesByType?.("navigation")?.[0]);
-	if (nav && nav.type !== "reload") return;
-	if (scrollY === 0) return;
-	scrollTo({ top: 0, left: 0, behavior: "instant" });
-}
-
 function wireStaticLinks() {
 	bindContactChrome();
 	for (const a of document.querySelectorAll("[data-cv]")) a.setAttribute("href", CV_PATH);
@@ -130,43 +120,6 @@ function bindHomeBrandScroll() {
 
 function bindHomeSceneFolds() {
 	if (!document.body.classList.contains("page-home")) return;
-	if (!matchMedia("(prefers-reduced-motion:reduce)").matches && matchMedia("(min-width:900px)").matches && matchMedia("(min-height:600px)").matches) {
-		const hero = document.querySelector("#screen-hero");
-		if (!(hero instanceof HTMLElement)) return;
-		let p = scrollY,
-			d = 0,
-			t = 0,
-			e = 0;
-		addEventListener(
-			"scroll",
-			() => {
-				const a = document.activeElement;
-				if ((a instanceof HTMLTextAreaElement || a instanceof HTMLInputElement) && a.closest("#compose-form")) return;
-				const y = scrollY;
-				if (y < p) d = -1;
-				else if (y > p) {
-					d = 1;
-					e = 0;
-				}
-				p = y;
-				clearTimeout(t);
-				t = setTimeout(() => {
-					if (e || d !== -1) return;
-					if (scrollY <= 0) return;
-					const band = innerHeight / 5;
-					const heroTop = hero.getBoundingClientRect().top;
-					const x = Math.abs(heroTop);
-					if (x > band || x < 1) return;
-					e = 1;
-					scrollTo(0, Math.round(heroTop + scrollY));
-					setTimeout(() => {
-						e = 0;
-					}, 500);
-				}, 120);
-			},
-			{ passive: true },
-		);
-	}
 	const onNav = (id) => {
 		document.querySelectorAll(`.site-header nav a[href="#${id}"],.site-header nav a[href="/#${id}"]`).forEach((a) => a.addEventListener("click", () => openFold(id)));
 	};
@@ -207,14 +160,6 @@ function init() {
 		el.addEventListener("click", (ev) => ev.stopPropagation());
 	}
 	bindHomeSceneFolds();
-	pinTopOnRefresh();
 }
 
 document.addEventListener("DOMContentLoaded", init);
-addEventListener("load", () => {
-	pinTopOnRefresh();
-	requestAnimationFrame(() => requestAnimationFrame(pinTopOnRefresh));
-});
-addEventListener("pageshow", (ev) => {
-	if (!ev.persisted) pinTopOnRefresh();
-});
