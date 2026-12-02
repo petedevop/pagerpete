@@ -33,7 +33,7 @@ describe("recruiters page", () => {
 	it("canonical is stable without query params", () => {
 		assert.match(
 			html,
-			/<link rel="canonical" href="https:\/\/pagerpete\.com\/recruiters">/,
+			/<link rel="canonical" href="https:\/\/pagerpete\.com\/recruiters\/">/,
 		);
 		assert.doesNotMatch(html, /canonical[^>]+[?&]ref=/);
 	});
