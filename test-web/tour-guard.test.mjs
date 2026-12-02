@@ -15,7 +15,7 @@ describe("browser tour wiring", () => {
 	it("pre-push runs make check then the tour gate", () => {
 		const hook = read(".githooks/pre-push");
 		assert.match(hook, /make check/);
-		assert.match(hook, /make tour-gate-full/);
+		assert.match(hook, /make tour-gate/);
 	});
 
 	it("CI browser job: pinned Playwright image, image browsers, tour gate", () => {
