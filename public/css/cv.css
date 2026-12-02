@@ -56,7 +56,7 @@
 .page-home .cv-wrap > .cv-download-pill {
   position: absolute;
   /* Nudge above the CV glyph midline so the accent glow clears the V. */
-  top: 1.1rem;
+  top: calc(1.1rem - 20px);
   inset-inline-end: calc(max(0px, (100% - 28rem) / 2) + 1.4rem);
   z-index: 1;
   transform: translateY(-50%);
