@@ -573,6 +573,6 @@ export function buildFormCardText(s, rankIndex, live, winOdds, displayName) {
 	const tier = rankIndex === 0 ? "Favourite" : rankIndex < 3 ? "Contender" : "Outsider";
 	const per = price && /^\d+\/\d+$/.test(price) ? ` ${price} = win ${price.split("/")[0]} for every ${price.split("/")[1]} staked.` : "";
 	const oddsWhy = (rankIndex === 0 ? "Favourite: shortest odds, likeliest winner." : rankIndex < 3 ? "Contender: among the shorter prices." : "Outsider: long odds, needs an upset.") + per;
-	rows.push(cardRow("Payout", price ? `${price} · ${tier}` : tier, oddsWhy, rankIndex === 0 ? "ok" : rankIndex < 3 ? "warn" : ""));
+	rows.push(cardRow("Payout", price ? `${price} · ${tier}` : tier, oddsWhy, rankIndex === 0 ? "ok" : rankIndex < 3 ? "warn" : "crit"));
 	return rows.join("\n");
 }

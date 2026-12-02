@@ -85,7 +85,7 @@ function init() {
 	initBeeps(document.getElementById("toggle-beeps"));
 	initHelpOverlay(/** @type {HTMLElement} */ (document.getElementById("keys-help")));
 	// Race game is ~half the page's JS; load it after first paint (it reads the cached live payload on mount).
-	if (document.getElementById("race-game")) void import("./board.js?v=ef1d3616f8c1").catch(() => {});
+	if (document.getElementById("race-game")) void import("./board.js?v=2c085849ea12").catch(() => {});
 	bindKeys((k) => {
 		if (k === "p") location.href = "/#page";
 		if (k === "b") beepToggle(document.getElementById("toggle-beeps"));

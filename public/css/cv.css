@@ -148,8 +148,9 @@
 }
 
 .page-home .cv-summary {
-  /* 62ch was shorter than the sentence and orphaned “networking.” */
-  max-width: min(100%, 46rem);
+  /* One line on tablet/desktop; balanced when it must wrap on phones. */
+  max-width: min(100%, 64rem);
+  text-wrap: balance;
   margin: 0 auto calc(var(--space-3) * 0.9);
   line-height: var(--leading-body);
   text-align: center;

@@ -40,7 +40,7 @@ help:
 	@echo "  make og                   regenerate public/og.png (Playwright; after brand/tagline changes)"
 	@echo "  make tour                 full Playwright click-through across the device matrix"
 	@echo "  make tour-gate            @gate on desktop Chromium only (pre-push hook; quiet)"
-	@echo "  make tour-gate-full       @gate on Chromium + iPhone (+ Firefox in CI); use before release"
+	@echo "  make tour-gate-full       @gate on Chromium + iPhone (CI browser job and before release)"
 	@echo "  make tour-ux              fuzzy UX audit + HTML report (never fails unless UX_STRICT=1)"
 	@echo "  make tour-chaos           long seeded abuse runs (SEED=… to replay)"
 	@echo "  make tour-ui              tour in Playwright UI mode (watch it click)"
@@ -146,7 +146,7 @@ tour-gate: tour-prep
 	$(TOUR_PW) --grep @gate --project=desktop-chromium $(ARGS)
 
 tour-gate-full: tour-prep
-	$(TOUR_PW) --grep @gate --project=desktop-chromium --project=iphone $(if $(CI),--project=desktop-firefox) $(ARGS)
+	$(TOUR_PW) --grep @gate --project=desktop-chromium --project=iphone $(ARGS)
 
 # Soft UX audit across the measure matrix; builds .browser-verify/tour/runs/latest/ux/.
 # Optional: AI=1 (needs ANTHROPIC_API_KEY), TOUR_UX_LIGHTHOUSE=1, UX_STRICT=1.

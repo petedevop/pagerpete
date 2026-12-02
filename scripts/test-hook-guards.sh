@@ -5,6 +5,12 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
+# The public mirror ships without .cursor/ (export-ignore), so there is nothing to test.
+if [ ! -f .cursor/hooks/git-commit-guard.sh ]; then
+	echo "test-hook-guards: .cursor hooks not present, skipping"
+	exit 0
+fi
+
 failures=0
 
 assert_deny() {
