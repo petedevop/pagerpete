@@ -117,7 +117,7 @@ test("pay pill never glows (hover, focus, tap)", async ({ page, isMobile }) => {
 
 test.describe("race form card", () => {
 	test.beforeEach(async ({ page }) => {
-		await page.goto("/status/?fixtures=ok");
+		await page.goto("/?fixtures=ok");
 		await page
 			.locator("#race-game .race-track .race-lane")
 			.first()
@@ -167,7 +167,7 @@ test.describe("race form card", () => {
 });
 
 test("native title tips are present and meaningful", async ({ page }) => {
-	await page.goto("/status/?fixtures=ok");
+	await page.goto("/?fixtures=ok");
 	await page
 		.locator("#race-game .race-lane")
 		.first()

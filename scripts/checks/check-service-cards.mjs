@@ -112,13 +112,9 @@ export async function checkServiceCards(ctx) {
 		ctx.ok("offer card body lengths level");
 	}
 
-	const statusHtml = await readFile(
-		path.join(PUBLIC, "status", "index.html"),
-		"utf8",
-	);
-	const drift = raceInfoDrift(html, statusHtml);
+	const drift = raceInfoDrift(html);
 	if (drift) ctx.fail(`race info: ${drift}`);
-	else ctx.ok("race info copy matches on / and /status/");
+	else ctx.ok("race info grid present on home");
 
 	const groupWarns = copyGroupWarnings(html);
 	for (const w of groupWarns) ctx.warn(`copy balance: ${w}`);
@@ -227,16 +223,12 @@ function raceInfoBlock(html) {
 }
 
 /**
- * The race info cards live in two pages; they must say the same thing.
+ * Home must ship the race explainer cards for the Derby board.
  * @param {string} homeHtml
- * @param {string} statusHtml
  * @returns {string | null}
  */
-export function raceInfoDrift(homeHtml, statusHtml) {
+export function raceInfoDrift(homeHtml) {
 	const home = raceInfoBlock(homeHtml);
-	const status = raceInfoBlock(statusHtml);
-	if (!home || !status) return "race-info-grid missing on / or /status/";
-	return home === status
-		? null
-		: "cards differ between public/index.html and public/status/index.html";
+	if (!home) return "race-info-grid missing on home";
+	return null;
 }

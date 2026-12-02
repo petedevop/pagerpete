@@ -17,7 +17,6 @@ export async function checkSeoAssets(ctx) {
 	const sitemap = (await readPublic("sitemap.xml")).toString("utf8");
 	const mustUrls = [
 		"https://pagerpete.com/",
-		"https://pagerpete.com/status/",
 		"https://pagerpete.com/security/",
 	];
 	for (const u of mustUrls) {

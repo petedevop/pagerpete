@@ -248,7 +248,7 @@ if (!hasBrowser && process.env.PP_CV_PDF_INSTALL_CHROMIUM === "1") {
   console.error("FAIL: Chromium not found for Playwright — set PP_CV_PDF_INSTALL_CHROMIUM=1 to install");
   process.exit(1);
 }
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: ["--mute-audio"] });
 const page = await browser.newPage();
 await page.setContent(html, { waitUntil: "load" });
 await page.pdf({ path: out, format: "A4", printBackground: true, margin: { top: "14mm", right: "16mm", bottom: "14mm", left: "16mm" } });

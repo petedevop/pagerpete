@@ -2,6 +2,11 @@
 
 Notable public-facing changes for [pagerpete.com](https://pagerpete.com). Format inspired by Keep a Changelog.
 
+## 2026-12-02 — Status page retired, sound removed
+
+- `/status/` is gone: Derby, probes and uptime live on the home page only. `/status`, `/runbook`, and `/postmortems` 301 to `/`.
+- Removed all alert sound (Web Audio beeps and the Sound toggle). Recruiters page no longer shows the site nav header.
+
 ## 2026-12-02 — Day rate
 
 - Pricing: day rate $750 → $795; on-call stays $4,950/month.

@@ -4,7 +4,7 @@
 
 Source for [pagerpete.com](https://pagerpete.com): the site of Peter Gilham, a freelance DevOps engineer offering 24/7 on-call cover, incident rescue and platform builds.
 
-It's a single Cloudflare Worker with D1 on the **free tier**. It serves a fast static site, takes contact-form leads, and runs a live probe of 8 public Ethereum RPC providers every minute (uptime and latency), shown on the home page and `/status/` as a small play-credits race game.
+It's a single Cloudflare Worker with D1 on the **free tier**. It serves a fast static site, takes contact-form leads, and runs a live probe of 8 public Ethereum RPC providers every minute (uptime and latency), shown on the home page as the Ethereum Server Derby race game.
 
 ## What's interesting here
 
@@ -25,7 +25,7 @@ make seed
 make dev            # http://localhost:8787
 ```
 
-`?fixtures=1` on `/` or `/status/` loads canned data (localhost only).
+`?fixtures=1` on `/` loads canned data (localhost only).
 
 ## Layout
 

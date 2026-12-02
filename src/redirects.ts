@@ -1,9 +1,10 @@
 /** Permanent redirects for retired pages (GET/HEAD only). */
 const LEGACY_REDIRECTS: Readonly<Record<string, string>> = {
 	"/cv": "/#cv",
+	"/status": "/",
 	// Incident-era pages, retired 2026-11-30.
-	"/runbook": "/status/",
-	"/postmortems": "/status/",
+	"/runbook": "/",
+	"/postmortems": "/",
 };
 
 /**

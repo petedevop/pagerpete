@@ -199,7 +199,7 @@ test.describe("Route and framing attacks @attack @local", () => {
 	test("static pages and API CSP set frame-ancestors none", async ({
 		request,
 	}) => {
-		for (const path of ["/", "/status/", "/security/", "/api/live"]) {
+		for (const path of ["/", "/security/", "/api/live"]) {
 			const res = await request.get(path);
 			const csp = res.headers()["content-security-policy"] ?? "";
 			expect(csp, path).toMatch(/frame-ancestors[^;]*'none'/i);
@@ -294,7 +294,7 @@ test("hostile live payload never executes @attack @local", async ({ page }) => {
 			body: JSON.stringify(json),
 		});
 	});
-	await page.goto("/status/");
+	await page.goto("/?fixtures=ok");
 	await page.waitForLoadState("networkidle");
 	await page.waitForTimeout(800);
 	expect(await page.evaluate(() => /** @type {any} */ (window).__pwned)).toBe(

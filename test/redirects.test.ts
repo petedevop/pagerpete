@@ -6,8 +6,9 @@ import { INIT_MIGRATION_QUERIES } from "./fixtures/schema.ts";
 
 const LEGACY: { from: string; to: string }[] = [
 	{ from: "/cv", to: "/#cv" },
-	{ from: "/runbook", to: "/status/" },
-	{ from: "/postmortems", to: "/status/" },
+	{ from: "/status", to: "/" },
+	{ from: "/runbook", to: "/" },
+	{ from: "/postmortems", to: "/" },
 ];
 
 describe("lookupLegacyRedirect", () => {

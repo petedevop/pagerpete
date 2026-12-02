@@ -228,7 +228,6 @@ export async function buildStampedFiles(opts = {}) {
 	const htmlTargets = [
 		"index.html",
 		"404.html",
-		"status/index.html",
 		"security/index.html",
 		"recruiters/index.html",
 		"dev/template.html",

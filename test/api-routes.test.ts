@@ -176,13 +176,16 @@ describe("HTTP route characterization", () => {
 			}
 		});
 
-		it("retired runbook and postmortems redirect to the status board", async () => {
-			for (const path of ["/runbook/", "/postmortems/"]) {
+		it("retired runbook, postmortems, and /status redirect home", async () => {
+			for (const path of [
+				"/runbook/",
+				"/postmortems/",
+				"/status/",
+				"/status",
+			]) {
 				const res = await fetchSite(path, { redirect: "manual" });
 				expect(res.status).toBe(301);
-				expect(new URL(res.headers.get("location") ?? "").pathname).toBe(
-					"/status/",
-				);
+				expect(new URL(res.headers.get("location") ?? "").pathname).toBe("/");
 			}
 		});
 

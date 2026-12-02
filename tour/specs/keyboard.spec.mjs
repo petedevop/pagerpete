@@ -134,7 +134,7 @@ test.describe("axe in interactive states", () => {
 		});
 
 		test(`${scheme}: race result and every fold open`, async ({ page }) => {
-			await page.goto("/status/?fixtures=ok");
+			await page.goto("/?fixtures=ok");
 			await page.waitForSelector("#race-game[data-stage='OPEN']", {
 				timeout: 20_000,
 			});
@@ -175,12 +175,7 @@ for (const scheme of /** @type {const} */ (["dark", "light"])) {
 		await page.emulateMedia({ colorScheme: scheme });
 		/** @type {string[]} */
 		const bad = [];
-		for (const route of [
-			"/?fixtures=ok",
-			"/status/?fixtures=ok",
-			"/security/",
-			"/tour-no-such-page",
-		]) {
+		for (const route of ["/?fixtures=ok", "/security/", "/tour-no-such-page"]) {
 			await page.goto(route, { waitUntil: "networkidle" });
 			bad.push(...(await axeViolations(page, `${scheme} ${route}`)));
 		}
