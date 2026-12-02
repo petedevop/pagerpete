@@ -57,7 +57,7 @@ export function onKey(ev) {
 	if (awaitingG) {
 		awaitingG = false;
 		if (k === "s") {
-			location.href = "/status/";
+			location.href = "/#board";
 			ev.preventDefault();
 		}
 		return;

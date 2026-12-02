@@ -154,7 +154,7 @@ test("real clipboard gets the address (Chromium)", async ({
 
 test.describe("race PICK pill", () => {
 	test.beforeEach(async ({ page }) => {
-		await page.goto("/status/?fixtures=ok");
+		await page.goto("/?fixtures=ok");
 		await page.waitForSelector("#race-game[data-stage='OPEN']", {
 			timeout: 20_000,
 		});

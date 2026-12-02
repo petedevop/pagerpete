@@ -19,16 +19,10 @@ const KEY = {
 		"#cv-title",
 		".race-back-pointer",
 	],
-	"/status/": [
-		"#race-game",
-		"#status-verdict",
-		".race-back-pointer",
-		"#toggle-beeps",
-	],
 	"/security/": ["main h1", "[data-copy-email]"],
 };
 /** The main action that should be on the first screen. */
-const PRIMARY = { "/": "#compose-send", "/status/": "#race-game" };
+const PRIMARY = { "/": "#compose-send", "/security/": "main h1" };
 
 for (const route of Object.keys(KEY)) {
 	test(`ux measure ${route} @ux`, async ({

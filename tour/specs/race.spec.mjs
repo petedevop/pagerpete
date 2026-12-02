@@ -3,8 +3,8 @@
  * The Ethereum Server Derby (race game), played. Every race uses a crafted snapshot with a known
  * winner; balances are checked against the game's own engine (tour/lib/race.mjs),
  * the shown result against localStorage, and the edges (stake cap, broke top-up,
- * corrupt wallet, closed track, reload) one by one. Runs on /status/ where the
- * race mounts at once; @local because it needs ?fixtures=.
+ * corrupt wallet, closed track, reload) one by one. Runs on home #board;
+ * @local because it needs ?fixtures=.
  */
 import { expect, test } from "../lib/fixtures.mjs";
 import {
@@ -35,7 +35,7 @@ async function boot(page, opts = {}) {
 			opts.wallet,
 		);
 	}
-	await page.goto("/status/?fixtures=ok");
+	await page.goto("/?fixtures=ok");
 	await page.waitForSelector("#race-game[data-stage='OPEN']", {
 		timeout: 20_000,
 	});
@@ -347,7 +347,7 @@ test.describe("@local race game", () => {
 		await page.locator("#race-game .race-lane-pick").first().waitFor();
 		await expect.poll(() => credits(page)).toBe(START_BALANCE - 9);
 		const tab = await context.newPage();
-		await tab.goto("/status/?fixtures=ok");
+		await tab.goto("/?fixtures=ok");
 		await tab.locator("#race-game .race-lane-pick").first().waitFor();
 		await expect.poll(() => credits(tab)).toBe(START_BALANCE - 9);
 		await tab.close();
@@ -472,7 +472,7 @@ test.describe("@local race game", () => {
 
 	test("stale data closes the track: no betting", async ({ page }) => {
 		// Real clock: the stale fixture is only stale relative to now.
-		await page.goto("/status/?fixtures=stale");
+		await page.goto("/?fixtures=stale");
 		await page
 			.locator("#race-game .race-lane")
 			.first()

@@ -41,32 +41,6 @@
 				"tooltip span.race-lane-form-tip": "tooltips.spec.mjs"
 			}
 		},
-		"/status/": {
-			"title": "Status",
-			"required": [
-				"#race-game",
-				"#status-verdict",
-				"#svc-rows",
-				"#pipeline",
-				"#toggle-beeps",
-				"#keys-help"
-			],
-			"inventory": {
-				"button button#race-info-toggle": "disclosure.spec.mjs",
-				"button button#toggle-beeps": "disclosure.spec.mjs",
-				"button button.keys-close": "disclosure.spec.mjs",
-				"button button.race-cancel-bet": "race.spec.mjs",
-				"button button[data-runner]": "gestures.spec.mjs",
-				"details details#pipeline": "disclosure.spec.mjs",
-				"details details.status-panel": "disclosure.spec.mjs",
-				"details details.svc-row-details": "disclosure.spec.mjs",
-				"dialog div#keys-help": "disclosure.spec.mjs",
-				"tooltip span.probe-dot": "tooltips.spec.mjs",
-				"tooltip span.race-card-k": "tooltips.spec.mjs",
-				"tooltip span.race-card-v": "tooltips.spec.mjs",
-				"tooltip span.race-lane-form-tip": "tooltips.spec.mjs"
-			}
-		},
 		"/security/": {
 			"title": "Security",
 			"required": ["[data-copy-email]", "a[href='/.well-known/security.txt']"],

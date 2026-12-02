@@ -48,7 +48,7 @@ function buildIco(pngs, dims) {
 	return Buffer.concat(parts);
 }
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: ["--mute-audio"] });
 /** @type {Buffer[]} */
 const pngs = [];
 for (const size of sizes) {

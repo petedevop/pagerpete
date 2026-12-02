@@ -14,7 +14,6 @@ const HTML_ENTRY_SCRIPTS = [
 	"/js/payments-tip.js",
 	"/js/main.js",
 	"/js/home-cv.js",
-	"/js/status-main.js",
 	"/js/tap.js",
 ];
 
@@ -68,7 +67,6 @@ function htmlEntrypoints() {
 	const htmlFiles = [
 		"index.html",
 		"404.html",
-		"status/index.html",
 		"security/index.html",
 		"recruiters/index.html",
 	];

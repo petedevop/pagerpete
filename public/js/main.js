@@ -1,7 +1,7 @@
 // @ts-check
 import { onLive, shouldShowFixtureBanner, shouldShowQuota, shouldShowStale, startPolling } from "./api.js?v=8cd448347fb8";
 import { bindContactChrome, CV_PATH, EMAIL, LINKEDIN, showToast } from "./contact.js?v=e75cf112829d";
-import { bindKeys, initHelpOverlay } from "./keys.js?v=3d9324feafa5";
+import { bindKeys, initHelpOverlay } from "./keys.js?v=6145fff58403";
 import { bindComposer, openComposer } from "./pager-form.js?v=607dbaf67d64";
 import { summaryBanner } from "./render.js?v=954da3a373fc";
 

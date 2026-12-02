@@ -54,9 +54,9 @@ sequenceDiagram
 | GET, HEAD | `/api/health` | `handleHealthRequest` | Cron freshness; `no-store` |
 | GET, HEAD | `/api/*` (other) | `routes.ts` | `404` JSON `{ error: "not found" }` |
 | GET, HEAD | `/`, `/index.html` | `ASSETS` | Static HTML; `_headers` on asset responses |
-| GET, HEAD | `/status/`, `/security/` | `ASSETS` | Static HTML; `_headers` on asset responses |
+| GET, HEAD | `/security/` | `ASSETS` | Static HTML; `_headers` on asset responses |
 | GET, HEAD | `/css/*`, `/js/*`, `/img/*`, `/fonts/*` | Asset binding (Worker skipped) | Content-hash `?v=` stamps |
-| GET, HEAD | Legacy paths (`/cv`, `/runbook`, `/postmortems`) | `lookupLegacyRedirect` | 301 to `/#cv` or `/status/` |
+| GET, HEAD | Legacy paths (`/cv`, `/status`, `/runbook`, `/postmortems`) | `lookupLegacyRedirect` | 301 to `/#cv` or `/` |
 | GET, HEAD | `mta-sts.pagerpete.com/.well-known/mta-sts.txt` | `handleMtaStsRequest` | Plain policy; not on apex |
 | * | Other methods | `methodNotAllowed` | `405` `Allow: GET, HEAD` |
 
@@ -78,7 +78,7 @@ Production hostnames block `/dev/*` with Worker-generated `404` plain text. Loca
 | Redirects | `src/redirects.ts` | Retired page URLs |
 | Types | `src/contract.ts` | `Env`, `LiveSnapshot`, API shapes |
 | Static | `public/` | HTML/CSS/JS; gates in `scripts/check-site.mjs` |
-| RPC Game (browser) | `public/js/race-*.js`, `public/css/race.css` | Virtual-credit race on home `#board` and `/status/`; wallet key `pp-race-v1` in `localStorage` only; input from `/api/live` via `pp-live` events (`api.js` polls with 8s fetch timeout + backoff; cache on failure). Pure logic: `race-engine.js`; DOM: `race-view.js`; stage machine: `race-game.js`. On home, `main.js` lazy-loads `board.js` and starts polling when `#board` is near or ~3 s after load (not under Save-Data). Betting rules: [public-example.md](public-example.md). Lane markers: game-icons.net “horse-head” (Delapouite, CC BY 3.0) — galloping profile, no rider; see `race-view.js` |
+| RPC Game (browser) | `public/js/race-*.js`, `public/css/race.css` | Virtual-credit race on home `#board`; wallet key `pp-race-v1` in `localStorage` only; input from `/api/live` via `pp-live` events (`api.js` polls with 8s fetch timeout + backoff; cache on failure). Pure logic: `race-engine.js`; DOM: `race-view.js`; stage machine: `race-game.js`. On home, `main.js` lazy-loads `board.js` and starts polling when `#board` is near or ~3 s after load (not under Save-Data). Betting rules: [public-example.md](public-example.md). Lane markers: game-icons.net “horse-head” (Delapouite, CC BY 3.0) — galloping profile, no rider; see `race-view.js` |
 | CV | `public/cv/cv.json` → `scripts/prerender-cv.mjs` (+ `scripts/lib/cv-render.mjs`) → `public/index.html`; PDF via `scripts/gen-cv-pdf.mjs` | Baked at build (`make cv`); browser only runs `cv-nav.js` for `#cv-role-N` links. A test fails if `index.html` drifts from `cv.json` |
 | Config | `config/upstreams.json` | Probed RPC list (max 12 keyless) |
 | Migrations | `migrations/*.sql` | Forward-only D1 schema |

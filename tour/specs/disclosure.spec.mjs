@@ -87,7 +87,7 @@ for (const route of ROUTES) {
 test.describe("keyboard shortcuts", () => {
 	test.skip(({ isMobile }) => isMobile, "no hardware keyboard on mobile");
 
-	for (const route of ["/", "/status/"]) {
+	for (const route of ["/"]) {
 		test(`? opens and Close / ? closes the shortcut dialog on ${route} @gate`, async ({
 			page,
 		}) => {
@@ -136,66 +136,15 @@ test.describe("keyboard shortcuts", () => {
 		await expect(page.locator("#keys-help")).not.toHaveClass(/\bopen\b/);
 	});
 
-	test("g then s goes to the status page", async ({ page }) => {
+	test("g then s goes to the derby board", async ({ page }) => {
 		await page.goto("/");
 		await page.locator("body").press("g");
 		await page.locator("body").press("s");
-		await expect(page).toHaveURL(/\/status\/$/);
-	});
-
-	test("status: p goes to the home message box; b toggles sound", async ({
-		page,
-	}) => {
-		await page.goto("/status/");
-		const beeps = page.locator("#toggle-beeps");
-		await expect(beeps).toHaveAttribute("aria-pressed", "false");
-		await page.locator("body").press("b");
-		await expect(beeps).toHaveAttribute("aria-pressed", "true");
-		await page.locator("body").press("b");
-		await expect(beeps).toHaveAttribute("aria-pressed", "false");
-		await page.locator("body").press("p");
-		await expect(page).toHaveURL(/\/#page$/);
+		await expect(page).toHaveURL(/#board$/);
 	});
 });
 
-test("status Sound toggle flips state, label, plays a beep and persists @gate", async ({
-	page,
-	context,
-}) => {
-	await context.addInitScript(() => {
-		const w = /** @type {any} */ (window);
-		w.__beeps = 0;
-		const AC = window.AudioContext || w.webkitAudioContext;
-		if (!AC) return;
-		const orig = AC.prototype.createOscillator;
-		AC.prototype.createOscillator = function (...args) {
-			w.__beeps++;
-			return orig.apply(this, args);
-		};
-	});
-	await page.goto("/status/");
-	const btn = page.locator("#toggle-beeps");
-	await expect(btn).toHaveAttribute("aria-pressed", "false");
-	await expect(btn).toHaveAttribute("aria-label", "Sound alert off");
-	await btn.click();
-	await expect(btn).toHaveAttribute("aria-pressed", "true");
-	await expect(btn).toHaveAttribute("aria-label", "Sound alert on");
-	await expect
-		.poll(() => page.evaluate(() => /** @type {any} */ (window).__beeps))
-		.toBeGreaterThan(0);
-	await page.reload();
-	await expect(page.locator("#toggle-beeps")).toHaveAttribute(
-		"aria-pressed",
-		"true",
-	);
-	await page.locator("#toggle-beeps").click();
-	await expect(page.locator("#toggle-beeps")).toHaveAttribute(
-		"aria-pressed",
-		"false",
-	);
-});
-
-for (const route of ["/status/", "/"]) {
+for (const route of ["/"]) {
 	test(`race info arrow opens and closes the explainer on ${route}`, async ({
 		page,
 	}) => {

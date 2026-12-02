@@ -205,7 +205,7 @@ for (const route of ROUTES) {
 test("race lanes: names, odds and markers centred; names never run into odds", async ({
 	page,
 }) => {
-	await load(page, "/status/");
+	await load(page, "/?fixtures=ok");
 	const bad = await page.evaluate(() => {
 		const out = [];
 		for (const lane of document.querySelectorAll("#race-game .race-lane")) {

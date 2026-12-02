@@ -329,7 +329,7 @@ describe("page-view analytics", () => {
 
 	it("counts only known pages", () => {
 		expect(countedPath("/")).toBe("/");
-		expect(countedPath("/status")).toBe("/status/");
+		expect(countedPath("/status")).toBeNull();
 		expect(countedPath("/recruiters")).toBe("/recruiters/");
 		expect(countedPath("/css/home.css")).toBeNull();
 		expect(countedPath("/wp-admin/")).toBeNull();

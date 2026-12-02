@@ -79,7 +79,17 @@ if ! grep -qF "$HERO" <<<"$body"; then
 fi
 echo "ok: / 200 hero pitch"
 
-curl_ok "/status/" 200
+status_code="$(curl -sS -o /dev/null -w '%{http_code}' -I "${BASE}/status/")"
+status_loc="$(curl -sS -I "${BASE}/status/" | tr -d '\r' | grep -i '^location:' | head -1 || true)"
+if [[ "$status_code" != "301" ]]; then
+	echo "FAIL: /status/ expected 301 got $status_code" >&2
+	exit 1
+fi
+if ! grep -qi 'location:.*pagerpete\.com/$' <<<"$status_loc"; then
+	echo "FAIL: /status/ location not home: $status_loc" >&2
+	exit 1
+fi
+echo "ok: /status/ 301 → /"
 cv_code="$(curl -sS -o /dev/null -w '%{http_code}' -I "${BASE}/cv/")"
 if [[ "$cv_code" != "301" && "$cv_code" != "308" ]]; then
 	echo "FAIL: /cv/ expected 301 got $cv_code" >&2

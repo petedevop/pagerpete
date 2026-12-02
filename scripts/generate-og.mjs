@@ -33,7 +33,7 @@ html, body { margin: 0; width: 1200px; height: 630px; background: #161616; }
 <div class="foot"><span class="dot"></span>On call 24/7 · pagerpete.com</div>
 </div></body></html>`;
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: ["--mute-audio"] });
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 await page.setContent(html, { waitUntil: "load" });
 await page.evaluate(() => document.fonts.ready);

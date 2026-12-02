@@ -186,7 +186,7 @@ async function walletSurvivesReload(page) {
 	expect(sumAfter).toBe(sumBefore);
 }
 
-for (const route of ["/", "/status/"]) {
+for (const route of ["/"]) {
 	test(`@gate chaos ${GATE_MS / 1000}s on ${route}`, async ({
 		page,
 		hygiene,
@@ -374,7 +374,7 @@ test("@chaos offline flap, full and broken localStorage", async ({ page }) => {
 			/* quota */
 		}
 	});
-	await page.goto("/status/?fixtures=ok");
+	await page.goto("/?fixtures=ok");
 	await page.waitForLoadState("domcontentloaded");
 	await expect(page.locator(".site-header")).toBeVisible();
 	await page.evaluate(() => {
@@ -398,7 +398,7 @@ test("@chaos offline flap, full and broken localStorage", async ({ page }) => {
 			value: broken,
 		});
 	});
-	await page.goto("/status/?fixtures=ok");
+	await page.goto("/?fixtures=ok");
 	await page.waitForLoadState("domcontentloaded");
 	await expect(page.locator(".site-header")).toBeVisible();
 });
@@ -423,7 +423,7 @@ test("@chaos resize and orientation flips", async ({ page }, info) => {
 test("@chaos back/forward history spam", async ({ page }, info) => {
 	test.skip(info.project.name !== "desktop-chromium", "history once");
 	await page.goto("/?fixtures=ok");
-	await page.goto("/status/?fixtures=ok");
+	await page.goto("/?fixtures=ok");
 	await page.goto("/security/");
 	for (let i = 0; i < 30; i++) {
 		await page.goBack().catch(() => {});
@@ -445,7 +445,7 @@ test("@chaos two tabs share the wallet @local", async ({
 		.waitFor({ timeout: 15_000 });
 	await stakeOn(page, RUNNERS[0], 5);
 	const tab = await context.newPage();
-	await tab.goto("/status/?fixtures=ok");
+	await tab.goto("/?fixtures=ok");
 	await tab
 		.locator("#race-game .race-lane")
 		.first()
@@ -470,7 +470,7 @@ test("@chaos two tabs share the wallet @local", async ({
 test("@chaos tab hidden mid-race settles @local", async ({ page }, info) => {
 	test.skip(info.project.name !== "desktop-chromium", "visibility once");
 	await page.clock.install({ time: new Date(T0) });
-	await page.goto("/status/?fixtures=ok");
+	await page.goto("/?fixtures=ok");
 	await page.waitForSelector("#race-game[data-stage='OPEN']", {
 		timeout: 20_000,
 	});

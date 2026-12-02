@@ -26,38 +26,13 @@ for (const fixture of ["ok", "degraded", "burn", "stale"]) {
 		}
 		expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
 	});
-
-	test(`@local status board, fixture=${fixture}`, async ({ page }) => {
-		await page.goto(`/status/?fixtures=${fixture}`);
-		await page.waitForLoadState("networkidle");
-		await expect(page.locator("#race-game")).toHaveAttribute(
-			"data-stage",
-			"OPEN",
-			{
-				timeout: 20_000,
-			},
-		);
-		await expect(
-			page.locator("#status-verdict .status-verdict-headline"),
-		).toBeVisible();
-		await expect(page.locator("#svc-title")).toHaveText(/Services/i);
-		await expect(page.locator("#toggle-beeps")).toHaveText("Sound");
-		const banner = fixture === "stale" ? "#banner-stale" : "#banner-fixture";
-		await expect(page.locator(banner)).toBeVisible();
-		if (fixture === "stale") {
-			await expect(page.locator(".race-clock-label")).toHaveText(
-				/Track closed/i,
-			);
-		}
-		expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
-	});
 }
 
 test("@local reduced motion: the race never sits in RUNNING", async ({
 	page,
 }) => {
 	await page.emulateMedia({ reducedMotion: "reduce" });
-	for (const route of ["/?fixtures=ok", "/status/?fixtures=ok"]) {
+	for (const route of ["/?fixtures=ok"]) {
 		await page.goto(route);
 		await page.waitForLoadState("networkidle");
 		await expect(page.locator("#race-game[data-stage='RUNNING']")).toHaveCount(

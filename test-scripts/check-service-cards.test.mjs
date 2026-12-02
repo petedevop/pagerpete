@@ -17,10 +17,6 @@ import {
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const indexHtml = readFileSync(path.join(ROOT, "public/index.html"), "utf8");
-const statusHtml = readFileSync(
-	path.join(ROOT, "public/status/index.html"),
-	"utf8",
-);
 
 describe("offer card balance (make site)", () => {
 	it("passes against current index.html", () => {
@@ -81,12 +77,15 @@ describe("other home card groups (make site, warn-only)", () => {
 });
 
 describe("race info copy (make site)", () => {
-	it("matches between / and /status/", () => {
-		assert.equal(raceInfoDrift(indexHtml, statusHtml), null);
+	it("home ships the race-info grid", () => {
+		assert.equal(raceInfoDrift(indexHtml), null);
 	});
 
-	it("fails when one page's copy changes", () => {
-		const edited = statusHtml.replace("The runners", "The horses");
-		assert.match(raceInfoDrift(indexHtml, edited) ?? "", /differ/);
+	it("fails when the grid is missing", () => {
+		const trimmed = indexHtml.replace(
+			/<div class="race-info-grid">[\s\S]*?<\/div>/,
+			"",
+		);
+		assert.match(raceInfoDrift(trimmed) ?? "", /missing/);
 	});
 });
