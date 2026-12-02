@@ -4,14 +4,8 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-  overscroll-behavior-y: none;
-}
-
 body {
   margin: 0;
-  overscroll-behavior-y: none;
   font-family: var(--font-body);
   font-size: var(--text-body);
   font-weight: var(--weight);
@@ -283,10 +277,6 @@ textarea:focus-visible,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

@@ -447,32 +447,17 @@ describe("home structure", () => {
 		assert.doesNotMatch(indexHtml, /style="/);
 	});
 
-	it("in-page anchors use smooth scrolling and sticky-header scroll margin", () => {
-		assert.match(siteCss, /html\s*\{[^}]*scroll-behavior:\s*smooth/s);
-		assert.match(
-			siteCss,
-			/@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*scroll-behavior:\s*auto/,
+	it("no scroll locking: native scrolling, restoration and overscroll; sticky-header scroll margin", () => {
+		assert.doesNotMatch(
+			siteCss + homeCss,
+			/scroll-snap|overscroll-behavior-y|html\s*\{[^}]*scroll-behavior/s,
 		);
-		// Hero top ease is JS-only (main.js); no CSS scroll-snap tug.
-		assert.doesNotMatch(siteCss + homeCss, /scroll-snap/);
 		const mainJs = readFileSync(path.join(ROOT, "public/js/main.js"), "utf8");
-		const scrollBoot = readFileSync(
-			path.join(ROOT, "public/js/scroll-boot.js"),
-			"utf8",
+		assert.doesNotMatch(
+			mainJs,
+			/scrollRestoration|pinTopOnRefresh|#screen-hero/,
 		);
-		// Early classic boot kills the browser restorer before deferred modules.
-		assert.match(scrollBoot, /history\.scrollRestoration\s*=\s*["']manual["']/);
-		assert.match(indexHtml, /<script src="\/js\/scroll-boot\.js/);
-		assert.doesNotMatch(mainJs, /history\.scrollRestoration\s*=/);
-		assert.match(mainJs, /pinTopOnRefresh/);
-		assert.match(mainJs, /pageshow/);
-		assert.match(mainJs, /prefers-reduced-motion:reduce/);
-		assert.match(mainJs, /\{\s*passive:\s*true\s*\}/);
-		assert.match(mainJs, /innerHeight \/ 5/);
-		assert.match(mainJs, /scrollY <= 0/);
-		assert.match(siteCss, /overscroll-behavior-y:\s*none/);
-		assert.match(mainJs, /#screen-hero/);
-		assert.match(mainJs, /min-width:900px/);
+		assert.doesNotMatch(indexHtml, /scroll-boot/);
 		assert.doesNotMatch(mainJs, /services-chapter--offer/);
 		// Every section (and the services screens) lands below the sticky header.
 		assert.match(

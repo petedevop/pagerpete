@@ -1359,6 +1359,25 @@
   }
 }
 
+/* Coins, chips, tokens and the picker: never selectable, no tap flash, not draggable.
+   Set on every descendant because WebKit still highlights SVG and button children
+   of a user-select:none parent while a finger drags the picker. */
+.race-game,
+.race-game *,
+.race-coin-fly,
+.race-coin-fly * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-drag: none;
+}
+
+.race-game ::selection,
+.race-coin-fly ::selection {
+  background: transparent;
+}
+
 /* Coin that flies to the bank on a win */
 .race-coin-fly {
   position: absolute;

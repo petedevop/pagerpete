@@ -18,21 +18,15 @@ const html = readFileSync(SECURITY_HTML, "utf8");
 const sitemap = readFileSync(SITEMAP, "utf8");
 
 describe("security page", () => {
-	it("loads scroll-boot then tap.js module", async () => {
+	it("loads the tap.js module", async () => {
 		const stamps = await computeStamps();
 		const tapV = stamps.get("js/tap.js");
-		const bootV = stamps.get("js/scroll-boot.js");
 		const scripts = [...html.matchAll(/<script\b[^>]*>/gi)]
 			.map((m) => m[0])
 			.filter((t) => !/type="application\/ld\+json"/.test(t));
-		assert.equal(scripts.length, 2);
-		assert.match(
-			scripts[0],
-			new RegExp(`src="/js/scroll-boot\\.js\\?v=${bootV}"`),
-		);
-		assert.doesNotMatch(scripts[0], /type="module"/);
-		assert.match(scripts[1], /type="module"/);
-		assert.match(scripts[1], new RegExp(`src="/js/tap\\.js\\?v=${tapV}"`));
+		assert.equal(scripts.length, 1);
+		assert.match(scripts[0], /type="module"/);
+		assert.match(scripts[0], new RegExp(`src="/js/tap\\.js\\?v=${tapV}"`));
 	});
 
 	it("has no img, iframe, or style attributes", () => {
