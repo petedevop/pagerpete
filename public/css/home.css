@@ -1426,10 +1426,6 @@ html:has(.page-home) {
   list-style: none;
 }
 
-.page-home .offer-card {
-  backdrop-filter: blur(8px);
-}
-
 .page-home .offer-card--lead {
   border-color: var(--accent);
 }
@@ -1541,7 +1537,6 @@ html:has(.page-home) {
   position: relative;
   padding: var(--space-3);
   border: 1px solid var(--hairline-strong);
-  backdrop-filter: blur(8px);
 }
 
 .page-home .step {
