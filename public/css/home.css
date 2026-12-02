@@ -317,6 +317,31 @@ html:has(.page-home) {
 
 }
 
+/* Normal phones: a touch bigger and airier than the old 11px links. */
+@media (min-width: 360px) and (max-width: 479px) {
+  .page-home .site-header nav a {
+    padding-inline: 9px;
+    font-size: 0.75rem;
+  }
+}
+
+/* Wide phones / small tablets: all four links plus the button must fit in one
+   row without Derby sliding under Page Pete, so trim the brand and padding a little. */
+@media (min-width: 480px) and (max-width: 599px) {
+  .page-home .site-brand {
+    font-size: 1.0625rem;
+  }
+
+  .page-home .site-header nav a {
+    padding-inline: 9px;
+  }
+
+  .page-home .site-header nav a[href="#page"] {
+    margin-inline-start: 6px;
+    padding-inline: 14px;
+  }
+}
+
 @media (min-width: 600px) {
   .page-home .site-header nav {
     gap: var(--space-1);
@@ -591,27 +616,6 @@ html:has(.page-home) {
   gap: var(--space-5);
   width: min(100%, 704px);
   margin: var(--space-4) auto 0;
-}
-
-/* Short phones: keep the form on the first screen. Keyed on the device's screen
-   height, not the window: the window height flips when the mobile browser's
-   toolbars show and hide, which made the lede and chips vanish and return. */
-@media (max-width: 599px) and (max-device-height: 700px) {
-  .page-home .hero-lede {
-    display: none;
-  }
-}
-
-@media (max-width: 599px) and (max-device-height: 600px) {
-  .page-home .hero-portrait {
-    width: 3.75rem;
-  }
-
-  .page-home .hero-chips,
-  .page-home .hero-previously,
-  .page-home .hero-compose .scene-section-title-hint {
-    display: none;
-  }
 }
 
 @media (min-width: 600px) {
