@@ -6,7 +6,32 @@
 import { VISITOR_WRITES } from "./budget.ts";
 
 /** Pages worth counting; anything else is ignored (bounds row cardinality). */
-export const COUNTED_PATHS = new Set(["/", "/status/", "/security/"]);
+export const COUNTED_PATHS = new Set([
+	"/",
+	"/status/",
+	"/security/",
+	"/recruiters/",
+]);
+
+const RECRUITER_REF_RE = /^[a-z0-9-]{1,40}$/;
+
+/** Normalise ?ref= on /recruiters/ for page-view bucketing (agency slug). */
+export function sanitizeRecruiterRef(raw: string): string | null {
+	const slug = raw.trim().toLowerCase();
+	if (!slug || slug.length > 40) return null;
+	return RECRUITER_REF_RE.test(slug) ? slug : null;
+}
+
+function pageViewSource(request: Request, url: URL, path: string): string {
+	if (path === "/recruiters/") {
+		const ref = url.searchParams.get("ref");
+		if (ref) {
+			const slug = sanitizeRecruiterRef(ref);
+			if (slug) return `ref:${slug}`;
+		}
+	}
+	return sourceBucket(request.headers.get("referer"), "pagerpete.com");
+}
 
 const SOURCE_RULES: ReadonlyArray<[string, RegExp]> = [
 	["google", /(^|\.)google\./],
@@ -98,7 +123,7 @@ export function trackPageView(
 ): void {
 	const path = isCountableView(request, url);
 	if (!path) return;
-	const source = sourceBucket(request.headers.get("referer"), "pagerpete.com");
+	const source = pageViewSource(request, url, path);
 	ctx.waitUntil(
 		recordPageView(db, path, source).catch((err) => {
 			console.error(

@@ -11,6 +11,7 @@ const NAV_PAGES = [
 	"public/security/index.html",
 	"public/dev/template.html",
 	"public/status/index.html",
+	"public/recruiters/index.html",
 ];
 
 describe("nav labels", () => {
