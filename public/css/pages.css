@@ -78,6 +78,11 @@
 }
 
 /* Recruiters: a mini version of the home hero, in the same tokens. */
+.page-recruiters {
+  background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--text) 5%, transparent), transparent 70%);
+  background-attachment: scroll;
+}
+
 .page-recruiters .rec-main {
   max-width: 45.084rem;
   display: flex;
@@ -97,10 +102,11 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-1);
-  padding: var(--space-3) var(--space-2);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-m, var(--radius-s));
-  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  padding: var(--space-4) var(--space-3);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-m);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 92%, var(--text)), color-mix(in srgb, var(--surface) 70%, transparent));
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent) inset, 0 12px 32px -20px rgb(0 0 0 / 0.5);
   text-align: center;
 }
 
@@ -174,28 +180,39 @@
 }
 
 .page-recruiters .rec-card {
-  padding: var(--space-2);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-s);
-  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  padding: var(--space-3) var(--space-3);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-m);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 88%, var(--text)), color-mix(in srgb, var(--surface) 70%, transparent));
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent) inset, 0 8px 24px -16px rgb(0 0 0 / 0.45);
 }
 
 .page-recruiters .rec-card > :last-child {
   margin-bottom: 0;
 }
 
-.page-recruiters .rec-card-wide {
-  grid-column: 1 / -1;
+.page-recruiters .rec-card-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .page-recruiters .rec-card-title {
-  margin: 0 0 var(--space-1);
+  margin: 0 0 var(--space-2);
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--hairline);
   font-family: var(--font-meta);
   font-size: var(--text-meta);
   font-weight: var(--weight);
   letter-spacing: var(--tracking-meta);
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--text-muted);
+}
+
+.page-recruiters .rec-card-center .rec-card-title {
+  align-self: stretch;
 }
 
 .page-recruiters .rec-list {
@@ -204,12 +221,85 @@
   list-style: none;
 }
 
+.page-recruiters .rec-list li {
+  position: relative;
+  padding-inline-start: var(--space-2);
+}
+
+.page-recruiters .rec-list li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
 .page-recruiters .rec-list li + li {
   margin-top: var(--space-1);
 }
 
 .page-recruiters .rec-employers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
   margin: 0;
+  text-wrap: balance;
+}
+
+.page-recruiters .rec-employer-row {
+  display: block;
+  text-wrap: balance;
+}
+
+.page-recruiters .rec-email {
+  margin: 0 0 var(--space-2);
+}
+
+.page-recruiters .rec-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-recruiters .rec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 36px;
+  padding: 10px var(--space-2);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-meta);
+  color: var(--text);
+  text-decoration: none;
+  touch-action: manipulation;
+  transition:
+    color var(--dur-fast) var(--ease-emphasis),
+    border-color var(--dur-fast) var(--ease-emphasis);
+}
+
+.page-recruiters .rec-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.page-recruiters .rec-pill:hover,
+.page-recruiters .rec-pill:focus-visible {
+  border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+  color: var(--accent);
 }
 
 .page-recruiters .rec-cta-foot {
@@ -219,5 +309,9 @@
 @media (max-width: 599px) {
   .page-recruiters .rec-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-recruiters .rec-card {
+    padding: var(--space-2);
   }
 }
