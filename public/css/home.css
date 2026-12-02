@@ -1471,6 +1471,11 @@ html:has(.page-home) {
   color: var(--text-muted);
 }
 
+.page-home .offer-note-line {
+  display: block;
+  text-wrap: balance;
+}
+
 .page-home .offer-note--sub {
   margin-top: var(--space-1);
 }
