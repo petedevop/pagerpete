@@ -17,7 +17,7 @@ Linux/CI (or with `TOUR_FIREFOX=1`; Playwright Firefox is broken on macOS 27).
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `make tour`              | Everything across the device matrix (~8–10 min).                                                                                                                                   |
 | `make tour-gate`         | `@gate` on **desktop Chromium only** (quiet: headless, muted). Pre-push hook and `make gates`. Agents: run **once** after a real UI/routing change — not on a timer or every edit. |
-| `make tour-gate-full`    | `@gate` on desktop Chromium + iPhone. **CI browser job** (PRs and manual runs only) and before release.                                                          |
+| `make tour-gate-full`    | `@gate` on desktop Chromium + iPhone. **CI browser job** (PRs and manual runs only) and before release.                                                                            |
 | `make tour-ux`           | Fuzzy UX audit across the matrix → `.browser-verify/tour/runs/latest/ux/index.html` (soft; `UX_STRICT=1` / `AI=1` optional).                                                       |
 | `make tour-chaos`        | Long seeded abuse runs (`SEED=1234` to replay). The gate already runs a short `@gate` chaos slice.                                                                                 |
 | `make tour-ui`           | Playwright UI mode — watch it click, step through, re-run one test.                                                                                                                |
