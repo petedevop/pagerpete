@@ -1,0 +1,157 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import {
+	cpSync,
+	mkdirSync,
+	mkdtempSync,
+	readdirSync,
+	readFileSync,
+	writeFileSync,
+} from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+const PLANT_PREFIX = ["gh", "p_"].join("");
+const PLANT_TOKEN = `${PLANT_PREFIX}${"A".repeat(36)}`;
+
+/** Strip inherited GIT_* from hook/pre-push environments; git uses cwd only. */
+function isolatedEnv(extra = {}) {
+	const env = {};
+	for (const [k, v] of Object.entries(process.env)) {
+		if (!k.startsWith("GIT_")) env[k] = v;
+	}
+	return {
+		...env,
+		GIT_AUTHOR_NAME: "scan-test",
+		GIT_AUTHOR_EMAIL: "scan@test.local",
+		GIT_COMMITTER_NAME: "scan-test",
+		GIT_COMMITTER_EMAIL: "scan@test.local",
+		...extra,
+	};
+}
+
+function runScanHistory(repoRoot, extraEnv = {}) {
+	return spawnSync("bash", ["scripts/scan-history.sh"], {
+		cwd: repoRoot,
+		encoding: "utf8",
+		env: isolatedEnv({ REPO_ROOT: repoRoot, ...extraEnv }),
+		timeout: 60_000,
+	});
+}
+
+function git(repoRoot, args, extraEnv = {}) {
+	const r = spawnSync("git", args, {
+		cwd: repoRoot,
+		encoding: "utf8",
+		env: isolatedEnv(extraEnv),
+	});
+	assert.equal(r.status, 0, r.stderr || r.stdout);
+}
+
+function seedMinimalRepo(dir) {
+	mkdirSync(path.join(dir, "scripts/lib"), { recursive: true });
+	mkdirSync(path.join(dir, "scripts/checks"), { recursive: true });
+	for (const f of [
+		"scan-history.sh",
+		"scan-history-scan.mjs",
+		"check-site.mjs",
+		"lib/banned-hashes.mjs",
+		"checks/common.mjs",
+	]) {
+		cpSync(path.join(ROOT, "scripts", f), path.join(dir, "scripts", f));
+	}
+	git(dir, ["init", "-b", "main"]);
+	git(dir, ["config", "user.email", "scan@test.local"]);
+	git(dir, ["config", "user.name", "scan-test"]);
+	writeFileSync(path.join(dir, "README.md"), "seed\n");
+	git(dir, ["add", "."]);
+	git(dir, ["commit", "-m", "seed"]);
+}
+
+describe("scan-history reporting", () => {
+	it("clean temp repo passes scan-history", () => {
+		const dir = mkdtempSync(path.join(os.tmpdir(), "scan-clean-"));
+		seedMinimalRepo(dir);
+		const r = runScanHistory(dir);
+		assert.equal(r.status, 0, r.stderr || r.stdout);
+		assert.match(`${r.stdout}\n${r.stderr}`, /scan-history: ok/);
+	});
+
+	it("detects planted secret in commit message without printing it", () => {
+		const dir = mkdtempSync(path.join(os.tmpdir(), "scan-hist-"));
+		seedMinimalRepo(dir);
+		writeFileSync(path.join(dir, "leak.txt"), "clean\n");
+		git(dir, ["add", "leak.txt"]);
+		git(dir, ["commit", "-m", `add file token ${PLANT_TOKEN} in message`]);
+		const r = runScanHistory(dir);
+		assert.notEqual(r.status, 0);
+		const combined = `${r.stdout}\n${r.stderr}`;
+		assert.match(
+			combined,
+			/FAIL: category=secret-pattern commit=[0-9a-f]{40} file=/,
+		);
+		assert.doesNotMatch(
+			combined,
+			new RegExp(PLANT_TOKEN.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
+		);
+	});
+
+	it("scanner crash fails the script (does not print ok)", () => {
+		const dir = mkdtempSync(path.join(os.tmpdir(), "scan-crash-"));
+		seedMinimalRepo(dir);
+		const r = runScanHistory(dir, { SCAN_HISTORY_SCANNER_CRASH: "1" });
+		assert.notEqual(r.status, 0);
+		const combined = `${r.stdout}\n${r.stderr}`;
+		assert.doesNotMatch(combined, /scan-history: ok/);
+		assert.match(combined, /scanner failed|forced crash/i);
+	});
+
+	it("does not mutate a decoy repo when GIT_DIR is inherited", () => {
+		const dir = mkdtempSync(path.join(os.tmpdir(), "scan-decoy-"));
+		seedMinimalRepo(dir);
+		const decoy = mkdtempSync(path.join(os.tmpdir(), "scan-decoy-git-"));
+		const decoyObjects = path.join(decoy, "objects");
+		mkdirSync(decoyObjects, { recursive: true });
+		writeFileSync(path.join(decoy, "HEAD"), "ref: refs/heads/main\n");
+		writeFileSync(
+			path.join(decoy, "config"),
+			"[core]\n\trepositoryformatversion = 0\n",
+		);
+		const beforeConfig = readFileSync(path.join(decoy, "config"), "utf8");
+		const saved = {
+			GIT_DIR: process.env.GIT_DIR,
+			GIT_WORK_TREE: process.env.GIT_WORK_TREE,
+			GIT_INDEX_FILE: process.env.GIT_INDEX_FILE,
+		};
+		process.env.GIT_DIR = decoy;
+		process.env.GIT_WORK_TREE = dir;
+		process.env.GIT_INDEX_FILE = path.join(decoy, "index");
+		try {
+			const r = runScanHistory(dir);
+			assert.equal(r.status, 0, r.stderr || r.stdout);
+		} finally {
+			for (const [k, v] of Object.entries(saved)) {
+				if (v === undefined) delete process.env[k];
+				else process.env[k] = v;
+			}
+		}
+		assert.equal(
+			readFileSync(path.join(decoy, "config"), "utf8"),
+			beforeConfig,
+		);
+		assert.doesNotMatch(
+			readFileSync(path.join(decoy, "config"), "utf8"),
+			/bare\s*=\s*true/,
+		);
+		const objects = readdirSync(decoyObjects);
+		assert.equal(
+			objects.length,
+			0,
+			`decoy objects dir must stay empty, got ${objects.join(",")}`,
+		);
+	});
+});

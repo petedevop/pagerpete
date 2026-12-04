@@ -1,0 +1,322 @@
+#!/usr/bin/env node
+/**
+ * Generate public/cv/Peter-Gilham-CV.pdf from cv.json via headless Chromium.
+ */
+import { spawnSync } from "node:child_process";
+import {
+	mkdtempSync,
+	readFileSync,
+	renameSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { loadBannedHashes } from "./lib/banned-hashes.mjs";
+import { textMatchesBannedWordHashes } from "./lib/banned-word-scan.mjs";
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const CV_JSON = path.join(ROOT, "public/cv/cv.json");
+const PDF_OUT = path.join(ROOT, "public/cv/Peter-Gilham-CV.pdf");
+const PRINT_CSS = path.join(ROOT, "scripts/cv-print.css");
+
+export const PHONE_RE = /\+?\d[\d\s().-]{8,}\d/g;
+
+export const REQUIRED_SNIPPETS = [
+	"Senior DevOps Engineer",
+	"Freelance DevOps engineer",
+	"SRE · Paradigm",
+	"Jun 2024 – Oct 2026",
+	"EXPERIENCE",
+	"MEV-protection",
+	"pete@pagerpete.com",
+	"https://www.linkedin.com/in/mr-devops/",
+	"https://t.me/pagerpete",
+	"https://github.com/petedevop",
+	"US Central time",
+];
+
+/**
+ * @param {string} text
+ */
+export function normalizePdfText(text) {
+	return text
+		.replace(/\u2013|\u2014|\u2212/g, "-")
+		.replace(/\u00a0/g, " ")
+		.replace(/\s+/g, " ")
+		.trim();
+}
+
+/**
+ * @param {string} s
+ */
+function escapeHtml(s) {
+	return String(s)
+		.replace(/&/g, "&amp;")
+		.replace(/</g, "&lt;")
+		.replace(/>/g, "&gt;")
+		.replace(/"/g, "&quot;");
+}
+
+/**
+ * @typedef {{
+ *   name: string;
+ *   job_title?: string;
+ *   headline: string;
+ *   summary?: string;
+ *   location: string;
+ *   contacts: { email: string; linkedin: string; telegram: string; github: string; website?: string };
+ *   roles: Array<{
+ *     employer: string;
+ *     title: string;
+ *     display_heading?: string;
+ *     links?: { label: string; url: string }[];
+ *     start: string;
+ *     end: string;
+ *     location?: string;
+ *     technologies?: string[];
+ *     highlights: string[];
+ *   }>;
+ *   skills: {
+ *     technology_groups?: { label: string; items: string[] }[];
+ *     technologies?: string[];
+ *     builds: string;
+ *   };
+ *   education: Array<{
+ *     institution: string;
+ *     degree: string;
+ *     grade: string;
+ *     start: string;
+ *     end: string;
+ *   }>;
+ * }} CvJson
+ */
+
+/**
+ * @param {CvJson} data
+ */
+export function buildPrintHtml(data) {
+	const printCss = readFileSync(PRINT_CSS, "utf8");
+	const contacts = `<p class="cv-contacts">
+  <a href="mailto:${escapeHtml(data.contacts.email)}">${escapeHtml(data.contacts.email)}</a>
+  · <a href="${escapeHtml(data.contacts.linkedin)}">${escapeHtml(data.contacts.linkedin)}</a>
+  · <a href="${escapeHtml(data.contacts.telegram)}">${escapeHtml(data.contacts.telegram)}</a>
+  · <a href="${escapeHtml(data.contacts.github)}">${escapeHtml(data.contacts.github)}</a>
+</p>`;
+
+	const roles = data.roles
+		.map((role) => {
+			const heading =
+				role.display_heading || `${role.title} · ${role.employer}`;
+			const bullets = role.highlights
+				.map((h) => `<li>${escapeHtml(h)}</li>`)
+				.join("");
+			const loc = role.location
+				? `<p class="cv-role-meta">${escapeHtml(role.location)}</p>`
+				: "";
+			const tech = role.technologies?.length
+				? `<p class="cv-role-meta">${escapeHtml(role.technologies.join(", "))}</p>`
+				: "";
+			const links = (role.links ?? [])
+				.filter((l) => /^https:\/\//.test(l.url))
+				.map((l) => `<a href="${escapeHtml(l.url)}">${escapeHtml(l.label)}</a>`)
+				.join(" · ");
+			const linkLine = links ? `<p class="cv-role-meta">${links}</p>` : "";
+			return `<article class="cv-role">
+  <p class="cv-role-title">${escapeHtml(heading)}</p>
+  <p class="cv-role-dates">${escapeHtml(role.start)} – ${escapeHtml(role.end)}</p>
+  ${linkLine}${loc}${tech}
+  <ul class="cv-highlights">${bullets}</ul>
+</article>`;
+		})
+		.join("");
+
+	const edu = data.education
+		.map((e) => {
+			const degreeLine = escapeHtml(`${e.degree} · ${e.grade}`);
+			return `<div class="cv-edu-row">
+  <p class="cv-edu-degree">${degreeLine}</p>
+  <p class="cv-role-meta">${escapeHtml(e.institution)}</p>
+  <p class="cv-role-dates">${escapeHtml(e.start)} – ${escapeHtml(e.end)}</p>
+</div>`;
+		})
+		.join("");
+
+	const buildsLine =
+		typeof data.skills.builds === "string" && data.skills.builds.trim()
+			? `<p class="cv-skill-line"><strong>Builds:</strong> ${escapeHtml(data.skills.builds)}</p>`
+			: "";
+	const groupLines = Array.isArray(data.skills.technology_groups)
+		? data.skills.technology_groups.map(
+				(g) =>
+					`<p class="cv-skill-line"><strong>${escapeHtml(g.label)}:</strong> ${escapeHtml(g.items.join(", "))}</p>`,
+			)
+		: data.skills.technologies?.length
+			? [
+					`<p class="cv-skill-line"><strong>Technologies:</strong> ${escapeHtml(data.skills.technologies.join(", "))}</p>`,
+				]
+			: [];
+	const skills = `${groupLines.join("\n")}\n${buildsLine}`;
+
+	return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>${escapeHtml(data.name)} — CV</title>
+  <style>${printCss}</style>
+</head>
+<body>
+  <h1>${escapeHtml(data.name)}</h1>
+  ${data.job_title?.trim() ? `<p class="cv-job-title">${escapeHtml(data.job_title.trim())}</p>` : ""}
+  <p class="cv-location">${escapeHtml(data.location)}</p>
+  ${contacts}
+  ${data.summary?.trim() ? `<p class="cv-summary">${escapeHtml(data.summary.trim())}</p>` : ""}
+  <section class="cv-section">
+    <h2>EXPERIENCE</h2>
+    ${roles}
+  </section>
+  <section class="cv-section">
+    <h2>SKILLS</h2>
+    ${skills}
+  </section>
+  <section class="cv-section">
+    <h2>EDUCATION</h2>
+    ${edu}
+  </section>
+</body>
+</html>`;
+}
+
+/**
+ * @param {string} text
+ */
+export function validatePdfText(text) {
+	const norm = normalizePdfText(text);
+	if (!norm) {
+		throw new Error("pdftotext output is empty");
+	}
+	for (const snippet of REQUIRED_SNIPPETS) {
+		if (!norm.includes(normalizePdfText(snippet))) {
+			throw new Error(`PDF text missing required snippet: ${snippet}`);
+		}
+	}
+	if (/citizen/i.test(norm)) {
+		throw new Error("PDF text matches citizen pattern");
+	}
+	const wordBan = loadBannedHashes("word");
+	if (!wordBan.skipped && textMatchesBannedWordHashes(norm, wordBan.hashes)) {
+		throw new Error("PDF text matches banned word hash");
+	}
+	if (/hobb/i.test(norm)) {
+		throw new Error("PDF text contains hobbies");
+	}
+	if (/living in mexico/i.test(norm)) {
+		throw new Error("PDF text contains living in Mexico");
+	}
+	for (const p of norm.match(PHONE_RE) || []) {
+		throw new Error(`phone-like text in PDF: ${p.slice(0, 16)}…`);
+	}
+}
+
+/**
+ * @param {string} html
+ * @param {string} outPath
+ */
+async function renderPdf(html, outPath) {
+	const tmp = mkdtempSync(path.join(os.tmpdir(), "pp-cv-pdf-"));
+	const htmlPath = path.join(tmp, "cv.html");
+	writeFileSync(htmlPath, html);
+	const runner = path.join(tmp, "run.mjs");
+	writeFileSync(
+		runner,
+		`import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { chromium } from "playwright";
+const htmlPath = process.argv[2];
+const out = process.argv[3];
+const html = readFileSync(htmlPath, "utf8");
+let hasBrowser = false;
+try {
+  chromium.executablePath();
+  hasBrowser = true;
+} catch {}
+if (!hasBrowser && process.env.PP_CV_PDF_INSTALL_CHROMIUM === "1") {
+  const ins = spawnSync("npx", ["playwright", "install", "chromium"], { stdio: "inherit" });
+  if (ins.status !== 0) process.exit(ins.status ?? 1);
+} else if (!hasBrowser) {
+  console.error("FAIL: Chromium not found for Playwright — set PP_CV_PDF_INSTALL_CHROMIUM=1 to install");
+  process.exit(1);
+}
+const browser = await chromium.launch({ args: ["--mute-audio"] });
+const page = await browser.newPage();
+await page.setContent(html, { waitUntil: "load" });
+await page.pdf({ path: out, format: "A4", printBackground: true, margin: { top: "14mm", right: "16mm", bottom: "14mm", left: "16mm" } });
+await browser.close();
+`,
+	);
+	const install = spawnSync("npm", ["init", "-y"], {
+		cwd: tmp,
+		stdio: "ignore",
+	});
+	if (install.status !== 0) {
+		rmSync(tmp, { recursive: true, force: true });
+		throw new Error("npm init in temp dir failed");
+	}
+	const pkg = spawnSync("npm", ["install", "playwright@1.64.1"], {
+		cwd: tmp,
+		stdio: "ignore",
+	});
+	if (pkg.status !== 0) {
+		rmSync(tmp, { recursive: true, force: true });
+		throw new Error("npm install playwright@1.64.1 failed");
+	}
+	const run = spawnSync("node", [runner, htmlPath, outPath], {
+		cwd: tmp,
+		stdio: "inherit",
+	});
+	const ec = run.status ?? 1;
+	rmSync(tmp, { recursive: true, force: true });
+	if (ec !== 0) process.exit(ec);
+}
+
+/**
+ * @param {string} pdfPath
+ */
+function pdftotext(pdfPath) {
+	const which = spawnSync("which", ["pdftotext"], { encoding: "utf8" });
+	if (which.status !== 0 || !which.stdout.trim()) {
+		throw new Error("pdftotext not found — install poppler-utils");
+	}
+	const out = spawnSync("pdftotext", [pdfPath, "-"], { encoding: "utf8" });
+	if (out.status !== 0) {
+		throw new Error("pdftotext failed");
+	}
+	return out.stdout;
+}
+
+export async function main() {
+	const data = /** @type {CvJson} */ (
+		JSON.parse(readFileSync(CV_JSON, "utf8"))
+	);
+	const html = buildPrintHtml(data);
+	const tmpPdf = path.join(ROOT, "public/cv/.Peter-Gilham-CV.pdf.tmp");
+	await renderPdf(html, tmpPdf);
+	const text = pdftotext(tmpPdf);
+	validatePdfText(text);
+	renameSync(tmpPdf, PDF_OUT);
+	console.log("ok: cv-pdf written to public/cv/Peter-Gilham-CV.pdf");
+	console.log("--- pdftotext excerpt ---");
+	console.log(text.slice(0, 1200));
+}
+
+const isMain =
+	process.argv[1] &&
+	pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;
+
+if (isMain) {
+	main().catch((err) => {
+		console.error(err);
+		process.exit(1);
+	});
+}

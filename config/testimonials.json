@@ -1,0 +1,19 @@
+{
+	"_readme": "Real quotes only, in the person's own words, with their written OK to show name, role and company. Only items with approved: true appear on the site (max 4). Empty list = no section. After editing run: make testimonials. Item shape: {\"quote\": \"…\", \"name\": \"…\", \"role\": \"…\", \"company\": \"…\", \"approved\": true}",
+	"items": [
+		{
+			"quote": "Pete is a solid pair of hands when systems are under pressure.",
+			"name": "Luca Ricci",
+			"role": "CEO",
+			"company": "Merkle",
+			"approved": false
+		},
+		{
+			"quote": "Pete was always there for us when we needed him most. Personable and knowledgeable.",
+			"name": "AJ Spencer",
+			"role": "CTO",
+			"company": "Meld Gold",
+			"approved": false
+		}
+	]
+}

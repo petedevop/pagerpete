@@ -1,0 +1,454 @@
+{
+  "name": "Peter Gilham",
+  "job_title": "Senior DevOps Engineer",
+  "headline": "20 years in production · taking new clients",
+  "summary": "Freelance DevOps engineer. Servers, deployments, databases and networking.",
+  "location": "US Central time",
+  "contacts": {
+    "email": "pete@pagerpete.com",
+    "website": "https://pagerpete.com",
+    "telegram": "https://t.me/pagerpete",
+    "linkedin": "https://www.linkedin.com/in/mr-devops/",
+    "github": "https://github.com/petedevop"
+  },
+  "roles": [
+    {
+      "employer": "Paradigm",
+      "title": "SRE",
+      "display_heading": "SRE · Paradigm",
+      "shelf_label": "PARADIGM",
+      "start": "Jun 2024",
+      "end": "Oct 2026",
+      "location": "Remote - Contractor",
+      "technologies": [
+        "AWS",
+        "Cloudflare",
+        "OVH",
+        "Bare metal",
+        "Kubernetes",
+        "Helm",
+        "Docker",
+        "CockroachDB",
+        "Pulumi",
+        "Terraform",
+        "Kafka",
+        "Datadog",
+        "Tailscale",
+        "Bash",
+        "Linux",
+        "PagerDuty",
+        "SLOs & error budgets",
+        "Capacity planning",
+        "FinOps",
+        "Nginx / HAProxy / Envoy",
+        "Incident management",
+        "Trivy / Snyk"
+      ],
+      "highlights": [
+        "Sustained 25 ms p99 and 99.9% uptime on cross-chain arbitrage, MEV-protection and block-building where milliseconds cost money on the trading stack every day.",
+        "Cut hosting-wide cloud hosting spend by 35% on AWS, Cloudflare and OVH Kubernetes and CockroachDB estates tuned for MEV, and maintained shared Pulumi and Terraform repositories with Tailscale administered across the full multi-cloud estate.",
+        "Kept the node fleet in sync within the latency budget and patched node client code for custom APIs; the Kubernetes app layer was lighter work than the nodes underneath.",
+        "Instrumented apps and nodes in Datadog — APM, Kafka log drains, synthetics, monitors, SLOs — and carried the on-call pager with the rest of the engineering team.",
+        "Tuned very large, expensive AWS databases with Performance Insights by rewriting queries, application code and database internals until they matched production workload shape.",
+        "Delivered the team AI gateway with model routing and fallbacks, audit logging, secrets and PII redaction, MCP tool access control, and a kill switch for production use.",
+        "Wrote the AI standards around the gateway, including usage policies, shared agent skills, security constraints, and starter docs loaded into every new repo, and kept a living inventory of multi-agent workflows already in production use across the engineering team."
+      ],
+      "links": [
+        {
+          "label": "paradigm.xyz",
+          "url": "https://www.paradigm.xyz/about"
+        },
+        {
+          "label": "Blink (formerly Merkle)",
+          "url": "https://blinklabs.xyz/"
+        }
+      ]
+    },
+    {
+      "employer": "Gnosis Builders - Gnosis Chain",
+      "title": "DevOps Engineer · Gnosis Builders · Gnosis Chain",
+      "display_heading": "DevOps Engineer - Gnosis Builders - Gnosis Chain",
+      "shelf_label": "GNOSIS",
+      "start": "Sep 2022",
+      "end": "Jun 2024",
+      "location": "Remote - Contractor",
+      "technologies": [
+        "AWS",
+        "Route 53",
+        "ECS",
+        "ECR",
+        "EC2",
+        "S3",
+        "Docker",
+        "Kubernetes",
+        "Helm",
+        "Terraform",
+        "Ansible",
+        "CI/CD",
+        "Elastic Cloud",
+        "ICP",
+        "GraphQL",
+        "IPFS",
+        "Cloudflare",
+        "Bash",
+        "Linux",
+        "DDoS mitigation",
+        "Serverless / Lambda",
+        "FinOps",
+        "Nginx / HAProxy / Envoy",
+        "Sentry",
+        "Elasticsearch / OpenSearch"
+      ],
+      "highlights": [
+        "Shipped the team's apps, APIs and websites on AWS and decentralised hosts, with back ends on decentralised networks instead of a single data centre — unusual even within crypto.",
+        "Owned AWS day to day: Route 53, EC2, S3, and ECS sized for cost, with Terraform for infra, Ansible for hosts, and GitLab CI/CD from commit through to running containers.",
+        "Hardened the network end to end with VPC segmentation, security groups, bastion access, DNS, load balancing, TLS termination and Cloudflare DDoS protection at the edge."
+      ],
+      "links": [
+        {
+          "label": "gnosis.io",
+          "url": "https://www.gnosis.io/chain"
+        }
+      ]
+    },
+    {
+      "employer": "Algorand",
+      "title": "DevOps Engineer",
+      "display_heading": "DevOps Engineer - Algorand Chain",
+      "shelf_label": "ALGORAND",
+      "start": "Jan 2020",
+      "end": "Sep 2022",
+      "location": "Remote - Contractor",
+      "technologies": [
+        "GCP",
+        "Kubernetes",
+        "Helm",
+        "Terraform",
+        "Python",
+        "Docker",
+        "BigQuery",
+        "GitHub Actions",
+        "GitLab",
+        "Ansible",
+        "Prometheus",
+        "Grafana",
+        "Bash",
+        "Linux",
+        "PagerDuty",
+        "Incident management",
+        "Secrets management",
+        "Platform engineering",
+        "Flux",
+        "Terragrunt",
+        "Pen testing"
+      ],
+      "highlights": [
+        "Ran production Algorand operations for a gold-backed stablecoin, wrapped-token minting and a DEX in production, including provisioning, patching and monitoring throughout.",
+        "Operated GCP Kubernetes, BigQuery, GitLab CI/CD, and Prometheus/Grafana; Helm charts and deployment YAML let developers push releases into their own container fleets.",
+        "Delivered Terraform and Ansible for each new coin or DEX on pager rotation and closed incidents with retros, automated testing, and clearer comms so incidents stayed fixed."
+      ],
+      "links": [
+        {
+          "label": "algorand.co",
+          "url": "https://algorand.co/"
+        }
+      ]
+    },
+    {
+      "employer": "Royal Bank of Scotland",
+      "title": "Development Infrastructure Engineer",
+      "display_heading": "Development Infrastructure Engineer - Royal Bank of Scotland",
+      "shelf_label": "Royal Bank of Scotland",
+      "start": "Jan 2018",
+      "end": "Jan 2020",
+      "location": "London - Contractor",
+      "technologies": [
+        "Linux",
+        "Bare metal",
+        "Spark",
+        "Kafka",
+        "Git",
+        "Bash",
+        "Ansible",
+        "Jenkins",
+        "SOC 2 / ISO 27001"
+      ],
+      "highlights": [
+        "Ran eighty Dev and UAT bare-metal stacks for forty teams; Jenkins and Ansible turned each ticket into the same build pipeline from request through staging sign-off and formal handback.",
+        "Spun environments up, tore them down, and rebuilt from tickets, confirming each change with the requester while keeping network design, hygiene, and server reuse consistent."
+      ],
+      "links": [
+        {
+          "label": "natwestgroup.com",
+          "url": "https://www.natwestgroup.com/who-we-are.html"
+        }
+      ]
+    },
+    {
+      "employer": "Credit Suisse",
+      "title": "Production Infrastructure Engineer",
+      "display_heading": "Production Infrastructure Engineer - Credit Suisse",
+      "shelf_label": "CREDIT SUISSE",
+      "start": "Jan 2015",
+      "end": "Dec 2017",
+      "location": "London - Contractor",
+      "technologies": [
+        "Linux",
+        "Oracle",
+        "Jenkins",
+        "Ansible",
+        "ETL",
+        "Bash",
+        "Docker",
+        "SQL",
+        "Incident management",
+        "Capacity planning",
+        "SOC 2 / ISO 27001"
+      ],
+      "highlights": [
+        "Stood up production infrastructure in a 40-strong sysadmin team and ran it at 99.99% uptime, including on-call rota, ticketing and the KPIs that kept operations visible.",
+        "For a global investment bank with on the order of thirty thousand employees, ran overnight infrastructure and database migrations and responded to production incidents.",
+        "Optimised SQL and database performance and automated server builds with Ansible playbooks."
+      ],
+      "links": [
+        {
+          "label": "Credit Suisse (now UBS)",
+          "url": "https://en.wikipedia.org/wiki/Credit_Suisse"
+        }
+      ]
+    },
+    {
+      "employer": "Barclays Capital",
+      "title": "Data Engineer → VP of Technology",
+      "display_heading": "Data Engineer → VP of Technology - Barclays Capital",
+      "shelf_label": "Barclays Capital",
+      "start": "Jun 2011",
+      "end": "Dec 2014",
+      "location": "London - Employee",
+      "technologies": [
+        "Linux",
+        "Oracle",
+        "Python",
+        "Hadoop",
+        "Bash",
+        "SQL",
+        "ETL",
+        "SOC 2 / ISO 27001"
+      ],
+      "highlights": [
+        "Promoted to VP of Technology at Barclays Capital and mentored three new joiners while keeping trade-capture services stable on the open London trading floor.",
+        "Kept the Front Office trade-capture system live for London floor traders: clustered hardware, high-volume feeds and complex ETL, with no tolerated downtime while markets were open."
+      ],
+      "links": [
+        {
+          "label": "ib.barclays",
+          "url": "https://www.ib.barclays/"
+        }
+      ]
+    },
+    {
+      "employer": "BSkyB",
+      "title": "Infrastructure Engineer",
+      "display_heading": "Infrastructure Engineer - BSkyB",
+      "shelf_label": "BSkyB",
+      "start": "Jan 2008",
+      "end": "Jun 2011",
+      "location": "London - Employee",
+      "technologies": [
+        "Linux",
+        "VMware",
+        "Oracle",
+        "Java",
+        "Bash",
+        "Networking"
+      ],
+      "highlights": [
+        "Worked in-house as a security sysadmin on lawful-intercept paths that fed operational data to UK police units and national-security analysts under strict evidence-handling rules.",
+        "Stood up the department's first CI pipelines and compile farm in 2008 when peer broadcast engineering groups were still promoting release tarballs manually over the internal network."
+      ],
+      "links": [
+        {
+          "label": "skygroup.sky",
+          "url": "https://www.skygroup.sky/about/our-company"
+        }
+      ]
+    },
+    {
+      "employer": "BAE Systems",
+      "title": "Consultant",
+      "display_heading": "Consultant - BAE Systems",
+      "shelf_label": "BAE SYSTEMS",
+      "start": "Jun 2006",
+      "end": "Dec 2007",
+      "location": "London - Contractor",
+      "technologies": [
+        "Java",
+        "PL/SQL",
+        "Linux",
+        "Analytics",
+        "SC Clearance",
+        "Bash",
+        "SQL"
+      ],
+      "highlights": [
+        "Built classified Defence and National Security software under SC clearance. Started the role straight after postgraduate physics at the University of Nottingham in the mid-2000s."
+      ],
+      "links": [
+        {
+          "label": "BAE Systems Digital Intelligence",
+          "url": "https://www.baesystems.com/en-uk/uk-businesses/digital-intelligence/our-story"
+        }
+      ]
+    }
+  ],
+  "skills": {
+    "technology_groups": [
+      {
+        "label": "Linux & servers",
+        "items": [
+          "Linux",
+          "systemd",
+          "Bash",
+          "Networking",
+          "VMware",
+          "Bare metal",
+          "Nginx / HAProxy / Envoy"
+        ]
+      },
+      {
+        "label": "Containers & IaC",
+        "items": [
+          "Kubernetes",
+          "Helm",
+          "Docker",
+          "Kustomize",
+          "Terraform",
+          "Pulumi",
+          "Ansible",
+          "Flux",
+          "Terragrunt"
+        ]
+      },
+      {
+        "label": "Cloud & hosting",
+        "items": [
+          "AWS",
+          "GCP",
+          "Cloudflare",
+          "OVH",
+          "Hetzner / DigitalOcean",
+          "Serverless / Lambda",
+          "FinOps",
+          "Platform engineering"
+        ]
+      },
+      {
+        "label": "CI/CD",
+        "items": [
+          "GitHub Actions",
+          "GitLab CI",
+          "Jenkins"
+        ]
+      },
+      {
+        "label": "Observability",
+        "items": [
+          "Datadog",
+          "Prometheus",
+          "Grafana",
+          "Loki / ELK",
+          "PagerDuty",
+          "SLOs & error budgets",
+          "Sentry",
+          "Incident management",
+          "Capacity planning"
+        ]
+      },
+      {
+        "label": "Data",
+        "items": [
+          "SQL",
+          "PostgreSQL",
+          "Redis",
+          "CockroachDB",
+          "Kafka",
+          "Oracle",
+          "BigQuery",
+          "Elasticsearch / OpenSearch",
+          "RabbitMQ / NATS"
+        ]
+      },
+      {
+        "label": "Security",
+        "items": [
+          "HashiCorp Vault",
+          "AWS IAM / KMS",
+          "WireGuard / VPNs",
+          "Tailscale",
+          "Trivy / Snyk",
+          "SOC 2 / ISO 27001",
+          "Secrets management",
+          "Pen testing",
+          "DDoS mitigation"
+        ]
+      },
+      {
+        "label": "Languages & frameworks",
+        "items": [
+          "Python",
+          "Go",
+          "Rust",
+          "TypeScript",
+          "React",
+          "Next.js",
+          "FastAPI / Flask"
+        ]
+      },
+      {
+        "label": "APIs",
+        "items": [
+          "REST / OpenAPI",
+          "GraphQL",
+          "gRPC / Protobuf",
+          "WebSockets"
+        ]
+      },
+      {
+        "label": "Testing",
+        "items": [
+          "Pytest",
+          "Playwright",
+          "Vitest",
+          "k6"
+        ]
+      },
+      {
+        "label": "AI",
+        "items": [
+          "Cursor",
+          "LLM tooling (AI agents, MCP)",
+          "Ollama / local LLMs"
+        ]
+      },
+      {
+        "label": "Crypto",
+        "items": [
+          "Ethereum / EVM nodes",
+          "MEV / Mempool",
+          "Cross-chain arbitrage infra"
+        ]
+      }
+    ],
+    "builds": ""
+  },
+  "education": [
+    {
+      "institution": "University of Nottingham",
+      "degree": "MSc Physics",
+      "grade": "1st (Hons)",
+      "start": "Sep 2001",
+      "end": "Oct 2005"
+    }
+  ],
+  "pdf": "/cv/Peter-Gilham-CV.pdf"
+}

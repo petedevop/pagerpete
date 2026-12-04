@@ -1,0 +1,123 @@
+# Production Worker deploy after green CI on main (shipping paths only).
+# Secrets live on the GitHub Environment "production" (or repo secrets):
+#   CLOUDFLARE_API_TOKEN  — Account → Workers Scripts Edit (this account only)
+#   CLOUDFLARE_ACCOUNT_ID — Cloudflare account id
+# Environment tip: deploy branches = main; leave required reviewers off for auto.
+name: Deploy
+on:
+  # Safe use of workflow_run: only a successful CI run for a *push* to main in
+  # this repository (not a fork, not a PR) can reach the deploy job — see the
+  # `decide` job's `if`. zizmor flags the trigger itself, so it is ignored here.
+  workflow_run: # zizmor: ignore[dangerous-triggers]
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  decide:
+    name: decide
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    outputs:
+      should_deploy: ${{ steps.paths.outputs.should_deploy }}
+      sha: ${{ steps.meta.outputs.sha }}
+    steps:
+      - id: meta
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+          FALLBACK_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "sha=$FALLBACK_SHA" >> "$GITHUB_OUTPUT"
+          else
+            test -n "$RUN_SHA"
+            echo "sha=$RUN_SHA" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ steps.meta.outputs.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .nvmrc
+      - id: paths
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          # A manual run always ships the current main.
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            node scripts/ci-deploy-paths.mjs >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    name: deploy
+    needs: decide
+    if: needs.decide.outputs.should_deploy == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production
+    permissions:
+      contents: read
+    env:
+      WRANGLER_SEND_METRICS: "false"
+      CI: "true"
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      # Until the Cloudflare secrets exist on the production environment,
+      # skip (with a notice) instead of failing every push.
+      - id: creds
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Deploy skipped: set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID on the production environment (docs/deploy.md)."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.creds.outputs.ok == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.decide.outputs.sha }}
+          persist-credentials: false
+      - if: steps.creds.outputs.ok == 'true'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - if: steps.creds.outputs.ok == 'true'
+        run: npm ci
+      - if: steps.creds.outputs.ok == 'true'
+        run: make dist
+      - name: Wrangler deploy
+        if: steps.creds.outputs.ok == 'true'
+        run: npx wrangler deploy
+      - name: Health smoke
+        if: steps.creds.outputs.ok == 'true'
+        env:
+          DEPLOY_SHA: ${{ needs.decide.outputs.sha }}
+        run: |
+          set -euo pipefail
+          code="$(curl -sS -o /tmp/pp-health.json -w '%{http_code}' https://pagerpete.com/api/health)"
+          test "$code" = "200"
+          grep -q '"ok":true' /tmp/pp-health.json
+          echo "health ok at $DEPLOY_SHA"

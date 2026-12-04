@@ -1,0 +1,401 @@
+/**
+ * POST /api/lead — the home page "Page Pete" form.
+ * Stores the message in D1 (per-IP limits in lead-guard) and, when secrets are set,
+ * pings Pete on Telegram. Same-origin JSON only; a honeypot field drops bots.
+ */
+import { sourceBucket } from "../analytics.ts";
+import type { Env } from "../contract.ts";
+import { jsonResponse } from "../http/responses.ts";
+import { notifyTelegram } from "../telegram.ts";
+import {
+	blockReason,
+	clientIp,
+	ipHash,
+	noteBlocked,
+	rateKey,
+	rateLimited,
+} from "./lead-guard.ts";
+
+export { notifyTelegram } from "../telegram.ts";
+
+export const LEAD_LIMITS = {
+	maxBodyBytes: 8 * 1024,
+	needMax: 1000,
+	contactMin: 5,
+	contactMax: 200,
+	tzMax: 64,
+} as const;
+
+const NO_STORE = { "Cache-Control": "no-store" };
+
+/** Legacy optional service key from older clients. Unknown values are ignored. */
+export const LEAD_SERVICES: Record<string, string> = {
+	crypto: "Crypto & node infrastructure",
+	app: "App, AI or data work",
+	buildout: "Cloud, cost or database",
+	audit: "Security, audit or recovery",
+	oncall: "On-call or incident rescue",
+	other: "Something else",
+};
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const TELEGRAM_RE = /^(@|(https?:\/\/)?t\.me\/)[A-Za-z0-9_]{4,32}$/i;
+const PHONE_RE = /^\+?[0-9][0-9 ().-]{6,22}$/;
+
+export type LeadInput = {
+	need: string;
+	/** Picker label, or "" when not chosen. */
+	service: string;
+	contact: string;
+	tz: string;
+	ref: string;
+};
+
+export const UNREACHABLE_CONTACT_TAG = "unreachable-contact";
+
+const UNREACHABLE_DEDUPE_MS = 10 * 60 * 1000;
+
+export type UnreachableLeadPartial = Pick<
+	LeadInput,
+	"need" | "service" | "contact" | "tz" | "ref"
+>;
+
+export type LeadParse =
+	| { ok: true; lead: LeadInput; spam: boolean }
+	| {
+			ok: false;
+			error: string;
+			spam?: boolean;
+			partial?: UnreachableLeadPartial;
+	  };
+
+/** True when the contact looks like an email, Telegram handle/link, or phone. */
+export function contactLooksReachable(contact: string): boolean {
+	return (
+		EMAIL_RE.test(contact) ||
+		TELEGRAM_RE.test(contact) ||
+		PHONE_RE.test(contact)
+	);
+}
+
+export function contactFormValid(contact: string): boolean {
+	return (
+		contact.length >= LEAD_LIMITS.contactMin &&
+		contact.length <= LEAD_LIMITS.contactMax &&
+		contactLooksReachable(contact)
+	);
+}
+
+export function tagUnreachableSource(source: string): string {
+	const base = source.trim();
+	return base ? `${base}|${UNREACHABLE_CONTACT_TAG}` : UNREACHABLE_CONTACT_TAG;
+}
+
+function str(v: unknown): string {
+	return typeof v === "string" ? v : "";
+}
+
+function leadService(raw: unknown): string {
+	return Object.hasOwn(LEAD_SERVICES, str(raw))
+		? (LEAD_SERVICES[str(raw)] ?? "")
+		: "";
+}
+
+function partialFromBody(
+	b: Record<string, unknown>,
+	need: string,
+	contactRaw: string,
+): UnreachableLeadPartial {
+	return {
+		need,
+		service: leadService(b.service),
+		contact: contactRaw.slice(0, LEAD_LIMITS.contactMax),
+		tz: str(b.tz).trim().slice(0, LEAD_LIMITS.tzMax),
+		ref: str(b.ref).slice(0, 2048),
+	};
+}
+
+export function parseLead(body: unknown): LeadParse {
+	if (!body || typeof body !== "object") return { ok: false, error: "invalid" };
+	const b = body as Record<string, unknown>;
+	const spam = str(b.website).trim() !== "";
+	const need = str(b.need).trim();
+	const contact = str(b.contact).trim();
+	if (!need) return { ok: false, error: "need" };
+	if (need.length > LEAD_LIMITS.needMax) return { ok: false, error: "need" };
+	if (!contactFormValid(contact)) {
+		return {
+			ok: false,
+			error: "contact",
+			spam,
+			...(contact ? { partial: partialFromBody(b, need, contact) } : {}),
+		};
+	}
+	return {
+		ok: true,
+		spam,
+		lead: {
+			need,
+			service: leadService(b.service),
+			contact,
+			tz: str(b.tz).trim().slice(0, LEAD_LIMITS.tzMax),
+			ref: str(b.ref).slice(0, 2048),
+		},
+	};
+}
+
+/**
+ * Same-origin only: the Origin header must match the request's own origin
+ * (covers wrangler dev, which rewrites both) or the production site.
+ */
+export function originAllowed(
+	origin: string | null,
+	requestUrl: string,
+): boolean {
+	if (!origin) return false;
+	if (origin === "https://pagerpete.com") return true;
+	try {
+		return origin === new URL(requestUrl).origin;
+	} catch {
+		return false;
+	}
+}
+
+export function telegramText(
+	lead: LeadInput,
+	source: string,
+	country: string,
+): string {
+	const lines = [
+		"New page from pagerpete.com",
+		`Reply to: ${lead.contact}`,
+		`Service: ${lead.service || "-"}`,
+		`Time zone: ${lead.tz || "-"} · Country: ${country || "-"} · Source: ${source}`,
+		"",
+		lead.need,
+	];
+	return lines.join("\n").slice(0, 3500);
+}
+
+export function telegramUnreachableText(
+	lead: UnreachableLeadPartial,
+	source: string,
+	country: string,
+): string {
+	const lines = [
+		"⚠ Unreachable contact (visitor was asked to fix it)",
+		lead.contact,
+		`Service: ${lead.service || "-"} · Time zone: ${lead.tz || "-"} · Country: ${country || "-"} · Source: ${source}`,
+		"",
+		storedNeed(lead),
+	];
+	return lines.join("\n").slice(0, 3500);
+}
+
+/** Stored need text: the picked service as a prefix, so no schema change. */
+export function storedNeed(lead: LeadInput): string {
+	return lead.service ? `[${lead.service}] ${lead.need}` : lead.need;
+}
+
+export async function insertLead(
+	db: D1Database,
+	lead: LeadInput,
+	source: string,
+	country: string,
+	now: Date = new Date(),
+	hash = "",
+): Promise<boolean> {
+	const createdAt = now.toISOString();
+	await db
+		.prepare(
+			`INSERT INTO leads (created_at, contact, need, tz, source, country, ip_hash)
+			 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)`,
+		)
+		.bind(
+			createdAt,
+			lead.contact,
+			storedNeed(lead),
+			lead.tz,
+			source,
+			country,
+			hash,
+		)
+		.run();
+	return true;
+}
+
+/** Skip a second identical unreachable attempt inside the dedupe window. */
+export async function unreachableRecentlyLogged(
+	db: D1Database,
+	contact: string,
+	need: string,
+	now: Date = new Date(),
+): Promise<boolean> {
+	const since = new Date(now.getTime() - UNREACHABLE_DEDUPE_MS).toISOString();
+	const row = await db
+		.prepare(
+			`SELECT 1 AS n FROM leads
+			 WHERE contact = ?1 AND need = ?2
+			   AND instr(source, ?3) > 0
+			   AND created_at > ?4
+			 LIMIT 1`,
+		)
+		.bind(contact, need, UNREACHABLE_CONTACT_TAG, since)
+		.first<{ n: number }>();
+	return row != null;
+}
+
+export async function handleLeadRequest(
+	request: Request,
+	env: Env,
+	ctx: ExecutionContext,
+): Promise<Response> {
+	if (!originAllowed(request.headers.get("origin"), request.url)) {
+		return jsonResponse({ error: "forbidden" }, 403, NO_STORE);
+	}
+	if (
+		!(request.headers.get("content-type") ?? "").includes("application/json")
+	) {
+		return jsonResponse({ error: "invalid" }, 415, NO_STORE);
+	}
+	const declared = Number(request.headers.get("content-length") ?? "0");
+	if (declared > LEAD_LIMITS.maxBodyBytes) {
+		return jsonResponse({ error: "too large" }, 413, NO_STORE);
+	}
+	const raw = await request.text();
+	if (raw.length > LEAD_LIMITS.maxBodyBytes) {
+		return jsonResponse({ error: "too large" }, 413, NO_STORE);
+	}
+	let body: unknown;
+	try {
+		body = JSON.parse(raw);
+	} catch {
+		return jsonResponse({ error: "invalid" }, 400, NO_STORE);
+	}
+	const parsed = parseLead(body);
+	const ip = clientIp(request);
+	const hash = await ipHash(rateKey(ip));
+	const cf = (request as Request & { cf?: { country?: unknown } }).cf;
+	const country = typeof cf?.country === "string" ? cf.country.slice(0, 2) : "";
+
+	if (!parsed.ok) {
+		if (parsed.partial) {
+			if (parsed.spam) return jsonResponse({ ok: true }, 201, NO_STORE);
+			const blocked = blockReason(ip, country);
+			if (blocked) {
+				await noteBlocked(env.DB, env, ctx, {
+					hash,
+					ip,
+					country,
+					reason: blocked,
+					lead: {
+						contact: parsed.partial.contact,
+						need: parsed.partial.need,
+					},
+				});
+				return jsonResponse({ ok: true }, 201, NO_STORE);
+			}
+			const limited = await rateLimited(env.DB, hash, new Date(), ip);
+			if (limited) {
+				await noteBlocked(env.DB, env, ctx, {
+					hash,
+					ip,
+					country,
+					reason: limited,
+					lead: {
+						contact: parsed.partial.contact,
+						need: parsed.partial.need,
+					},
+				});
+				const retry = limited === "rate-day" ? "3600" : "600";
+				return jsonResponse({ error: "busy" }, 429, {
+					...NO_STORE,
+					"Retry-After": retry,
+				});
+			}
+			const refSource = sourceBucket(
+				parsed.partial.ref || null,
+				"pagerpete.com",
+			);
+			const source = tagUnreachableSource(refSource);
+			const needStored = storedNeed(parsed.partial);
+			const recent = await unreachableRecentlyLogged(
+				env.DB,
+				parsed.partial.contact,
+				needStored,
+			);
+			if (!recent) {
+				const stored = await insertLead(
+					env.DB,
+					parsed.partial,
+					source,
+					country,
+					new Date(),
+					hash,
+				);
+				if (stored) {
+					ctx.waitUntil(
+						notifyTelegram(
+							env,
+							telegramUnreachableText(parsed.partial, source, country),
+						).catch((err) => {
+							console.error(
+								JSON.stringify({
+									event: "lead_notify_error",
+									name: err instanceof Error ? err.name : "Error",
+								}),
+							);
+						}),
+					);
+				}
+			}
+		}
+		return jsonResponse({ error: parsed.error }, 400, NO_STORE);
+	}
+	// Honeypot filled: look successful, store nothing.
+	if (parsed.spam) return jsonResponse({ ok: true }, 201, NO_STORE);
+
+	const blocked = blockReason(ip, country);
+	if (blocked) {
+		await noteBlocked(env.DB, env, ctx, {
+			hash,
+			ip,
+			country,
+			reason: blocked,
+			lead: { contact: parsed.lead.contact, need: parsed.lead.need },
+		});
+		return jsonResponse({ ok: true }, 201, NO_STORE);
+	}
+	const limited = await rateLimited(env.DB, hash, new Date(), ip);
+	if (limited) {
+		await noteBlocked(env.DB, env, ctx, {
+			hash,
+			ip,
+			country,
+			reason: limited,
+			lead: { contact: parsed.lead.contact, need: parsed.lead.need },
+		});
+		const retry = limited === "rate-day" ? "3600" : "600";
+		return jsonResponse({ error: "busy" }, 429, {
+			...NO_STORE,
+			"Retry-After": retry,
+		});
+	}
+
+	const source = sourceBucket(parsed.lead.ref || null, "pagerpete.com");
+	await insertLead(env.DB, parsed.lead, source, country, new Date(), hash);
+
+	ctx.waitUntil(
+		notifyTelegram(env, telegramText(parsed.lead, source, country)).catch(
+			(err) => {
+				console.error(
+					JSON.stringify({
+						event: "lead_notify_error",
+						name: err instanceof Error ? err.name : "Error",
+					}),
+				);
+			},
+		),
+	);
+	return jsonResponse({ ok: true }, 201, NO_STORE);
+}

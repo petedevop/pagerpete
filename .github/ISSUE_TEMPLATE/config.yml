@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/petedevop/pagerpete/security/advisories/new
+    about: Report a security issue privately (preferred), or see SECURITY.md.
+  - name: Site content or typo
+    url: https://github.com/petedevop/pagerpete/issues/new?template=site.yml
+    about: Copy, layout, or accessibility on pagerpete.com
+  - name: Bug in site code or Worker
+    url: https://github.com/petedevop/pagerpete/issues/new?template=bug.yml
+    about: Reproducible defect in src/, scripts/, or public assets
