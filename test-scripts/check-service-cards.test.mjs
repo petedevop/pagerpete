@@ -28,7 +28,7 @@ describe("offer card balance (make site)", () => {
 	it("warns when offer bodies drift before the hard fail band", () => {
 		const drifted = indexHtml.replace(
 			/(<h3 class="offer-title">Full-time<\/h3>[\s\S]*?<p class="offer-body">)[\s\S]*?(<\/p>)/,
-			`$1${"x".repeat(190)}$2`,
+			`$1${"x".repeat(220)}$2`,
 		);
 		assert.deepEqual(offerCardBalanceViolations(drifted), []);
 		const warns = offerCardBalanceWarnings(drifted);
