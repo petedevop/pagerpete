@@ -27,7 +27,7 @@ describe("offer card balance (make site)", () => {
 
 	it("warns when offer bodies drift before the hard fail band", () => {
 		const drifted = indexHtml.replace(
-			/(<h3 class="offer-title">Platform builds or full-time<\/h3>[\s\S]*?<p class="offer-body">)[\s\S]*?(<\/p>)/,
+			/(<h3 class="offer-title">Full-time<\/h3>[\s\S]*?<p class="offer-body">)[\s\S]*?(<\/p>)/,
 			`$1${"x".repeat(190)}$2`,
 		);
 		assert.deepEqual(offerCardBalanceViolations(drifted), []);
@@ -38,7 +38,7 @@ describe("offer card balance (make site)", () => {
 
 	it("fails when one offer body is much shorter than the longest", () => {
 		const short = indexHtml.replace(
-			/(<h3 class="offer-title">Platform builds or full-time<\/h3>[\s\S]*?<p class="offer-body">)[\s\S]*?(<\/p>)/,
+			/(<h3 class="offer-title">Full-time<\/h3>[\s\S]*?<p class="offer-body">)[\s\S]*?(<\/p>)/,
 			"$1Too short.$2",
 		);
 		const errs = offerCardBalanceViolations(short);

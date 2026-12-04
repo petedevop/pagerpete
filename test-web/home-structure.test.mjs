@@ -103,18 +103,10 @@ describe("home structure", () => {
 		assert.doesNotMatch(chunk, /What I cover/);
 		assert.equal((chunk.match(/<li class="step/g) || []).length, 3);
 		assert.equal((chunk.match(/class="proof-item"/g) || []).length, 3);
-		assert.match(chunk, /class="btn btn-primary" href="#page"/);
-		assert.match(chunk, /id="oncall"/);
-		assert.equal((chunk.match(/<dt>/g) || []).length, 4);
-		assert.match(chunk, /at a terminal in 15, with no queue or hand-offs/);
-		assert.match(chunk, /16 hours a week, hands-on: incidents first/);
+		assert.doesNotMatch(chunk, /id="oncall"/);
 		assert.match(chunk, /with 16 hours a week included/);
-		assert.doesNotMatch(chunk, /Hours included/);
-		assert.doesNotMatch(chunk, /Beyond 16 hours/);
-		assert.doesNotMatch(chunk, /up to 16/i);
-		const quoteAt = chunk.indexOf('href="#page">Page Pete<');
 		const howAt = chunk.indexOf("How it works");
-		assert.ok(quoteAt > -1 && howAt > -1 && quoteAt < howAt);
+		assert.ok(howAt > -1);
 	});
 
 	it("exactly one compose-form inside #page", () => {
@@ -196,7 +188,7 @@ describe("home structure", () => {
 	it("hero sell copy and Hire Pete contact card", () => {
 		assert.match(
 			indexHtml,
-			/id="hero-title"[^>]*class="hero-title"><span class="hero-title-line">Your infrastructure<\/span> <span class="hero-title-line">built, fixed and on call<\/span><\/h1>\s*<p class="hero-lede">I build your platform, write the code it needs, run it in production and carry your pager end to end, AI workloads and AI policy included\. Twenty years keeping live systems up at banks, trading firms, crypto desks and AI teams\.<\/p>/,
+			/id="hero-title"[^>]*class="hero-title"><span class="hero-title-line">Your infrastructure<\/span> <span class="hero-title-line">built, fixed and on call<\/span><\/h1>\s*<p class="hero-lede">I build your platform, write the code it needs, run it in production and carry your pager end to end\. Twenty years keeping live systems up at banks, trading firms, crypto desks and AI teams\.<\/p>/,
 		);
 		assert.match(
 			indexHtml,
@@ -316,7 +308,7 @@ describe("home structure", () => {
 		);
 		assert.match(
 			pageChunk,
-			/id="compose-need"[^>]*placeholder="What's broken, or what should we build\?"/,
+			/id="compose-need"[^>]*placeholder="Full-time, a contract, or something that needs fixing\?"/,
 		);
 		assert.match(pageChunk, /data-copy-email/);
 		assert.doesNotMatch(pageChunk, /phone/i);
