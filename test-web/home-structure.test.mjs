@@ -192,7 +192,7 @@ describe("home structure", () => {
 		);
 		assert.match(
 			indexHtml,
-			/class="hero-chip">\$795\/day · \$4,950\/month on call</,
+			/class="hero-chip">Prices on inquiry · fair, non-egregious market rates</,
 		);
 		assert.match(
 			indexHtml,
