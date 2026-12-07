@@ -1,0 +1,6 @@
+# Default owner for review routing (public repo: petedevop/pagerpete).
+* @petedevop
+
+/.github/ @petedevop
+src/security-headers.ts @petedevop
+public/_headers @petedevop

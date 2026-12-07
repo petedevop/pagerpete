@@ -1,0 +1,534 @@
+/* CV section (home page).
+ *
+ *   1. Section   wrapper, separator, header, PDF pill
+ *   2. Body      summary, timeline, skill tiles, education
+ *
+ * The CV markup is baked from public/cv/cv.json by `make cv`.
+ */
+
+/* ==================================================================
+   1. Section
+   ================================================================== */
+
+.page-home #cv {
+  width: 100%;
+  max-width: var(--grid-max);
+  margin-inline: auto;
+  padding: var(--space-4) var(--grid-margin);
+}
+
+/* Fading hairline above the section */
+.page-home #cv::before {
+  content: "";
+  display: block;
+  width: min(100%, 760px);
+  height: 1px;
+  margin: 0 auto var(--space-4);
+  background: linear-gradient(90deg, transparent, var(--hairline-strong), transparent);
+}
+
+.page-home .cv-wrap {
+  position: relative;
+  width: min(100%, 760px);
+  margin-inline: auto;
+}
+
+.page-home .cv-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 0 var(--space-3);
+  text-align: center;
+}
+
+.page-home .cv-header .scene-section-title {
+  position: relative;
+  margin: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  /* 4.75rem is for the PDF pill at 100% text; cap so 200% zoom can't overflow the phone. */
+  padding-inline: min(4.75rem, 28%);
+  font-size: var(--text-xl);
+  text-align: center;
+}
+
+.page-home .cv-header-hint {
+  margin: var(--space-1) 0 0;
+}
+
+.page-home .cv-wrap > .cv-download-pill {
+  position: absolute;
+  /* Nudge above the CV glyph midline so the accent glow clears the V. */
+  top: calc(1.1rem - 20px);
+  inset-inline-end: calc(max(0px, (100% - 28rem) / 2) + 1.4rem);
+  z-index: 1;
+  transform: translateY(-50%);
+}
+
+.page-home .cv-download-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: var(--tap-min);
+  padding: 0.65rem 0.95rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--hairline-strong));
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  box-shadow:
+    0 0 12px color-mix(in srgb, var(--accent) 28%, transparent),
+    0 0 28px color-mix(in srgb, var(--accent) 16%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--n-0) 18%, transparent);
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: var(--tracking-meta);
+  color: var(--accent);
+  text-decoration: none;
+  vertical-align: middle;
+  transition:
+    color var(--dur-fast) var(--ease-emphasis),
+    border-color var(--dur-fast) var(--ease-emphasis),
+    background-color var(--dur-fast) var(--ease-emphasis),
+    box-shadow var(--dur-fast) var(--ease-emphasis),
+    filter var(--dur-fast) var(--ease-emphasis);
+}
+
+.page-home .cv-download-pill:hover,
+.page-home .cv-download-pill:focus-visible {
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  background: var(--accent);
+  box-shadow:
+    0 0 16px color-mix(in srgb, var(--accent) 48%, transparent),
+    0 0 36px color-mix(in srgb, var(--accent) 30%, transparent),
+    0 0 56px color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--on-accent);
+  filter: brightness(1.05);
+}
+
+.page-home .cv-download-icon {
+  display: block;
+  flex: 0 0 auto;
+}
+
+@media (prefers-color-scheme: light) {
+  .page-home .cv-download-pill {
+    color: color-mix(in srgb, var(--accent) 85%, var(--text));
+  }
+}
+
+@media (max-width: 767px) {
+  .page-home #cv {
+    scroll-margin-bottom: calc(2rem + var(--safe-bottom));
+  }
+
+  /* Give the PDF pill breathing room above the tagline: a slimmer pill and a
+     little more space under the CV title so the glow never crowds the text. */
+  .page-home .cv-header .scene-section-title {
+    margin-bottom: var(--space-2);
+  }
+
+  .page-home .cv-wrap > .cv-download-pill {
+    min-height: 2.25rem;
+    padding: 0.45rem 0.8rem;
+  }
+}
+
+/* ==================================================================
+   2. Body blocks
+   ================================================================== */
+
+.page-home .cv-body {
+  width: min(100%, 704px);
+  margin-inline: auto;
+}
+
+/* One hairline between roles / skills / education — keep it, just less air. */
+.page-home .cv-block + .cv-block {
+  margin-top: clamp(1.15rem, 2.4vw, 1.65rem);
+  padding-top: clamp(1rem, 2vw, 1.35rem);
+  border-top: 1px solid color-mix(in srgb, var(--hairline) 65%, transparent);
+}
+
+.page-home .cv-block-title {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-l);
+  font-weight: var(--weight);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.page-home .cv-summary {
+  /* One line on tablet/desktop; balanced when it must wrap on phones. */
+  max-width: min(100%, 64rem);
+  text-wrap: balance;
+  margin: 0 auto calc(var(--space-3) * 0.9);
+  line-height: var(--leading-body);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* Timeline: display company · body role · mono meta · body highlights */
+.page-home .cv-timeline,
+.page-home .cv-edu-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-home .cv-role-row {
+  padding: 0;
+}
+
+.page-home .cv-role-details {
+  padding: calc(var(--space-2) * 0.85) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--hairline) 50%, transparent);
+}
+
+.page-home .cv-role-row:last-child .cv-role-details {
+  border-bottom: 0;
+}
+
+/* Drop the generic .row-list rule under the last job so it doesn’t double the
+   skills/education section hairline. */
+.page-home .cv-timeline > .cv-role-row:last-child {
+  border-bottom: 0;
+}
+
+.page-home .cv-role-details summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  min-height: var(--tap-min);
+  padding: var(--space-1) 0;
+  list-style: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color var(--dur-fast) var(--ease-emphasis);
+}
+
+.page-home .cv-role-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.page-home .cv-employer-heading {
+  flex: 1 1 12rem;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(var(--text-xl) * 0.85);
+  font-weight: var(--weight);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  color: var(--text);
+}
+
+.page-home .cv-role-details summary:hover .cv-employer-heading,
+.page-home .cv-role-details summary:focus-visible .cv-employer-heading {
+  color: var(--accent);
+}
+
+.page-home .cv-role-year {
+  margin: 0;
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  color: var(--text-muted);
+}
+
+.page-home .cv-role-title {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-body);
+  font-size: var(--type-lead);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+}
+
+.page-home .cv-role-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--type-title);
+  font-weight: var(--weight);
+  letter-spacing: var(--tracking-display);
+  color: var(--text);
+}
+
+.page-home .cv-role-dates,
+.page-home .cv-role-meta {
+  margin: 0;
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-meta);
+  color: var(--text-muted);
+}
+
+.page-home .cv-role-meta {
+  margin-top: var(--space-1);
+}
+
+.page-home .cv-role-links a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.page-home .cv-role-links a:hover,
+.page-home .cv-role-links a:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+.page-home .cv-highlights {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--type-text);
+  line-height: var(--leading-body);
+  color: var(--text);
+  text-wrap: pretty;
+}
+
+.page-home .cv-highlights li + li {
+  margin-top: 0.45em;
+}
+
+/* Skills tiles */
+.page-home .cv-skills-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.page-home .cv-skills-tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  width: 100%;
+}
+
+@media (min-width: 560px) {
+  .page-home .cv-skills-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2) var(--space-3);
+  }
+}
+
+@media (min-width: 900px) {
+  .page-home .cv-skills-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.page-home .cv-skill-tile {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid color-mix(in srgb, var(--hairline) 70%, transparent);
+  border-radius: var(--radius-m);
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+}
+
+.page-home .cv-skill-tile[open] {
+  border-color: color-mix(in srgb, var(--accent) 32%, var(--hairline));
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+}
+
+.page-home .cv-skill-tile-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-2);
+  list-style: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.page-home .cv-skill-tile-summary::-webkit-details-marker {
+  display: none;
+}
+
+.page-home .cv-skill-tile-summary:hover,
+.page-home .cv-skill-tile-summary:focus-visible {
+  color: var(--accent);
+}
+
+.page-home .cv-skill-tile-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.page-home .cv-skill-tile-count {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--text-muted) 14%, transparent);
+  font-family: var(--font-meta);
+  font-size: calc(var(--text-meta) * 0.95);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.page-home .cv-skill-tile-chips {
+  margin: 0;
+  padding: 0 var(--space-2) var(--space-2);
+  animation: cv-skill-reveal var(--dur-base) var(--ease-emphasis);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-home .cv-skill-tile-chips {
+    animation: none;
+  }
+
+  .page-home .cv-skill-tile,
+  .page-home .cv-role-details summary,
+  .page-home .cv-download-pill,
+  .page-home .cv-skill-chip {
+    transition: none;
+  }
+}
+
+@keyframes cv-skill-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-home .cv-skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 6px 10px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-home .cv-skill-chip {
+  display: inline-block;
+  max-width: 100%;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--text-muted) 12%, transparent);
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition:
+    border-color var(--dur-fast) var(--ease-emphasis),
+    color var(--dur-fast) var(--ease-emphasis);
+}
+
+.page-home .cv-skill-chip:hover {
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  color: var(--accent);
+}
+
+a.cv-skill-chip:hover,
+a.cv-skill-chip:focus-visible {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+
+.page-home .cv-role-tech {
+  gap: 5px 8px;
+  margin: var(--space-2) 0 0;
+}
+
+.page-home .cv-role-tech .cv-skill-chip {
+  padding: 3px 8px;
+  font-size: calc(var(--text-meta) * 0.98);
+}
+
+.page-home .cv-builds-copy {
+  max-width: 68ch;
+  margin: var(--space-2) auto 0;
+  line-height: var(--leading-body);
+  text-align: center;
+}
+
+/* Education — section hairline is on .cv-block; skip .row-list rules so the
+   heading isn’t sandwiched between two lines. */
+.page-home .cv-edu-list {
+  max-width: 36rem;
+  margin-inline: auto;
+  border-top: 0;
+}
+
+.page-home .cv-edu-row {
+  padding: var(--space-1) 0;
+  border-bottom: 0;
+}
+
+.page-home .cv-edu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space-1) * 0.5);
+  margin: 0;
+  text-align: center;
+}
+
+@media (min-width: 560px) {
+  .page-home .cv-edu-item {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: var(--space-1);
+    row-gap: 0.2rem;
+  }
+}
+
+.page-home .cv-edu-degree {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--type-text);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+.page-home .cv-edu-meta {
+  margin: 0;
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-meta);
+  color: var(--text-muted);
+}
+
+@media print {
+  .page-home .cv-role-details {
+    border: none;
+  }
+}

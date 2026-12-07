@@ -1,0 +1,32 @@
+name: Bug
+description: Reproducible defect in the Worker, API, or shipped site behaviour
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing. Please avoid pasting secrets, tokens, or contact-form PII.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you saw versus what you expected
+      placeholder: Steps to reproduce, URL path, browser if relevant
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Production https://pagerpete.com or local `make dev`
+      placeholder: e.g. production, wrangler dev :8787, commit SHA if local
+    validations:
+      required: false
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This is not a rate-limit / DoS test request
+          required: true

@@ -1,0 +1,226 @@
+{
+  "v": 2,
+  "generated_at": "2026-11-01T19:00:00.000Z",
+  "colo": "DFW",
+  "head": {
+    "block": 21234567,
+    "agree": 6
+  },
+  "summary": {
+    "status": "degraded",
+    "up": 7,
+    "total": 8
+  },
+  "services": [
+    {
+      "id": "publicnode",
+      "name": "PublicNode",
+      "host": "ethereum-rpc.publicnode.com",
+      "status": "up",
+      "latency_ms": 142,
+      "lag": 0,
+      "chain_ok": true,
+      "err": null,
+      "uptime_pct": 99.92,
+      "days": [
+        {
+          "d": "2026-10-31",
+          "ok_pct": 100
+        }
+      ],
+      "recent": [
+        [
+          1,
+          140
+        ],
+        [
+          1,
+          138
+        ],
+        [
+          1,
+          150
+        ]
+      ],
+      "block": 21234567
+    },
+    {
+      "id": "drpc",
+      "name": "dRPC",
+      "host": "eth.drpc.org",
+      "status": "up",
+      "latency_ms": 118,
+      "lag": 0,
+      "chain_ok": true,
+      "err": null,
+      "uptime_pct": 99.88,
+      "days": [
+        {
+          "d": "2026-10-31",
+          "ok_pct": 99.9
+        }
+      ],
+      "recent": [
+        [
+          1,
+          120
+        ],
+        [
+          1,
+          115
+        ]
+      ],
+      "block": 21234567
+    },
+    {
+      "id": "flashbots_protect",
+      "name": "Flashbots Protect",
+      "host": "rpc.flashbots.net",
+      "status": "up",
+      "latency_ms": 165,
+      "lag": 0,
+      "chain_ok": true,
+      "err": null,
+      "uptime_pct": 99.7,
+      "days": [
+        {
+          "d": "2026-10-31",
+          "ok_pct": 99.5
+        }
+      ],
+      "recent": [
+        [
+          1,
+          160
+        ]
+      ],
+      "block": 21234567
+    },
+    {
+      "id": "mevblocker",
+      "name": "MEV Blocker",
+      "host": "rpc.mevblocker.io",
+      "status": "up",
+      "latency_ms": 131,
+      "lag": 0,
+      "chain_ok": true,
+      "err": null,
+      "uptime_pct": 99.95,
+      "days": [
+        {
+          "d": "2026-10-31",
+          "ok_pct": 100
+        }
+      ],
+      "recent": [
+        [
+          1,
+          128
+        ]
+      ],
+      "block": 21234567
+    },
+    {
+      "id": "blastapi",
+      "name": "BlastAPI",
+      "host": "eth-mainnet.public.blastapi.io",
+      "status": "up",
+      "latency_ms": 155,
+      "lag": 0,
+      "chain_ok": true,
+      "err": null,
+      "uptime_pct": 99.6,
+      "days": [
+        {
+          "d": "2026-10-31",
+          "ok_pct": 99.2
+        }
+      ],
+      "recent": [
+        [
+          1,
+          152
+        ]
+      ],
+      "block": 21234567
+    },
+    {
+      "id": "meowrpc",
+      "name": "MeowRPC",
+      "host": "eth.meowrpc.com",
+      "status": "down",
+      "latency_ms": 0,
+      "lag": 0,
+      "chain_ok": true,
+      "err": "timeout",
+      "uptime_pct": 99.85,
+      "days": [
+        {
+          "d": "2026-10-31",
+          "ok_pct": 99.8
+        }
+      ],
+      "recent": [
+        [
+          1,
+          145
+        ]
+      ],
+      "block": null
+    },
+    {
+      "id": "tenderly",
+      "name": "Tenderly",
+      "host": "mainnet.gateway.tenderly.co",
+      "status": "up",
+      "latency_ms": 172,
+      "lag": 0,
+      "chain_ok": true,
+      "err": null,
+      "uptime_pct": 99.9,
+      "days": [
+        {
+          "d": "2026-10-31",
+          "ok_pct": 100
+        }
+      ],
+      "recent": [
+        [
+          1,
+          170
+        ]
+      ],
+      "block": 21234568
+    },
+    {
+      "id": "zan",
+      "name": "ZAN public",
+      "host": "api.zan.top/eth-mainnet",
+      "status": "up",
+      "latency_ms": 138,
+      "lag": 0,
+      "chain_ok": true,
+      "err": null,
+      "uptime_pct": 99.86,
+      "days": [
+        {
+          "d": "2026-10-31",
+          "ok_pct": 99.7
+        }
+      ],
+      "recent": [
+        [
+          1,
+          136
+        ]
+      ],
+      "block": 21234567
+    }
+  ],
+  "pipeline": {
+    "target_pct": 99,
+    "runs_expected_24h": 1440,
+    "runs_ok_24h": 719,
+    "last_ok_at": "2026-11-01T18:58:00.000Z"
+  }
+}

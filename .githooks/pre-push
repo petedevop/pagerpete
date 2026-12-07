@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+
+# Work pushes straight to main (AGENTS.md).
+# Every push runs the fast gate plus the @gate slice of the browser tour
+# (Chromium + WebKit, ~2-3 min). Force-push is blocked by the Cursor shell guard.
+# Skip the browser part only in an emergency: SKIP_TOUR_GATE=1 git push (CI still runs it).
+
+echo "pre-push: running make check (fast gate)…"
+make check
+
+if [[ "${SKIP_TOUR_GATE:-}" == "1" ]]; then
+	echo "pre-push: SKIP_TOUR_GATE=1 — browser gate left to CI"
+else
+	echo "pre-push: running make tour-gate (browser gate)…"
+	make tour-gate
+fi
+
+exit 0

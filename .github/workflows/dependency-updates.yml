@@ -1,0 +1,94 @@
+name: Dependency updates
+# Weekly direct-to-main minor/patch bumps (Mondays), replacing Dependabot PR automerge.
+# npm: devDependencies + compatible lockfile (npm-minor-patch policy in .github/dependabot.yml).
+# Playwright npm packages and npm-major stay manual; GitHub Actions majors stay manual.
+# On failing make check: open/update dependabot-automerge-failed (same label as the old automerge job).
+on:
+  schedule:
+    - cron: "23 14 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: dependency-updates
+  cancel-in-progress: true
+
+jobs:
+  update:
+    name: update
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write # commit and push to main
+      issues: write # dependabot-automerge-failed on red checks
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .nvmrc
+      - name: Apply minor and patch updates
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/dependency-updates.mjs
+      - name: Verify with make check
+        id: check
+        run: |
+          set +e
+          make check
+          echo "exit=$?" >> "$GITHUB_OUTPUT"
+      - name: Close failure issue on green check
+        if: steps.check.outputs.exit == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mapfile -t nums < <(gh issue list --repo "${GITHUB_REPOSITORY}" --label dependabot-automerge-failed --state open --json number --jq '.[].number')
+          for n in "${nums[@]}"; do
+            gh issue close "$n" --repo "${GITHUB_REPOSITORY}" --comment "Dependency updates recovered ($(date -u +%Y-%m-%dT%H:%MZ)); make check passed."
+          done
+      - name: Commit and push updates
+        if: steps.check.outputs.exit == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet && git diff --cached --quiet; then
+            echo "No file changes after updates; nothing to commit."
+            exit 0
+          fi
+          git config user.name "Peter"
+          git config user.email "159799334+petedevop@users.noreply.github.com"
+          git add -A
+          git commit -m "deps: weekly minor and patch updates"
+          git push origin HEAD:main
+      - name: Open or update failure issue
+        if: steps.check.outputs.exit != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh label create dependabot-automerge-failed --repo "${GITHUB_REPOSITORY}" --force --color B60205 --description "Scheduled dependency updates failed make check"
+          body="$RUNNER_TEMP/issue-body.md"
+          {
+            echo "Scheduled **dependency updates** (npm-minor-patch / github-actions) failed \`make check\`."
+            echo
+            echo "Playwright npm packages and majors stay manual."
+            echo
+            echo "Workflow run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          } > "$body"
+          {
+            echo "## Dependency updates failed"
+            echo
+            echo "\`make check\` did not pass after applying minor/patch bumps."
+          } >> "$GITHUB_STEP_SUMMARY"
+          existing="$(gh issue list --repo "${GITHUB_REPOSITORY}" --label dependabot-automerge-failed --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "${GITHUB_REPOSITORY}" --body-file "$body"
+          else
+            gh issue create --repo "${GITHUB_REPOSITORY}" --title "Dependency updates failed make check" --label dependabot-automerge-failed --body-file "$body"
+          fi
+          exit 1
