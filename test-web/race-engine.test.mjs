@@ -210,6 +210,28 @@ describe("rankRace flat sprint", () => {
 		assert.equal(order[1]?.id, "stale");
 	});
 
+	it("one block behind is normal timing, not stale; 2+ blocks behind is stale", () => {
+		assert.equal(
+			isStaleRunner(svc({ id: "a", latency_ms: 50, lag: 1, block: 99 }), 100),
+			false,
+		);
+		assert.equal(
+			isStaleRunner(svc({ id: "b", latency_ms: 50, lag: 2, block: 98 }), 100),
+			true,
+		);
+		const live = {
+			generated_at: "2026-01-01T00:00:00.000Z",
+			head: { block: 100, agree: 6 },
+			summary: { total: 8 },
+			services: [
+				svc({ id: "one-behind-fast", latency_ms: 40, lag: 1, block: 99 }),
+				svc({ id: "at-head-slower", latency_ms: 90, lag: 0, block: 100 }),
+			],
+		};
+		const { order } = rankRace(live);
+		assert.equal(order[0]?.id, "one-behind-fast");
+	});
+
 	it("down service with latency_ms 0 cannot win", () => {
 		const live = {
 			generated_at: "2026-01-01T00:00:00.000Z",
@@ -625,7 +647,7 @@ describe("runner form card", () => {
 		assert.match(a, /Now\t⏱️ 100ms/);
 		assert.match(a, /Last 5\t🏁 1-2-1-x-1/);
 		assert.match(a, /Form\t📐 100ms · 24h/);
-		assert.match(a, /Spread\tp50 .+ · p95 .+ · p99 .+ ms/);
+		assert.match(a, /p50\/95\/99\tp50 .+ · p95 .+ · p99 .+ ms/);
 		assert.match(a, /Fresh\tat head · 1\/2 agree/);
 		assert.match(a, /Gear\t/);
 		assert.match(a, /Going\t.+\d+ms/);
@@ -639,7 +661,7 @@ describe("runner form card", () => {
 		);
 	});
 
-	it("card always uses one Wobble row (no Mood/Swing) and explains odds", () => {
+	it("card always uses one Wobble row (no Mood/Swing) and has no betting Payout row", () => {
 		const text = buildFormCardText(
 			svc({
 				recent: [
@@ -654,10 +676,7 @@ describe("runner form card", () => {
 		);
 		assert.match(text, /Wobble\t🧘 Steady · ±10%/);
 		assert.doesNotMatch(text, /\b(Mood|Swing)\t/);
-		assert.match(
-			text,
-			/Payout\t8\/1 · Favourite\tFavourite: shortest odds[^\t]*8\/1 = win 8 for every 1 staked/,
-		);
+		assert.doesNotMatch(text, /Payout/);
 	});
 
 	it("card puts display name and host on separate lines", () => {

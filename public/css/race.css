@@ -1316,9 +1316,9 @@
   font-size: var(--text-meta);
   font-variant-numeric: tabular-nums;
   line-height: 1.25;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  /* Wrap long values (e.g. percentile + jitter on two lines) instead of clipping with an ellipsis. */
+  white-space: pre-line;
+  overflow-wrap: anywhere;
   color: var(--text);
 }
 

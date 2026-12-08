@@ -139,7 +139,7 @@ test.describe("race form card", () => {
 		await expect(form).toBeVisible();
 		await expect(form).toHaveAttribute("data-runner", runner ?? "");
 		await expect(form).toContainText(name);
-		await expect(form).toContainText(/Form|Spread|Fresh/);
+		await expect(form).toContainText(/Form|p50\/95\/99|Fresh/);
 		await form.evaluate((el) =>
 			el.scrollIntoView({ block: "nearest", behavior: "instant" }),
 		);

@@ -69,20 +69,12 @@ export function healthyProbeCountFromHourly(h: HourlyRow): number {
 }
 
 /**
- * Completed-day rollup: no per-hour buckets in rpc_daily — approximate healthy probes
- * from ok_n (answered), p95, and max_lag (see uptime trade-off in release notes).
- */
-function healthyProbeCountFromDaily(d: DailyRow): number {
-	if (d.max_lag >= 3) return 0;
-	if (d.p95_ms <= 1500) return d.ok_n;
-	if (d.p50_ms <= 1500) return Math.round(d.ok_n * 0.5);
-	return 0;
-}
-
-/**
  * Uptime over the rolling window: completed days from `rpc_daily` plus today's
  * hourly rows. One decimal; 100 when nothing has been measured yet.
- * Numerator is healthy probes (up at probe time), not merely answered.
+ * Numerator is ok_n from rpc_hourly / rpc_daily. Since latency round 1, ok_n counts
+ * answered probes (up or degraded: a valid RPC reply, even if slow or stale), so this is
+ * the answered rate. It is never below the old healthy rate, so uptime never looks
+ * worse than reality. Rows written before round 1 stored healthy in ok_n.
  */
 export function computeUptimePct(
 	hourly: HourlyRow[],
@@ -95,12 +87,12 @@ export function computeUptimePct(
 	for (const d of daily) {
 		if (d.day >= today) continue;
 		total += d.n;
-		good += healthyProbeCountFromDaily(d);
+		good += d.ok_n;
 	}
 	for (const h of hourly) {
 		if (h.hour.slice(0, 10) !== today) continue;
 		total += h.n;
-		good += healthyProbeCountFromHourly(h);
+		good += h.ok_n;
 	}
 	return Math.round(computeSliFromCounts(total, good) * 10) / 10;
 }

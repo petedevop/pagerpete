@@ -134,11 +134,12 @@ export function isOutOfRace(s) {
  * @param {number | undefined} head
  */
 export function isStaleRunner(s, head) {
+	// One block behind is normal timing between probes; stale means 2+ blocks behind.
 	const lag = s.lag ?? 0;
-	if (lag >= 1) return true;
+	if (lag >= 2) return true;
 	if (head != null && Number.isFinite(head)) {
 		const block = serviceBlock(s, head);
-		if (block != null && head - block > 1) return true;
+		if (block != null && head - block >= 2) return true;
 	}
 	return false;
 }
@@ -608,8 +609,8 @@ export function buildFormCardText(s, rankIndex, live, winOdds, displayName) {
 	rows.push(cardRow("Form", `📐 ${form}ms · 24h`, "Day-median ping. Shorter form = natural favourite.", hasLat && lat <= form ? "ok" : "warn"));
 	const spread = latencySpread(s);
 	if (spread) {
-		const jitter = spread.jitterMs != null ? ` · jitter ±${spread.jitterMs} ms` : "";
-		rows.push(cardRow("Spread", `p50 ${spread.p50} · p95 ${spread.p95} · p99 ${spread.p99} ms${jitter}`, "Last 30 probes: interpolated p50/p95/p99 and typical wobble (MAD).", spread.p95 <= form * 1.25 ? "ok" : "warn"));
+		const jitter = spread.jitterMs != null ? `\n±${spread.jitterMs} ms jitter` : "";
+		rows.push(cardRow("p50/95/99", `p50 ${spread.p50} · p95 ${spread.p95} · p99 ${spread.p99} ms${jitter}`, "Last 30 probes: interpolated p50/p95/p99 and typical wobble (MAD).", spread.p95 <= form * 1.25 ? "ok" : "warn"));
 	}
 	if (live?.head) {
 		const lag = s.lag ?? 0;
@@ -631,12 +632,7 @@ export function buildFormCardText(s, rankIndex, live, winOdds, displayName) {
 	// One always-same "Wobble" row so cards compare like for like (was Mood/Swing swapping in and out).
 	if (dual) rows.push(cardRow("Wobble", "🎲 Unpredictable", "Flips between quick and sluggish pings. Anyone's guess.", "warn"));
 	else if (swing != null) rows.push(cardRow("Wobble", `${swing >= 25 ? "🎢 Streaky" : "🧘 Steady"} · ±${swing}%`, "How much its ping wobbles. Streaky = more upsets.", swing >= 25 ? "warn" : "ok"));
-	if (up != null) rows.push(cardRow("Uptime", `${up >= 99.9 ? "🟢" : up >= 99 ? "🟡" : "🔴"} ${up}% · 30d`, "Successful probes. Lower = more scratches.", up >= 99.9 ? "ok" : up >= 99 ? "warn" : "crit"));
+	if (up != null) rows.push(cardRow("Answered", `${up >= 99.9 ? "🟢" : up >= 99 ? "🟡" : "🔴"} ${up}% · 30d`, "Share of probes that got a valid reply (slow or stale replies count). Rate-limited probes are left out.", up >= 99.9 ? "ok" : up >= 99 ? "warn" : "crit"));
 	if (s.status === "limited") rows.push(cardRow("Status", "🚦 rate-limited", "HTTP 429 — scratched, not timed.", "warn"));
-	const price = winOdds && winOdds !== "—" ? winOdds : "";
-	const tier = rankIndex === 0 ? "Favourite" : rankIndex < 3 ? "Contender" : "Outsider";
-	const per = price && /^\d+\/\d+$/.test(price) ? ` ${price} = win ${price.split("/")[0]} for every ${price.split("/")[1]} staked.` : "";
-	const oddsWhy = (rankIndex === 0 ? "Favourite: shortest odds, likeliest winner." : rankIndex < 3 ? "Contender: among the shorter prices." : "Outsider: long odds, needs an upset.") + per;
-	rows.push(cardRow("Payout", price ? `${price} · ${tier}` : tier, oddsWhy, rankIndex === 0 ? "ok" : rankIndex < 3 ? "warn" : "crit"));
 	return rows.join("\n");
 }

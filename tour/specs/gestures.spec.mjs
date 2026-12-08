@@ -176,6 +176,6 @@ test.describe("race leader highlight", () => {
 		const form = page.locator(".race-runner-form");
 		await expect(form).toBeVisible();
 		await expect(form).toHaveAttribute("data-runner", leader ?? "");
-		await expect(form).toContainText("Spread");
+		await expect(form).toContainText("p50/95/99");
 	});
 });
