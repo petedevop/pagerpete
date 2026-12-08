@@ -260,14 +260,15 @@
 .race-runner-form {
   grid-area: form;
   display: none;
-  grid-template-columns: minmax(4.5rem, 5.25rem) minmax(0, 1fr);
+  /* Label column sized to the longest label (P50/95/99) so 4-digit values fit beside it. */
+  grid-template-columns: 4.5rem minmax(0, 1fr);
   align-content: start;
   align-items: center;
   align-self: start;
   gap: 0.08rem var(--space-1_5);
   min-height: 0;
   margin: 0;
-  padding: var(--space-1_5) var(--space-2) var(--space-1_5);
+  padding: var(--space-1_5) 10px;
   border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-m);
   background: color-mix(in srgb, var(--surface) 92%, var(--bg));
@@ -392,7 +393,7 @@
 @media (min-width: 700px) {
   .race-layout {
     grid-template-areas: "track form";
-    grid-template-columns: minmax(0, 1fr) minmax(11.5rem, 15rem);
+    grid-template-columns: minmax(0, 1fr) minmax(11.5rem, 16.75rem);
     align-items: start;
   }
 
@@ -1367,19 +1368,14 @@
   color: var(--text);
 }
 
-/* p50/95/99 and Wobble: the value takes the full card width on its own line
-   under its label, so all segments sit on one neat line (4-digit ms included). */
+/* p50/95/99, Jitter and This hour: value stays beside its label; segments
+   (split on " · ") never break internally, so each row stays on one line. */
 .race-card-v-wrap {
-  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   column-gap: 0;
   row-gap: 0.12rem;
   align-items: baseline;
-}
-
-.race-card-k:has(+ .race-card-v-wrap) {
-  grid-column: 1 / -1;
 }
 
 .race-card-v-seg {
