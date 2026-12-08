@@ -140,7 +140,7 @@ describe("home structure", () => {
 			heroChunk,
 			/id="face-github"[^>]*href="https:\/\/github\.com\/petedevop"[^>]*aria-label="GitHub profile"/,
 		);
-		assert.equal((heroChunk.match(/hero-stat-link/g) || []).length, 3);
+		assert.equal((heroChunk.match(/hero-stat-link/g) || []).length, 2);
 	});
 
 	it("hero portrait uses responsive webp with exact alt", () => {
@@ -188,17 +188,17 @@ describe("home structure", () => {
 	it("hero sell copy and Hire Pete contact card", () => {
 		assert.match(
 			indexHtml,
-			/id="hero-title"[^>]*class="hero-title"><span class="hero-title-line">I answer the pager,<\/span> <span class="hero-title-line">then teach the AI to<\/span><\/h1>\s*<p class="hero-lede">AI platform engineer and senior SRE for AI data centres, trading, gambling and crypto, available now full-time, on contract or fractional\.[^<]*<\/p>/,
+			/id="hero-title"[^>]*class="hero-title"><span class="hero-title-line">I answer the pager,<\/span> <span class="hero-title-line">then teach the AI to<\/span><\/h1>\s*<p class="hero-lede">AI platform engineer and senior SRE\. I build the AI that fixes incidents on its own, backed by twenty years keeping production up\. Available now: full-time, on contract or fractional\.<\/p>/,
 		);
 		assert.match(
 			indexHtml,
 			/class="hero-chip">Prices on inquiry · fair market rates</,
 		);
-		assert.match(indexHtml, /class="hero-proof meta">~800-node fleet at 25/);
-		assert.match(
-			indexHtml,
-			/<a class="hero-stat hero-stat-link" href="#oncall" title="At a terminal in 15 minutes">24\/7 on call<\/a>/,
-		);
+		assert.match(indexHtml, /class="hero-chip">Full-time</);
+		assert.match(indexHtml, /class="hero-chip">On-call cover</);
+		assert.match(indexHtml, /class="hero-chip">Day rate</);
+		assert.doesNotMatch(indexHtml, /class="hero-proof meta"/);
+		assert.match(indexHtml, /<span class="hero-stat">24\/7 on call<\/span>/);
 		assert.match(indexHtml, /Ships with AI, reviewed by hand/);
 		assert.match(
 			indexHtml,
@@ -215,8 +215,8 @@ describe("home structure", () => {
 			/hero-previously[\s\S]*hero-previously-name">(?:Sky|BAE)</,
 		);
 		assert.doesNotMatch(indexHtml, /compose-pills-previously/);
-		// Booking links: nav, hero, how-it-works, on-call, FAQ, footer.
-		assert.equal((indexHtml.match(/data-book\b/g) || []).length, 6);
+		// Booking links: nav, hero, how-it-works, FAQ, footer.
+		assert.equal((indexHtml.match(/data-book\b/g) || []).length, 5);
 		assert.match(
 			indexHtml,
 			/class="hero-eyebrow-name">Peter Gilham<\/span><span class="hero-eyebrow-role">AI Platform Engineer &amp; SRE<\/span>/,
@@ -409,15 +409,8 @@ describe("home structure", () => {
 			/class="race-board-sub meta">Live latency from public RPC endpoints<\/p>\s*<p class="race-board-sub meta">Measured the way I watch production\.<\/p>/,
 		);
 		assert.doesNotMatch(indexHtml, /play money, no sign-up/);
-		assert.match(
-			indexHtml,
-			/<ol class="race-steps[^"]*"[\s\S]*Slide to pick[\s\S]*Check form[\s\S]*to add chips[\s\S]*Wait for the race[\s\S]*<\/ol>/,
-		);
+		assert.doesNotMatch(indexHtml, /class="race-steps"/);
 		assert.doesNotMatch(indexHtml, /race-step-n/);
-		assert.doesNotMatch(
-			indexHtml,
-			/<ol class="race-steps[^"]*"[\s\S]*Place bet[\s\S]*<\/ol>/,
-		);
 		assert.match(
 			indexHtml,
 			/class="site-brand"[^>]*aria-label="Pager Pete — back to top"/,
@@ -429,17 +422,19 @@ describe("home structure", () => {
 			/id="race-info-toggle"[^>]*aria-controls="race-info"/,
 		);
 		assert.match(viewSrc, /race-clock/);
-		assert.match(viewSrc, /race-raise-word"><\/span>/);
+		const raceShell =
+			viewSrc.match(/export function ensureRaceShell[\s\S]*?^}/m)?.[0] ?? "";
+		assert.doesNotMatch(raceShell, /race-raise-pill/);
 		assert.match(
 			indexHtml,
 			/<\/details>\s*<div id="race-info" class="race-info"/,
 		);
 		assert.match(indexHtml, /class="race-info-title">The runners</);
-		assert.match(indexHtml, /class="race-info-title">The optional toy</);
+		assert.doesNotMatch(indexHtml, /class="race-info-title">The optional toy</);
 		assert.match(indexHtml, /class="race-info-title">The measurement</);
 		assert.match(
 			indexHtml,
-			/class="proof-refs meta">Excellent references from Theo Powers \(Blink\)/,
+			/class="proof-refs meta">Excellent references from Theo Powers \(Blink\), Flora Sun \(Gnosis\), AJ Milne \(Algorand\) and Greg Cross \(Credit Suisse\)/,
 		);
 		assert.match(indexHtml, /fast, reliable systems for trading desks/);
 	});
@@ -475,7 +470,10 @@ describe("home structure", () => {
 		assert.ok((faq.match(/<details class="faq-item"/g) || []).length >= 4);
 		assert.match(faq, /class="faq-list"/);
 		assert.match(homeCss, /\.faq-list\s*\{[^}]*align-items:\s*stretch/);
-		assert.match(indexHtml, /href="#page">Page Pete</);
+		assert.match(
+			indexHtml,
+			/href="#page"[^>]*aria-label="Page Pete — send me a message"[^>]*>Page Pete</,
+		);
 		assert.match(indexHtml, /id="board"/);
 		assert.match(_raceViewJs, /class="race-clock" role="timer"/);
 		assert.doesNotMatch(_raceViewJs, /race-lock-in/);

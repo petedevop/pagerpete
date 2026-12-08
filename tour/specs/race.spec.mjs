@@ -39,7 +39,7 @@ async function boot(page, opts = {}) {
 	await page.waitForSelector("#race-game[data-stage='OPEN']", {
 		timeout: 20_000,
 	});
-	await page.locator("#race-game .race-lane-pick").first().waitFor();
+	await page.locator("#race-game .race-lane").first().waitFor();
 }
 
 /**
@@ -76,13 +76,39 @@ async function playRace(page, i, pick, stake, winner) {
 }
 
 test.describe("@local race game", () => {
-	test("12 races: winner shown, payouts match the engine, result matches storage @gate", async ({
+	test("live board runs a probe race and announces the winner @gate", async ({
 		page,
-	}, info) => {
+	}) => {
 		test.slow();
-		// Smoke runs one race; the full tour plays twelve.
-		const races =
-			info.tags.includes("@gate") && process.argv.includes("@gate") ? 1 : 12;
+		await boot(page);
+		const winner = RUNNERS[0];
+		const snap = snapshot(0, winner, MINUTE);
+		await sendLive(page, snap);
+		await expect.poll(() => stage(page)).toBe("RUNNING");
+		await expect(page.locator(".race-clock-label")).toHaveText("Racing!");
+		await page.clock.runFor(RUN_MS + 500);
+		await expect.poll(() => stage(page)).toBe("RESULT");
+		const winnerName = (
+			(await page
+				.locator(`.race-lane[data-runner="${winner}"] .race-lane-name`)
+				.textContent()) ?? ""
+		).trim();
+		await expect(page.locator("#race-live")).toContainText(
+			`Winner ${winnerName}`,
+			{ timeout: 15_000 },
+		);
+		await expect(page.locator(".race-lane-podium-1")).toHaveAttribute(
+			"data-runner",
+			winner,
+		);
+	});
+
+	test("12 races: winner shown, payouts match the engine, result matches storage", async ({
+		page,
+	}) => {
+		test.slow();
+		test.skip(true, "chip betting removed from the home latency board");
+		const races = 12;
 		await boot(page);
 		for (let i = 0; i < races; i++) {
 			const winner = RUNNERS[i % RUNNERS.length];
@@ -91,7 +117,6 @@ test.describe("@local race game", () => {
 			const { before, want } = await playRace(page, i, pick, stake, winner);
 			const label = `race ${i + 1}: ${stake} on ${pick}, winner ${winner}`;
 			expect(want.winner, label).toBe(winner);
-			// Screen-reader result: finishing order, winner first, then the bet outcome.
 			const winnerName = (
 				(await page
 					.locator(`.race-lane[data-runner="${winner}"] .race-lane-name`)
@@ -112,7 +137,7 @@ test.describe("@local race game", () => {
 				{ ignoreCase: true, timeout: 15000 },
 			);
 			const after = before - stake + want.payout;
-			const expected = after > 0 ? after : START_BALANCE; // broke → top-up
+			const expected = after > 0 ? after : START_BALANCE;
 			await expect.poll(() => credits(page), label).toBe(expected);
 			const w = await wallet(page);
 			expect(w.balance, `${label}: storage`).toBe(expected);

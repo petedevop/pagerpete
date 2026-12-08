@@ -92,73 +92,24 @@ describe("race-view.js", () => {
 		);
 	});
 
-	it("shell uses riderless horse marker, BET control, and selected-form panel", () => {
+	it("shell uses riderless horse marker and minute clock above the track", () => {
 		assert.match(viewSrc, /horse-head.*Delapouite/i);
-		assert.match(viewSrc, /race-raise-word"><\/span>/);
 		assert.match(viewSrc, /race-clock/);
-		assert.match(viewSrc, /race-runner-form/);
-		assert.match(viewSrc, /bindRunnerTrack/);
-	});
-
-	it("lane grid keeps a fixed stake column for preset chip piles", () => {
-		assert.match(
-			raceCss,
-			/\.race-lane\s*\{[\s\S]*grid-template-columns:\s*[^;]+\s+var\(--race-stake-width\)\s/,
-		);
-		assert.match(raceCss, /\.race-lane-stake:not\(\.has-stake\)/);
-		assert.match(raceCss, /\.race-stake-pile/);
-		assert.match(raceCss, /\.race-stake-disc/);
-		assert.match(raceCss, /race-chip-land/);
-	});
-
-	it("PICK bank pill, minute clock, and form-slot scorecard wiring", () => {
-		assert.match(viewSrc, /race-raise-pill/);
-		assert.doesNotMatch(viewSrc, /race-lock-in|raceLockInButton/);
 		assert.match(viewSrc, /function paintRaceClock/);
-		assert.match(
-			viewSrc,
-			/race-raise-pill-body" aria-hidden="true">.*race-bank-amount.*race-raise-pill-frame.*race-raise-pill-window.*race-raise-word/s,
-		);
-		assert.match(viewSrc, /race-back-pointer[^>]*aria-label="PICK"/);
-		assert.match(raceCss, /\.race-raise-pill-frame/);
-		assert.match(raceCss, /\.race-raise-pill-window/);
-		assert.match(raceCss, /writing-mode:\s*vertical-rl/);
-		assert.match(raceCss, /\.race-bank-icon::before/);
-		assert.match(raceCss, /\.race-raise-word::before/);
-		assert.match(
-			raceCss,
-			/\.race-raise-pill\.is-idle[\s\S]*pointer-events:\s*none/,
-		);
-		assert.doesNotMatch(
-			raceCss,
-			/\.race-game\.race-closed \.race-raise-pill,\s*\.race-game\.race-closed \.race-lane-pick\s*\{[^}]*opacity/s,
-		);
+		assert.match(viewSrc, /race-controls-dock">',\s*CLOCK_HTML,\s*"<\/div>"/);
+		assert.match(viewSrc, /aria-label="Live latency board"><\/div>/);
+		const raceShell =
+			viewSrc.match(/export function ensureRaceShell[\s\S]*?^}/m)?.[0] ?? "";
+		assert.doesNotMatch(raceShell, /race-raise-pill/);
 		assert.doesNotMatch(viewSrc, /race-lane-place|\$\{r\.latencyMs\}ms/);
 		assert.match(viewSrc, /race-lane-podium-1/);
-		// Clock alone in the dock above the track; Clear bets tucked under the form.
-		assert.match(viewSrc, /race-controls-dock">',\s*CLOCK_HTML,\s*"<\/div>"/);
-		assert.match(
-			viewSrc,
-			/race-side">',\s*'<aside class="race-runner-form[^']*',\s*'<button type="button" class="btn race-cancel-bet" hidden>Clear bets<\/button>'/,
-		);
-		assert.match(raceCss, /\.race-bank-amount[\s\S]*pointer-events:\s*none/);
-		assert.match(raceCss, /\.race-bank-amount[\s\S]*user-select:\s*none/);
-		assert.match(viewSrc, /fillScorecard/);
-		assert.match(viewSrc, /is-scorecard/);
-		assert.doesNotMatch(
-			viewSrc,
-			/showFinishTags|race-result-overlay|race-play-money/,
-		);
 	});
 
-	it("lane coins can be taken back; selected form lives beside the track", () => {
+	it("board helpers stay importable for wallet tests and tooltips", () => {
 		assert.match(viewSrc, /export function unstakeRunnerIdFromEvent/);
-		assert.match(viewSrc, /race-lane-stake\.is-returnable/);
-		assert.match(viewSrc, /syncSelectedForm/);
-		assert.match(raceCss, /\.race-runner-form/);
 		assert.match(viewSrc, /export function flyCoins/);
-		assert.match(viewSrc, /stakeSettle/);
-		assert.match(viewSrc, /dataset\.settle/);
+		assert.match(viewSrc, /fillFormCard/);
+		assert.match(viewSrc, /race-lane-form-tip/);
 	});
 
 	it("race board does not trap vertical page scroll (trackpad up from the derby)", () => {
@@ -182,36 +133,17 @@ describe("race-view.js", () => {
 		assert.doesNotMatch(raceCss, /\.race-lane-place/);
 	});
 
-	it("form follows the selected runner via paint, not hover popovers", () => {
-		assert.match(viewSrc, /syncSelectedForm/);
-		assert.match(viewSrc, /stage === "RUNNING"/);
-		assert.match(viewSrc, /outcomeCue === "win"/);
+	it("form tips stay on lanes without hover popovers", () => {
 		assert.doesNotMatch(viewSrc, /FORM_POP_ZONE/);
 		assert.doesNotMatch(viewSrc, /race-form-pop/);
 		assert.match(viewSrc, /race-lane-name-wrap/);
-	});
-
-	it("selected form sits in the layout (beside track from 700px)", () => {
-		assert.match(viewSrc, /race-runner-form/);
-		assert.match(raceCss, /\.race-game\.has-runner-form \.race-runner-form/);
-		assert.match(raceCss, /@media \(min-width:\s*700px\)/);
-		assert.match(raceCss, /grid-template-areas:\s*"track form"/);
-		assert.match(raceCss, /\.race-card-eyebrow/);
 		assert.match(viewSrc, /race-card-eyebrow/);
 		assert.match(viewSrc, /textContent = "Form"/);
-		assert.match(raceCss, /\.race-card-k\.race-tone-ok::before/);
-		assert.match(raceCss, /@media \(pointer:\s*coarse\)/);
 	});
 
-	it("lane stakes show coin count only; no separate bet slip", () => {
-		assert.match(viewSrc, /has-stake/);
+	it("race info fold and tooltips stay wired", () => {
 		assert.match(viewSrc, /export function bindRaceInfo/);
 		assert.match(viewSrc, /bindRaceBoardFold/);
-	});
-
-	it("exposes back pointer", () => {
-		assert.match(viewSrc, /bindBackPointer/);
-		assert.match(viewSrc, /race-back-pointer/);
 	});
 
 	it("settle board replaces the form with winner + tickets (no on-track overlay)", () => {
@@ -236,27 +168,8 @@ describe("race-view.js", () => {
 		assert.match(raceCss, /user-select:\s*none/);
 	});
 
-	it("freezes BET arrow unless the player changes runner, and PICK keeps glowing", () => {
-		assert.match(viewSrc, /dataset\.anchor/);
-		assert.match(viewSrc, /is-tempting/);
-		assert.match(viewSrc, /posFrozen/);
-		// Freeze only while RUNNING — RESULT re-snaps so click stakes the shown horse.
-		assert.match(viewSrc, /freezePos = m\.stage === "RUNNING"/);
-		assert.doesNotMatch(
-			viewSrc,
-			/freezePos = m\.stage === "RUNNING" \|\| m\.stage === "RESULT"/,
-		);
-		// PICK never drops its pulse after the first touch.
-		assert.doesNotMatch(viewSrc, /classList\.remove\("is-tempting"\)/);
-		assert.match(raceCss, /--race-green/);
-		assert.match(raceCss, /@keyframes race-pick-glow/);
-		assert.match(raceCss, /race-bet-tempt/);
-		assert.match(raceCss, /has-pending-stakes/);
-		assert.match(raceCss, /race-stake-sweep/);
-		assert.match(raceCss, /\[data-settle="lost"\]/);
-		assert.match(viewSrc, /race-outcome-lose/);
-		assert.match(viewSrc, /tokenChipSvg/);
-		assert.match(viewSrc, /stakePileCounts/);
+	it("spectator paint clears betting classes from the game root", () => {
+		assert.match(viewSrc, /root\.classList\.remove\("has-pending-stakes"/);
 		assert.match(viewSrc, /in \$\{whole\} seconds/);
 	});
 });

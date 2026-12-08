@@ -55,11 +55,11 @@ describe("other home card groups (make site, warn-only)", () => {
 
 	it("warns when a group drifts past the ratio", () => {
 		const drifted = indexHtml.replace(
-			/(<dt>Terms<\/dt><dd>)[\s\S]*?(<\/dd>)/,
+			/(class="race-info-title">The measurement<\/h3>\s*<p>)[\s\S]*?(<\/p>)/,
 			"$1Short.$2",
 		);
 		const warns = copyGroupWarnings(drifted);
-		assert.ok(warns.some((w) => w.startsWith("on-call row 2 uneven")));
+		assert.ok(warns.some((w) => w.startsWith("race info uneven")));
 		assert.ok(COPY_GROUP_WARN_RATIO > 0 && COPY_GROUP_WARN_RATIO < 1);
 	});
 

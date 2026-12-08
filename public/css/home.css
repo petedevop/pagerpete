@@ -139,8 +139,7 @@ html:has(.page-home) {
 }
 
 /* Shared CTA row: solid Page Pete + outlined booking link */
-.page-home .services-cta,
-.page-home .oncall-cta {
+.page-home .services-cta {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -149,8 +148,7 @@ html:has(.page-home) {
   text-align: center;
 }
 
-.page-home .services-cta .btn,
-.page-home .oncall-cta .btn {
+.page-home .services-cta .btn {
   min-height: var(--tap-min);
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-pill);
@@ -159,16 +157,13 @@ html:has(.page-home) {
   letter-spacing: 0.02em;
 }
 
-.page-home .services-cta .btn:not(.btn-primary),
-.page-home .oncall-cta .btn:not(.btn-primary) {
+.page-home .services-cta .btn:not(.btn-primary) {
   border-color: color-mix(in srgb, var(--accent) 60%, transparent);
   color: var(--accent);
 }
 
 .page-home .services-cta .btn:not(.btn-primary):hover,
-.page-home .services-cta .btn:not(.btn-primary):focus-visible,
-.page-home .oncall-cta .btn:not(.btn-primary):hover,
-.page-home .oncall-cta .btn:not(.btn-primary):focus-visible {
+.page-home .services-cta .btn:not(.btn-primary):focus-visible {
   border-color: var(--accent);
   box-shadow: var(--accent-glow);
 }
@@ -531,19 +526,16 @@ html:has(.page-home) {
 }
 
 @media (max-width: 399px) {
-  .page-home .hero-chip--fulltime {
-    display: none;
+  .page-home .hero-chips {
+    gap: 0.35rem;
+    max-width: 100%;
   }
-}
 
-.page-home .hero-proof {
-  max-width: 46ch;
-  margin: var(--space-1) auto 0;
-  font-size: 0.6875rem;
-  line-height: var(--leading-body);
-  text-align: center;
-  text-wrap: balance;
-  color: var(--text-muted);
+  .page-home .hero-chip {
+    padding: 0.24em 0.48em;
+    font-size: 0.5625rem;
+    letter-spacing: 0.08em;
+  }
 }
 
 .page-home .hero-chip {
@@ -558,16 +550,6 @@ html:has(.page-home) {
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--accent);
-}
-
-/* Long full-time chip: wrap inside the viewport on phones. */
-@media (max-width: 425px) {
-  .page-home .hero-chip--fulltime {
-    max-width: 100%;
-    justify-content: center;
-    white-space: normal;
-    text-align: center;
-  }
 }
 
 .page-home .hero-cta {
@@ -1462,8 +1444,7 @@ html:has(.page-home) {
   border-color: var(--accent);
 }
 
-.page-home .offer-title,
-.page-home .oncall-title {
+.page-home .offer-title {
   margin: 0 0 var(--space-1);
   font-family: var(--font-display);
   font-size: var(--text-l);
@@ -1478,7 +1459,6 @@ html:has(.page-home) {
 }
 
 .page-home .offer-body,
-.page-home .oncall-list dd,
 .page-home .step-body {
   margin: 0;
   line-height: var(--leading-body);
@@ -1486,8 +1466,7 @@ html:has(.page-home) {
 }
 
 /* Even last-line stubs (copy-fit ≥ 50%). */
-.page-home .offer-body,
-.page-home .oncall-list dd {
+.page-home .offer-body {
   text-wrap: balance;
 }
 
@@ -1526,43 +1505,6 @@ html:has(.page-home) {
 
 .page-home .offer-note--sub {
   margin-top: var(--space-1);
-}
-
-/* How on-call works */
-.page-home .oncall-terms {
-  max-width: 60rem;
-  margin: var(--space-4) auto 0;
-  padding: var(--space-3);
-  border: 1px solid var(--hairline-strong);
-  border-radius: var(--radius-l);
-  background: color-mix(in srgb, var(--surface) 75%, transparent);
-  scroll-margin-top: calc(var(--header-height) + var(--space-3));
-}
-
-.page-home .oncall-title {
-  margin-bottom: var(--space-2);
-}
-
-.page-home .oncall-list {
-  display: grid;
-  gap: var(--space-1_5);
-  margin: 0;
-}
-
-.page-home .oncall-list dt {
-  font-family: var(--font-meta);
-  font-size: var(--text-meta);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.page-home .oncall-list dd {
-  margin-top: var(--space-1);
-}
-
-.page-home .oncall-cta {
-  margin-top: var(--space-2);
 }
 
 .page-home .steps,
@@ -1727,11 +1669,6 @@ html:has(.page-home) {
 }
 
 @media (min-width: 768px) {
-  .page-home .oncall-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-3);
-  }
-
   .page-home .testimonial-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1767,8 +1704,7 @@ html:has(.page-home) {
     width: min(100%, var(--content-max));
   }
 
-  .page-home .services-chapter--offer,
-  .page-home .services-chapter--oncall {
+  .page-home .services-chapter--offer {
     --section-gap: clamp(0.35rem, 0.2rem + 0.35vh, 0.8rem);
     --card-pad: clamp(0.5rem, 0.35rem + 0.3vh, 0.85rem);
     /* ~20% less air under the hero pills before “Three ways…”. */

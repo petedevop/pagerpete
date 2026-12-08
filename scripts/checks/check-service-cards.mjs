@@ -159,10 +159,7 @@ function grab(html, re) {
  * @returns {{ label: string, expected: number, cards: { title: string, body: string }[] }[]}
  */
 export function copyGroups(html) {
-	const oncall = grab(html, /<dt>([\s\S]*?)<\/dt><dd>([\s\S]*?)<\/dd>/g);
 	return [
-		{ label: "on-call row 1", expected: 2, cards: oncall.slice(0, 2) },
-		{ label: "on-call row 2", expected: 2, cards: oncall.slice(2, 4) },
 		{
 			label: "how it works",
 			expected: 3,
@@ -173,7 +170,7 @@ export function copyGroups(html) {
 		},
 		{
 			label: "race info",
-			expected: 4,
+			expected: 3,
 			cards: grab(
 				html,
 				/class="race-info-title">([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g,

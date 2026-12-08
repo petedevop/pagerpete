@@ -211,51 +211,17 @@ const INFO_TOGGLE_HTML = `<button type="button" id="race-info-toggle" class="rac
 /** @param {HTMLElement} root */
 export function ensureRaceShell(root) {
 	if (root.querySelector(".race-layout")) return;
-	root.innerHTML = [
-		/* Dock above the track holds the clock (home moves it into the how-to steps). */
-		'<div class="race-controls-dock">',
-		CLOCK_HTML,
-		"</div>",
-		'<div class="race-layout">',
-		'<div class="race-track-panel">',
-		'<div class="race-track-pointer-rail">',
-		'<button type="button" class="race-back-pointer race-raise-pill is-tempting" hidden aria-label="PICK">',
-		'<span class="race-raise-pill-body" aria-hidden="true">',
-		'<span class="race-bank-amount"><span class="race-bank-icon"></span><span class="race-credits-num">0</span></span>',
-		'<span class="race-raise-pill-frame">',
-		'<span class="race-raise-pill-window"></span>',
-		'<span class="race-raise-pill-text"><span class="race-raise-word"></span></span>',
-		"</span>",
-		"</span>",
-		"</button>",
-		"</div>",
-		'<div class="race-track" role="group" aria-label="Race track"></div>',
-		"</div>",
-		'<div class="race-side">',
-		'<aside class="race-runner-form meta" hidden aria-live="polite"></aside>',
-		'<button type="button" class="btn race-cancel-bet" hidden>Clear bets</button>',
-		"</div>",
-		"</div>",
-		INFO_TOGGLE_HTML,
-	].join(""); // Home: the clock sits at the end of the how-to steps (“Wait for the race ◷”),
-	// right above the track; /status/ has no steps, so it keeps the dock.
-	const lastStep = root.closest(".race-board")?.querySelector(".race-steps li:last-child");
-	const dock = root.querySelector(".race-controls-dock");
-	const clock = dock?.querySelector(".race-clock");
-	if (lastStep && dock && clock) {
-		lastStep.append(clock);
-		dock.remove();
-	}
+	root.innerHTML = ['<div class="race-controls-dock">', CLOCK_HTML, "</div>", '<div class="race-layout">', '<div class="race-track-panel">', '<div class="race-track" role="group" aria-label="Live latency board"></div>', "</div>", "</div>", INFO_TOGGLE_HTML].join("");
 }
 
 /**
  * @param {HTMLElement} track
  * @param {RaceViewModel["runners"]} runners
  * @param {string} stage
- * @param {boolean} pickEnabled
- * @param {boolean} canUnstakePending
+ * @param {boolean} _pickEnabled
+ * @param {boolean} _canUnstakePending
  */
-function syncTrack(track, runners, stage, pickEnabled, canUnstakePending) {
+function syncTrack(track, runners, stage, _pickEnabled, _canUnstakePending) {
 	const need = runners.map((r) => r.id).join("|");
 	if (track.dataset.sig !== need) {
 		track.dataset.sig = need;
@@ -279,12 +245,6 @@ function syncTrack(track, runners, stage, pickEnabled, canUnstakePending) {
 			const odds = document.createElement("span");
 			odds.className = "race-lane-odds meta";
 			odds.textContent = r.winOdds;
-			const stakeChip = document.createElement("span");
-			stakeChip.className = "race-lane-stake meta";
-			stakeChip.setAttribute("aria-hidden", "true");
-			const stakeCoins = document.createElement("span");
-			stakeCoins.className = "race-lane-stake-coins";
-			stakeChip.append(stakeCoins);
 			const row = document.createElement("div");
 			row.className = "race-lane-track";
 			const rail = document.createElement("div");
@@ -295,8 +255,7 @@ function syncTrack(track, runners, stage, pickEnabled, canUnstakePending) {
 			if (r.leader) marker.classList.add("race-marker-lead");
 			rail.append(marker);
 			row.append(rail);
-			lane.append(nameWrap, stakeChip, odds, row);
-			lane.insertAdjacentHTML("afterbegin", '<span class="visually-hidden race-lane-act">Back </span>');
+			lane.append(nameWrap, odds, row);
 			track.appendChild(lane);
 		}
 	}
@@ -321,64 +280,13 @@ function syncTrack(track, runners, stage, pickEnabled, canUnstakePending) {
 		if (oddsEl) {
 			oddsEl.textContent = r.winOdds;
 		}
-		const stakeEl = lane.querySelector(".race-lane-stake");
-		if (stakeEl instanceof HTMLElement) {
-			const stake = Math.floor(r.stake ?? 0);
-			const pending = Math.floor(r.stakePending ?? 0);
-			const coinsEl = stakeEl.querySelector(".race-lane-stake-coins");
-			if (stake > 0) {
-				stakeEl.classList.add("has-stake");
-				stakeEl.removeAttribute("aria-hidden");
-				const settle = r.stakeSettle;
-				if (settle === "won" || settle === "lost" || settle === "void") {
-					stakeEl.dataset.settle = settle;
-				} else {
-					delete stakeEl.dataset.settle;
-				}
-				const sig = String(stake);
-				if (coinsEl instanceof HTMLElement && coinsEl.dataset.sig !== sig) {
-					const prevAmount = Number(coinsEl.dataset.sig || "0");
-					coinsEl.dataset.sig = sig;
-					coinsEl.innerHTML = stakePiecesMarkup(stake, {
-						prevAmount: Number.isFinite(prevAmount) ? prevAmount : 0,
-						animate: !prefersReducedMotion(),
-					});
-				}
-				const returnable = canUnstakePending && pending > 0;
-				stakeEl.classList.toggle("is-returnable", returnable);
-				stakeEl.classList.toggle("is-next-race", Boolean(r.nextStake));
-				const label = returnable ? `${pending} next on ${r.name} — tap back` : `${stake} on ${r.name}`;
-				stakeEl.title = label;
-				stakeEl.setAttribute("aria-label", label);
-			} else {
-				stakeEl.classList.remove("has-stake");
-				stakeEl.setAttribute("aria-hidden", "true");
-				if (coinsEl instanceof HTMLElement) {
-					coinsEl.replaceChildren();
-					delete coinsEl.dataset.sig;
-				}
-				stakeEl.classList.remove("is-returnable", "is-bump", "is-next-race");
-				delete stakeEl.dataset.settle;
-				stakeEl.removeAttribute("title");
-				stakeEl.removeAttribute("aria-label");
-			}
-		}
 		lane.classList.remove("race-lane-podium-1", "race-lane-podium-2", "race-lane-podium-3");
 		if (stage === "RESULT" && r.place === 1 && !r.out) lane.classList.add("race-lane-podium-1");
 		lane.classList.toggle("race-lane-out", r.out);
-		const pickable = pickEnabled && !r.out;
-		lane.classList.toggle("race-lane-pick", pickable);
-		lane.classList.toggle("is-selected", r.selected);
-		if (pickable) {
-			lane.setAttribute("role", "button");
-			lane.tabIndex = 0;
-			lane.setAttribute("aria-pressed", r.selected ? "true" : "false");
-		} else {
-			lane.removeAttribute("role");
-			lane.tabIndex = -1;
-			lane.removeAttribute("aria-pressed");
-		}
-		lane.querySelector(".race-lane-act")?.toggleAttribute("hidden", !pickable);
+		lane.classList.remove("race-lane-pick", "is-selected");
+		lane.removeAttribute("role");
+		lane.tabIndex = -1;
+		lane.removeAttribute("aria-pressed");
 	}
 	track.dataset.stage = stage;
 }
@@ -418,35 +326,12 @@ export function paintRaceView(root, m) {
 	root.dataset.pointerEnabled = m.pointerEnabled ? "1" : "0";
 
 	paintRaceClock(root, m);
-	root.classList.toggle(
-		"has-pending-stakes",
-		m.runners.some((r) => r.stakePending > 0),
-	);
+	root.classList.remove("has-pending-stakes", "race-outcome-win", "race-outcome-lose");
 
-	syncBankBalance(root, m.credits);
 	const track = root.querySelector(".race-track");
 	if (track instanceof HTMLElement) {
-		// Pending chips stay returnable until the race starts (open tickets stay locked).
-		syncTrack(track, m.runners, m.stage, m.canBet, Boolean(m.canBet));
+		syncTrack(track, m.runners, m.stage, false, false);
 	}
-
-	syncBackPointer(root, m);
-	syncSelectedForm(root, m);
-
-	const pill = root.querySelector(".race-raise-pill");
-	if (pill instanceof HTMLButtonElement) {
-		pill.classList.toggle("is-empty", !m.canAddToPot);
-		pill.setAttribute("aria-disabled", m.canAddToPot ? "false" : "true");
-	}
-	const cancelBtn = root.querySelector(".race-cancel-bet");
-	if (cancelBtn instanceof HTMLButtonElement) {
-		cancelBtn.hidden = !m.canCancel;
-		cancelBtn.disabled = !m.canCancel;
-	}
-
-	root.classList.toggle("race-outcome-win", m.outcomeCue === "win");
-	root.classList.toggle("race-outcome-lose", m.outcomeCue === "lose");
-	root.querySelector(".race-bank-amount")?.classList.toggle("is-payout", m.outcomeCue === "win");
 
 	const liveRegion = document.getElementById("race-live");
 	if (m.stage === "RESULT" && m.resultSrText && liveRegion) liveRegion.textContent = m.resultSrText;
@@ -533,7 +418,7 @@ export function pickRunnerIdFromEvent(target) {
  * @param {HTMLElement} root
  * @param {number} credits
  */
-function syncBankBalance(root, credits) {
+function _syncBankBalance(root, credits) {
 	const cred = root.querySelector(".race-credits-num");
 	if (cred) cred.textContent = formatCredits(credits);
 }
@@ -659,7 +544,7 @@ export function fillScorecard(tip, card) {
  * @param {HTMLElement} root
  * @param {RaceViewModel} m
  */
-function syncSelectedForm(root, m) {
+function _syncSelectedForm(root, m) {
 	const form = root.querySelector(".race-runner-form");
 	if (!(form instanceof HTMLElement)) return;
 	if (m.scorecard) {

@@ -254,7 +254,6 @@ test("home chapters each fit one screen on desktop sizes", async ({
 	const chapters = [
 		"#screen-hero",
 		".services-chapter--offer",
-		".services-chapter--oncall",
 		".services-chapter--proof",
 		"#faq",
 		"#board",
@@ -354,7 +353,7 @@ test("phone hero lede is fully visible and book CTA clears the fold @gate", asyn
 					`${vp.width}×${vp.height}: book CTA bottom ${Math.round(result.bookBottom)} below fold ${result.vh}`,
 				);
 			if (
-				!/I build LLM gateways, self-hosted models and the AI that fixes P3 and P4/.test(
+				!/AI platform engineer and senior SRE\. I build the AI that fixes incidents/.test(
 					result.ledeText ?? "",
 				)
 			)

@@ -2,7 +2,7 @@
   "name": "Peter Gilham",
   "job_title": "AI Platform Engineer & SRE",
   "headline": "20 years in production · available now",
-  "summary": "AI platform engineer and senior SRE. I answer the pager, then teach the AI to. Twenty years keeping production up, from trading floors and global banks to crypto and, most recently, a self-hosted LLM platform serving 200B tokens a day at Paradigm.",
+  "summary": "AI platform engineer and senior SRE. I answer the pager, then teach the AI to. Twenty years keeping production up, from trading floors and global banks to crypto.",
   "location": "US Central time",
   "contacts": {
     "email": "pete@pagerpete.com",
@@ -30,7 +30,8 @@
         "OpenTelemetry",
         "Datadog",
         "PagerDuty",
-        "Hugging Face LLMs",
+        "Llama 3 70B (Hugging Face)",
+        "AWQ INT4 quantisation",
         "MCP",
         "Kubernetes GPU scheduling",
         "Tailscale"
@@ -39,11 +40,13 @@
         "Ran a ~800-node blockchain fleet at 25 ms p99 and 99.9% uptime, behind the cross-chain arbitrage, MEV protection and block building where every millisecond is money.",
         "Moved part of the fleet off AWS onto Hetzner and OVH bare metal, saving ~$250K a year, with Pulumi, Terraform and Tailscale keeping the multi-cloud estate running as one.",
         "Beat surprise chain upgrades to the punch: I built a Slack feed of release news from every chain we ran and got myself into the validators' Discords, so most forks rolled out in sync and the surprises were caught and fixed before they cost us.",
-        "Built the AI that closes P3 and P4 incidents on its own: I pulled every repo into one \"glue\" repo with MCP servers, so agents could see everything, fix the issue and post what they did to Slack for a human check, while the P1 and P2 incidents still paged me directly.",
+        "Built the AI that closes P3 and P4 incidents on its own: I pulled every service repo into one meta-repo with an MCP server, so agents could see everything at once and make connections, fix the issue and post what they did to Slack for a human check, while the P1 and P2 incidents still paged me directly.",
         "Made that automation safe to switch on with dry runs, circuit breakers, canary rollouts, blast-radius limits and human approval; each alert arrived enriched with model predictions, a confidence score and repo context, and disk fill on the nodes was forecast ahead of time.",
-        "Kept sensitive ops data in-house on self-hosted Hugging Face LLMs: ~40 users and 200B tokens a day on Kubernetes GPU scheduling, behind a gateway I built for routing, fallbacks, tracing and cost per token, with prompt-injection defence, sandboxed agents, MCP access control and audited logs.",
-        "Standardised traces, metrics and logs on OpenTelemetry, with custom spans for model inference latency, and brought a top-tier AWS database (later the largest CockroachDB tier) back up to speed by fixing query growth and index decay.",
-        "Got every developer and sysadmin onto Cursor and AI coding agents, and wrote the team's AI standards: usage policy, data-privacy rules, shared agent skills and starter docs in every repo."
+        "Kept sensitive ops data in-house on a self-hosted Llama 3 70B from Hugging Face: ~40 users and 200B tokens a day on Kubernetes GPU scheduling, behind a gateway I built for routing, fallbacks, tracing and cost per token, with prompt-injection defence, sandboxed agents, MCP access control and audited logs.",
+        "Quantised Llama 3 70B with AWQ (INT4), cutting VRAM from ~140 GB to ~38 GB for a 1-3% MMLU drop, so a single A100 ran a high-quality model with GPU to spare, or two models side by side, and tuned the KV cache on top.",
+        "Kept CPU and GPU workloads fully separate on Kubernetes with taints and tolerations so they never contended, and autoscaled with HPA on queue depth and GPU utilisation rather than CPU, the wrong signal for inference.",
+        "Standardised traces, metrics and logs on OpenTelemetry, with custom spans for model inference latency, and moved off a costly large high-memory AWS database cluster onto CockroachDB, then kept it fast by fixing query growth and index decay.",
+        "Championed Cursor and AI coding agents across engineering with a soft push rather than a mandate, and wrote the team's AI standards: usage policy, data-privacy rules, shared agent skills and starter docs in every repo."
       ],
       "links": [
         {
@@ -78,11 +81,11 @@
         "Kandji MDM"
       ],
       "highlights": [
-        "Took Gnosis from almost no web presence to a full on-chain product suite: I shipped and ran its faucets, websites, trading apps, cross-chain bridges and staking.",
-        "Spread nodes and app back ends worldwide across Europe, the Americas, Africa and Asia on Mycelium and decentralised hosts, because the founder wanted no single data centre or region able to take the whole chain down.",
-        "Rode out repeated DDoS attacks by tightening Cloudflare WAF rules and edge networking after every attack.",
-        "Built observability on three pillars: metrics for the infrastructure, logs with custom checks for each app, and traces that follow a request across services to show what users actually hit.",
-        "Locked down the company's ~40 MacBooks in Kandji MDM: enforced updates, installs and policies, with instant lockout for leavers."
+        "Took Gnosis from almost no web presence to a full on-chain suite: faucets, sites, trading apps, bridges and staking.",
+        "Was the technical guide on large community and conference calls: a colleague presented the company and the coin, then I ran the technical half, teaching people to bring up their own nodes on the Gnosis network (Mycelium and other methods) and explaining the rewards. Airdrops and staking motivated operators in target regions to widen the chain's geographic spread, and I gave out my email and Slack and personally helped people get their nodes running in my spare time.",
+        "Rode out repeated DDoS attacks by tightening Cloudflare WAF and edge networking after each one.",
+        "Built observability on metrics, per-app log checks and cross-service traces.",
+        "Locked down ~40 company MacBooks in Kandji MDM: enforced updates and policies, instant lockout for leavers."
       ],
       "links": [
         {
@@ -113,11 +116,12 @@
         "Pen testing"
       ],
       "highlights": [
-        "Cut delivery from 4 months to 1 per project: I templated Pulumi, Terraform and Kubernetes for every new coin and DEX, so later launches were mostly config.",
+        "Was the hands-on SRE in a small team: I built the Datadog monitoring, fixed production when it broke and handled the day-to-day maintenance and incidents, with Pulumi and Terraform as one part of the job.",
+        "Cut delivery from 4 months to 1 per project by templating Pulumi, Terraform and Kubernetes for every new coin and DEX, so later launches were mostly config.",
         "Kept a gold-backed stablecoin, wrapped-token minting and a DEX running with no hacks and no unplanned downtime.",
-        "Recovered a failed mint: when coins didn't mint properly I traced the fault and led an on-chain reboot to put the supply right again.",
-        "Brought the on-call team back from alert fatigue: I graphed which alerts fired without anyone acting, silenced or downgraded the noisy ones and kept tuning the noise out.",
-        "Modernised an inherited GCP estate: microservices on Kubernetes deployed by Flux, so git is the single source of truth and drift heals itself; Terraform for the cloud layer with reviewed plans; secrets in Vault, never in repos; regular network pen tests."
+        "Recovered a failed mint by tracing the fault and leading an on-chain reboot to fix supply.",
+        "Brought the on-call team back from alert fatigue by silencing noisy alerts and tuning what stayed.",
+        "Modernised an inherited GCP estate: Flux on Kubernetes for git-as-truth deploys, Terraform with reviewed plans, Vault for secrets and regular network pen tests."
       ],
       "links": [
         {
@@ -145,9 +149,9 @@
         "Git"
       ],
       "highlights": [
-        "Gave dev and UAT teams self-service environment refreshes: I built a portal where they refreshed a database or a whole server themselves, two tiers, with Jenkins underneath.",
-        "Became the go-to engineer for ~40 teams across 3 London offices: I gathered what each needed, built it by hand first, then automated it once they were happy.",
-        "Ran ~80 dev and UAT stacks on VMs and bare metal, with Kafka streaming test data and running large data transforms."
+        "Built a self-service portal so dev and UAT could refresh a database or whole server (two tiers), with Jenkins underneath.",
+        "Go-to engineer for ~40 teams across 3 London offices: gathered needs, built by hand, then automated once they were happy.",
+        "Ran ~80 dev and UAT stacks on VMs and bare metal with Kafka test data and large transforms."
       ],
       "links": [
         {
@@ -174,9 +178,9 @@
         "Incident management"
       ],
       "highlights": [
-        "Brought a failed Oracle cluster back after a 55-hour, round-the-clock recovery, working with 8 engineers and Oracle's own technicians while senior management stayed in the room.",
-        "Took the worst P1 and P2 tickets as the contractor on a permanent on-call rota covering every production team across 3 London towers, helping hold 99.99% uptime for a 30,000-employee bank.",
-        "Ran the weekend migrations (pizza included) and tuned the worst SQL, whether dev teams sent it or I found it first."
+        "Brought a failed Oracle cluster back after a 55-hour, round-the-clock recovery, working with 8 engineers and Oracle's own technicians while senior management stayed in the room; standby databases kept the application up read-only throughout, so users could keep working during the main recovery.",
+        "Took the worst P1 and P2 tickets as the contractor on a permanent on-call rota covering every production team across 3 London towers, helping hold 99.9% uptime for a 30,000-employee bank.",
+        "Ran weekend migrations and tuned the worst SQL, whether dev teams sent it or I found it first."
       ],
       "links": [
         {
@@ -194,7 +198,7 @@
       "end": "Dec 2014",
       "location": "London - Employee",
       "technologies": [
-        "Oracle",
+        "Oracle RAC",
         "Linux",
         "Kernel & NIC tuning",
         "Clustered servers",
@@ -203,9 +207,9 @@
         "Hadoop"
       ],
       "highlights": [
-        "Kept front-office trade capture live for London traders and worked with them directly: clustered servers, high-volume feeds and an Oracle layer, with zero downtime tolerated in market hours.",
+        "Kept front-office trade capture live for London traders and worked with them directly: clustered servers, high-volume feeds and an Oracle RAC cluster, with zero downtime tolerated in market hours.",
         "Shaved latency off the feeds with kernel tweaks and NIC tuning, and worked with Oracle's engineers on database performance; I rewrote monstrous ORM-generated SQL by hand.",
-        "Kept a hot basement server room in a historic building alive, fixing cooling faults and failed disks hands-on, and was promoted to VP of Technology, mentoring three new joiners."
+        "Promoted to VP of Technology, mentoring three new joiners, while staying hands-on with the clustered Linux servers, the Oracle RAC layer and the Python and Hadoop tooling around trade capture."
       ],
       "links": [
         {
@@ -224,7 +228,7 @@
       "location": "London - Employee",
       "technologies": [
         "TeamCity",
-        "Mac build servers",
+        "Mac Pro build servers",
         "Linux",
         "VMware",
         "Java",
@@ -232,8 +236,8 @@
         "Networking"
       ],
       "highlights": [
-        "Brought continuous integration in years ahead of most of the industry: a room of Mac build servers running TeamCity, with build boards on big TVs so every broken build was spotted and fixed fast.",
-        "Ran the Linux and VMware estate hands-on, from data-centre power and cooling to hardware faults and vendor calls."
+        "Brought continuous integration in years ahead of most of the industry: a room of Mac Pro build servers running TeamCity, with build boards on big TVs so every broken build was spotted and fixed fast.",
+        "Ran the Linux and VMware estate hands-on, keeping the build, Java and Oracle services behind it running and working through the hard problems with vendors."
       ],
       "links": [
         {
@@ -258,8 +262,8 @@
         "High-clearance"
       ],
       "highlights": [
-        "Built lawful-intercept and geolocation tools on site with clients, turning their requirements into working software live on their premises, under high-level clearance, so nothing we built ever left the building.",
-        "Started straight after my physics postgraduate degree at the University of Nottingham."
+        "Built lawful-intercept and geolocation tools on site under high clearance, turning requirements into software that never left the building.",
+        "Started straight after my Master's degree in Physics at the University of Nottingham, taking a physicist's habit of measuring first and guessing never from the lab straight into live production software."
       ],
       "links": [
         {
@@ -274,7 +278,7 @@
       {
         "label": "AI platform",
         "items": [
-          "Self-hosted LLMs (Hugging Face, Ollama)",
+          "Self-hosted LLMs (Llama 3 70B, Hugging Face, Ollama)",
           "LLM gateways: routing, fallbacks, cost per token",
           "MCP & agents",
           "AI guardrails & security",
@@ -303,7 +307,8 @@
           "Flux GitOps",
           "AWS / GCP",
           "Hetzner / OVH",
-          "Cloudflare"
+          "Cloudflare",
+          "EVM nodes"
         ]
       },
       {
@@ -314,7 +319,9 @@
           "CockroachDB",
           "Oracle",
           "PostgreSQL",
-          "SQL tuning"
+          "SQL tuning",
+          "MEV & block building",
+          "Cross-chain arbitrage infra"
         ]
       },
       {
@@ -336,17 +343,9 @@
           "Bash",
           "GitHub Actions / GitLab CI / Jenkins"
         ]
-      },
-      {
-        "label": "Crypto",
-        "items": [
-          "EVM nodes",
-          "MEV & block building",
-          "Cross-chain arbitrage infra"
-        ]
       }
     ],
-    "builds": "In my spare time I build with AI: a large D&D game with a mobile app, utility and ETL tools, and this site with its live Ethereum RPC latency board."
+    "builds": "In my spare time I build with AI: a large D&D game with a mobile app, plus utility and ETL tools."
   },
   "education": [
     {

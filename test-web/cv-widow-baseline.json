@@ -5,35 +5,70 @@
 			"key": "e78eb4400356d409",
 			"id": "cv-role-0",
 			"lastLine": "were caught and fixed before they cost us.",
-			"fill": 0.425
+			"fill": 0.426
 		},
 		{
 			"viewport": "1440x900",
-			"key": "4bc4b8dad8387907",
+			"key": "09ff78d153f00a9c",
 			"id": "cv-role-0",
-			"lastLine": "by fixing query growth and index decay.",
-			"fill": 0.396
+			"lastLine": "me directly.",
+			"fill": 0.115
 		},
 		{
 			"viewport": "1440x900",
-			"key": "d0e256a962419af4",
-			"id": "cv-role-1",
-			"lastLine": "able to take the whole chain down.",
-			"fill": 0.344
+			"key": "c15f3525c403f068",
+			"id": "cv-role-0",
+			"lastLine": "and audited logs.",
+			"fill": 0.171
 		},
 		{
 			"viewport": "1440x900",
-			"key": "9fbc9b4425b851a6",
-			"id": "cv-role-1",
-			"lastLine": "every attack.",
-			"fill": 0.125
+			"key": "ee3d197b84a197c2",
+			"id": "cv-role-0",
+			"lastLine": "tuned the KV cache on top.",
+			"fill": 0.273
 		},
 		{
 			"viewport": "1440x900",
-			"key": "71aa3e29cdcd8de6",
+			"key": "86f980fa445d7df2",
+			"id": "cv-role-0",
+			"lastLine": "the wrong signal for inference.",
+			"fill": 0.305
+		},
+		{
+			"viewport": "1440x900",
+			"key": "5d77a8fbd74e99ce",
+			"id": "cv-role-0",
+			"lastLine": "and starter docs in every repo.",
+			"fill": 0.304
+		},
+		{
+			"viewport": "1440x900",
+			"key": "41da291fda91d74e",
 			"id": "cv-role-1",
-			"lastLine": "with instant lockout for leavers.",
-			"fill": 0.309
+			"lastLine": "bridges and staking.",
+			"fill": 0.199
+		},
+		{
+			"viewport": "1440x900",
+			"key": "8e51fa4cd08d45db",
+			"id": "cv-role-1",
+			"lastLine": "each one.",
+			"fill": 0.095
+		},
+		{
+			"viewport": "1440x900",
+			"key": "36149feaa206cddf",
+			"id": "cv-role-1",
+			"lastLine": "lockout for leavers.",
+			"fill": 0.187
+		},
+		{
+			"viewport": "1440x900",
+			"key": "d6e580ed931a453c",
+			"id": "cv-role-2",
+			"lastLine": "part of the job.",
+			"fill": 0.144
 		},
 		{
 			"viewport": "1440x900",
@@ -44,45 +79,59 @@
 		},
 		{
 			"viewport": "1440x900",
-			"key": "faded365343b6707",
-			"id": "cv-role-2",
-			"lastLine": "reboot to put the supply right again.",
-			"fill": 0.352
-		},
-		{
-			"viewport": "1440x900",
-			"key": "7bc9916aab36464b",
+			"key": "c8fd774c41df6d5a",
 			"id": "cv-role-3",
-			"lastLine": "large data transforms.",
-			"fill": 0.216
+			"lastLine": "Jenkins underneath.",
+			"fill": 0.2
 		},
 		{
 			"viewport": "1440x900",
-			"key": "0b82d20d0d3abdf0",
+			"key": "d9ad2a1848abae62",
+			"id": "cv-role-3",
+			"lastLine": "automated once they were happy.",
+			"fill": 0.332
+		},
+		{
+			"viewport": "1440x900",
+			"key": "697cdd816f45c124",
 			"id": "cv-role-4",
-			"lastLine": "30,000-employee bank.",
-			"fill": 0.155
+			"lastLine": "main recovery.",
+			"fill": 0.142
 		},
 		{
 			"viewport": "1440x900",
-			"key": "5dedc7cde9cb3e05",
-			"id": "cv-role-4",
-			"lastLine": "or I found it first.",
-			"fill": 0.162
+			"key": "c921e21faffc179c",
+			"id": "cv-role-5",
+			"lastLine": "market hours.",
+			"fill": 0.135
 		},
 		{
 			"viewport": "1440x900",
-			"key": "6bac9a33e802ca54",
+			"key": "f47ab30265b9a58a",
+			"id": "cv-role-5",
+			"lastLine": "trade capture.",
+			"fill": 0.138
+		},
+		{
+			"viewport": "1440x900",
+			"key": "35e0cb49388324bd",
 			"id": "cv-role-6",
-			"lastLine": "faults and vendor calls.",
-			"fill": 0.228
+			"lastLine": "fixed fast.",
+			"fill": 0.097
 		},
 		{
 			"viewport": "1440x900",
-			"key": "c26d53dd863caa86",
+			"key": "70a658096dcc04ae",
 			"id": "cv-role-7",
-			"lastLine": "the building.",
-			"fill": 0.121
+			"lastLine": "software that never left the building.",
+			"fill": 0.358
+		},
+		{
+			"viewport": "1440x900",
+			"key": "39cc6608807f7da4",
+			"id": "cv-role-7",
+			"lastLine": "production software.",
+			"fill": 0.203
 		},
 		{
 			"viewport": "1024x768",
@@ -93,31 +142,59 @@
 		},
 		{
 			"viewport": "1024x768",
-			"key": "4bc4b8dad8387907",
+			"key": "c15f3525c403f068",
 			"id": "cv-role-0",
-			"lastLine": "fixing query growth and index decay.",
-			"fill": 0.352
+			"lastLine": "audited logs.",
+			"fill": 0.122
 		},
 		{
 			"viewport": "1024x768",
-			"key": "d0e256a962419af4",
-			"id": "cv-role-1",
-			"lastLine": "whole chain down.",
-			"fill": 0.176
+			"key": "ee3d197b84a197c2",
+			"id": "cv-role-0",
+			"lastLine": "KV cache on top.",
+			"fill": 0.162
 		},
 		{
 			"viewport": "1024x768",
-			"key": "9fbc9b4425b851a6",
-			"id": "cv-role-1",
-			"lastLine": "every attack.",
-			"fill": 0.12
+			"key": "86f980fa445d7df2",
+			"id": "cv-role-0",
+			"lastLine": "signal for inference.",
+			"fill": 0.189
 		},
 		{
 			"viewport": "1024x768",
-			"key": "71aa3e29cdcd8de6",
+			"key": "d0602cb2485fe1bb",
+			"id": "cv-role-0",
+			"lastLine": "it fast by fixing query growth and index decay.",
+			"fill": 0.441
+		},
+		{
+			"viewport": "1024x768",
+			"key": "5d77a8fbd74e99ce",
+			"id": "cv-role-0",
+			"lastLine": "docs in every repo.",
+			"fill": 0.18
+		},
+		{
+			"viewport": "1024x768",
+			"key": "41da291fda91d74e",
 			"id": "cv-role-1",
-			"lastLine": "with instant lockout for leavers.",
-			"fill": 0.297
+			"lastLine": "and staking.",
+			"fill": 0.115
+		},
+		{
+			"viewport": "1024x768",
+			"key": "36149feaa206cddf",
+			"id": "cv-role-1",
+			"lastLine": "for leavers.",
+			"fill": 0.104
+		},
+		{
+			"viewport": "1024x768",
+			"key": "d6e580ed931a453c",
+			"id": "cv-role-2",
+			"lastLine": "the job.",
+			"fill": 0.07
 		},
 		{
 			"viewport": "1024x768",
@@ -128,38 +205,38 @@
 		},
 		{
 			"viewport": "1024x768",
-			"key": "faded365343b6707",
-			"id": "cv-role-2",
-			"lastLine": "put the supply right again.",
-			"fill": 0.247
-		},
-		{
-			"viewport": "1024x768",
-			"key": "54c12f71f9852ec6",
-			"id": "cv-role-2",
-			"lastLine": "never in repos; regular network pen tests.",
-			"fill": 0.395
-		},
-		{
-			"viewport": "1024x768",
-			"key": "7bc9916aab36464b",
+			"key": "c8fd774c41df6d5a",
 			"id": "cv-role-3",
-			"lastLine": "data transforms.",
-			"fill": 0.155
+			"lastLine": "Jenkins underneath.",
+			"fill": 0.192
 		},
 		{
 			"viewport": "1024x768",
-			"key": "5dedc7cde9cb3e05",
+			"key": "d9ad2a1848abae62",
+			"id": "cv-role-3",
+			"lastLine": "once they were happy.",
+			"fill": 0.212
+		},
+		{
+			"viewport": "1024x768",
+			"key": "697cdd816f45c124",
 			"id": "cv-role-4",
-			"lastLine": "found it first.",
-			"fill": 0.121
+			"lastLine": "main recovery.",
+			"fill": 0.136
 		},
 		{
 			"viewport": "1024x768",
-			"key": "6bac9a33e802ca54",
-			"id": "cv-role-6",
-			"lastLine": "and vendor calls.",
-			"fill": 0.16
+			"key": "70a658096dcc04ae",
+			"id": "cv-role-7",
+			"lastLine": "software that never left the building.",
+			"fill": 0.344
+		},
+		{
+			"viewport": "1024x768",
+			"key": "39cc6608807f7da4",
+			"id": "cv-role-7",
+			"lastLine": "production software.",
+			"fill": 0.195
 		},
 		{
 			"viewport": "390x844",
@@ -170,35 +247,49 @@
 		},
 		{
 			"viewport": "390x844",
-			"key": "4bc4b8dad8387907",
+			"key": "09ff78d153f00a9c",
 			"id": "cv-role-0",
-			"lastLine": "index decay.",
-			"fill": 0.248
+			"lastLine": "still paged me directly.",
+			"fill": 0.45
 		},
 		{
 			"viewport": "390x844",
-			"key": "ebcd1e7cd683e2e0",
+			"key": "d0602cb2485fe1bb",
 			"id": "cv-role-0",
-			"lastLine": "every repo.",
-			"fill": 0.22
+			"lastLine": "growth and index decay.",
+			"fill": 0.488
 		},
 		{
 			"viewport": "390x844",
-			"key": "49b185036fd16765",
+			"key": "41da291fda91d74e",
 			"id": "cv-role-1",
 			"lastLine": "bridges and staking.",
 			"fill": 0.404
 		},
 		{
 			"viewport": "390x844",
-			"key": "9fbc9b4425b851a6",
+			"key": "8e51fa4cd08d45db",
 			"id": "cv-role-1",
-			"lastLine": "every attack.",
-			"fill": 0.254
+			"lastLine": "each one.",
+			"fill": 0.192
 		},
 		{
 			"viewport": "390x844",
-			"key": "26e9a2cc51918499",
+			"key": "36149feaa206cddf",
+			"id": "cv-role-1",
+			"lastLine": "lockout for leavers.",
+			"fill": 0.382
+		},
+		{
+			"viewport": "390x844",
+			"key": "d6e580ed931a453c",
+			"id": "cv-role-2",
+			"lastLine": "part of the job.",
+			"fill": 0.294
+		},
+		{
+			"viewport": "390x844",
+			"key": "96ed541f162eb3a3",
 			"id": "cv-role-2",
 			"lastLine": "mostly config.",
 			"fill": 0.28
@@ -212,45 +303,59 @@
 		},
 		{
 			"viewport": "390x844",
-			"key": "047a82aa8c17dc6e",
+			"key": "c8fd774c41df6d5a",
 			"id": "cv-role-3",
-			"lastLine": "once they were happy.",
-			"fill": 0.449
+			"lastLine": "with Jenkins underneath.",
+			"fill": 0.505
 		},
 		{
 			"viewport": "390x844",
-			"key": "0b82d20d0d3abdf0",
+			"key": "697cdd816f45c124",
+			"id": "cv-role-4",
+			"lastLine": "the main recovery.",
+			"fill": 0.366
+		},
+		{
+			"viewport": "390x844",
+			"key": "f06d7b3001beb09e",
 			"id": "cv-role-4",
 			"lastLine": "30,000-employee bank.",
 			"fill": 0.316
 		},
 		{
 			"viewport": "390x844",
-			"key": "5dedc7cde9cb3e05",
-			"id": "cv-role-4",
-			"lastLine": "sent it or I found it first.",
-			"fill": 0.467
+			"key": "c921e21faffc179c",
+			"id": "cv-role-5",
+			"lastLine": "market hours.",
+			"fill": 0.275
 		},
 		{
 			"viewport": "390x844",
-			"key": "71142cd6a4a75afb",
+			"key": "f47ab30265b9a58a",
+			"id": "cv-role-5",
+			"lastLine": "trade capture.",
+			"fill": 0.282
+		},
+		{
+			"viewport": "390x844",
+			"key": "35e0cb49388324bd",
 			"id": "cv-role-6",
 			"lastLine": "fixed fast.",
 			"fill": 0.198
 		},
 		{
 			"viewport": "390x844",
-			"key": "6bac9a33e802ca54",
+			"key": "1930b5521c420df9",
 			"id": "cv-role-6",
-			"lastLine": "faults and vendor calls.",
-			"fill": 0.464
+			"lastLine": "problems with vendors.",
+			"fill": 0.466
 		},
 		{
 			"viewport": "390x844",
-			"key": "c26d53dd863caa86",
+			"key": "39cc6608807f7da4",
 			"id": "cv-role-7",
-			"lastLine": "left the building.",
-			"fill": 0.325
+			"lastLine": "production software.",
+			"fill": 0.413
 		}
 	]
 }

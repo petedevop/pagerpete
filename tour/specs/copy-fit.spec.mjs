@@ -23,7 +23,6 @@ const MIN_LAST_LINE = 0.5;
  */
 const GROUPS = [
 	{ label: "offers", sel: ".offer-card .offer-body" },
-	{ label: "on-call", sel: ".oncall-list dd", rows: 2, gate: true },
 	{ label: "how it works", sel: ".step .step-body" },
 	{ label: "track record", sel: ".proof-item .proof-text" },
 	{ label: "race info", sel: ".race-info-card p" },
