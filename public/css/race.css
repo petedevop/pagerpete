@@ -248,7 +248,8 @@
 }
 
 .race-track-panel {
-  --race-pointer-gutter: 0;
+  /* Gutter so the bank tab can hang outside the track border. */
+  --race-pointer-gutter: 2.85rem;
   position: relative;
   grid-area: track;
   min-width: 0;
@@ -500,7 +501,7 @@
 
 @media (max-width: 479px) {
   .race-track-panel {
-    --race-pointer-gutter: 0;
+    --race-pointer-gutter: 2.4rem;
   }
 
   .race-track::before {
