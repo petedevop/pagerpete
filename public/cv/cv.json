@@ -81,10 +81,9 @@
         "Kandji MDM"
       ],
       "highlights": [
-        "Took Gnosis from almost no web presence to a full on-chain suite: faucets, sites, trading apps, bridges and staking.",
+        "Helped build out Gnosis's on-chain apps, from faucets and sites to trading apps, bridges and staking tools.",
         "Was the technical guide on large community and conference calls: a colleague presented the company and the coin, then I ran the technical half, teaching people to bring up their own nodes on the Gnosis network (Mycelium and other methods) and explaining the rewards. Airdrops and staking motivated operators in target regions to widen the chain's geographic spread, and I gave out my email and Slack and personally helped people get their nodes running in my spare time.",
-        "Rode out repeated DDoS attacks by tightening Cloudflare WAF and edge networking after each one.",
-        "Built observability on metrics, per-app log checks and cross-service traces.",
+        "Built observability on per-app metrics, log checks and cross-service traces, plus edge DDoS protection.",
         "Locked down ~40 company MacBooks in Kandji MDM: enforced updates and policies, instant lockout for leavers."
       ],
       "links": [
@@ -117,7 +116,7 @@
       ],
       "highlights": [
         "Was the hands-on SRE in a small team: I built the Datadog monitoring, fixed production when it broke and handled the day-to-day maintenance and incidents, with Pulumi and Terraform as one part of the job.",
-        "Cut delivery from 4 months to 1 per project by templating Pulumi, Terraform and Kubernetes for every new coin and DEX, so later launches were mostly config.",
+        "Cut delivery from 4 months to 1 per project by templating Pulumi, Terraform and Kubernetes, so each new customer app, internal tool or website was mostly config.",
         "Kept a gold-backed stablecoin, wrapped-token minting and a DEX running with no hacks and no unplanned downtime.",
         "Recovered a failed mint by tracing the fault and leading an on-chain reboot to fix supply.",
         "Brought the on-call team back from alert fatigue by silencing noisy alerts and tuning what stayed.",

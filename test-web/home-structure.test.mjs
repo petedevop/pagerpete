@@ -195,7 +195,7 @@ describe("home structure", () => {
 			/class="hero-chip">Prices on inquiry · fair market rates</,
 		);
 		assert.match(indexHtml, /class="hero-chip">Full-time</);
-		assert.match(indexHtml, /class="hero-chip">On-call cover</);
+		assert.match(indexHtml, /class="hero-chip">On-call</);
 		assert.match(indexHtml, /class="hero-chip">Day rate</);
 		assert.doesNotMatch(indexHtml, /class="hero-proof meta"/);
 		assert.match(indexHtml, /<span class="hero-stat">24\/7 on call<\/span>/);
@@ -242,7 +242,7 @@ describe("home structure", () => {
 		assert.match(indexHtml, /href="#compose-need">Page Pete</);
 		assert.match(indexHtml, /class="step step--message"/);
 		assert.match(indexHtml, /id="page-title"[^>]*>[\s\S]*Page Pete/);
-		assert.match(indexHtml, /tell me what you need · I reply the same day/);
+		assert.match(indexHtml, /I reply the same day/);
 	});
 
 	it("no hero CV/PDF shortcut buttons", () => {
