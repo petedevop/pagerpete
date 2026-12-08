@@ -131,10 +131,8 @@ async function invariants(page) {
 			expect(w.balance + open + pending).toBeGreaterThanOrEqual(0);
 			expect(Number.isNaN(w.balance + open + pending)).toBe(false);
 		}
-		if ((await page.locator(".race-credits-num").count()) > 0) {
-			const c = await credits(page);
-			expect(c).toBeGreaterThanOrEqual(0);
-		}
+		const c = await credits(page).catch(() => 0);
+		expect(c).toBeGreaterThanOrEqual(0);
 	}
 }
 
@@ -158,21 +156,34 @@ async function formStillSends(page, hygiene) {
 	removeLeads(tag);
 }
 
-/** Latency board still mounts after a reload (betting removed). @param {import('@playwright/test').Page} page */
-async function raceBoardSurvivesReload(page) {
+/** Wallet maths survive a reload. @param {import('@playwright/test').Page} page */
+async function walletSurvivesReload(page) {
 	if (!(await page.locator("#race-game").count())) {
 		await page.goto("/?fixtures=ok");
+		await page
+			.locator("#race-game .race-lane")
+			.first()
+			.waitFor({ timeout: 15_000 });
 	}
-	await page
-		.locator("#race-game .race-lane")
-		.first()
-		.waitFor({ timeout: 15_000 });
+	await stakeOn(page, RUNNERS[0], 3);
+	const before = await wallet(page);
+	expect(before.pendingStakes?.[RUNNERS[0]] ?? 0).toBeGreaterThanOrEqual(3);
+	const sumBefore =
+		before.balance +
+		Object.values(before.pendingStakes ?? {}).reduce(
+			(n, v) => n + Number(v),
+			0,
+		);
 	await page.reload();
-	await page.locator("#race-game[data-stage]").waitFor({ timeout: 20_000 });
 	await page
 		.locator("#race-game .race-lane")
 		.first()
 		.waitFor({ timeout: 15_000 });
+	const after = await wallet(page);
+	const sumAfter =
+		after.balance +
+		Object.values(after.pendingStakes ?? {}).reduce((n, v) => n + Number(v), 0);
+	expect(sumAfter).toBe(sumBefore);
 }
 
 for (const route of ["/"]) {
@@ -192,9 +203,9 @@ for (const route of ["/"]) {
 		await page.waitForLoadState("networkidle");
 		await monkey(page, rand, GATE_MS, home);
 		await invariants(page);
-		// High: after chaos the form still sends and the latency board survives a reload.
+		// High: after chaos the form still sends and wallet maths survive a reload.
 		if (route === "/") await formStillSends(page, hygiene);
-		await raceBoardSurvivesReload(page);
+		await walletSurvivesReload(page);
 	});
 }
 

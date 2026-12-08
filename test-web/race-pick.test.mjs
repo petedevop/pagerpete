@@ -22,6 +22,14 @@ const gameSrc = readFileSync(
 	),
 	"utf8",
 );
+const raceCss = readFileSync(
+	path.join(
+		path.dirname(fileURLToPath(import.meta.url)),
+		"../public/css/race.css",
+	),
+	"utf8",
+);
+
 /** Minimal DOM shim for closest() delegation tests. */
 class LaneStub {
 	/** @param {string} id */
@@ -56,11 +64,49 @@ describe("race runner pick", () => {
 		assert.equal(pickRunnerIdFromEvent(null), null);
 	});
 
-	it("home board mounts as a spectator race without pick handlers", () => {
+	it("track binding picks a lane; form follows selection in paint", () => {
+		assert.match(viewSrc, /export function bindRunnerTrack/);
 		assert.match(viewSrc, /pickRunnerIdFromEvent/);
-		assert.doesNotMatch(gameSrc, /bindRunnerTrack\(root/);
-		assert.doesNotMatch(gameSrc, /bindBackPointer\(root/);
-		assert.match(gameSrc, /paintRaceView\(root/);
+		assert.match(viewSrc, /syncSelectedForm/);
+		assert.match(viewSrc, /race-runner-form/);
+		assert.match(viewSrc, /track\.addEventListener\("click", pickFromEvent\)/);
+		assert.match(gameSrc, /bindRunnerTrack\(root/);
+		assert.doesNotMatch(viewSrc, /hidePeek\(/);
+		assert.doesNotMatch(viewSrc, /scrollNearestIfNeeded/);
+		assert.doesNotMatch(
+			gameSrc,
+			/const lane = t\.closest\("\.race-lane-pick"\)/,
+		);
+	});
+
+	it("pickable lane cells use pointer cursor", () => {
+		assert.match(raceCss, /\.race-lane-pick \.race-lane-name-wrap/);
+		assert.doesNotMatch(
+			raceCss,
+			/\.race-lane-name-wrap\s*\{[^}]*cursor:\s*help/s,
+		);
+	});
+
+	it("back pointer bridges panel and track on wide layouts", () => {
+		assert.match(viewSrc, /bindBackPointer/);
+		assert.match(viewSrc, /setPointerCapture/);
+		assert.match(viewSrc, /DRAG_SLOP_PX/);
+		assert.match(viewSrc, /handlers\.onRaise/);
+		assert.match(raceCss, /\.race-back-pointer/);
+		assert.match(raceCss, /race-lane-aim/);
+		assert.match(raceCss, /race-raise-pill/);
+		assert.match(raceCss, /race-track-pointer-rail/);
+		// Hollow PICK frame overlays names on touch and desktop (no gutter park).
+		assert.match(raceCss, /\.race-raise-pill-frame/);
+		assert.match(raceCss, /\.race-raise-pill-window/);
+		assert.match(viewSrc, /race-lane-name/);
+		assert.match(viewSrc, /race-lane-name-wrap/);
+		assert.doesNotMatch(viewSrc, /POINTER_MOBILE_MQ/);
+		assert.doesNotMatch(viewSrc, /if \(mobile\(\)\) return/);
+		assert.doesNotMatch(
+			raceCss,
+			/@media \(max-width:\s*899px\)\s*\{\s*\.race-back-pointer\.race-raise-pill/,
+		);
 	});
 
 	it("nearestPickableRunner snaps drag to the closest lane", () => {
@@ -88,9 +134,14 @@ describe("race runner pick", () => {
 		assert.equal(nearestPickableRunner(/** @type {*} */ (track), 130), "a");
 	});
 
-	it("mount builds the shell before live polling hooks", () => {
+	it("mount builds the shell before binding track and pill handlers", () => {
 		const mount = gameSrc.indexOf("ensureRaceShell(root)");
-		const live = gameSrc.indexOf('addEventListener("pp-live"');
-		assert.ok(mount > 0 && mount < live);
+		assert.ok(mount > 0 && mount < gameSrc.indexOf("bindRunnerTrack(root"));
+	});
+
+	it("pointer pick on lane row updates backing target", () => {
+		assert.match(gameSrc, /bindRunnerTrack\(root/);
+		assert.match(gameSrc, /bindBackPointer\(root/);
+		assert.match(gameSrc, /pickRunnerId\(id/);
 	});
 });

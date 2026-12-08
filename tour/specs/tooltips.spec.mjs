@@ -125,12 +125,12 @@ test.describe("race form card", () => {
 		await jumpTo(page, "#race-game .race-track");
 	});
 
-	test("leader form card is visible beside the track on load", async ({
+	test("selected runner form card is visible beside the track on load", async ({
 		page,
 	}) => {
-		const frame = page.locator(".race-leader-frame");
-		await expect(frame).toBeVisible({ timeout: 20_000 });
-		const runner = await frame.getAttribute("data-runner");
+		const pill = page.locator(".race-back-pointer");
+		await expect(pill).toBeVisible({ timeout: 20_000 });
+		const runner = await pill.getAttribute("data-runner");
 		const lane = page.locator(`#race-game .race-lane[data-runner="${runner}"]`);
 		const name = (
 			(await lane.locator(".race-lane-name").textContent()) ?? ""

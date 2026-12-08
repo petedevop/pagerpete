@@ -152,7 +152,7 @@ test("real clipboard gets the address (Chromium)", async ({
 		.toBe(EMAIL);
 });
 
-test.describe("race leader highlight", () => {
+test.describe("race PICK pill", () => {
 	test.beforeEach(async ({ page }) => {
 		await page.goto("/?fixtures=ok");
 		await page.waitForSelector("#race-game[data-stage='OPEN']", {
@@ -161,21 +161,85 @@ test.describe("race leader highlight", () => {
 		await jumpTo(page, "#race-game .race-track");
 	});
 
-	test("gold frame marks the leader and form matches; no betting chrome", async ({
+	const picked = (/** @type {import('@playwright/test').Page} */ page) =>
+		page.locator(".race-back-pointer").getAttribute("data-runner");
+	const pickable = (/** @type {import('@playwright/test').Page} */ page) =>
+		page.$$eval(".race-lane-pick", (ls) =>
+			ls.map((l) => /** @type {HTMLElement} */ (l).dataset.runner ?? ""),
+		);
+
+	test("drag slides the pick between runners without raising", async ({
 		page,
 	}) => {
-		const frame = page.locator(".race-leader-frame");
-		await expect(frame).toBeVisible();
-		await expect(frame).toHaveAttribute("aria-hidden", "true");
+		const ptr = page.locator(".race-back-pointer");
+		await expect(ptr).toBeVisible();
+		const ids = await pickable(page);
+		expect(ids.length).toBeGreaterThan(2);
+		const start = await picked(page);
+		const target = ids.find((id) => id !== start) ?? ids[0];
+		const lane = await page
+			.locator(`.race-lane-pick[data-runner="${target}"]`)
+			.boundingBox();
+		const box = await ptr.boundingBox();
+		if (!box || !lane) throw new Error("no pill or lane box");
+		const credits = await page.locator(".race-credits-num").textContent();
+		const x = box.x + box.width / 2;
+		await page.mouse.move(x, box.y + box.height / 2);
+		await page.mouse.down();
+		await page.mouse.move(x, box.y + box.height / 2 + 3);
+		await expect(ptr).not.toHaveClass(/is-dragging/);
+		await page.mouse.move(x, lane.y + lane.height / 2, { steps: 8 });
+		await expect(ptr).toHaveClass(/is-dragging/);
 		await expect(
-			page.locator(".race-bank-amount, .race-credits-num"),
-		).toHaveCount(0);
-		await expect(page.locator(".race-lane-stake.has-stake")).toHaveCount(0);
-		const leader = await frame.getAttribute("data-runner");
-		expect(leader).toBeTruthy();
-		const form = page.locator(".race-runner-form");
-		await expect(form).toBeVisible();
-		await expect(form).toHaveAttribute("data-runner", leader ?? "");
-		await expect(form).toContainText("p50/95/99");
+			page.locator(`.race-lane-pick[data-runner="${target}"]`),
+		).toHaveClass(/race-lane-aim/);
+		await page.mouse.up();
+		await expect(ptr).not.toHaveClass(/is-dragging/);
+		await expect.poll(() => picked(page)).toBe(target);
+		// After the drop only the backed lane keeps the aim highlight.
+		await expect(page.locator(".race-lane-aim")).toHaveCount(1);
+		await expect(page.locator(".race-lane-aim")).toHaveAttribute(
+			"data-runner",
+			target,
+		);
+		await expect(page.locator(".race-credits-num")).toHaveText(credits ?? "");
+	});
+
+	test("tap raises the stake by one chip", async ({ page }) => {
+		const credits = Number(
+			await page.locator(".race-credits-num").textContent(),
+		);
+		await page.locator(".race-back-pointer").click();
+		await expect
+			.poll(async () =>
+				Number(await page.locator(".race-credits-num").textContent()),
+			)
+			.toBeLessThan(credits);
+	});
+
+	test("arrow keys move the pick; Delete takes the bet back", async ({
+		page,
+		isMobile,
+	}) => {
+		test.skip(isMobile, "no hardware keyboard on mobile");
+		const ids = await pickable(page);
+		const ptr = page.locator(".race-back-pointer");
+		const credits = await page.locator(".race-credits-num").textContent();
+		await ptr.click();
+		await expect(page.locator(".race-credits-num")).not.toHaveText(
+			credits ?? "",
+		);
+		await ptr.focus();
+		// Delete takes back the stake on the runner the pill is on.
+		await page.keyboard.press("Delete");
+		await expect(page.locator(".race-credits-num")).toHaveText(credits ?? "");
+		const start = (await picked(page)) ?? "";
+		const i = ids.indexOf(start);
+		const key = i < ids.length - 1 ? "ArrowDown" : "ArrowUp";
+		await page.keyboard.press(key);
+		await expect
+			.poll(() => picked(page))
+			.toBe(ids[key === "ArrowDown" ? i + 1 : i - 1]);
+		await expect(page.locator(".race-credits-num")).toHaveText(credits ?? "");
 	});
 });

@@ -424,7 +424,7 @@ describe("home structure", () => {
 		assert.match(viewSrc, /race-clock/);
 		const raceShell =
 			viewSrc.match(/export function ensureRaceShell[\s\S]*?^}/m)?.[0] ?? "";
-		assert.doesNotMatch(raceShell, /race-raise-pill/);
+		assert.match(raceShell, /race-raise-pill/);
 		assert.match(
 			indexHtml,
 			/<\/details>\s*<div id="race-info" class="race-info"/,

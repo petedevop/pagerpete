@@ -634,5 +634,10 @@ export function buildFormCardText(s, rankIndex, live, winOdds, displayName) {
 	else if (swing != null) rows.push(cardRow("Wobble", `${swing >= 25 ? "🎢 Streaky" : "🧘 Steady"} · ±${swing}%`, "How much its ping wobbles. Streaky = more upsets.", swing >= 25 ? "warn" : "ok"));
 	if (up != null) rows.push(cardRow("Answered", `${up >= 99.9 ? "🟢" : up >= 99 ? "🟡" : "🔴"} ${up}% · 30d`, "Share of probes that got a valid reply (slow or stale replies count). Rate-limited probes are left out.", up >= 99.9 ? "ok" : up >= 99 ? "warn" : "crit"));
 	if (s.status === "limited") rows.push(cardRow("Status", "🚦 rate-limited", "HTTP 429 — scratched, not timed.", "warn"));
+	const price = winOdds && winOdds !== "—" ? winOdds : "";
+	const tier = rankIndex === 0 ? "Favourite" : rankIndex < 3 ? "Contender" : "Outsider";
+	const per = price && /^\d+\/\d+$/.test(price) ? ` ${price} = win ${price.split("/")[0]} for every ${price.split("/")[1]} staked.` : "";
+	const oddsWhy = (rankIndex === 0 ? "Favourite: shortest odds, likeliest winner." : rankIndex < 3 ? "Contender: among the shorter prices." : "Outsider: long odds, needs an upset.") + per;
+	rows.push(cardRow("Payout", price ? `${price} · ${tier}` : tier, oddsWhy, rankIndex === 0 ? "ok" : rankIndex < 3 ? "warn" : "crit"));
 	return rows.join("\n");
 }

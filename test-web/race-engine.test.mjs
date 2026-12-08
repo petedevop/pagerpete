@@ -661,7 +661,7 @@ describe("runner form card", () => {
 		);
 	});
 
-	it("card always uses one Wobble row (no Mood/Swing) and has no betting Payout row", () => {
+	it("card always uses one Wobble row (no Mood/Swing) and includes Payout tier for the toy", () => {
 		const text = buildFormCardText(
 			svc({
 				recent: [
@@ -676,7 +676,7 @@ describe("runner form card", () => {
 		);
 		assert.match(text, /Wobble\t🧘 Steady · ±10%/);
 		assert.doesNotMatch(text, /\b(Mood|Swing)\t/);
-		assert.doesNotMatch(text, /Payout/);
+		assert.match(text, /Payout\t8\/1 · Favourite/);
 	});
 
 	it("card puts display name and host on separate lines", () => {

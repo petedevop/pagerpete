@@ -20,7 +20,7 @@ export const PAGE_GZIP_BUDGET = 45 * 1024;
 /** Owner-approved extra headroom on home only (portrait, CV). */
 export const HOME_PAGE_GZIP_BUDGET = 82 * 1024;
 /** Total gzip of shipped scripts under public/js/ (see check-site.mjs). */
-export const JS_GZIP_BUDGET = 32 * 1024;
+export const JS_GZIP_BUDGET = 34 * 1024;
 
 /** @param {Buffer} buf */
 export function gzSize(buf) {

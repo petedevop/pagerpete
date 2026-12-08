@@ -83,7 +83,7 @@ describe("race-game.js contract", () => {
 		assert.match(gameSrc, /pp-live/);
 		assert.match(gameSrc, /getCachedLive/);
 		assert.doesNotMatch(gameSrc, /\bfetch\s*\(/);
-		assert.doesNotMatch(gameSrc, /race-wallet/);
+		assert.match(gameSrc, /safeLocalStorage/);
 	});
 
 	it("lock and run durations are defined", () => {
@@ -109,20 +109,29 @@ describe("race-game.js contract", () => {
 		assert.equal(row.win, minWin);
 	});
 
-	it("spectator latency board is wired in race-game", () => {
+	it("lane betting during RUNNING is wired in race-game", () => {
 		const gameSrc = readFileSync(
 			new URL("../public/js/race-game.js", import.meta.url),
 			"utf8",
 		);
 		assert.match(gameSrc, /export function betsOpen/);
+		assert.match(gameSrc, /is-next-race|nextStake/);
+		assert.match(gameSrc, /lockLanes/);
+		assert.match(gameSrc, /holdScorecard/);
+		assert.match(gameSrc, /scorecard/);
+		// No Place bet button: the clock is the only timing control.
+		assert.doesNotMatch(gameSrc, /lockInFlight|placeOpenBets|"Place bet"/);
 		assert.match(gameSrc, /"Racing!"/);
 		assert.match(gameSrc, /"Next race"/);
 		assert.match(gameSrc, /clockMs/);
-		assert.match(gameSrc, /pointerEnabled: false/);
-		assert.match(gameSrc, /leaderId/);
-		assert.match(gameSrc, /rank\.order\[0\]/);
-		assert.match(gameSrc, /canBet: false/);
-		assert.doesNotMatch(gameSrc, /lockLanes|holdScorecard|race-wallet/);
+		// placeBets already deducts open stakes from balance; the bank must not subtract them again.
+		assert.doesNotMatch(gameSrc, /openBets\.reduce\(\(n, b\) => n \+ b\.stake/);
+		assert.match(gameSrc, /credits: Math\.max\(0, displayBalance - pot\)/);
+		// Locked open stakes stay on the lane through RESULT / the scorecard hold.
+		assert.doesNotMatch(gameSrc, /stage === "RESULT" \? 0/);
+		assert.match(gameSrc, /tableStakes/);
+		assert.match(gameSrc, /openStakeOn = \(id\) =>/);
+		assert.doesNotMatch(gameSrc, /celebrateWin|revealOutcome|showFinishTags/);
 	});
 
 	it("betsOpen keeps staking until RUNNING so chips can go down until the race starts", () => {
@@ -137,14 +146,46 @@ describe("race-game.js contract", () => {
 		assert.equal(betsOpen(true, "OPEN", false), false);
 	});
 
-	it("new snapshots start the race animation without wallet settlement", () => {
+	it("Pick → chips → clock hits zero → chips ride → form-slot scorecard is wired", () => {
 		const gameSrc = readFileSync(
 			new URL("../public/js/race-game.js", import.meta.url),
 			"utf8",
 		);
-		assert.match(gameSrc, /const onNewSnapshot[\s\S]*?startRunning\(\)/);
-		assert.match(gameSrc, /Race result\. Winner/);
+		// Chips on the lanes are placed (lockLanes) when the next probe arrives, before
+		// live switches to it: same odds the player saw, still blind.
+		assert.match(
+			gameSrc,
+			/const onNewSnapshot[\s\S]*?totalPendingStakes\(laneStakes\) > 0[\s\S]*?lockLanes\(true\)[\s\S]*?live = next;/,
+		);
+		assert.match(gameSrc, /They're off\. Your chips ride on/);
+		// Not on the load-time catch-up snapshot (stale pending from an old visit).
+		assert.match(
+			gameSrc,
+			/if \(!opts\?\.onLoad && live && !trackClosed\(live\)/,
+		);
+		// After finishRunning: scorecard in the form slot, then clear after the hold.
+		assert.match(gameSrc, /const holdScorecard = \(/);
+		assert.match(gameSrc, /holdScorecard\(held, settleByLane, won, true\)/);
+		assert.match(gameSrc, /tableSettle/);
+		assert.match(gameSrc, /stakeSettle: tableSettle\[s\.id\]/);
+		assert.match(
+			gameSrc,
+			/outcome === "lost"\) flyCoins\(root, from, laneTrackEl\(id\)\)/,
+		);
+		assert.match(gameSrc, /else flyCoins\(root, from, bankEl\(\)\)/);
+		assert.match(gameSrc, /scorecard = \{/);
+		assert.match(gameSrc, /OUTCOME_HOLD_MS = 10_000/);
+		// Skip the form-slot board when the player sat out.
+		assert.match(gameSrc, /No tickets → keep the runner form/);
+		// Lane order stays alpha through RESULT so frozen PICK does not jump.
+		assert.match(gameSrc, /Keep lane order stable through RESULT/);
+		assert.doesNotMatch(gameSrc, /stage === "RESULT" \? \(a, b\) => \(placeOf/);
+		assert.doesNotMatch(
+			gameSrc,
+			/celebrateWin|revealOutcome|race-result-overlay/,
+		);
 		assert.match(gameSrc, /prefersReducedMotion\(\)/);
+		// Pure engine still owns stake math / settlement.
 		const eng = readFileSync(
 			new URL("../public/js/race-engine.js", import.meta.url),
 			"utf8",
@@ -154,6 +195,8 @@ describe("race-game.js contract", () => {
 		assert.match(eng, /PLAYER_PAYOUT_K/);
 		assert.match(eng, /export function oddsFor/);
 		assert.doesNotMatch(eng, /document\./);
+		assert.match(gameSrc, /settleOpenAgainstShown/);
+		assert.match(gameSrc, /settleFromRanking/);
 	});
 
 	it("scorecard helpers format place and profit/loss", () => {

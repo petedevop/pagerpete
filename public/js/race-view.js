@@ -2,7 +2,7 @@
 import { escapeHtml } from "./escape.js?v=83de26f862d2";
 import { prefersReducedMotion } from "./motion.js?v=439279e0bba4";
 
-export { oddsLabel as formatOdds } from "./race-engine.js?v=20f26fa9fec6";
+export { oddsLabel as formatOdds } from "./race-engine.js?v=a845e7bf588f";
 
 /** @param {number} ms */
 export function formatCountdown(ms) {
@@ -219,18 +219,21 @@ export function ensureRaceShell(root) {
 		'<div class="race-layout">',
 		'<div class="race-track-panel">',
 		'<div class="race-track-pointer-rail">',
-		'<span class="race-back-pointer race-leader-frame" hidden aria-hidden="true">',
-		'<span class="race-leader-frame-body" aria-hidden="true">',
-		'<span class="race-leader-frame-border">',
-		'<span class="race-leader-frame-window"></span>',
+		'<button type="button" class="race-back-pointer race-raise-pill is-tempting" hidden aria-label="PICK">',
+		'<span class="race-raise-pill-body" aria-hidden="true">',
+		'<span class="race-bank-amount"><span class="race-bank-icon"></span><span class="race-credits-num">0</span></span>',
+		'<span class="race-raise-pill-frame">',
+		'<span class="race-raise-pill-window"></span>',
+		'<span class="race-raise-pill-text"><span class="race-raise-word"></span></span>',
 		"</span>",
 		"</span>",
-		"</span>",
+		"</button>",
 		"</div>",
 		'<div class="race-track" role="group" aria-label="Live latency board"></div>',
 		"</div>",
 		'<div class="race-side">',
 		'<aside class="race-runner-form meta" hidden aria-live="polite"></aside>',
+		'<button type="button" class="btn race-cancel-bet" hidden>Clear bets</button>',
 		"</div>",
 		"</div>",
 		INFO_TOGGLE_HTML,
@@ -248,10 +251,10 @@ export function ensureRaceShell(root) {
  * @param {HTMLElement} track
  * @param {RaceViewModel["runners"]} runners
  * @param {string} stage
- * @param {boolean} _pickEnabled
- * @param {boolean} _canUnstakePending
+ * @param {boolean} pickEnabled
+ * @param {boolean} canUnstakePending
  */
-function syncTrack(track, runners, stage, _pickEnabled, _canUnstakePending) {
+function syncTrack(track, runners, stage, pickEnabled, canUnstakePending) {
 	const need = runners.map((r) => r.id).join("|");
 	if (track.dataset.sig !== need) {
 		track.dataset.sig = need;
@@ -275,6 +278,12 @@ function syncTrack(track, runners, stage, _pickEnabled, _canUnstakePending) {
 			const odds = document.createElement("span");
 			odds.className = "race-lane-odds meta";
 			odds.textContent = r.winOdds;
+			const stakeChip = document.createElement("span");
+			stakeChip.className = "race-lane-stake meta";
+			stakeChip.setAttribute("aria-hidden", "true");
+			const stakeCoins = document.createElement("span");
+			stakeCoins.className = "race-lane-stake-coins";
+			stakeChip.append(stakeCoins);
 			const row = document.createElement("div");
 			row.className = "race-lane-track";
 			const rail = document.createElement("div");
@@ -285,7 +294,8 @@ function syncTrack(track, runners, stage, _pickEnabled, _canUnstakePending) {
 			if (r.leader) marker.classList.add("race-marker-lead");
 			rail.append(marker);
 			row.append(rail);
-			lane.append(nameWrap, odds, row);
+			lane.append(nameWrap, stakeChip, odds, row);
+			lane.insertAdjacentHTML("afterbegin", '<span class="visually-hidden race-lane-act">Back </span>');
 			track.appendChild(lane);
 		}
 	}
@@ -310,13 +320,64 @@ function syncTrack(track, runners, stage, _pickEnabled, _canUnstakePending) {
 		if (oddsEl) {
 			oddsEl.textContent = r.winOdds;
 		}
+		const stakeEl = lane.querySelector(".race-lane-stake");
+		if (stakeEl instanceof HTMLElement) {
+			const stake = Math.floor(r.stake ?? 0);
+			const pending = Math.floor(r.stakePending ?? 0);
+			const coinsEl = stakeEl.querySelector(".race-lane-stake-coins");
+			if (stake > 0) {
+				stakeEl.classList.add("has-stake");
+				stakeEl.removeAttribute("aria-hidden");
+				const settle = r.stakeSettle;
+				if (settle === "won" || settle === "lost" || settle === "void") {
+					stakeEl.dataset.settle = settle;
+				} else {
+					delete stakeEl.dataset.settle;
+				}
+				const sig = String(stake);
+				if (coinsEl instanceof HTMLElement && coinsEl.dataset.sig !== sig) {
+					const prevAmount = Number(coinsEl.dataset.sig || "0");
+					coinsEl.dataset.sig = sig;
+					coinsEl.innerHTML = stakePiecesMarkup(stake, {
+						prevAmount: Number.isFinite(prevAmount) ? prevAmount : 0,
+						animate: !prefersReducedMotion(),
+					});
+				}
+				const returnable = canUnstakePending && pending > 0;
+				stakeEl.classList.toggle("is-returnable", returnable);
+				stakeEl.classList.toggle("is-next-race", Boolean(r.nextStake));
+				const label = returnable ? `${pending} next on ${r.name} — tap back` : `${stake} on ${r.name}`;
+				stakeEl.title = label;
+				stakeEl.setAttribute("aria-label", label);
+			} else {
+				stakeEl.classList.remove("has-stake");
+				stakeEl.setAttribute("aria-hidden", "true");
+				if (coinsEl instanceof HTMLElement) {
+					coinsEl.replaceChildren();
+					delete coinsEl.dataset.sig;
+				}
+				stakeEl.classList.remove("is-returnable", "is-bump", "is-next-race");
+				delete stakeEl.dataset.settle;
+				stakeEl.removeAttribute("title");
+				stakeEl.removeAttribute("aria-label");
+			}
+		}
 		lane.classList.remove("race-lane-podium-1", "race-lane-podium-2", "race-lane-podium-3");
 		if (stage === "RESULT" && r.place === 1 && !r.out) lane.classList.add("race-lane-podium-1");
 		lane.classList.toggle("race-lane-out", r.out);
-		lane.classList.remove("race-lane-pick", "is-selected");
-		lane.removeAttribute("role");
-		lane.tabIndex = -1;
-		lane.removeAttribute("aria-pressed");
+		const pickable = pickEnabled && !r.out;
+		lane.classList.toggle("race-lane-pick", pickable);
+		lane.classList.toggle("is-selected", r.selected);
+		if (pickable) {
+			lane.setAttribute("role", "button");
+			lane.tabIndex = 0;
+			lane.setAttribute("aria-pressed", r.selected ? "true" : "false");
+		} else {
+			lane.removeAttribute("role");
+			lane.tabIndex = -1;
+			lane.removeAttribute("aria-pressed");
+		}
+		lane.querySelector(".race-lane-act")?.toggleAttribute("hidden", !pickable);
 	}
 	track.dataset.stage = stage;
 }
@@ -356,15 +417,34 @@ export function paintRaceView(root, m) {
 	root.dataset.pointerEnabled = m.pointerEnabled ? "1" : "0";
 
 	paintRaceClock(root, m);
-	root.classList.remove("has-pending-stakes", "race-outcome-win", "race-outcome-lose");
+	root.classList.toggle(
+		"has-pending-stakes",
+		m.runners.some((r) => r.stakePending > 0),
+	);
 
+	syncBankBalance(root, m.credits);
 	const track = root.querySelector(".race-track");
 	if (track instanceof HTMLElement) {
-		syncTrack(track, m.runners, m.stage, false, false);
+		syncTrack(track, m.runners, m.stage, m.canBet, Boolean(m.canBet));
 	}
 
 	syncBackPointer(root, m);
-	syncLeaderForm(root, m);
+	syncSelectedForm(root, m);
+
+	const pill = root.querySelector(".race-raise-pill");
+	if (pill instanceof HTMLButtonElement) {
+		pill.classList.toggle("is-empty", !m.canAddToPot);
+		pill.setAttribute("aria-disabled", m.canAddToPot ? "false" : "true");
+	}
+	const cancelBtn = root.querySelector(".race-cancel-bet");
+	if (cancelBtn instanceof HTMLButtonElement) {
+		cancelBtn.hidden = !m.canCancel;
+		cancelBtn.disabled = !m.canCancel;
+	}
+
+	root.classList.toggle("race-outcome-win", m.outcomeCue === "win");
+	root.classList.toggle("race-outcome-lose", m.outcomeCue === "lose");
+	root.querySelector(".race-bank-amount")?.classList.toggle("is-payout", m.outcomeCue === "win");
 
 	const liveRegion = document.getElementById("race-live");
 	if (m.stage === "RESULT" && m.resultSrText && liveRegion) liveRegion.textContent = m.resultSrText;
@@ -451,7 +531,7 @@ export function pickRunnerIdFromEvent(target) {
  * @param {HTMLElement} root
  * @param {number} credits
  */
-function _syncBankBalance(root, credits) {
+function syncBankBalance(root, credits) {
 	const cred = root.querySelector(".race-credits-num");
 	if (cred) cred.textContent = formatCredits(credits);
 }
@@ -577,7 +657,7 @@ export function fillScorecard(tip, card) {
  * @param {HTMLElement} root
  * @param {RaceViewModel} m
  */
-function syncLeaderForm(root, m) {
+function syncSelectedForm(root, m) {
 	const form = root.querySelector(".race-runner-form");
 	if (!(form instanceof HTMLElement)) return;
 	if (m.scorecard) {
@@ -590,14 +670,11 @@ function syncLeaderForm(root, m) {
 	}
 	form.classList.remove("is-scorecard");
 	delete form.dataset.score;
-	const leaderId = m.leaderId ?? "";
-	const focus = leaderId ? m.runners.find((r) => r.id === leaderId && !r.out) : null;
-	const text = typeof focus?.formTip === "string" ? focus.formTip : "";
-	if (!focus || !text) {
+	const selected = m.runners.find((r) => r.selected && !r.out);
+	const text = typeof selected?.formTip === "string" ? selected.formTip : "";
+	if (!selected || !text) {
 		form.hidden = true;
 		form.replaceChildren();
-		// Forget the last text too, or the next fillFormCard with the same runner
-		// skips the rebuild and leaves an empty bordered box.
 		delete form.dataset.text;
 		delete form.dataset.runner;
 		delete form.dataset.heat;
@@ -605,15 +682,15 @@ function syncLeaderForm(root, m) {
 		return;
 	}
 	fillFormCard(form, text);
-	form.dataset.runner = focus.id;
-	form.dataset.heat = String(Math.min(4, Math.round(focus.heat * 4)));
+	form.dataset.runner = selected.id;
+	form.dataset.heat = String(Math.min(4, Math.round(selected.heat * 4)));
 	form.hidden = false;
 	root.classList.add("has-runner-form");
 }
 
 /**
  * Lane pick (click, tap, Enter/Space) + coin take-back.
- * Form follows selection via paintRaceView → syncLeaderForm (no hover pop / scroll jump).
+ * Form follows selection via paintRaceView → syncSelectedForm (no hover pop / scroll jump).
  * @param {HTMLElement} root
  * @param {{ onPick: (runnerId: string) => void; onUnstake?: (runnerId: string) => void }} handlers
  */
@@ -650,40 +727,55 @@ export function bindRunnerTrack(root, handlers) {
  *   pointerEnabled: boolean;
  *   runners: PointerRunner[];
  *   stage?: string;
- *   leaderId?: string;
+ *   scorecard?: RaceScorecard | null;
  * }} PointerModel
  */
 
 /**
- * Gold hollow frame on the current latency leader (spectator-only).
+ * Pin PICK frame to the selected lane. Bank hangs left of the border; frame
+ * width follows the longest runner name so PICK sits on that trailing letter.
  * @param {HTMLElement} root
- * @param {Pick<RaceViewModel, "leaderId"> & { runners: Array<Pick<RaceViewModel["runners"][number], "id" | "heat" | "out">> }} m
+ * @param {PointerModel} m
  */
 function syncBackPointer(root, m) {
 	const rail = root.querySelector(".race-track-pointer-rail");
 	const track = root.querySelector(".race-track");
 	const ptr = root.querySelector(".race-back-pointer");
-	if (!(rail instanceof HTMLElement && track instanceof HTMLElement && ptr instanceof HTMLElement)) return;
+	if (!(rail instanceof HTMLElement && track instanceof HTMLElement && ptr instanceof HTMLButtonElement)) return;
 
-	const leaderId = m.leaderId ?? "";
-	const leader = leaderId ? m.runners.find((r) => r.id === leaderId && !r.out) : null;
+	const selected = m.runners.find((r) => r.selected && !r.out);
+	const interactive = Boolean(m.pointerEnabled && selected);
+	const dragging = ptr.dataset.dragging === "1";
 
 	for (const lane of track.querySelectorAll(".race-lane")) {
 		if (!(lane instanceof HTMLElement)) continue;
-		lane.classList.remove("race-lane-aim");
-	}
-
-	if (!leader) {
-		ptr.hidden = true;
-		delete ptr.dataset.runner;
-		return;
+		const backed = Boolean(selected && lane.dataset.runner === selected.id);
+		if (!dragging) lane.classList.toggle("race-lane-aim", backed);
 	}
 
 	ptr.hidden = false;
-	ptr.dataset.heat = String(Math.min(4, Math.round(leader.heat * 4)));
-	ptr.dataset.runner = leader.id;
+	ptr.classList.toggle("is-idle", !interactive);
+	const credits = ptr.querySelector(".race-credits-num")?.textContent ?? "0";
+	const visibleName = `${credits} PICK`;
+	if (!selected) {
+		ptr.setAttribute("aria-label", visibleName);
+		return;
+	}
 
-	const lane = track.querySelector(`.race-lane[data-runner="${CSS.escape(leader.id)}"]`);
+	ptr.dataset.heat = String(Math.min(4, Math.round(selected.heat * 4)));
+	ptr.dataset.runner = selected.id;
+	ptr.setAttribute("aria-label", interactive ? `${visibleName} 1 credit on ${selected.name} at ${selected.winOdds}. Drag or use up and down arrows to change runner; Delete takes the stake back.` : visibleName);
+
+	if (dragging) return;
+
+	const freezePos = m.stage === "RUNNING";
+	if (freezePos) {
+		ptr.dataset.posFrozen = "1";
+		return;
+	}
+	delete ptr.dataset.posFrozen;
+
+	const lane = track.querySelector(`.race-lane[data-runner="${CSS.escape(selected.id)}"]`);
 	if (!(lane instanceof HTMLElement)) {
 		ptr.hidden = true;
 		return;
@@ -698,9 +790,9 @@ function syncBackPointer(root, m) {
 
 	let nameLeft = Infinity;
 	let nameRight = 0;
-	for (const wrap of track.querySelectorAll(".race-lane-name-wrap")) {
-		if (!(wrap instanceof HTMLElement)) continue;
-		const box = wrap.getBoundingClientRect();
+	for (const name of track.querySelectorAll(".race-lane-name")) {
+		if (!(name instanceof HTMLElement)) continue;
+		const box = name.getBoundingClientRect();
 		if (!box.width) continue;
 		nameLeft = Math.min(nameLeft, box.left);
 		nameRight = Math.max(nameRight, box.right);
@@ -712,9 +804,19 @@ function syncBackPointer(root, m) {
 		nameRight = box.right;
 	}
 
-	const x = Math.round(nameLeft - panelBox.left);
+	const bank = ptr.querySelector(".race-bank-amount");
+	const pickTab = ptr.querySelector(".race-raise-pill-text");
+	const trackBox = track.getBoundingClientRect();
+	const bankW = bank instanceof HTMLElement ? bank.getBoundingClientRect().width : 48;
+	const pickW = pickTab instanceof HTMLElement ? pickTab.getBoundingClientRect().width : 18;
+	const pickOverlap = Math.max(10, Math.round(Math.min(pickW * 0.7, 16)));
+	const bankRight = trackBox.left + 1;
+	const hollowEnd = nameRight - pickOverlap;
+	const hollowW = Math.max(24, Math.round(hollowEnd - bankRight));
+	const x = Math.round(bankRight - bankW - panelBox.left);
 	ptr.style.setProperty("--pill-x", `${Math.max(0, x)}px`);
-	ptr.style.setProperty("--pill-w", `${Math.max(24, Math.round(nameRight - nameLeft))}px`);
+	ptr.style.setProperty("--pill-w", `${Math.round(bankW + hollowW + pickW)}px`);
+	ptr.dataset.anchor = selected.id;
 }
 
 /**
@@ -939,14 +1041,10 @@ function readPointerModel(root) {
 			selected: lane.classList.contains("is-selected"),
 		});
 	}
-	const ptr = root.querySelector(".race-back-pointer");
-	const selected = runners.find((r) => r.selected);
-	const leaderId = ptr instanceof HTMLElement ? (ptr.dataset.runner ?? selected?.id ?? "") : (selected?.id ?? "");
 	return {
 		pointerEnabled: root.dataset.pointerEnabled === "1",
 		runners,
 		stage: root.dataset.stage || "",
-		leaderId,
 	};
 }
 
