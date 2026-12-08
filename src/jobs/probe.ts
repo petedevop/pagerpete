@@ -1,6 +1,6 @@
 import { computeHead } from "../collectors/head.ts";
 import { fetchColoFromRequest, probeAll } from "../collectors/rpc.ts";
-import { classifyProbe } from "../collectors/status.ts";
+import { classifyProbe, probeAnswered } from "../collectors/status.ts";
 import {
 	LIVE_SNAPSHOT_KEY,
 	type LiveService,
@@ -78,8 +78,8 @@ export async function runProbeJob(
 		const meta = head.byEndpoint.get(ep.id);
 		const lag = meta?.lag ?? 0;
 		const status = classifyProbe(raw, lag);
-		const isUp = status === "up";
-		if (isUp) upCount++;
+		if (status === "up") upCount++;
+		const answered = probeAnswered(status);
 		// Rate-limited probes are not measurements: keep them out of the rollups.
 		const limited = status === "limited";
 		if (limited) limitedCount++;
@@ -89,14 +89,14 @@ export async function runProbeJob(
 
 		if (!limited) {
 			const bucket =
-				isUp && raw.latencyMs > 0 ? latencyBucket(raw.latencyMs) : null;
+				answered && raw.latencyMs > 0 ? latencyBucket(raw.latencyMs) : null;
 			writeStmts.push(
 				buildHourlyUpsert(
 					db,
 					hour,
 					ep.id,
-					isUp,
-					isUp ? raw.latencyMs : 0,
+					answered,
+					answered ? raw.latencyMs : 0,
 					lag,
 					bucket,
 				),

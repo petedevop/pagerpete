@@ -1,6 +1,6 @@
 // @ts-check
 
-/** Form (24h average, or recent median) never counts as faster than this. */
+/** Form (24h median, or recent median) never counts as faster than this. */
 export const FORM_FLOOR_MS = 10;
 export const ODDS_SOFTEN_K = 0.7;
 /** Payout quote above fair 1/p so wins land a bit player-favourable. */
@@ -126,7 +126,21 @@ export function serviceBlock(s, head) {
  */
 export function isOutOfRace(s) {
 	const lat = s.latency_ms;
-	return s.status === "down" || s.chain_ok === false || lat == null || !(lat > 0);
+	return s.status === "down" || s.status === "limited" || s.chain_ok === false || lat == null || !(lat > 0);
+}
+
+/**
+ * @param {LivePayload["services"][0]} s
+ * @param {number | undefined} head
+ */
+export function isStaleRunner(s, head) {
+	const lag = s.lag ?? 0;
+	if (lag >= 1) return true;
+	if (head != null && Number.isFinite(head)) {
+		const block = serviceBlock(s, head);
+		if (block != null && head - block > 1) return true;
+	}
+	return false;
 }
 
 /**
@@ -146,7 +160,7 @@ function goodMs(s) {
 }
 
 /**
- * Runner form: 24-hour average response (`form_ms` from the probe job), floored.
+ * Runner form: 24-hour median response (`form_ms` from the probe job), floored.
  * Falls back to the median of recent good probes (~30 min), then to the current
  * response when there is no history.
  * @param {LivePayload["services"][0]} s
@@ -186,7 +200,11 @@ export function rankRace(live) {
 			photo: false,
 		});
 	}
+	const svcById = new Map(services.map((s) => [s.id, s]));
 	order.sort((a, b) => {
+		const aStale = isStaleRunner(/** @type {LivePayload["services"][0]} */ (svcById.get(a.id)), head);
+		const bStale = isStaleRunner(/** @type {LivePayload["services"][0]} */ (svcById.get(b.id)), head);
+		if (aStale !== bStale) return aStale ? 1 : -1;
 		if (a.score !== b.score) return a.score - b.score;
 		const ab = a.block ?? -Infinity;
 		const bb = b.block ?? -Infinity;
@@ -218,6 +236,40 @@ function median(values) {
 	const mid = Math.floor(sorted.length / 2);
 	if (sorted.length % 2 === 1) return sorted[mid];
 	return (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+/**
+ * Linear interpolation between order statistics.
+ * @param {number[]} sorted ascending
+ * @param {number} p percentile in (0, 1]
+ */
+function percentile(sorted, p) {
+	if (!sorted.length) return 0;
+	if (sorted.length === 1) return sorted[0];
+	const pos = (sorted.length - 1) * p;
+	const lo = Math.floor(pos);
+	const hi = Math.ceil(pos);
+	if (lo === hi) return sorted[lo];
+	const w = pos - lo;
+	return sorted[lo] * (1 - w) + sorted[hi] * w;
+}
+
+/**
+ * @param {LivePayload["services"][0]} s
+ * @returns {{ p50: number; p95: number; p99: number; jitterMs: number | null } | null}
+ */
+export function latencySpread(s) {
+	const ms = goodMs(s);
+	if (ms.length < 2) return null;
+	const sorted = [...ms].sort((a, b) => a - b);
+	const mid = median(sorted);
+	const jitterMs = sorted.length >= 3 ? Math.round(median(sorted.map((v) => Math.abs(v - mid)))) : null;
+	return {
+		p50: Math.round(percentile(sorted, 0.5)),
+		p95: Math.round(percentile(sorted, 0.95)),
+		p99: Math.round(percentile(sorted, 0.99)),
+		jitterMs,
+	};
 }
 
 /**
@@ -553,7 +605,19 @@ export function buildFormCardText(s, rankIndex, live, winOdds, displayName) {
 	rows.push(cardRow("Now", hasLat ? `⏱️ ${lat}ms` : "—", "Last check (form only). Your chips ride the next race.", nowTone));
 	const figs = formFigures(live, s.id);
 	if (figs) rows.push(cardRow("Last 5", `🏁 ${figs}`, "Flat places, oldest first. x = scratched.", figuresTone(figs)));
-	rows.push(cardRow("Form", `📐 ${form}ms · 24h`, "Day-average ping. Shorter form = natural favourite.", hasLat && lat <= form ? "ok" : "warn"));
+	rows.push(cardRow("Form", `📐 ${form}ms · 24h`, "Day-median ping. Shorter form = natural favourite.", hasLat && lat <= form ? "ok" : "warn"));
+	const spread = latencySpread(s);
+	if (spread) {
+		const jitter = spread.jitterMs != null ? ` · jitter ±${spread.jitterMs} ms` : "";
+		rows.push(cardRow("Spread", `p50 ${spread.p50} · p95 ${spread.p95} · p99 ${spread.p99} ms${jitter}`, "Last 30 probes: interpolated p50/p95/p99 and typical wobble (MAD).", spread.p95 <= form * 1.25 ? "ok" : "warn"));
+	}
+	if (live?.head) {
+		const lag = s.lag ?? 0;
+		const fresh = lag === 0 ? "at head" : `${lag} block${lag === 1 ? "" : "s"} behind`;
+		const total = live.summary?.total ?? live.services?.length ?? 0;
+		const agree = live.head.agree ?? 0;
+		rows.push(cardRow("Fresh", `${fresh} · ${agree}/${total} agree`, "Chain head vs this RPC; how many endpoints share the agreed head.", lag === 0 ? "ok" : lag === 1 ? "warn" : "crit"));
+	}
 	rows.push(cardRow("Gear", gearLabel(gear), "Last ping vs recent median.", gearTone));
 	if (track) {
 		const goingTone = track.going === "firm" || track.going === "good" ? "ok" : track.going === "soft" ? "warn" : "crit";

@@ -60,9 +60,9 @@ export interface LiveService {
 	uptime_pct: number;
 	days: ServiceDay[];
 	recent: [number, number | null][];
-	/** Race form: mean good-probe latency over the last ~24h of rpc_hourly; null without data. */
+	/** Race form: median answered-probe latency over the last ~24h of rpc_hourly; null without data. */
 	form_ms?: number | null;
-	/** Mean good-probe latency at this UTC hour over the previous 7 days; null without data. */
+	/** Median answered-probe latency at this UTC hour over the previous 7 days; null without data. */
 	hour_ms?: number | null;
 	/** Per-endpoint head block when answering; omitted on older snapshots. */
 	block?: number | null;

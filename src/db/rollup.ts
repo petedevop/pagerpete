@@ -1,3 +1,4 @@
+/** `ok` increments ok_n when the probe answered (valid result: up or degraded). */
 export function buildHourlyUpsert(
 	db: D1Database,
 	hour: string,

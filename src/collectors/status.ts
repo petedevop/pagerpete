@@ -26,3 +26,8 @@ export function classifyProbe(result: ProbeResult, lag: number): ServiceStatus {
 	}
 	return "up";
 }
+
+/** RPC returned a valid measurement (up or degraded), not down/limited. */
+export function probeAnswered(status: ServiceStatus): boolean {
+	return status === "up" || status === "degraded";
+}

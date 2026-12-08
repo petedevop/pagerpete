@@ -3,7 +3,9 @@ import { EXPECTED_RUNS_24H } from "../src/contract.ts";
 import {
 	computePipelineSlo,
 	computeUptimePct,
+	estimatePercentileFromBuckets,
 	estimatePercentilesFromBuckets,
+	healthyProbeCountFromHourly,
 	pipelineHourKeys,
 	retentionCutoffs,
 } from "../src/slo.ts";
@@ -20,6 +22,7 @@ describe("uptime and pipeline math", () => {
 					ok_n: 50,
 					sum_ms: 0,
 					max_lag: 0,
+					b0: 50,
 				},
 			],
 			[
@@ -131,8 +134,28 @@ describe("uptime and pipeline math", () => {
 		const buckets = [18, 2, 0, 0, 0, 0, 0, 0, 0, 0];
 		const fromN = estimatePercentilesFromBuckets(buckets, 30);
 		const fromBuckets = estimatePercentilesFromBuckets(buckets, 20);
-		expect(fromN.p95).toBe(0);
-		expect(fromBuckets.p95).toBe(100);
+		expect(fromN.p95).toBeGreaterThan(0);
+		expect(fromBuckets.p95).toBe(75);
+	});
+
+	it("healthyProbeCountFromHourly uses buckets and max_lag", () => {
+		const row = {
+			hour: "2026-01-01T00",
+			endpoint_id: "a",
+			n: 10,
+			ok_n: 10,
+			sum_ms: 0,
+			max_lag: 0,
+			b0: 8,
+			b8: 2,
+		};
+		expect(healthyProbeCountFromHourly(row)).toBe(8);
+		expect(healthyProbeCountFromHourly({ ...row, max_lag: 3 })).toBe(0);
+	});
+
+	it("interpolates percentiles within buckets", () => {
+		const buckets = [10, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+		expect(estimatePercentileFromBuckets(buckets, 10, 0.5)).toBe(25);
 	});
 
 	it("retention cutoffs", () => {

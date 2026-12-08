@@ -78,7 +78,8 @@ export function probeJobReadBatch(
 			.bind(liveKey),
 		db
 			.prepare(
-				`SELECT hour, endpoint_id, n, ok_n, sum_ms, max_lag FROM rpc_hourly WHERE hour >= ?`,
+				`SELECT hour, endpoint_id, n, ok_n, sum_ms, max_lag, b0,b1,b2,b3,b4,b5,b6,b7,b8,b9
+         FROM rpc_hourly WHERE hour >= ?`,
 			)
 			.bind(hourlySince),
 		db
@@ -89,7 +90,8 @@ export function probeJobReadBatch(
 		// Same UTC hour on previous days: primary-key lookups, ~1 row per endpoint per day.
 		db
 			.prepare(
-				`SELECT endpoint_id, ok_n, sum_ms FROM rpc_hourly WHERE hour IN (${sameHourKeys.map(() => "?").join(",") || "NULL"})`,
+				`SELECT endpoint_id, ok_n, sum_ms, max_lag, b0,b1,b2,b3,b4,b5,b6,b7,b8,b9
+         FROM rpc_hourly WHERE hour IN (${sameHourKeys.map(() => "?").join(",") || "NULL"})`,
 			)
 			.bind(...sameHourKeys),
 	];
@@ -99,7 +101,7 @@ export type ProbeJobReadResult = {
 	prevLiveRow: { json: string; generated_at: string } | undefined;
 	hourly: HourlyRow[];
 	daily: DailyRow[];
-	sameHour: { endpoint_id: string; ok_n: number; sum_ms: number }[];
+	sameHour: HourlyRow[];
 };
 
 export function parseProbeJobReadBatch(

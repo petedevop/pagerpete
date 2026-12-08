@@ -18,6 +18,8 @@ import {
 	formMs,
 	hasDualGear,
 	isNewerRace,
+	isStaleRunner,
+	latencySpread,
 	oddsFor,
 	oddsLabel,
 	PHOTO_FINISH_MS,
@@ -189,6 +191,23 @@ describe("rankRace flat sprint", () => {
 
 	it("live-stale → drpc", () => {
 		assert.equal(rankRace(liveStale).order[0]?.id, "drpc");
+	});
+
+	it("ranks fresh runners ahead of stale at equal or better latency", () => {
+		const live = {
+			generated_at: "2026-01-01T00:00:00.000Z",
+			head: { block: 100, agree: 6 },
+			summary: { total: 8 },
+			services: [
+				svc({ id: "stale", latency_ms: 50, lag: 2, block: 98 }),
+				svc({ id: "fresh", latency_ms: 80, lag: 0, block: 100 }),
+			],
+		};
+		assert.equal(isStaleRunner(live.services[0], 100), true);
+		assert.equal(isStaleRunner(live.services[1], 100), false);
+		const { order } = rankRace(live);
+		assert.equal(order[0]?.id, "fresh");
+		assert.equal(order[1]?.id, "stale");
 	});
 
 	it("down service with latency_ms 0 cannot win", () => {
@@ -497,11 +516,13 @@ describe("runner form card", () => {
 	const live = {
 		generated_at: "2026-01-01T00:00:00.000Z",
 		head: { block: 100, agree: 1 },
+		summary: { total: 2 },
 		services: [
 			svc({
 				id: "a",
 				form_ms: 100,
 				hour_ms: 130,
+				lag: 0,
 				recent: [
 					[1, 90],
 					[1, 90],
@@ -555,6 +576,23 @@ describe("runner form card", () => {
 		assert.doesNotMatch(buildFormCardText(svc({ id: "n" }), 0, null), /Last 5/);
 	});
 
+	it("latencySpread interpolates percentiles and MAD jitter in ms", () => {
+		const spread = latencySpread(
+			svc({
+				recent: [
+					[1, 40],
+					[1, 50],
+					[1, 60],
+					[1, 200],
+				],
+			}),
+		);
+		assert.ok(spread);
+		assert.equal(spread.p50, 55);
+		assert.ok(spread.p95 >= 150);
+		assert.equal(spread.jitterMs, 10);
+	});
+
 	it("swing is null with fewer than 3 good probes", () => {
 		assert.equal(
 			swingPct(
@@ -581,12 +619,14 @@ describe("runner form card", () => {
 		);
 	});
 
-	it("card shows ping, gear, going and this-hour; no incident row", () => {
+	it("card shows spread, freshness, ping, gear, going and this-hour", () => {
 		const a = buildFormCardText(live.services[0], 0, live);
 		assert.match(a, /^X/);
 		assert.match(a, /Now\t⏱️ 100ms/);
 		assert.match(a, /Last 5\t🏁 1-2-1-x-1/);
 		assert.match(a, /Form\t📐 100ms · 24h/);
+		assert.match(a, /Spread\tp50 .+ · p95 .+ · p99 .+ ms/);
+		assert.match(a, /Fresh\tat head · 1\/2 agree/);
 		assert.match(a, /Gear\t/);
 		assert.match(a, /Going\t.+\d+ms/);
 		assert.doesNotMatch(a, /field ~/);

@@ -58,19 +58,42 @@ describe("summary and snapshot", () => {
 	});
 });
 
+const HOURLY_BASE = {
+	hour: "2026-01-01T00",
+	endpoint_id: "a",
+	n: 10,
+	ok_n: 10,
+	sum_ms: 250,
+	max_lag: 0,
+	b0: 10,
+	b1: 0,
+	b2: 0,
+	b3: 0,
+	b4: 0,
+	b5: 0,
+	b6: 0,
+	b7: 0,
+	b8: 0,
+	b9: 0,
+};
+
 describe("form24hMs", () => {
-	it("is the mean good-probe latency across hourly rows", () => {
-		expect(
-			form24hMs([
-				{ ok_n: 60, sum_ms: 6000 },
-				{ ok_n: 30, sum_ms: 6000 },
-			]),
-		).toBe(133);
+	it("is the median answered-probe latency from hourly buckets", () => {
+		expect(form24hMs([HOURLY_BASE])).toBe(25);
+		expect(form24hMs([{ ...HOURLY_BASE, b0: 0, b1: 10 }])).toBe(75);
 	});
 
-	it("is null with no good probes", () => {
+	it("is null with no bucketed probes", () => {
 		expect(form24hMs([])).toBeNull();
-		expect(form24hMs([{ ok_n: 0, sum_ms: 0 }])).toBeNull();
+		expect(
+			form24hMs([
+				{
+					...HOURLY_BASE,
+					ok_n: 0,
+					b0: 0,
+				},
+			]),
+		).toBeNull();
 	});
 });
 
@@ -130,6 +153,34 @@ describe("probe data accuracy", () => {
 		expect(svc.recent).toEqual([
 			[0, null],
 			[0, null],
+		]);
+	});
+
+	it("degraded probes keep latency in the live snapshot and recent strip", () => {
+		const svc = buildLiveService({
+			ep: {
+				id: "slow",
+				name: "Slow",
+				url: "https://rpc.example/",
+			} as Parameters<typeof buildLiveService>[0]["ep"],
+			raw: {
+				ok: true,
+				chainOk: true,
+				block: 99,
+				latencyMs: 1800,
+				err: null,
+			},
+			meta: { lag: 0, block: 99 },
+			status: "degraded",
+			prevRecent: [[1, 120]],
+			uptimePct: 99,
+			dayRows: [],
+		});
+		expect(svc.status).toBe("degraded");
+		expect(svc.latency_ms).toBe(1800);
+		expect(svc.recent).toEqual([
+			[1, 120],
+			[1, 1800],
 		]);
 	});
 });

@@ -1,9 +1,12 @@
+import { probeAnswered } from "../collectors/status.ts";
 import type {
 	LiveService,
 	LiveSnapshot,
 	ServiceStatus,
 	SummaryStatus,
 } from "../contract.ts";
+import type { HourlyRow } from "../db/rows.ts";
+import { estimatePercentileFromBuckets, mergedHourlyBuckets } from "../slo.ts";
 import type { RpcEndpointConfig } from "../upstreams.ts";
 import { hostFromUrl } from "../upstreams.ts";
 
@@ -52,30 +55,24 @@ export function buildLiveSnapshotBody(params: {
 
 export function appendProbeRecent(
 	prevRecent: [number, number | null][] | undefined,
-	isUp: boolean,
+	answered: boolean,
 	latencyMs: number,
 ): [number, number | null][] {
 	const recent = prevRecent ?? [];
 	return [
 		...(recent.slice(-29) as [number, number | null][]),
-		[isUp ? 1 : 0, isUp && latencyMs > 0 ? latencyMs : null],
+		[answered ? 1 : 0, answered && latencyMs > 0 ? latencyMs : null],
 	];
 }
 
 /**
- * Race form: mean latency of good probes across the hourly rollup rows passed
- * in (the probe job loads the last ~24h). Null when there are no good probes.
+ * Race form: median latency of answered probes across hourly rollup rows (last ~24h),
+ * estimated from latency buckets. Null when there are no bucketed probes.
  */
-export function form24hMs(
-	rows: readonly { ok_n: number; sum_ms: number }[],
-): number | null {
-	let ok = 0;
-	let sum = 0;
-	for (const r of rows) {
-		ok += r.ok_n;
-		sum += r.sum_ms;
-	}
-	return ok > 0 && sum > 0 ? Math.round(sum / ok) : null;
+export function form24hMs(rows: readonly HourlyRow[]): number | null {
+	const { buckets, total } = mergedHourlyBuckets(rows);
+	if (total <= 0) return null;
+	return Math.round(estimatePercentileFromBuckets(buckets, total, 0.5));
 }
 
 /**
@@ -126,12 +123,12 @@ export type ServiceBuildInput = {
 
 export function buildLiveService(input: ServiceBuildInput): LiveService {
 	const { ep, raw, meta, status, dayRows } = input;
-	const isUp = status === "up";
+	const answered = probeAnswered(status);
 	// Rate-limited: unmeasured; keep the prior recent strip as it was.
 	const newRecent =
 		status === "limited"
 			? (input.prevRecent ?? [])
-			: appendProbeRecent(input.prevRecent, isUp, raw.latencyMs);
+			: appendProbeRecent(input.prevRecent, answered, raw.latencyMs);
 	const epBlock =
 		status === "down" ||
 		status === "limited" ||
@@ -145,7 +142,7 @@ export function buildLiveService(input: ServiceBuildInput): LiveService {
 		name: ep.name,
 		host: hostFromUrl(ep.url),
 		status,
-		latency_ms: isUp ? raw.latencyMs : 0,
+		latency_ms: answered ? raw.latencyMs : 0,
 		lag: meta?.lag ?? 0,
 		chain_ok: raw.chainOk,
 		err: raw.err,

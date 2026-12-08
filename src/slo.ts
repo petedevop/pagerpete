@@ -29,9 +29,60 @@ function computeSliFromCounts(total: number, good: number): number {
 	return (good / total) * 100;
 }
 
+const BUCKET_LO = [0, 50, 100, 200, 300, 500, 750, 1000, 1500, 3000] as const;
+const BUCKET_HI = [
+	50, 100, 200, 300, 500, 750, 1000, 1500, 3000, 6000,
+] as const;
+
+function hourlyBucketArray(h: HourlyRow): number[] {
+	return [
+		h.b0 ?? 0,
+		h.b1 ?? 0,
+		h.b2 ?? 0,
+		h.b3 ?? 0,
+		h.b4 ?? 0,
+		h.b5 ?? 0,
+		h.b6 ?? 0,
+		h.b7 ?? 0,
+		h.b8 ?? 0,
+		h.b9 ?? 0,
+	];
+}
+
+/** Probes with latency ≤ 1500 ms (b0–b7). */
+export function latencyHealthyProbeCount(buckets: readonly number[]): number {
+	let n = 0;
+	for (let i = 0; i < 8; i++) n += buckets[i] ?? 0;
+	return n;
+}
+
+/**
+ * Healthy probes in one hourly row: answered, ≤1500 ms, hour had no lag ≥ 3 blocks.
+ * Uses buckets when present; falls back to ok_n for legacy rows without bucket counts.
+ */
+export function healthyProbeCountFromHourly(h: HourlyRow): number {
+	if (h.max_lag >= 3) return 0;
+	const buckets = hourlyBucketArray(h);
+	const fromBuckets = latencyHealthyProbeCount(buckets);
+	if (fromBuckets > 0) return fromBuckets;
+	return h.ok_n;
+}
+
+/**
+ * Completed-day rollup: no per-hour buckets in rpc_daily — approximate healthy probes
+ * from ok_n (answered), p95, and max_lag (see uptime trade-off in release notes).
+ */
+function healthyProbeCountFromDaily(d: DailyRow): number {
+	if (d.max_lag >= 3) return 0;
+	if (d.p95_ms <= 1500) return d.ok_n;
+	if (d.p50_ms <= 1500) return Math.round(d.ok_n * 0.5);
+	return 0;
+}
+
 /**
  * Uptime over the rolling window: completed days from `rpc_daily` plus today's
  * hourly rows. One decimal; 100 when nothing has been measured yet.
+ * Numerator is healthy probes (up at probe time), not merely answered.
  */
 export function computeUptimePct(
 	hourly: HourlyRow[],
@@ -44,12 +95,12 @@ export function computeUptimePct(
 	for (const d of daily) {
 		if (d.day >= today) continue;
 		total += d.n;
-		good += d.ok_n;
+		good += healthyProbeCountFromDaily(d);
 	}
 	for (const h of hourly) {
 		if (h.hour.slice(0, 10) !== today) continue;
 		total += h.n;
-		good += h.ok_n;
+		good += healthyProbeCountFromHourly(h);
 	}
 	return Math.round(computeSliFromCounts(total, good) * 10) / 10;
 }
@@ -119,31 +170,51 @@ export function retentionCutoffs(now = new Date()): {
 	};
 }
 
+/**
+ * Interpolated percentile within latency buckets (linear in each bucket).
+ * @param p fraction in (0, 1], e.g. 0.5 for median
+ */
+export function estimatePercentileFromBuckets(
+	buckets: readonly number[],
+	total: number,
+	p: number,
+): number {
+	if (total <= 0 || p <= 0) return 0;
+	const target = total * p;
+	let cum = 0;
+	for (let i = 0; i < buckets.length; i++) {
+		const count = buckets[i] ?? 0;
+		if (count <= 0) continue;
+		if (cum + count >= target) {
+			const frac = (target - cum) / count;
+			const lo = BUCKET_LO[i] ?? 0;
+			const hi = BUCKET_HI[i] ?? lo;
+			return lo + frac * (hi - lo);
+		}
+		cum += count;
+	}
+	return BUCKET_HI[BUCKET_HI.length - 2] ?? 3000;
+}
+
 export function estimatePercentilesFromBuckets(
 	buckets: number[],
 	total: number,
 ): { p50: number; p95: number } {
-	if (total <= 0) return { p50: 0, p95: 0 };
-	const edges = [
-		50,
-		100,
-		200,
-		300,
-		500,
-		750,
-		1000,
-		1500,
-		3000,
-		Number.POSITIVE_INFINITY,
-	];
-	let cum = 0;
-	let p50 = 0;
-	let p95 = 0;
-	for (let i = 0; i < buckets.length; i++) {
-		cum += buckets[i];
-		const pct = cum / total;
-		if (!p50 && pct >= 0.5) p50 = edges[i];
-		if (!p95 && pct >= 0.95) p95 = edges[i];
+	return {
+		p50: estimatePercentileFromBuckets(buckets, total, 0.5),
+		p95: estimatePercentileFromBuckets(buckets, total, 0.95),
+	};
+}
+
+export function mergedHourlyBuckets(rows: readonly HourlyRow[]): {
+	buckets: number[];
+	total: number;
+} {
+	const buckets = Array(10).fill(0);
+	for (const r of rows) {
+		const b = hourlyBucketArray(r);
+		for (let i = 0; i < 10; i++) buckets[i] += b[i];
 	}
-	return { p50, p95 };
+	const total = buckets.reduce((a, x) => a + x, 0);
+	return { buckets, total };
 }
