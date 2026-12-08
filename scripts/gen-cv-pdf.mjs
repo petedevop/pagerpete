@@ -15,6 +15,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadBannedHashes } from "./lib/banned-hashes.mjs";
 import { textMatchesBannedWordHashes } from "./lib/banned-word-scan.mjs";
+import { inlineLinksHtml } from "./lib/cv-render.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CV_JSON = path.join(ROOT, "public/cv/cv.json");
@@ -145,7 +146,7 @@ export function buildPrintHtml(data) {
 
 	const buildsLine =
 		typeof data.skills.builds === "string" && data.skills.builds.trim()
-			? `<p class="cv-skill-line"><strong>Builds:</strong> ${escapeHtml(data.skills.builds)}</p>`
+			? `<p class="cv-skill-line"><strong>Builds:</strong> ${inlineLinksHtml(data.skills.builds)}</p>`
 			: "";
 	const groupLines = Array.isArray(data.skills.technology_groups)
 		? data.skills.technology_groups.map(

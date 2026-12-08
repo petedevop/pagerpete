@@ -62,6 +62,13 @@ h1 {
 	text-decoration: none;
 }
 
+.cv-skill-line a.cv-inline-link {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-thickness: 0.5pt;
+	text-underline-offset: 1.5pt;
+}
+
 .cv-section {
 	margin-top: 0.6rem;
 }

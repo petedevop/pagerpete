@@ -478,6 +478,19 @@ a.cv-skill-chip:focus-visible {
   text-align: center;
 }
 
+/* Quiet inline link in the builds line (Twilight Sword wiki). */
+.page-home .cv-builds-copy a.cv-inline-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.page-home .cv-builds-copy a.cv-inline-link:hover,
+.page-home .cv-builds-copy a.cv-inline-link:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
 /* Education — section hairline is on .cv-block; skip .row-list rules so the
    heading isn’t sandwiched between two lines. */
 .page-home .cv-edu-list {

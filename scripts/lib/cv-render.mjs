@@ -6,6 +6,25 @@
 import { escapeHtml } from "../../public/js/escape.js";
 
 /**
+ * Escaped copy where markdown links [text](https://...) become subtle inline
+ * anchors. The Twilight Sword wiki link also carries its title/aria label.
+ * @param {string} text
+ */
+export function inlineLinksHtml(text) {
+	const escaped = escapeHtml(text);
+	return escaped.replace(
+		/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,
+		(_m, label, href) => {
+			const wiki = href === "https://dnd.pagerpete.com/wiki/";
+			const attrs = wiki
+				? ' aria-label="a large D&amp;D game (Twilight Sword wiki)"'
+				: "";
+			return `<a class="cv-inline-link" href="${href}"${attrs}>${label}</a>`;
+		},
+	);
+}
+
+/**
  * @typedef {{
  *   employer: string;
  *   title: string;
@@ -181,7 +200,7 @@ export function cvPageHtml(data) {
 	const buildsCopy =
 		typeof data.skills.builds === "string" ? data.skills.builds.trim() : "";
 	const buildsBlock = buildsCopy
-		? `  <p class="meta cv-builds-copy">${escapeHtml(buildsCopy)}</p>`
+		? `  <p class="meta cv-builds-copy">${inlineLinksHtml(buildsCopy)}</p>`
 		: "";
 	const techGroups = technologyGroupsHtml(data.skills);
 	const summary = data.summary?.trim()
