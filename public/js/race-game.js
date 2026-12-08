@@ -1,8 +1,8 @@
 // @ts-check
 import { getCachedLive, nextPollAt, shouldShowQuota, shouldShowStale } from "./api.js?v=8cd448347fb8";
 import { prefersReducedMotion } from "./motion.js?v=439279e0bba4";
-import { buildFormCardText, CONTENDER_MAX_WIN, isNewerRace, oddsFor, oddsLabel, raceKey, raceWaypoints, rankRace } from "./race-engine.js?v=aae858b80d65";
-import { bindRaceBoardFold, bindRaceInfo, ensureRaceShell, paintRaceView } from "./race-view.js?v=72827c119f00";
+import { buildFormCardText, CONTENDER_MAX_WIN, isNewerRace, oddsFor, oddsLabel, raceKey, raceWaypoints, rankRace } from "./race-engine.js?v=20f26fa9fec6";
+import { bindRaceBoardFold, bindRaceInfo, ensureRaceShell, paintRaceView } from "./race-view.js?v=086e2c735922";
 
 const LOCK_LEAD_MS = 0;
 const RUN_MS = 10_000;

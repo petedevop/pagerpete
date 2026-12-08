@@ -609,7 +609,7 @@ export function buildFormCardText(s, rankIndex, live, winOdds, displayName) {
 	rows.push(cardRow("Form", `📐 ${form}ms · 24h`, "Day-median ping. Shorter form = natural favourite.", hasLat && lat <= form ? "ok" : "warn"));
 	const spread = latencySpread(s);
 	if (spread) {
-		const jitter = spread.jitterMs != null ? `\n±${spread.jitterMs} ms jitter` : "";
+		const jitter = spread.jitterMs != null ? ` · ±${spread.jitterMs} ms jitter` : "";
 		rows.push(cardRow("p50/95/99", `p50 ${spread.p50} · p95 ${spread.p95} · p99 ${spread.p99} ms${jitter}`, "Last 30 probes: interpolated p50/p95/p99 and typical wobble (MAD).", spread.p95 <= form * 1.25 ? "ok" : "warn"));
 	}
 	if (live?.head) {
