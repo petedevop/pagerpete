@@ -1222,7 +1222,9 @@
 
 .race-card-header .race-clock {
   flex-shrink: 0;
-  align-items: flex-start;
+  /* Label first, dial last: the dial sits in the card's top-right corner. */
+  flex-direction: row-reverse;
+  align-items: center;
   gap: 0.2rem;
   margin: -0.1rem 0 0;
   max-width: 55%;
@@ -1238,8 +1240,7 @@
   font-size: 0.58rem;
   line-height: 1.2;
   text-align: right;
-  white-space: normal;
-  max-width: 4.25rem;
+  white-space: nowrap;
 }
 
 .race-card-body {
@@ -1366,12 +1367,19 @@
   color: var(--text);
 }
 
+/* p50/95/99 and Wobble: the value takes the full card width on its own line
+   under its label, so all segments sit on one neat line (4-digit ms included). */
 .race-card-v-wrap {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   column-gap: 0;
   row-gap: 0.12rem;
   align-items: baseline;
+}
+
+.race-card-k:has(+ .race-card-v-wrap) {
+  grid-column: 1 / -1;
 }
 
 .race-card-v-seg {

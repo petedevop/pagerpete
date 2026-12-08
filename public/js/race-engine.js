@@ -605,7 +605,7 @@ export function buildFormCardText(s, rankIndex, live, winOdds, displayName) {
 	if (s.host) rows.push(s.host);
 	rows.push(cardRow("Now", hasLat ? `⏱️ ${lat}ms` : "—", "Latest response time from this server.", nowTone));
 	const figs = formFigures(live, s.id);
-	if (figs) rows.push(cardRow("Last 5", `🏁 ${figs}`, "Place in each of the last 5 races, oldest first. x = scratched.", figuresTone(figs)));
+	if (figs) rows.push(cardRow("Last 5", `🏁 ${figs}`, "Place in each of the 5 races before the latest, oldest first. x = scratched.", figuresTone(figs)));
 	rows.push(cardRow("Form", `📐 ${form}ms · 24h`, "Median response time over the last 24 hours.", hasLat && lat <= form ? "ok" : "warn"));
 	const spread = latencySpread(s);
 	const jitterTail = spread?.jitterMs != null ? ` · ±${spread.jitterMs} ms jitter` : "";
@@ -617,7 +617,7 @@ export function buildFormCardText(s, rankIndex, live, winOdds, displayName) {
 		const fresh = lag === 0 ? "at head" : `${lag} block${lag === 1 ? "" : "s"} behind`;
 		const total = live.summary?.total ?? live.services?.length ?? 0;
 		const agree = live.head.agree ?? 0;
-		rows.push(cardRow("Fresh", `${fresh} · ${agree}/${total} agree`, "Blocks behind the newest block, and how many servers share the agreed newest block.", lag === 0 ? "ok" : lag === 1 ? "warn" : "crit"));
+		rows.push(cardRow("Fresh", `${fresh} · ${agree}/${total} agree`, "How many blocks behind the newest block this server is, and how many servers share that newest block.", lag === 0 ? "ok" : lag === 1 ? "warn" : "crit"));
 	}
 	rows.push(cardRow("Gear", gearLabel(gear), "Latest ping vs its recent median: fast if 10% quicker, slow if 20% slower.", gearTone));
 	if (track) {
@@ -631,11 +631,11 @@ export function buildFormCardText(s, rankIndex, live, winOdds, displayName) {
 	}
 	// One always-same "Wobble" row so cards compare like for like (was Mood/Swing swapping in and out).
 	if (dual) {
-		rows.push(cardRow("Wobble", `🎲 Unpredictable${jitterTail}`, "Pings flip between quick and sluggish. ±ms jitter is the typical swing in milliseconds.", "warn"));
+		rows.push(cardRow("Wobble", `🎲 Unpredictable${jitterTail}`, "Pings flip between quick and sluggish. Jitter is the typical swing in milliseconds.", "warn"));
 	} else if (swing != null) {
-		rows.push(cardRow("Wobble", `${swing >= 25 ? "🎢 Streaky" : "🧘 Steady"} · ±${swing}%${jitterTail}`, "How steady its recent pings are. ±% is the typical swing around its median, ±ms jitter the same swing in milliseconds. Streaky = 25% or more.", swing >= 25 ? "warn" : "ok"));
+		rows.push(cardRow("Wobble", `${swing >= 25 ? "🎢 Streaky" : "🧘 Steady"} · ±${swing}%${jitterTail}`, "How much its recent pings vary from its median. The percentage is the typical swing; jitter is that swing in milliseconds. Streaky = 25% or more.", swing >= 25 ? "warn" : "ok"));
 	} else if (jitterTail) {
-		rows.push(cardRow("Wobble", jitterTail.replace(/^ · /, ""), "±ms jitter is the typical swing in milliseconds around its recent median.", "warn"));
+		rows.push(cardRow("Wobble", jitterTail.replace(/^ · /, ""), "Jitter is the typical swing of its recent pings, in milliseconds.", "warn"));
 	}
 	if (up != null) {
 		rows.push(cardRow("Answered", `${up >= 99.9 ? "🟢" : up >= 99 ? "🟡" : "🔴"} ${up}% · 30d`, "Share of probes in 30 days that got a valid reply. Rate-limited probes are left out.", up >= 99.9 ? "ok" : up >= 99 ? "warn" : "crit"));

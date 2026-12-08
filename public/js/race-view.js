@@ -2,7 +2,7 @@
 import { escapeHtml } from "./escape.js?v=83de26f862d2";
 import { prefersReducedMotion } from "./motion.js?v=439279e0bba4";
 
-export { oddsLabel as formatOdds } from "./race-engine.js?v=c2562a53df06";
+export { oddsLabel as formatOdds } from "./race-engine.js?v=9a71d6d652ce";
 
 /** @param {number} ms */
 export function formatCountdown(ms) {
@@ -491,7 +491,7 @@ function segmentCardValue(value) {
 			const sep = document.createElement("span");
 			sep.className = "race-card-v-sep";
 			sep.setAttribute("aria-hidden", "true");
-			sep.textContent = " · ";
+			sep.textContent = "\u00a0·\u00a0";
 			frag.append(sep);
 		}
 		const seg = document.createElement("span");
@@ -1173,18 +1173,50 @@ function showFormRowTip(anchor, text) {
 	tip.style.top = "0";
 	anchor.setAttribute("aria-describedby", FORM_ROW_TIP_ID);
 	const margin = 8;
-	const anchorRect = anchor.getBoundingClientRect();
+	// Use the whole row (label + value) so the tip never covers its own row,
+	// even when the value sits on its own line under the label.
+	const rects = [anchor.getBoundingClientRect()];
+	for (const sib of [anchor.previousElementSibling, anchor.nextElementSibling]) {
+		if (sib instanceof HTMLElement && sib.classList.contains("race-card-explain") && sib.dataset.explain === anchor.dataset.explain) {
+			rects.push(sib.getBoundingClientRect());
+		}
+	}
+	const anchorRect = {
+		top: Math.min(...rects.map((r) => r.top)),
+		bottom: Math.max(...rects.map((r) => r.bottom)),
+		left: Math.min(...rects.map((r) => r.left)),
+		right: Math.max(...rects.map((r) => r.right)),
+	};
 	const tipRect = tip.getBoundingClientRect();
 	tip.style.visibility = "";
 	const vw = window.innerWidth;
 	const vh = window.innerHeight;
-	let top = anchorRect.bottom + margin;
-	if (top + tipRect.height > vh - margin && anchorRect.top - margin - tipRect.height >= margin) {
-		top = anchorRect.top - margin - tipRect.height;
+	const below = anchorRect.bottom + margin;
+	const above = anchorRect.top - margin - tipRect.height;
+	let top;
+	if (below + tipRect.height <= vh - margin) top = below;
+	else if (above >= margin) top = above;
+	else top = Math.max(margin, vh - margin - tipRect.height);
+	// Prefer the left side of the form card on wide screens when there is room.
+	const card = anchor.closest(".race-runner-form");
+	const cardRect = card instanceof HTMLElement ? card.getBoundingClientRect() : null;
+	let left;
+	if (cardRect && cardRect.left - margin - tipRect.width >= margin) {
+		left = cardRect.left - margin - tipRect.width;
+		// Beside the card: vertically centred on the row, clamped to the viewport.
+		top = Math.max(margin, Math.min(anchorRect.top + (anchorRect.bottom - anchorRect.top) / 2 - tipRect.height / 2, vh - margin - tipRect.height));
+	} else if (cardRect) {
+		// Phones: the card spans the width, so put the tip clear of the whole card.
+		left = cardRect.left;
+		const cardBelow = cardRect.bottom + margin;
+		const cardAbove = cardRect.top - margin - tipRect.height;
+		if (cardBelow + tipRect.height <= vh - margin) top = cardBelow;
+		else if (cardAbove >= margin) top = cardAbove;
+	} else {
+		left = anchorRect.left;
 	}
-	let left = anchorRect.left + anchorRect.width / 2 - tipRect.width / 2;
 	left = Math.max(margin, Math.min(left, vw - margin - tipRect.width));
-	tip.style.top = `${Math.max(margin, Math.min(top, vh - margin - tipRect.height))}px`;
+	tip.style.top = `${top}px`;
 	tip.style.left = `${left}px`;
 }
 
