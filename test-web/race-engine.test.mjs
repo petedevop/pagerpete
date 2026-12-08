@@ -648,6 +648,7 @@ describe("runner form card", () => {
 		assert.match(a, /Last 5\t🏁 1-2-1-x-1/);
 		assert.match(a, /Form\t📐 100ms · 24h/);
 		assert.match(a, /p50\/95\/99\tp50 .+ · p95 .+ · p99 .+ ms/);
+		assert.doesNotMatch(a, /p50\/95\/99\t[^\n]*jitter/);
 		assert.match(a, /Fresh\tat head · 1\/2 agree/);
 		assert.match(a, /Gear\t/);
 		assert.match(a, /Going\t.+\d+ms/);
@@ -674,7 +675,7 @@ describe("runner form card", () => {
 			null,
 			"8/1",
 		);
-		assert.match(text, /Wobble\t🧘 Steady · ±10%/);
+		assert.match(text, /Wobble\t🧘 Steady · ±10%( · ±\d+ ms jitter)?/);
 		assert.doesNotMatch(text, /\b(Mood|Swing)\t/);
 		assert.match(text, /Payout\t8\/1 · Favourite/);
 	});

@@ -1,7 +1,7 @@
 /* RPC race game (home live board + status page).
  *
  *   1. Game        container
- *   2. Clock       minute clock to the next race (top left, above the track)
+ *   2. Clock       minute clock in the form card header (top right)
  *   3. Info        how-the-race-works cards
  *   4. Track       layout, PICK gutter, track surface
  *   5. Lanes       grid, heat colours, names, odds, chip piles, rails, horses, finish flags
@@ -384,7 +384,8 @@
   }
 }
 
-.race-game.has-runner-form .race-runner-form:not([hidden]) {
+.race-game.has-runner-form .race-runner-form:not([hidden]),
+.race-runner-form.is-clock-only {
   display: grid;
 }
 
@@ -1205,6 +1206,50 @@
   border-color: color-mix(in srgb, var(--heat) 42%, var(--hairline-strong));
 }
 
+/* Card shell: eyebrow + minute clock share the header row. */
+.race-card-header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-1);
+  margin: 0 0 0.35rem;
+}
+
+.race-card-header .race-card-eyebrow-slot {
+  margin: 0;
+}
+
+.race-card-header .race-clock {
+  flex-shrink: 0;
+  align-items: flex-start;
+  gap: 0.2rem;
+  margin: -0.1rem 0 0;
+  max-width: 55%;
+  color: var(--accent);
+}
+
+.race-card-header .race-clock-face {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.race-card-header .race-clock-label {
+  font-size: 0.58rem;
+  line-height: 1.2;
+  text-align: right;
+  white-space: normal;
+  max-width: 4.25rem;
+}
+
+.race-card-body {
+  display: contents;
+}
+
+.race-runner-form.is-clock-only .race-card-body {
+  display: none;
+}
+
 /* Card content */
 .race-card-eyebrow,
 .race-card-title,
@@ -1317,10 +1362,25 @@
   font-size: var(--text-meta);
   font-variant-numeric: tabular-nums;
   line-height: 1.25;
-  /* Wrap long values (e.g. percentile + jitter on two lines) instead of clipping with an ellipsis. */
-  white-space: pre-line;
   overflow-wrap: anywhere;
   color: var(--text);
+}
+
+.race-card-v-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0;
+  row-gap: 0.12rem;
+  align-items: baseline;
+}
+
+.race-card-v-seg {
+  white-space: nowrap;
+}
+
+.race-card-v-sep {
+  white-space: nowrap;
+  color: var(--text-muted);
 }
 
 /* Tone colours (after .race-card-v, which they colour) */
@@ -1343,13 +1403,24 @@
   cursor: help;
 }
 
-/* Dock above the track: the clock sits top left, inset a little from the
-   track's left edge. */
-.race-controls-dock {
-  display: flex;
-  align-items: center;
-  /* .race-game's row gap already sits under it. */
-  margin: 0 0 0 var(--space-2);
+.race-form-row-tip {
+  position: fixed;
+  z-index: 50;
+  max-width: min(18rem, calc(100vw - 1rem));
+  margin: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  line-height: var(--leading-body);
+  text-wrap: pretty;
+  color: var(--text);
+  pointer-events: none;
+}
+
+.race-form-row-tip[hidden] {
+  display: none;
 }
 
 /* Form column: the selected runner's form, then Clear bets tucked in the

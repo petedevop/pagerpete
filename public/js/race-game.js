@@ -1,8 +1,8 @@
 // @ts-check
 import { getCachedLive, nextPollAt, shouldShowQuota, shouldShowStale } from "./api.js?v=8cd448347fb8";
 import { prefersReducedMotion } from "./motion.js?v=439279e0bba4";
-import { buildFormCardText, CONTENDER_MAX_WIN, isNewerRace, oddsFor, oddsLabel, raceKey, raceWaypoints, rankRace, settleFromRanking } from "./race-engine.js?v=a845e7bf588f";
-import { bindBackPointer, bindRaceBoardFold, bindRaceInfo, bindRunnerTrack, ensureRaceShell, flyCoins, formatCredits, POT_CHIP, paintRaceView, potAddAmount } from "./race-view.js?v=5ad410c919e5";
+import { buildFormCardText, CONTENDER_MAX_WIN, isNewerRace, oddsFor, oddsLabel, raceKey, raceWaypoints, rankRace, settleFromRanking } from "./race-engine.js?v=c2562a53df06";
+import { bindBackPointer, bindFormCardTips, bindRaceBoardFold, bindRaceInfo, bindRunnerTrack, ensureRaceShell, flyCoins, formatCredits, POT_CHIP, paintRaceView, potAddAmount } from "./race-view.js?v=f8d868214cf9";
 import { applyDailyRefill, applySettlement, cancelBet, hasOpenBets, loadWallet, placeBets, safeLocalStorage, savePendingStakes, saveSelectedRunner, settlementKey, totalPendingStakes, WALLET_KEY } from "./race-wallet.js?v=1c62d5fbc6d2";
 
 const LOCK_LEAD_MS = 0;
@@ -112,6 +112,7 @@ export function mountRaceGame(root) {
 	root.dataset.mounted = "1";
 	// Build the DOM before binding handlers, or the track/pill listeners find nothing to attach to.
 	ensureRaceShell(root);
+	bindFormCardTips(document);
 	bindRaceInfo(document);
 	bindRaceBoardFold(document);
 	const liveRegion = document.getElementById("race-live");

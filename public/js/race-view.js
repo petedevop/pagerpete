@@ -2,7 +2,7 @@
 import { escapeHtml } from "./escape.js?v=83de26f862d2";
 import { prefersReducedMotion } from "./motion.js?v=439279e0bba4";
 
-export { oddsLabel as formatOdds } from "./race-engine.js?v=a845e7bf588f";
+export { oddsLabel as formatOdds } from "./race-engine.js?v=c2562a53df06";
 
 /** @param {number} ms */
 export function formatCountdown(ms) {
@@ -209,13 +209,33 @@ const CLOCK_HTML = [
 /** Under the track: opens the race info cards (#race-info sits right below the game). */
 const INFO_TOGGLE_HTML = `<button type="button" id="race-info-toggle" class="race-info-toggle" aria-expanded="false" aria-controls="race-info"><span class="race-info-toggle-label">About the measurement</span><svg class="race-info-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
 
-/** @param {HTMLElement} root */
+const FORM_ROW_TIP_ID = "race-form-row-tip";
+
+/** @param {HTMLElement} form */
+function ensureFormShell(form) {
+	if (form.querySelector(".race-card-header")) return;
+	form.innerHTML = ['<div class="race-card-header">', '<span class="race-card-eyebrow race-card-eyebrow-slot">Form</span>', CLOCK_HTML, "</div>", '<div class="race-card-body"></div>'].join("");
+}
+
+/**
+ * @param {HTMLElement} form
+ * @returns {HTMLElement}
+ */
+function formCardBody(form) {
+	if (form.classList.contains("race-runner-form")) ensureFormShell(form);
+	const body = form.querySelector(".race-card-body");
+	return body instanceof HTMLElement ? body : form;
+}
+
+/** @param {HTMLElement} form @param {string} text */
+function setFormEyebrow(form, text) {
+	const el = form.querySelector(".race-card-eyebrow-slot");
+	if (el) el.textContent = text;
+}
+
 export function ensureRaceShell(root) {
 	if (root.querySelector(".race-layout")) return;
 	root.innerHTML = [
-		'<div class="race-controls-dock">',
-		CLOCK_HTML,
-		"</div>",
 		'<div class="race-layout">',
 		'<div class="race-track-panel">',
 		'<div class="race-track-pointer-rail">',
@@ -232,19 +252,18 @@ export function ensureRaceShell(root) {
 		'<div class="race-track" role="group" aria-label="Live latency board"></div>',
 		"</div>",
 		'<div class="race-side">',
-		'<aside class="race-runner-form meta" hidden aria-live="polite"></aside>',
+		'<aside class="race-runner-form meta is-clock-only" aria-live="polite">',
+		'<div class="race-card-header">',
+		'<span class="race-card-eyebrow race-card-eyebrow-slot">Form</span>',
+		CLOCK_HTML,
+		"</div>",
+		'<div class="race-card-body"></div>',
+		"</aside>",
 		'<button type="button" class="btn race-cancel-bet" hidden>Clear bets</button>',
 		"</div>",
 		"</div>",
 		INFO_TOGGLE_HTML,
 	].join("");
-	const lastStep = root.closest(".race-board")?.querySelector(".race-steps li:last-child");
-	const dock = root.querySelector(".race-controls-dock");
-	const clock = dock?.querySelector(".race-clock");
-	if (lastStep && dock && clock) {
-		lastStep.append(clock);
-		dock.remove();
-	}
 }
 
 /**
@@ -458,16 +477,83 @@ export function paintRaceView(root, m) {
  * @param {HTMLElement} tip
  * @param {string} text
  */
+const SEGMENT_VALUE_LABELS = new Set(["p50/95/99", "Wobble"]);
+
+/**
+ * @param {string} value
+ * @returns {DocumentFragment}
+ */
+function segmentCardValue(value) {
+	const frag = document.createDocumentFragment();
+	const parts = value.split(/\s·\s/);
+	for (let i = 0; i < parts.length; i += 1) {
+		if (i > 0) {
+			const sep = document.createElement("span");
+			sep.className = "race-card-v-sep";
+			sep.setAttribute("aria-hidden", "true");
+			sep.textContent = " · ";
+			frag.append(sep);
+		}
+		const seg = document.createElement("span");
+		seg.className = "race-card-v-seg";
+		seg.textContent = parts[i].replace(/ /g, "\u00a0");
+		frag.append(seg);
+	}
+	return frag;
+}
+
+/**
+ * @param {HTMLElement} host
+ * @param {string} label
+ * @param {string} value
+ * @param {string} [why]
+ * @param {string} [tone]
+ */
+function appendFormCardRow(host, label, value, why, tone) {
+	const k = document.createElement("span");
+	k.className = "race-card-k";
+	k.textContent = label;
+	const v = document.createElement("span");
+	v.className = "race-card-v";
+	if (SEGMENT_VALUE_LABELS.has(label)) {
+		v.classList.add("race-card-v-wrap");
+		v.append(segmentCardValue(value));
+	} else {
+		v.textContent = value;
+	}
+	if (why) {
+		k.dataset.explain = why;
+		v.dataset.explain = why;
+		k.classList.add("race-card-explain");
+		v.classList.add("race-card-explain");
+		k.tabIndex = 0;
+		k.setAttribute("aria-describedby", FORM_ROW_TIP_ID);
+		v.setAttribute("aria-describedby", FORM_ROW_TIP_ID);
+	}
+	if (tone) {
+		k.classList.add(`race-tone-${tone}`);
+		v.classList.add(`race-tone-${tone}`);
+	}
+	host.append(k, v);
+}
+
 export function fillFormCard(tip, text) {
-	if (tip.dataset.text === text) return;
-	tip.dataset.text = text;
-	delete tip.dataset.score;
-	tip.classList.remove("is-scorecard");
-	tip.replaceChildren();
-	const eyebrow = document.createElement("span");
-	eyebrow.className = "race-card-eyebrow";
-	eyebrow.textContent = "Form";
-	tip.append(eyebrow);
+	const mainForm = tip.classList.contains("race-runner-form");
+	const host = mainForm ? formCardBody(tip) : tip;
+	if (host.dataset.text === text) return;
+	host.dataset.text = text;
+	if (mainForm) {
+		delete tip.dataset.score;
+		tip.classList.remove("is-scorecard");
+		setFormEyebrow(tip, "Form");
+	}
+	host.replaceChildren();
+	if (!mainForm) {
+		const eyebrow = document.createElement("span");
+		eyebrow.className = "race-card-eyebrow";
+		eyebrow.textContent = "Form";
+		host.append(eyebrow);
+	}
 	let sawTitle = false;
 	let sawHost = false;
 	text.split("\n").forEach((line) => {
@@ -484,27 +570,11 @@ export function fillFormCard(tip, text) {
 				p.className = "race-card-note";
 			}
 			p.textContent = line;
-			tip.append(p);
+			host.append(p);
 			return;
 		}
 		const [label, value, why, tone] = line.split("\t");
-		const k = document.createElement("span");
-		k.className = "race-card-k";
-		k.textContent = label;
-		const v = document.createElement("span");
-		v.className = "race-card-v";
-		v.textContent = value;
-		if (why) {
-			k.title = why;
-			v.title = why;
-			k.classList.add("race-card-explain");
-			v.classList.add("race-card-explain");
-		}
-		if (tone) {
-			k.classList.add(`race-tone-${tone}`);
-			v.classList.add(`race-tone-${tone}`);
-		}
-		tip.append(k, v);
+		appendFormCardRow(host, label, value, why, tone);
 	});
 }
 
@@ -595,21 +665,24 @@ function signedCredits(n) {
  * Stake/Won/Lost words are dropped — the signed total already says what happened,
  * and the narrow form slot was clipping “Lost” into “L…”.
  * Callers only pass a card when the player had open bets.
- * @param {HTMLElement} tip
+ * @param {HTMLElement} formEl
  * @param {RaceScorecard} card
  */
-export function fillScorecard(tip, card) {
+export function fillScorecard(formEl, card) {
 	const sig = JSON.stringify(card);
-	if (tip.dataset.score === sig) return;
-	tip.dataset.score = sig;
-	delete tip.dataset.text;
+	const mainForm = formEl.classList.contains("race-runner-form");
+	const tip = mainForm ? formCardBody(formEl) : formEl;
+	if (formEl.dataset.score === sig) return;
+	formEl.dataset.score = sig;
+	delete formEl.dataset.text;
+	if (mainForm) {
+		formEl.classList.add("is-scorecard");
+		formEl.classList.remove("is-clock-only");
+		setFormEyebrow(formEl, "Result");
+	} else {
+		tip.classList.add("is-scorecard");
+	}
 	tip.replaceChildren();
-	tip.classList.add("is-scorecard");
-
-	const eyebrow = document.createElement("span");
-	eyebrow.className = "race-card-eyebrow";
-	eyebrow.textContent = "Result";
-	tip.append(eyebrow);
 
 	const winLabel = document.createElement("span");
 	winLabel.className = "race-score-k";
@@ -663,6 +736,7 @@ function syncSelectedForm(root, m) {
 	if (m.scorecard) {
 		fillScorecard(form, m.scorecard);
 		form.hidden = false;
+		form.classList.remove("is-clock-only");
 		form.dataset.runner = m.scorecard.winnerId || "";
 		delete form.dataset.heat;
 		root.classList.add("has-runner-form");
@@ -673,14 +747,21 @@ function syncSelectedForm(root, m) {
 	const selected = m.runners.find((r) => r.selected && !r.out);
 	const text = typeof selected?.formTip === "string" ? selected.formTip : "";
 	if (!selected || !text) {
-		form.hidden = true;
-		form.replaceChildren();
+		form.classList.add("is-clock-only");
+		form.classList.remove("is-scorecard");
+		form.hidden = false;
+		const body = formCardBody(form);
+		body.replaceChildren();
+		delete body.dataset.text;
 		delete form.dataset.text;
+		delete form.dataset.score;
 		delete form.dataset.runner;
 		delete form.dataset.heat;
+		setFormEyebrow(form, "Form");
 		root.classList.remove("has-runner-form");
 		return;
 	}
+	form.classList.remove("is-clock-only");
 	fillFormCard(form, text);
 	form.dataset.runner = selected.id;
 	form.dataset.heat = String(Math.min(4, Math.round(selected.heat * 4)));
@@ -1055,6 +1136,160 @@ export function focusStageIfControlLost(root) {
 	if (!(active instanceof HTMLButtonElement || active instanceof HTMLInputElement) || !active.disabled) return;
 	const pick = root.querySelector(".race-raise-pill");
 	if (pick instanceof HTMLButtonElement && !pick.hidden) pick.focus();
+}
+
+/** @returns {HTMLElement} */
+function formRowTipEl() {
+	let el = document.getElementById(FORM_ROW_TIP_ID);
+	if (!(el instanceof HTMLElement)) {
+		el = document.createElement("div");
+		el.id = FORM_ROW_TIP_ID;
+		el.className = "race-form-row-tip meta";
+		el.setAttribute("role", "tooltip");
+		el.hidden = true;
+		document.body.append(el);
+	}
+	return el;
+}
+
+/** @param {HTMLElement | null} anchor */
+function hideFormRowTip(anchor) {
+	const tip = formRowTipEl();
+	tip.hidden = true;
+	tip.textContent = "";
+	if (anchor instanceof HTMLElement) anchor.removeAttribute("aria-describedby");
+}
+
+/**
+ * @param {HTMLElement} anchor
+ * @param {string} text
+ */
+function showFormRowTip(anchor, text) {
+	const tip = formRowTipEl();
+	tip.textContent = text;
+	tip.hidden = false;
+	tip.style.visibility = "hidden";
+	tip.style.left = "0";
+	tip.style.top = "0";
+	anchor.setAttribute("aria-describedby", FORM_ROW_TIP_ID);
+	const margin = 8;
+	const anchorRect = anchor.getBoundingClientRect();
+	const tipRect = tip.getBoundingClientRect();
+	tip.style.visibility = "";
+	const vw = window.innerWidth;
+	const vh = window.innerHeight;
+	let top = anchorRect.bottom + margin;
+	if (top + tipRect.height > vh - margin && anchorRect.top - margin - tipRect.height >= margin) {
+		top = anchorRect.top - margin - tipRect.height;
+	}
+	let left = anchorRect.left + anchorRect.width / 2 - tipRect.width / 2;
+	left = Math.max(margin, Math.min(left, vw - margin - tipRect.width));
+	tip.style.top = `${Math.max(margin, Math.min(top, vh - margin - tipRect.height))}px`;
+	tip.style.left = `${left}px`;
+}
+
+/**
+ * Custom row tips for the form card (and lane peek cards): fixed to the viewport so
+ * overflow on .race-game does not clip them.
+ * @param {Document | ParentNode} doc
+ */
+export function bindFormCardTips(doc) {
+	const scope = doc ?? document;
+	if (!scope || typeof scope.addEventListener !== "function") return;
+	const flagHost = scope instanceof Document ? scope.documentElement : scope instanceof HTMLElement ? scope : null;
+	if (!flagHost || flagHost.dataset.formTipBound === "1") return;
+	flagHost.dataset.formTipBound = "1";
+	formRowTipEl();
+
+	/** @type {HTMLElement | null} */
+	let openAnchor = null;
+	/** @type {HTMLElement | null} */
+	let tapAnchor = null;
+
+	const anchorFromTarget = (target) => {
+		if (!(target instanceof Element)) return null;
+		const el = target.closest(".race-card-explain");
+		return el instanceof HTMLElement ? el : null;
+	};
+
+	const openTip = (anchor, tapped) => {
+		const text = anchor.dataset.explain;
+		if (!text) return;
+		openAnchor = anchor;
+		showFormRowTip(anchor, text);
+		if (tapped) tapAnchor = anchor;
+	};
+
+	const hoverOk = () => typeof matchMedia === "function" && matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+	scope.addEventListener("mouseover", (ev) => {
+		if (!hoverOk()) return;
+		const anchor = anchorFromTarget(ev.target);
+		if (!anchor) return;
+		openTip(anchor, false);
+	});
+	scope.addEventListener("mouseout", (ev) => {
+		if (!hoverOk()) return;
+		const anchor = anchorFromTarget(ev.target);
+		if (!anchor) return;
+		const rel = /** @type {MouseEvent} */ (ev).relatedTarget;
+		if (rel instanceof Node && anchor.contains(rel)) return;
+		if (openAnchor === anchor && tapAnchor !== anchor) hideFormRowTip(anchor);
+	});
+
+	scope.addEventListener("focusin", (ev) => {
+		const anchor = anchorFromTarget(ev.target);
+		if (anchor) openTip(anchor, false);
+	});
+	scope.addEventListener("focusout", (ev) => {
+		const anchor = anchorFromTarget(ev.target);
+		if (!anchor || anchor !== openAnchor) return;
+		const next = /** @type {FocusEvent} */ (ev).relatedTarget;
+		if (next instanceof Node && anchor.contains(next)) return;
+		if (tapAnchor !== anchor) hideFormRowTip(anchor);
+	});
+
+	scope.addEventListener(
+		"click",
+		(ev) => {
+			const anchor = anchorFromTarget(ev.target);
+			if (anchor) {
+				ev.preventDefault();
+				ev.stopPropagation();
+				if (tapAnchor === anchor) {
+					tapAnchor = null;
+					hideFormRowTip(anchor);
+					openAnchor = null;
+				} else {
+					openTip(anchor, true);
+				}
+				return;
+			}
+			if (tapAnchor) {
+				hideFormRowTip(tapAnchor);
+				tapAnchor = null;
+				openAnchor = null;
+			}
+		},
+		true,
+	);
+
+	scope.addEventListener("keydown", (ev) => {
+		if (/** @type {KeyboardEvent} */ (ev).key === "Escape" && openAnchor) {
+			hideFormRowTip(openAnchor);
+			openAnchor = null;
+			tapAnchor = null;
+		}
+	});
+
+	const hideOnScroll = () => {
+		if (!openAnchor) return;
+		hideFormRowTip(openAnchor);
+		openAnchor = null;
+		tapAnchor = null;
+	};
+	scope.addEventListener("scroll", hideOnScroll, true);
+	window.addEventListener("scroll", hideOnScroll, true);
 }
 
 /**

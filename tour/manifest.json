@@ -37,7 +37,8 @@
 				"tooltip span.hero-stat": "tooltips.spec.mjs",
 				"tooltip span.race-card-k": "tooltips.spec.mjs",
 				"tooltip span.race-card-v": "tooltips.spec.mjs",
-				"tooltip span.race-lane-form-tip": "tooltips.spec.mjs"
+				"tooltip span.race-lane-form-tip": "tooltips.spec.mjs",
+				"tooltip div#race-form-row-tip": "tooltips.spec.mjs"
 			}
 		},
 		"/security/": {

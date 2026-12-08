@@ -135,11 +135,20 @@ describe("race-view.js", () => {
 		);
 		assert.doesNotMatch(viewSrc, /race-lane-place|\$\{r\.latencyMs\}ms/);
 		assert.match(viewSrc, /race-lane-podium-1/);
-		// Clock alone in the dock above the track; Clear bets tucked under the form.
-		assert.match(viewSrc, /race-controls-dock">',\s*CLOCK_HTML,\s*"<\/div>"/);
+		// Minute clock lives in the form card header (top right); Clear bets under the form.
 		assert.match(
 			viewSrc,
-			/race-side">',\s*'<aside class="race-runner-form[^']*',\s*'<button type="button" class="btn race-cancel-bet" hidden>Clear bets<\/button>'/,
+			/race-card-header">',\s*'<span class="race-card-eyebrow race-card-eyebrow-slot">Form<\/span>',\s*CLOCK_HTML/,
+		);
+		assert.doesNotMatch(viewSrc, /race-controls-dock/);
+		assert.match(viewSrc, /export function bindFormCardTips/);
+		assert.match(
+			viewSrc,
+			/'<aside class="race-runner-form meta is-clock-only" aria-live="polite">'/,
+		);
+		assert.match(
+			viewSrc,
+			/'<div class="race-card-body"><\/div>',\s*"<\/aside>",\s*'<button type="button" class="btn race-cancel-bet" hidden>Clear bets<\/button>'/,
 		);
 		assert.match(raceCss, /\.race-bank-amount[\s\S]*pointer-events:\s*none/);
 		assert.match(raceCss, /\.race-bank-amount[\s\S]*user-select:\s*none/);

@@ -147,16 +147,45 @@ test.describe("race form card", () => {
 	});
 });
 
-test("native title tips are present and meaningful", async ({ page }) => {
+test("form card row tips use the fixed tooltip, not native title", async ({
+	page,
+	isMobile,
+}) => {
 	await page.goto("/?fixtures=ok");
 	await page.waitForLoadState("networkidle");
 	await page
 		.locator(".race-runner-form")
 		.waitFor({ state: "visible", timeout: 20_000 });
+	const explain = page
+		.locator(".race-runner-form .race-card-k.race-card-explain")
+		.first();
+	await explain.waitFor({ state: "attached", timeout: 10_000 });
+	await expect(explain).not.toHaveAttribute("title", /.+/);
+	const custom = page.locator("#race-form-row-tip");
+	await expect(custom).toBeAttached();
+	if (!isMobile) {
+		await explain.hover();
+		await expect(custom).toBeVisible();
+		expect(await insideViewport(custom, page)).toBe("");
+		await page.mouse.move(2, 2);
+		await expect(custom).toBeHidden();
+	} else {
+		await explain.tap();
+		await expect(custom).toBeVisible();
+		expect(await insideViewport(custom, page)).toBe("");
+		await page.keyboard.press("Escape");
+		await expect(custom).toBeHidden();
+	}
+});
+
+test("native title tips elsewhere are present and meaningful", async ({
+	page,
+}) => {
+	await page.goto("/?fixtures=ok");
+	await page.waitForLoadState("networkidle");
 	await page
-		.locator(".race-runner-form .race-card-explain[title]")
-		.first()
-		.waitFor({ state: "attached", timeout: 10_000 });
+		.locator(".race-runner-form")
+		.waitFor({ state: "visible", timeout: 20_000 });
 	await page.evaluate(() => {
 		for (const d of document.querySelectorAll("details")) d.open = true;
 	});
@@ -169,12 +198,4 @@ test("native title tips are present and meaningful", async ({ page }) => {
 	expect(titles.length).toBeGreaterThan(0);
 	const bad = titles.filter((t) => t.title.trim().length < 3);
 	expect(bad, JSON.stringify(bad.slice(0, 5))).toEqual([]);
-	// Explain-tips in a race card: the key and its value carry the same reason.
-	const pairs = await page.$$eval(".race-card-k.race-card-explain", (ks) =>
-		ks.map((k) => [
-			k.getAttribute("title"),
-			k.nextElementSibling?.getAttribute("title"),
-		]),
-	);
-	for (const [k, v] of pairs) expect(v).toBe(k);
 });
