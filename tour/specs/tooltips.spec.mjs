@@ -125,44 +125,25 @@ test.describe("race form card", () => {
 		await jumpTo(page, "#race-game .race-track");
 	});
 
-	test("selecting a runner shows its form; form follows the pick", async ({
+	test("leader form card is visible beside the track on load", async ({
 		page,
 	}) => {
-		const lane = page.locator("#race-game .race-lane-pick").first();
-		await expect(lane).toBeVisible({ timeout: 20_000 });
-		const runner = await lane.getAttribute("data-runner");
+		const frame = page.locator(".race-leader-frame");
+		await expect(frame).toBeVisible({ timeout: 20_000 });
+		const runner = await frame.getAttribute("data-runner");
+		const lane = page.locator(`#race-game .race-lane[data-runner="${runner}"]`);
 		const name = (
 			(await lane.locator(".race-lane-name").textContent()) ?? ""
 		).trim();
-		await lane.click();
 		const form = page.locator(".race-runner-form");
 		await expect(form).toBeVisible();
 		await expect(form).toHaveAttribute("data-runner", runner ?? "");
 		await expect(form).toContainText(name);
-		await expect(form).toContainText(/Now|Form/);
-		// On phones the form sits under the track (may start below the fold);
-		// bring it on screen without page-jumping during play.
+		await expect(form).toContainText(/Form|Spread|Fresh/);
 		await form.evaluate((el) =>
 			el.scrollIntoView({ block: "nearest", behavior: "instant" }),
 		);
 		expect(await insideViewport(form, page)).toBe("");
-	});
-
-	test("every pickable runner can drive the form card", async ({ page }) => {
-		const lanes = page.locator("#race-game .race-lane-pick");
-		const n = await lanes.count();
-		expect(n).toBeGreaterThan(3);
-		const form = page.locator(".race-runner-form");
-		for (let i = 0; i < n; i++) {
-			const lane = lanes.nth(i);
-			const name = (
-				(await lane.locator(".race-lane-name").textContent()) ?? ""
-			).trim();
-			await lane.click();
-			await expect(form).toBeVisible();
-			await expect(form).toContainText(name);
-			await expect(form).toContainText(/Now|Form/);
-		}
 	});
 });
 
@@ -170,10 +151,8 @@ test("native title tips are present and meaningful", async ({ page }) => {
 	await page.goto("/?fixtures=ok");
 	await page.waitForLoadState("networkidle");
 	await page
-		.locator("#race-game .race-lane-pick")
-		.first()
-		.waitFor({ timeout: 20_000 });
-	await page.locator("#race-game .race-lane-pick").first().click();
+		.locator(".race-runner-form")
+		.waitFor({ state: "visible", timeout: 20_000 });
 	await page
 		.locator(".race-runner-form .race-card-explain[title]")
 		.first()

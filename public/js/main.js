@@ -102,7 +102,7 @@ function enableLazyCss() {
 
 function startBoard() {
 	startPolling();
-	void enableLazyCss().then(() => import("./board.js?v=809f372ef0b4"));
+	void enableLazyCss().then(() => import("./board.js?v=efa88bc7ee5f"));
 }
 
 function openFold(id) {

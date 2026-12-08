@@ -100,7 +100,12 @@ describe("race-view.js", () => {
 		assert.match(viewSrc, /aria-label="Live latency board"><\/div>/);
 		const raceShell =
 			viewSrc.match(/export function ensureRaceShell[\s\S]*?^}/m)?.[0] ?? "";
-		assert.doesNotMatch(raceShell, /race-raise-pill/);
+		assert.match(raceShell, /race-leader-frame/);
+		assert.match(raceShell, /race-runner-form/);
+		assert.doesNotMatch(
+			raceShell,
+			/race-bank-amount|race-raise-pill|<button[^>]*race-back-pointer/,
+		);
 		assert.doesNotMatch(viewSrc, /race-lane-place|\$\{r\.latencyMs\}ms/);
 		assert.match(viewSrc, /race-lane-podium-1/);
 	});
@@ -171,5 +176,12 @@ describe("race-view.js", () => {
 	it("spectator paint clears betting classes from the game root", () => {
 		assert.match(viewSrc, /root\.classList\.remove\("has-pending-stakes"/);
 		assert.match(viewSrc, /in \$\{whole\} seconds/);
+	});
+
+	it("spectator leader frame follows rank order via leaderId", () => {
+		assert.match(viewSrc, /function syncBackPointer/);
+		assert.match(viewSrc, /m\.leaderId/);
+		assert.match(viewSrc, /function syncLeaderForm/);
+		assert.doesNotMatch(viewSrc, /syncBackPointer[\s\S]*?race-bank-amount/s);
 	});
 });

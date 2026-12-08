@@ -81,9 +81,18 @@ test.describe("@local race game", () => {
 	}) => {
 		test.slow();
 		await boot(page);
+		await expect(page.locator(".race-leader-frame")).toBeVisible();
+		await expect(
+			page.locator(".race-bank-amount, .race-credits-num"),
+		).toHaveCount(0);
+		await expect(page.locator(".race-runner-form")).toBeVisible();
 		const winner = RUNNERS[0];
 		const snap = snapshot(0, winner, MINUTE);
 		await sendLive(page, snap);
+		await expect(page.locator(".race-leader-frame")).toHaveAttribute(
+			"data-runner",
+			winner,
+		);
 		await expect.poll(() => stage(page)).toBe("RUNNING");
 		await expect(page.locator(".race-clock-label")).toHaveText("Racing!");
 		await page.clock.runFor(RUN_MS + 500);

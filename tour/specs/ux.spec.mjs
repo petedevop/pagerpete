@@ -17,7 +17,7 @@ const KEY = {
 		"#compose-send",
 		".site-header nav a[href='#page']",
 		"#cv-title",
-		".race-back-pointer",
+		".race-leader-frame",
 	],
 	"/security/": ["main h1", "[data-copy-email]"],
 };

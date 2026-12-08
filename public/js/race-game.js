@@ -2,7 +2,7 @@
 import { getCachedLive, nextPollAt, shouldShowQuota, shouldShowStale } from "./api.js?v=8cd448347fb8";
 import { prefersReducedMotion } from "./motion.js?v=439279e0bba4";
 import { buildFormCardText, CONTENDER_MAX_WIN, isNewerRace, oddsFor, oddsLabel, raceKey, raceWaypoints, rankRace } from "./race-engine.js?v=853a9fe83f72";
-import { bindRaceBoardFold, bindRaceInfo, ensureRaceShell, paintRaceView } from "./race-view.js?v=35147581d865";
+import { bindRaceBoardFold, bindRaceInfo, ensureRaceShell, paintRaceView } from "./race-view.js?v=22844b1f9f8d";
 
 const LOCK_LEAD_MS = 0;
 const RUN_MS = 10_000;
@@ -248,7 +248,7 @@ export function mountRaceGame(root) {
 		applyClockStage();
 		const closed = trackClosed(live);
 		const { rank, odds, heatOf, cards } = derive();
-		const leader = rank.order[0]?.id ?? "";
+		const leaderId = rank.order[0]?.id ?? "";
 		const outSet = new Set(rank.out);
 		const placeOf = new Map(rank.order.map((r, i) => [r.id, i]));
 		const byId = (a, b) => String(a.id).localeCompare(String(b.id));
@@ -265,7 +265,7 @@ export function mountRaceGame(root) {
 				heat: heatOf.get(s.id) ?? 1,
 				formTip: cards.get(s.id) ?? "",
 				out,
-				leader: s.id === leader && !out && (stage === "RUNNING" || stage === "RESULT"),
+				leader: s.id === leaderId && !out && (stage === "RUNNING" || stage === "RESULT"),
 				lane: lanePos(s.id),
 				place: stage === "RESULT" && placeIdx >= 0 ? placeIdx + 1 : null,
 				photo: Boolean(ranked?.photo),
@@ -293,6 +293,7 @@ export function mountRaceGame(root) {
 			scorecard: null,
 			resultSrText: stage === "RESULT" ? settleNote : "",
 			pointerEnabled: false,
+			leaderId,
 			clockMs,
 			clockLabel,
 		});

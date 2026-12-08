@@ -119,6 +119,8 @@ describe("race-game.js contract", () => {
 		assert.match(gameSrc, /"Next race"/);
 		assert.match(gameSrc, /clockMs/);
 		assert.match(gameSrc, /pointerEnabled: false/);
+		assert.match(gameSrc, /leaderId/);
+		assert.match(gameSrc, /rank\.order\[0\]/);
 		assert.match(gameSrc, /canBet: false/);
 		assert.doesNotMatch(gameSrc, /lockLanes|holdScorecard|race-wallet/);
 	});
