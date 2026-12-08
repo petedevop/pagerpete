@@ -42,7 +42,7 @@
         "Beat surprise chain upgrades to the punch: I built a Slack feed of release news from every chain we ran and got myself into the validators' Discords, so most forks rolled out in sync and the surprises were caught and fixed before they cost us.",
         "Built the AI that closes P3 and P4 incidents on its own: I pulled every service repo into one meta-repo with an MCP server, so agents could see everything at once and make connections, fix the issue and post what they did to Slack for a human check, while the P1 and P2 incidents still paged me directly.",
         "Made that automation safe to switch on with dry runs, circuit breakers, canary rollouts, blast-radius limits and human approval; each alert arrived enriched with model predictions, a confidence score and repo context, and disk fill on the nodes was forecast ahead of time.",
-        "Kept sensitive ops data in-house on a self-hosted Llama 3 70B from Hugging Face: ~40 users and 200B tokens a day on Kubernetes GPU scheduling, behind a gateway I built for routing, fallbacks, tracing and cost per token, with prompt-injection defence, sandboxed agents, MCP access control and audited logs.",
+        "Kept sensitive ops data in-house on a self-hosted Llama 3 70B from Hugging Face: ~40 users and ~100M tokens a day on Kubernetes GPU scheduling, behind a gateway I built for routing, fallbacks, tracing and cost per token, with prompt-injection defence, sandboxed agents, MCP access control and audited logs.",
         "Quantised Llama 3 70B with AWQ (INT4), cutting VRAM from ~140 GB to ~38 GB for a 1-3% MMLU drop, so a single A100 ran a high-quality model with GPU to spare, or two models side by side, and tuned the KV cache on top.",
         "Kept CPU and GPU workloads fully separate on Kubernetes with taints and tolerations so they never contended, and autoscaled with HPA on queue depth and GPU utilisation rather than CPU, the wrong signal for inference.",
         "Standardised traces, metrics and logs on OpenTelemetry, with custom spans for model inference latency, and moved off a costly large high-memory AWS database cluster onto CockroachDB, then kept it fast by fixing query growth and index decay.",
@@ -345,7 +345,7 @@
         ]
       }
     ],
-    "builds": "In my spare time I build with AI: a large D&D game with a mobile app, plus utility and ETL tools."
+    "builds": "In my spare time I'm a keen dungeon master, building a large D&D game with AI, with a mobile app, plus utility and ETL tools."
   },
   "education": [
     {
