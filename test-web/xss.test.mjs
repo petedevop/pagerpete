@@ -65,7 +65,7 @@ describe("XSS hardening", () => {
 			contacts: {
 				email: "pete@pagerpete.com",
 				telegram: "https://t.me/pagerpete",
-				linkedin: "https://www.linkedin.com/in/mr-devops/",
+				linkedin: "https://www.linkedin.com/in/peter-gilham/",
 			},
 			roles: [
 				{

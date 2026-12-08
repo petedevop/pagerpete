@@ -48,7 +48,7 @@ Light, minimal and type-led, with a green accent. It respects the visitor's colo
 
 ## Contact
 
-[pete@pagerpete.com](mailto:pete@pagerpete.com) · [Telegram](https://t.me/pagerpete) · [LinkedIn](https://www.linkedin.com/in/mr-devops/) · [GitHub](https://github.com/petedevop)
+[pete@pagerpete.com](mailto:pete@pagerpete.com) · [Telegram](https://t.me/pagerpete) · [LinkedIn](https://www.linkedin.com/in/peter-gilham/) · [GitHub](https://github.com/petedevop)
 
 ## Licence
 

@@ -11,14 +11,14 @@ export const PUBLIC = path.join(ROOT, "public");
 export const REQUIRED_LINKS = [
 	"mailto:pete@pagerpete.com?subject=Hello%20Pete",
 	"https://t.me/pagerpete",
-	"https://www.linkedin.com/in/mr-devops/",
+	"https://www.linkedin.com/in/peter-gilham/",
 	"https://github.com/petedevop",
 	"/cv/Peter-Gilham-CV.pdf",
 	"#cv",
 ];
 
 export const TELEGRAM_URL_ALLOWED = "https://t.me/pagerpete";
-export const LINKEDIN_URL_ALLOWED = "https://www.linkedin.com/in/mr-devops/";
+export const LINKEDIN_URL_ALLOWED = "https://www.linkedin.com/in/peter-gilham/";
 export const GITHUB_URL_ALLOWED = "https://github.com/petedevop";
 export const T_ME_RE = /https?:\/\/t\.me\/[A-Za-z0-9_]+/gi;
 export const LINKEDIN_RE = /https?:\/\/(?:www\.)?linkedin\.com\/[^\s"'<>]+/gi;

@@ -32,7 +32,7 @@ export const REQUIRED_SNIPPETS = [
 	"EXPERIENCE",
 	"MEV protection",
 	"pete@pagerpete.com",
-	"https://www.linkedin.com/in/mr-devops/",
+	"https://www.linkedin.com/in/peter-gilham/",
 	"https://t.me/pagerpete",
 	"https://github.com/petedevop",
 	"US Central time",

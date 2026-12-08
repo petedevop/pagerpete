@@ -1,5 +1,5 @@
 // @ts-check
-import { EMAIL } from "./contact.js?v=e75cf112829d";
+import { EMAIL } from "./contact.js?v=3871595ad7aa";
 
 /** @typedef {{ need?: string, service?: string, tz?: string, contact?: string }} ComposeFields */
 

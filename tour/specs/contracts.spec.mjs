@@ -37,7 +37,7 @@ test.describe("home contract", () => {
 
 	test("profile links appear once each in the hero pills", async ({ page }) => {
 		for (const href of [
-			"https://www.linkedin.com/in/mr-devops/",
+			"https://www.linkedin.com/in/peter-gilham/",
 			"https://github.com/petedevop",
 		]) {
 			await expect(

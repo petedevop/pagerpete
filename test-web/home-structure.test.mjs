@@ -134,7 +134,7 @@ describe("home structure", () => {
 		const heroChunk = heroSectionChunk(indexHtml);
 		assert.match(
 			heroChunk,
-			/id="face-linkedin"[^>]*href="https:\/\/www\.linkedin\.com\/in\/mr-devops\/"[^>]*aria-label="LinkedIn profile"/,
+			/id="face-linkedin"[^>]*href="https:\/\/www\.linkedin\.com\/in\/peter-gilham\/"[^>]*aria-label="LinkedIn profile"/,
 		);
 		assert.match(
 			heroChunk,

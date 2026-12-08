@@ -4,7 +4,7 @@ export const MAILTO_SUBJECT = "Hello Pete";
 export const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent(MAILTO_SUBJECT)}`;
 export const TELEGRAM_URL = "https://t.me/pagerpete";
 export const CV_PATH = "/cv/Peter-Gilham-CV.pdf";
-export const LINKEDIN = "https://www.linkedin.com/in/mr-devops/";
+export const LINKEDIN = "https://www.linkedin.com/in/peter-gilham/";
 export const GITHUB = "https://github.com/petedevop";
 
 /** @param {string} url */

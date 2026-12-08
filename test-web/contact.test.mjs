@@ -20,7 +20,7 @@ describe("contact.js", () => {
 	});
 
 	it("exports required contact URLs", () => {
-		assert.equal(LINKEDIN, "https://www.linkedin.com/in/mr-devops/");
+		assert.equal(LINKEDIN, "https://www.linkedin.com/in/peter-gilham/");
 		assert.equal(GITHUB, "https://github.com/petedevop");
 		assert.equal(EMAIL, "pete@pagerpete.com");
 		assert.equal(MAILTO_SUBJECT, "Hello Pete");

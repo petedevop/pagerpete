@@ -1,5 +1,5 @@
 // @ts-check
-import { CV_PATH } from "./contact.js?v=e75cf112829d";
+import { CV_PATH } from "./contact.js?v=3871595ad7aa";
 
 const SS_SOURCE = "pp_utm_source";
 const SS_CAMPAIGN = "pp_utm_campaign";
