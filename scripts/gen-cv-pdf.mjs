@@ -78,11 +78,14 @@ function escapeHtml(s) {
  *     location?: string;
  *     technologies?: string[];
  *     highlights: string[];
+ *     pdf_hide_highlights?: number[];
  *   }>;
  *   skills: {
  *     technology_groups?: { label: string; items: string[] }[];
  *     technologies?: string[];
  *     builds: string;
+ *     pdf_hide_groups?: string[];
+ *     pdf_hide_builds?: boolean;
  *   };
  *   education: Array<{
  *     institution: string;
@@ -110,7 +113,9 @@ export function buildPrintHtml(data) {
 		.map((role) => {
 			const heading =
 				role.display_heading || `${role.title} · ${role.employer}`;
+			const pdfHidden = new Set(role.pdf_hide_highlights ?? []);
 			const bullets = role.highlights
+				.filter((_, i) => !pdfHidden.has(i))
 				.map((h) => `<li>${escapeHtml(h)}</li>`)
 				.join("");
 			const loc = role.location
@@ -145,14 +150,18 @@ export function buildPrintHtml(data) {
 		.join("");
 
 	const buildsLine =
-		typeof data.skills.builds === "string" && data.skills.builds.trim()
+		typeof data.skills.builds === "string" &&
+		data.skills.builds.trim() &&
+		!data.skills.pdf_hide_builds
 			? `<p class="cv-skill-line"><strong>Builds:</strong> ${inlineLinksHtml(data.skills.builds)}</p>`
 			: "";
 	const groupLines = Array.isArray(data.skills.technology_groups)
-		? data.skills.technology_groups.map(
-				(g) =>
-					`<p class="cv-skill-line"><strong>${escapeHtml(g.label)}:</strong> ${escapeHtml(g.items.join(", "))}</p>`,
-			)
+		? data.skills.technology_groups
+				.filter((g) => !(data.skills.pdf_hide_groups ?? []).includes(g.label))
+				.map(
+					(g) =>
+						`<p class="cv-skill-line"><strong>${escapeHtml(g.label)}:</strong> ${escapeHtml(g.items.join(", "))}</p>`,
+				)
 		: data.skills.technologies?.length
 			? [
 					`<p class="cv-skill-line"><strong>Technologies:</strong> ${escapeHtml(data.skills.technologies.join(", "))}</p>`,
