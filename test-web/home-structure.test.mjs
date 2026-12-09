@@ -195,7 +195,7 @@ describe("home structure", () => {
 			indexHtml,
 			/class="hero-chip">Mexico City · US Central hours</,
 		);
-		assert.match(indexHtml, /class="hero-chip">Start immediately</);
+		assert.match(indexHtml, /class="hero-chip">Immediate start</);
 		assert.doesNotMatch(indexHtml, /fractional/i);
 		assert.doesNotMatch(indexHtml, /class="hero-proof meta"/);
 		assert.match(indexHtml, /<span class="hero-stat">24\/7 on call<\/span>/);

@@ -641,7 +641,7 @@ describe("runner form card", () => {
 		);
 	});
 
-	it("card shows spread, freshness, ping, gear, going and this-hour", () => {
+	it("card shows Last 5, spread, Jitter, then Form, Fresh and Going (no Gear or This hour)", () => {
 		const a = buildFormCardText(live.services[0], 0, live);
 		assert.match(a, /^X/);
 		assert.match(a, /Now\t⏱️ 100ms/);
@@ -650,11 +650,18 @@ describe("runner form card", () => {
 		assert.match(a, /p50\/95\/99\t\d+ · \d+ · \d+ ms/);
 		assert.doesNotMatch(a, /p50\/95\/99\t[^\n]*jitter/);
 		assert.match(a, /Fresh\tat head · 1\/2 agree/);
-		assert.match(a, /Gear\t/);
+		assert.doesNotMatch(a, /Gear\t/);
 		assert.match(a, /Going\t.+\d+ms/);
 		assert.doesNotMatch(a, /field ~/);
 		assert.doesNotMatch(a, /fast or slow/);
-		assert.match(a, /This hour\t130ms\/7d · 🐢 \+30%/);
+		assert.doesNotMatch(a, /This hour\t/);
+		const order = ["Now", "Last 5", "p50/95/99", "Form", "Fresh", "Going"].map(
+			(l) => a.indexOf(`${l}\t`),
+		);
+		assert.deepEqual(
+			[...order].sort((x, y) => x - y),
+			order,
+		);
 		assert.doesNotMatch(a, /Incident/);
 		assert.doesNotMatch(
 			buildFormCardText(live.services[1], 1, live),

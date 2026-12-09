@@ -1368,7 +1368,7 @@
   color: var(--text);
 }
 
-/* p50/95/99, Jitter and This hour: value stays beside its label; segments
+/* p50/95/99 and Jitter: value stays beside its label; segments
    (split on " · ") never break internally, so each row stays on one line. */
 .race-card-v-wrap {
   display: flex;

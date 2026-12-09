@@ -2,7 +2,7 @@
 import { escapeHtml } from "./escape.js?v=83de26f862d2";
 import { prefersReducedMotion } from "./motion.js?v=439279e0bba4";
 
-export { oddsLabel as formatOdds } from "./race-engine.js?v=772616b9ba79";
+export { oddsLabel as formatOdds } from "./race-engine.js?v=4795c5e52719";
 
 /** @param {number} ms */
 export function formatCountdown(ms) {
@@ -477,7 +477,7 @@ export function paintRaceView(root, m) {
  * @param {HTMLElement} tip
  * @param {string} text
  */
-const SEGMENT_VALUE_LABELS = new Set(["p50/95/99", "Jitter", "This hour"]);
+const SEGMENT_VALUE_LABELS = new Set(["p50/95/99", "Jitter"]);
 
 /**
  * @param {string} value

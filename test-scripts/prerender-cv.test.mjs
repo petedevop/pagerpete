@@ -17,11 +17,12 @@ describe("prerendered CV", () => {
 		assert.match(html, /id="cv-root"[^>]*data-prerendered/);
 		assert.match(html, /Credit Suisse/);
 		assert.doesNotMatch(html, /<span class="cv-skill-chip">OpenClaw<\/span>/);
-		assert.match(html, /<span class="cv-skill-chip">Tailscale<\/span>/);
+		assert.doesNotMatch(html, /<span class="cv-skill-chip">Tailscale<\/span>/);
 		assert.match(html, /<span class="cv-skill-chip">Kandji MDM<\/span>/);
 		assert.match(html, /<span class="cv-skill-chip">Flux GitOps<\/span>/);
 		const paradigm = cv.roles?.find((r) => r.employer === "Paradigm · Blink");
-		assert.ok(paradigm?.technologies?.includes("Tailscale"));
+		assert.ok(!paradigm?.technologies?.includes("Tailscale"));
+		assert.ok(paradigm?.technologies?.includes("Jenkins"));
 		const algorand = cv.roles?.find((r) => r.employer === "Algorand");
 		assert.ok(algorand?.technologies?.includes("Flux"));
 		assert.ok(algorand?.technologies?.includes("Pen testing"));
