@@ -1,8 +1,8 @@
 {
   "name": "Peter Gilham",
-  "job_title": "AI Platform Engineer & SRE",
+  "job_title": "DevOps Engineer",
   "headline": "20 years in production · open to a full-time remote role",
-  "summary": "AI platform engineer and senior SRE. I answer the pager, then teach the AI to. Twenty years keeping production up, from trading floors and global banks to crypto. Open to a full-time remote role, based in Mexico City, working US Central hours.",
+  "summary": "DevOps engineer. On call 24/7, at a terminal in 15. Twenty years keeping production up, from trading floors and global banks to crypto. Open to a full-time remote role, based in Mexico City, working US Central hours.",
   "location": "Mexico City · US Central hours",
   "contacts": {
     "email": "pete@pagerpete.com",
@@ -76,7 +76,7 @@
         "EKS / ECS",
         "PostgreSQL",
         "Redis",
-        "Cloudflare WAF",
+        "Cloudflare",
         "Terraform",
         "Pulumi",
         "Ansible",
@@ -95,7 +95,7 @@
         "Went deep on Kustomize: shared bases with per-environment overlays, patches, components and hashed ConfigMap and Secret generators, plus cluster add-ons for observability, performance and cost: kube-prometheus-stack with Alertmanager, Grafana dashboards (Node Exporter Full and per-app golden signals), Karpenter and HPA.",
         "Spent about half my time building it all in Pulumi and Terraform, and half delivering, monitoring and tuning it and handling the P1 and P2 incidents it raised.",
         "Ran VIP support and the technical side of community calls: fixed big operators' nodes when 10 or 20 were down, kept them online through network upgrades, and taught people to run their own Gnosis nodes.",
-        "Tuned PostgreSQL and Redis and their provisioning, on managed cloud and Kubernetes, behind Cloudflare WAF and edge DDoS protection.",
+        "Tuned PostgreSQL and Redis and their provisioning, on managed cloud and Kubernetes, behind Cloudflare and its edge DDoS protection.",
         "Locked down ~40 company MacBooks in Kandji MDM: enforced updates and policies, instant lockout for leavers."
       ],
       "links": [
@@ -393,7 +393,7 @@
         ]
       }
     ],
-    "builds": "A passionate coder at work and at home: Python for utilities, Rust when performance counts. I've reviewed code throughout my career, and hacked plenty of it when a service needed a performance or resource-use fix, usually after drilling down through Datadog to find the cause. In my spare time I'm a keen dungeon master, building [a large D&D game](https://dnd.pagerpete.com/wiki/) and mobile app with AI.",
+    "builds": "A passionate coder at work and at home: Python for utilities, Rust when performance counts. I've reviewed code throughout my career, and hacked plenty of it when a service needed a performance or resource-use fix. In my spare time I'm a keen dungeon master, building [a large D&D game](https://dnd.pagerpete.com/wiki/) and mobile app with AI.",
     "pdf_hide_groups": [
       "Security",
       "Code & delivery"

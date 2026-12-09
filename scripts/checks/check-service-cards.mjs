@@ -2,115 +2,9 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { PUBLIC } from "./common.mjs";
 
-/**
- * Keep the offer (3) card bodies visually level.
- * Same font/width means character length is a durable stand-in for card height:
- * soft WARN when copy starts to drift; FAIL when the grids look lopsided.
- */
-export const OFFER_BODY_WARN_DELTA = 36;
-export const OFFER_BODY_MAX_DELTA = 60;
-
-/**
- * @param {string} html
- * @param {string} liClass
- * @param {string} titleClass
- * @param {string} bodyClass
- * @returns {{ title: string, body: string }[]}
- */
-function parseCards(html, liClass, titleClass, bodyClass) {
-	const cards = [];
-	const re = new RegExp(
-		`<li class="${liClass}[^"]*">[\\s\\S]*?<h3 class="${titleClass}">([\\s\\S]*?)<\\/h3>[\\s\\S]*?<p class="${bodyClass}">([\\s\\S]*?)<\\/p>`,
-		"g",
-	);
-	for (const m of html.matchAll(re)) {
-		cards.push({
-			title: m[1].replace(/&amp;/g, "&").replace(/\s+/g, " ").trim(),
-			body: m[2].replace(/\s+/g, " ").trim(),
-		});
-	}
-	return cards;
-}
-
-/**
- * @param {string} html
- * @returns {{ title: string, body: string }[]}
- */
-export function parseOfferCards(html) {
-	return parseCards(html, "offer-card", "offer-title", "offer-body");
-}
-
-/**
- * @param {{ title: string, body: string }[]} cards
- * @param {number} expected
- * @param {number} maxDelta
- * @param {string} label
- * @returns {{ errs: string[], warns: string[] }}
- */
-function balanceIssues(cards, expected, maxDelta, warnDelta, label) {
-	const errs = [];
-	const warns = [];
-	if (cards.length !== expected) {
-		errs.push(`expected ${expected} ${label}, found ${cards.length}`);
-		return { errs, warns };
-	}
-	const lengths = cards.map((c) => c.body.length);
-	const max = Math.max(...lengths);
-	const min = Math.min(...lengths);
-	const delta = max - min;
-	const detail = cards
-		.map((c) => `${c.title}: ${c.body.length} chars`)
-		.join("; ");
-	if (delta > maxDelta) {
-		errs.push(
-			`${label} lengths uneven (delta ${delta} > ${maxDelta}): ${detail}`,
-		);
-	} else if (delta > warnDelta) {
-		warns.push(
-			`${label} lengths drifting (delta ${delta} > ${warnDelta}): ${detail}`,
-		);
-	}
-	return { errs, warns };
-}
-
-/**
- * @param {string} html
- * @returns {string[]}
- */
-export function offerCardBalanceViolations(html) {
-	return balanceIssues(
-		parseOfferCards(html),
-		3,
-		OFFER_BODY_MAX_DELTA,
-		OFFER_BODY_WARN_DELTA,
-		"offer-body",
-	).errs;
-}
-
-/**
- * @param {string} html
- * @returns {string[]}
- */
-export function offerCardBalanceWarnings(html) {
-	return balanceIssues(
-		parseOfferCards(html),
-		3,
-		OFFER_BODY_MAX_DELTA,
-		OFFER_BODY_WARN_DELTA,
-		"offer-body",
-	).warns;
-}
-
 /** @param {ReturnType<import("./common.mjs").createCheckContext>} ctx */
 export async function checkServiceCards(ctx) {
 	const html = await readFile(path.join(PUBLIC, "index.html"), "utf8");
-	const offerErrs = offerCardBalanceViolations(html);
-	const offerWarns = offerCardBalanceWarnings(html);
-	for (const err of offerErrs) ctx.fail(`offer cards: ${err}`);
-	for (const w of offerWarns) ctx.warn(`offer cards: ${w}`);
-	if (!offerErrs.length && !offerWarns.length) {
-		ctx.ok("offer card body lengths level");
-	}
 
 	const drift = raceInfoDrift(html);
 	if (drift) ctx.fail(`race info: ${drift}`);
@@ -153,21 +47,12 @@ function grab(html, re) {
 }
 
 /**
- * Groups as Pete defined them (2026-12-01). Pairs in “How on-call works” are the
- * rows of its two-column list.
+ * Groups as Pete defined them (2026-12-09: offers and how-it-works dropped).
  * @param {string} html
  * @returns {{ label: string, expected: number, cards: { title: string, body: string }[] }[]}
  */
 export function copyGroups(html) {
 	return [
-		{
-			label: "how it works",
-			expected: 3,
-			cards: grab(
-				html,
-				/<p class="step-title">([\s\S]*?)<\/p><p class="step-body">([\s\S]*?)<\/p>/g,
-			),
-		},
 		{
 			label: "race info",
 			expected: 3,

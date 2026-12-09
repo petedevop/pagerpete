@@ -578,12 +578,12 @@ function goingLabel(g) {
 /**
  * Runner card: title, optional host, then `label\tvalue\twhy\ttone` rows.
  * @param {LivePayload["services"][0]} s
- * @param {number} rankIndex odds tier: 0 favourite, 1–2 contender, 3+ outsider
+ * @param {number} _rankIndex odds place (unused: odds show on the lane only)
  * @param {LivePayload | null | undefined} [live]
- * @param {string} [winOdds]
+ * @param {string} [_winOdds] unused: odds show on the lane only
  * @param {string} [displayName]
  */
-export function buildFormCardText(s, rankIndex, live, winOdds, displayName) {
+export function buildFormCardText(s, _rankIndex, live, _winOdds, displayName) {
 	const lat = s.latency_ms;
 	const form = Math.round(formMs(s));
 	const swing = swingPct(s);
@@ -592,17 +592,16 @@ export function buildFormCardText(s, rankIndex, live, winOdds, displayName) {
 	const dual = hasDualGear(s);
 	const track = trackGoing(live);
 	const nowTone = !hasLat ? "crit" : lat <= form * 0.95 ? "ok" : lat <= form * 1.15 ? "warn" : "crit";
+	// Odds live on the lane beside the name, not on the card.
 	/** @type {string[]} */
 	const rows = [displayName || s.name || s.id];
 	if (s.host) rows.push(s.host);
-	rows.push(cardRow("Now", hasLat ? `⏱️ ${lat}ms` : "—", "Latest response time from this server.", nowTone));
 	const figs = formFigures(live, s.id);
 	if (figs) rows.push(cardRow("Last 5", `🏁 ${figs}`, "Place in each of the 5 races before the latest, oldest first. x = scratched.", figuresTone(figs)));
+	rows.push(cardRow("Now", hasLat ? `⏱️ ${lat}ms` : "—", "Latest response time from this server.", nowTone));
+	rows.push(cardRow("Form", `📐 ${form}ms`, "Median response time over the last 24 hours.", hasLat && lat <= form ? "ok" : "warn"));
 	const spread = latencySpread(s);
 	const jitterTail = spread?.jitterMs != null ? ` · ±${spread.jitterMs} ms` : "";
-	if (spread) {
-		rows.push(cardRow("p50/95/99", `${spread.p50} · ${spread.p95} · ${spread.p99} ms`, "Median (p50), p95 and p99 response times from this server's recent probes (up to 30).", spread.p95 <= form * 1.25 ? "ok" : "warn"));
-	}
 	// One always-same "Jitter" row so cards compare like for like (was Mood/Swing swapping in and out).
 	if (dual) {
 		rows.push(cardRow("Jitter", `🎲 Unpredictable${jitterTail}`, "Pings flip between quick and sluggish. The ±ms figure is the typical swing.", "warn"));
@@ -611,7 +610,13 @@ export function buildFormCardText(s, rankIndex, live, winOdds, displayName) {
 	} else if (jitterTail) {
 		rows.push(cardRow("Jitter", jitterTail.replace(/^ · /, ""), "The typical swing of its recent pings, in milliseconds.", "warn"));
 	}
-	rows.push(cardRow("Form", `📐 ${form}ms · 24h`, "Median response time over the last 24 hours.", hasLat && lat <= form ? "ok" : "warn"));
+	if (spread) {
+		rows.push(cardRow("p50/95/99", `${spread.p50} · ${spread.p95} · ${spread.p99} ms`, "Median (p50), p95 and p99 response times from this server's recent probes (up to 30).", spread.p95 <= form * 1.25 ? "ok" : "warn"));
+	}
+	if (track) {
+		const goingTone = track.going === "firm" || track.going === "good" ? "ok" : track.going === "soft" ? "warn" : "crit";
+		rows.push(cardRow("Going", `${goingLabel(track.going)} · ${track.fieldMs}ms`, "Median latest ping of all servers racing. Firm under 50 ms, good under 100, soft under 180, heavy above.", goingTone));
+	}
 	if (live?.head) {
 		const lag = s.lag ?? 0;
 		const fresh = lag === 0 ? "at head" : `${lag} block${lag === 1 ? "" : "s"} behind`;
@@ -619,18 +624,9 @@ export function buildFormCardText(s, rankIndex, live, winOdds, displayName) {
 		const agree = live.head.agree ?? 0;
 		rows.push(cardRow("Fresh", `${fresh} · ${agree}/${total} agree`, "How many blocks behind the newest block this server is, and how many servers share that newest block.", lag === 0 ? "ok" : lag === 1 ? "warn" : "crit"));
 	}
-	if (track) {
-		const goingTone = track.going === "firm" || track.going === "good" ? "ok" : track.going === "soft" ? "warn" : "crit";
-		rows.push(cardRow("Going", `${goingLabel(track.going)} · ${track.fieldMs}ms`, "Median latest ping of all servers racing. Firm under 50 ms, good under 100, soft under 180, heavy above.", goingTone));
-	}
 	if (up != null) {
 		rows.push(cardRow("Answered", `${up >= 99.9 ? "🟢" : up >= 99 ? "🟡" : "🔴"} ${up}% · 30d`, "Share of probes in 30 days that got a valid reply. Rate-limited probes are left out.", up >= 99.9 ? "ok" : up >= 99 ? "warn" : "crit"));
 	}
 	if (s.status === "limited") rows.push(cardRow("Status", "🚦 rate-limited", "Rate-limited (HTTP 429): scratched, not timed.", "warn"));
-	const price = winOdds && winOdds !== "—" ? winOdds : "";
-	const tier = rankIndex === 0 ? "Favourite" : rankIndex < 3 ? "Contender" : "Outsider";
-	const per = price && /^\d+\/\d+$/.test(price) ? ` ${price} = win ${price.split("/")[0]} for every ${price.split("/")[1]} staked.` : "";
-	const oddsWhy = (rankIndex === 0 ? "Favourite: shortest odds, likeliest winner." : rankIndex < 3 ? "Contender: among the shorter prices." : "Outsider: long odds, needs an upset.") + per;
-	rows.push(cardRow("Payout", price ? `${price} · ${tier}` : tier, oddsWhy, rankIndex === 0 ? "ok" : rankIndex < 3 ? "warn" : "crit"));
 	return rows.join("\n");
 }

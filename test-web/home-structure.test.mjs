@@ -64,7 +64,7 @@ describe("home structure", () => {
 	it("home title starts with Pager Pete and FAQ mirrored in FAQPage JSON-LD", () => {
 		assert.match(
 			indexHtml,
-			/<title>Peter Gilham: AI Platform Engineer &amp; SRE, 24\/7 On-call \| Pager Pete<\/title>/,
+			/<title>Peter Gilham: DevOps Engineer, 24\/7 On-call \| Pager Pete<\/title>/,
 		);
 		const ld = JSON.parse(
 			indexHtml.match(
@@ -72,7 +72,9 @@ describe("home structure", () => {
 			)[1],
 		);
 		const person = ld["@graph"].find((n) => n["@type"] === "Person");
-		assert.equal(person.jobTitle, "AI Platform Engineer & SRE");
+		assert.equal(person.jobTitle, "DevOps Engineer");
+		const svc = ld["@graph"].find((n) => n["@type"] === "ProfessionalService");
+		assert.equal(svc.makesOffer, undefined);
 		const faqLd = ld["@graph"].find((n) => n["@type"] === "FAQPage");
 		const qs = [
 			...indexHtml.matchAll(/<summary class="faq-q">([^<]+)<\/summary>/g),
@@ -93,7 +95,7 @@ describe("home structure", () => {
 		assert.match(pageChunk, /id="compose-send"/);
 	});
 
-	it("services section states the offer, process and proof, with a CTA back to the form", () => {
+	it("services section is the track record only (no offer cards or how-it-works)", () => {
 		const start = indexHtml.indexOf('<section id="services"');
 		const chunk = indexHtml.slice(
 			start,
@@ -101,12 +103,16 @@ describe("home structure", () => {
 		);
 		assert.doesNotMatch(chunk, /class="service-card"/);
 		assert.doesNotMatch(chunk, /What I cover/);
-		assert.equal((chunk.match(/<li class="step/g) || []).length, 3);
+		assert.doesNotMatch(
+			chunk,
+			/class="step|class="offer-|Three ways|How it works/,
+		);
 		assert.equal((chunk.match(/class="proof-item"/g) || []).length, 3);
 		assert.doesNotMatch(chunk, /id="oncall"/);
-		assert.match(chunk, /with 16 hours a week included/);
-		const howAt = chunk.indexOf("How it works");
-		assert.ok(howAt > -1);
+		assert.match(
+			chunk,
+			/id="services-title" class="services-subtitle">Track record</,
+		);
 	});
 
 	it("exactly one compose-form inside #page", () => {
@@ -173,7 +179,7 @@ describe("home structure", () => {
 			indexHtml.indexOf('<header class="site-header"'),
 			headerEnd,
 		);
-		assert.match(header, /href="#services"[^>]*>Services</);
+		assert.match(header, /href="#services"[^>]*>Track record</);
 		assert.match(header, /href="#faq"[^>]*>FAQ</);
 		assert.match(
 			header,
@@ -192,7 +198,7 @@ describe("home structure", () => {
 	it("hero sell copy and Hire Pete contact card", () => {
 		assert.match(
 			indexHtml,
-			/id="hero-title"[^>]*class="hero-title"><span class="hero-title-line">I answer the pager,<\/span> <span class="hero-title-line">then teach the AI to<\/span><\/h1>\s*<p class="hero-lede">AI platform engineer and senior SRE\. I build the AI that fixes incidents on its own, backed by twenty years keeping production up\. Open to a full-time remote role, based in Mexico City, working US Central hours\.<\/p>/,
+			/id="hero-title"[^>]*class="hero-title"><span class="hero-title-line">On call 24\/7,<\/span> <span class="hero-title-line">at a terminal in 15<\/span><\/h1>\s*<p class="hero-lede">DevOps engineer with twenty years keeping production up\. I acknowledge a page in 5 minutes and I&#39;m happy to commit fully to your team\. Open to a full-time remote role, based in Mexico City, working US Central hours\. Prices on inquiry, with a clear number on the first call\.<\/p>/,
 		);
 		assert.match(indexHtml, /class="hero-chip">Full-time remote</);
 		assert.match(
@@ -209,7 +215,8 @@ describe("home structure", () => {
 			/id="hero-book"[^>]*href="https:\/\/cal\.com\/pagerpete\/chat"[^>]*data-book>Book a 20-minute call</,
 		);
 		assert.match(indexHtml, /class="hero-previously meta"/);
-		assert.match(indexHtml, /class="hero-previously-name">Paradigm \(Blink\)</);
+		assert.match(indexHtml, /class="hero-previously-name">Paradigm<\/span> · /);
+		assert.doesNotMatch(indexHtml, /hero-previously-name">Paradigm \(Blink\)/);
 		assert.match(
 			indexHtml,
 			/class="hero-previously-name">Credit Suisse<\/span> · <span class="hero-previously-name">Barclays Capital<\/span><\/p>/,
@@ -219,11 +226,11 @@ describe("home structure", () => {
 			/hero-previously[\s\S]*hero-previously-name">(?:Sky|BAE)</,
 		);
 		assert.doesNotMatch(indexHtml, /compose-pills-previously/);
-		// Booking links: nav, hero, how-it-works, FAQ, footer.
-		assert.equal((indexHtml.match(/data-book\b/g) || []).length, 5);
+		// Booking links: nav, hero, FAQ, footer.
+		assert.equal((indexHtml.match(/data-book\b/g) || []).length, 4);
 		assert.match(
 			indexHtml,
-			/class="hero-eyebrow-name">Peter Gilham<\/span><span class="hero-eyebrow-role">AI Platform Engineer &amp; SRE<\/span>/,
+			/class="hero-eyebrow-name">Peter Gilham<\/span><span class="hero-eyebrow-role">DevOps Engineer<\/span>/,
 		);
 		assert.match(homeCss, /\.hero-chips\s*\{[^}]*display:\s*flex/s);
 		assert.match(
@@ -232,10 +239,7 @@ describe("home structure", () => {
 		);
 		const desc =
 			indexHtml.match(/<meta name="description" content="([^"]+)">/)?.[1] ?? "";
-		assert.match(
-			desc,
-			/^AI platform engineer and senior SRE for AI data centres/,
-		);
+		assert.match(desc, /^DevOps engineer for AI data centres/);
 		assert.ok(
 			desc.replace(/&amp;/g, "&").length <= 200,
 			`meta description too long: ${desc.length}`,
@@ -244,7 +248,6 @@ describe("home structure", () => {
 		assert.doesNotMatch(indexHtml, /Born in England/);
 		assert.doesNotMatch(indexHtml, /Working remotely/);
 		assert.match(indexHtml, /href="#compose-need">Page Pete</);
-		assert.match(indexHtml, /class="step step--message"/);
 		assert.match(indexHtml, /id="page-title"[^>]*>[\s\S]*Page Pete/);
 		assert.match(indexHtml, /I reply the same day/);
 	});

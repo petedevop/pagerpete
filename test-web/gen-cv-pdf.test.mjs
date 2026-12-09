@@ -26,10 +26,7 @@ describe("gen-cv-pdf.mjs", () => {
 		assert.match(html, /<h2>EXPERIENCE<\/h2>/);
 		assert.doesNotMatch(html, /<strong>Roles:<\/strong>/);
 		assert.match(html, /<strong>Observability &amp; AIOps:<\/strong>/);
-		assert.match(
-			html,
-			/<p class="cv-job-title">AI Platform Engineer &amp; SRE<\/p>/,
-		);
+		assert.match(html, /<p class="cv-job-title">DevOps Engineer<\/p>/);
 		assert.doesNotMatch(html, /<p class="cv-headline">/);
 	});
 

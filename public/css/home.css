@@ -6,7 +6,7 @@
  *   3. Hero        backdrop, portrait, intro copy, CTA
  *   4. Page Pete   contact card and form
  *   5. Hero meta   pills under the hero (time zone, payments, links)
- *   6. Services    offers, on-call terms, cover cards, steps, track record
+ *   6. Services    track record
  *   7. FAQ
  *   8. Derby       home wrapper around the race game (game itself: race.css)
  *   9. Footer
@@ -169,7 +169,6 @@ html:has(.page-home) {
 }
 
 /* Shared card surface */
-.page-home .offer-card,
 .page-home .testimonial-card {
   position: relative;
   padding: var(--space-3);
@@ -1396,7 +1395,7 @@ html:has(.page-home) {
   margin-inline: auto;
 }
 
-/* Hire Pete / How it works / Track record / FAQ share one heading style. */
+/* Track record / FAQ share one heading style. */
 .page-home #services .scene-section-title,
 .page-home .services-subtitle,
 .page-home #faq .scene-section-title {
@@ -1410,7 +1409,7 @@ html:has(.page-home) {
 }
 
 /* Section headings sit closer to their own cards than to the section above,
-   with the same air everywhere (How it works / Track record). */
+   with the same air everywhere. */
 .page-home .services-subtitle {
   margin: var(--space-5) 0 var(--space-2);
 }
@@ -1422,85 +1421,12 @@ html:has(.page-home) {
   }
 }
 
-.page-home .services-head {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  text-align: center;
-}
-
-/* Offers */
-.page-home .offer-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-3);
-  /* Every section title sits 16px above what follows it. */
-  margin: var(--space-2) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.page-home .offer-card--lead {
-  border-color: var(--accent);
-}
-
-.page-home .offer-title {
-  margin: 0 0 var(--space-1);
-  font-family: var(--font-display);
-  font-size: var(--text-l);
-  font-weight: var(--weight);
-  letter-spacing: var(--tracking-display);
-  color: var(--text);
-}
-
-.page-home .offer-price {
-  margin: 0 0 var(--space-2);
-  color: var(--accent);
-}
-
-.page-home .offer-body,
-.page-home .step-body {
-  margin: 0;
-  line-height: var(--leading-body);
-  color: color-mix(in srgb, var(--text-muted) 55%, var(--text));
-}
-
-/* Even last-line stubs (copy-fit ≥ 50%). */
-.page-home .offer-body {
-  text-wrap: balance;
-}
-
-.page-home .step-body {
-  text-wrap: balance;
-}
-
-.page-home .offer-body a {
-  color: var(--accent);
-}
-
-.page-home .offer-note {
-  margin: var(--space-2) 0 0;
-  text-align: center;
-  color: var(--text-muted);
-}
-
-
 .page-home .proof-refs {
   margin: var(--space-3) 0 0;
   text-align: center;
   color: var(--text-muted);
 }
 
-.page-home .offer-note-line {
-  display: block;
-  text-wrap: balance;
-}
-
-.page-home .offer-note--sub {
-  margin-top: var(--space-1);
-}
-
-.page-home .steps,
 .page-home .proof-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1510,7 +1436,6 @@ html:has(.page-home) {
   list-style: none;
 }
 
-.page-home .step,
 .page-home .proof-item {
   transition:
     border-color var(--dur-fast) var(--ease-emphasis),
@@ -1518,75 +1443,11 @@ html:has(.page-home) {
     box-shadow var(--dur-base) var(--ease-emphasis);
 }
 
-/* How it works */
-.page-home .step,
+/* Track record — company sits under copy (no space-between stretch gap). */
 .page-home .proof-item {
   position: relative;
   padding: var(--space-3);
   border: 1px solid var(--hairline-strong);
-}
-
-.page-home .step {
-  border-radius: var(--radius-l);
-  background: color-mix(in srgb, var(--surface) 60%, transparent);
-}
-
-.page-home .step--message {
-  transition:
-    border-color var(--dur-fast) var(--ease-emphasis),
-    box-shadow var(--dur-fast) var(--ease-emphasis);
-}
-
-.page-home .step-num {
-  display: inline-block;
-  margin-bottom: var(--space-2);
-  padding: 3px 10px;
-  border: 1px solid currentColor;
-  border-radius: var(--radius-pill);
-  color: var(--accent);
-}
-
-.page-home .step-title {
-  margin: 0 0 var(--space-1);
-  font-family: var(--font-display);
-  font-size: var(--type-title);
-  letter-spacing: var(--tracking-display);
-  color: var(--text);
-}
-
-.page-home .step-message-link {
-  border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-  color: inherit;
-  text-decoration: none;
-}
-
-.page-home .step-message-link:hover,
-.page-home .step-message-link:focus-visible {
-  border-bottom-color: var(--accent);
-  color: var(--accent);
-}
-
-/* Step 1 is clickable as a whole card. */
-.page-home .step--message .step-message-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: inherit;
-}
-
-.page-home .step--message:hover {
-  border-color: color-mix(in srgb, var(--accent) 50%, var(--hairline-strong));
-}
-
-.page-home .step--message:focus-within {
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--hairline-strong));
-  outline: var(--focus-ring);
-  outline-offset: 3px;
-}
-
-/* Track record — company sits under copy (no space-between stretch gap). */
-.page-home .proof-item {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -1613,8 +1474,7 @@ html:has(.page-home) {
 }
 
 @media (max-width: 430px) {
-  .page-home .proof-text,
-  .page-home .offer-body {
+  .page-home .proof-text {
     text-wrap: balance;
   }
 }
@@ -1671,8 +1531,7 @@ html:has(.page-home) {
   }
 }
 
-/* Section screens: Services splits into two screens (offer, then proof);
-   the offer screen is a notch more compact so it fits on one screen. */
+/* Section screens: Services is one screen of track record. */
 @media (min-width: 900px) {
   .page-home #services {
     max-width: none;
@@ -1697,13 +1556,6 @@ html:has(.page-home) {
     width: min(100%, var(--content-max));
   }
 
-  .page-home .services-chapter--offer {
-    --section-gap: clamp(0.35rem, 0.2rem + 0.35vh, 0.8rem);
-    --card-pad: clamp(0.5rem, 0.35rem + 0.3vh, 0.85rem);
-    /* ~20% less air under the hero pills before “Three ways…”. */
-    padding-block: calc(var(--space-2) * 0.8) 0;
-  }
-
   /* The chapter's flex gap already sits under the heading (and above it,
      unless it opens the chapter). */
   .page-home .services-subtitle {
@@ -1725,26 +1577,15 @@ html:has(.page-home) {
     margin-top: 0;
   }
 
-  .page-home .offer-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    /* The chapter's flex gap already sits above the grid. */
-    margin-top: calc(var(--space-2) - var(--section-gap));
-  }
-
-  .page-home .steps,
   .page-home .proof-list {
     gap: var(--section-gap);
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .page-home .step,
   .page-home .proof-item {
     padding: var(--card-pad);
   }
 
-  .page-home .step-body {
-    font-size: var(--type-text);
-  }
 }
 
 /* ==================================================================
@@ -2088,7 +1929,6 @@ html:has(.page-home) {
     }
 
     .page-home #services .scene-section-title,
-    .page-home .step,
     .page-home .proof-item {
       animation: reveal-up linear both;
       animation-timeline: view();

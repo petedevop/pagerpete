@@ -7,45 +7,11 @@ import {
 	COPY_GROUP_WARN_RATIO,
 	copyGroups,
 	copyGroupWarnings,
-	OFFER_BODY_MAX_DELTA,
-	OFFER_BODY_WARN_DELTA,
-	offerCardBalanceViolations,
-	offerCardBalanceWarnings,
-	parseOfferCards,
 	raceInfoDrift,
 } from "../scripts/checks/check-service-cards.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const indexHtml = readFileSync(path.join(ROOT, "public/index.html"), "utf8");
-
-describe("offer card balance (make site)", () => {
-	it("passes against current index.html", () => {
-		assert.deepEqual(offerCardBalanceViolations(indexHtml), []);
-		assert.deepEqual(offerCardBalanceWarnings(indexHtml), []);
-		assert.equal(parseOfferCards(indexHtml).length, 3);
-	});
-
-	it("warns when offer bodies drift before the hard fail band", () => {
-		const drifted = indexHtml.replace(
-			/(<h3 class="offer-title">Full-time<\/h3>[\s\S]*?<p class="offer-body">)[\s\S]*?(<\/p>)/,
-			`$1${"x".repeat(220)}$2`,
-		);
-		assert.deepEqual(offerCardBalanceViolations(drifted), []);
-		const warns = offerCardBalanceWarnings(drifted);
-		assert.ok(warns.some((e) => e.includes("drifting")));
-		assert.ok(warns.some((e) => e.includes(`> ${OFFER_BODY_WARN_DELTA}`)));
-	});
-
-	it("fails when one offer body is much shorter than the longest", () => {
-		const short = indexHtml.replace(
-			/(<h3 class="offer-title">Full-time<\/h3>[\s\S]*?<p class="offer-body">)[\s\S]*?(<\/p>)/,
-			"$1Too short.$2",
-		);
-		const errs = offerCardBalanceViolations(short);
-		assert.ok(errs.some((e) => e.includes("delta")));
-		assert.ok(errs.some((e) => e.includes(`> ${OFFER_BODY_MAX_DELTA}`)));
-	});
-});
 
 describe("other home card groups (make site, warn-only)", () => {
 	it("finds every group with the expected box count", () => {

@@ -641,12 +641,13 @@ describe("runner form card", () => {
 		);
 	});
 
-	it("card shows Last 5, spread, Jitter, then Form, Fresh and Going (no Gear or This hour)", () => {
+	it("card order: Last 5, Now, Form, Jitter, p50/95/99, Going, Fresh (no Gear or This hour)", () => {
 		const a = buildFormCardText(live.services[0], 0, live);
 		assert.match(a, /^X/);
 		assert.match(a, /Now\t⏱️ 100ms/);
 		assert.match(a, /Last 5\t🏁 1-2-1-x-1/);
-		assert.match(a, /Form\t📐 100ms · 24h/);
+		assert.match(a, /Form\t📐 100ms\t/);
+		assert.doesNotMatch(a, /24h/);
 		assert.match(a, /p50\/95\/99\t\d+ · \d+ · \d+ ms/);
 		assert.doesNotMatch(a, /p50\/95\/99\t[^\n]*jitter/);
 		assert.match(a, /Fresh\tat head · 1\/2 agree/);
@@ -655,7 +656,7 @@ describe("runner form card", () => {
 		assert.doesNotMatch(a, /field ~/);
 		assert.doesNotMatch(a, /fast or slow/);
 		assert.doesNotMatch(a, /This hour\t/);
-		const order = ["Now", "Last 5", "p50/95/99", "Form", "Fresh", "Going"].map(
+		const order = ["Last 5", "Now", "Form", "p50/95/99", "Going", "Fresh"].map(
 			(l) => a.indexOf(`${l}\t`),
 		);
 		assert.deepEqual(
@@ -669,7 +670,7 @@ describe("runner form card", () => {
 		);
 	});
 
-	it("card always uses one Jitter row (no Mood/Swing) and includes Payout tier for the toy", () => {
+	it("card always uses one Jitter row (no Mood/Swing) and no odds (they sit on the lane)", () => {
 		const text = buildFormCardText(
 			svc({
 				recent: [
@@ -684,7 +685,7 @@ describe("runner form card", () => {
 		);
 		assert.match(text, /Jitter\t🧘 Steady · ±10%( · ±\d+ ms)?/);
 		assert.doesNotMatch(text, /\b(Mood|Swing)\t/);
-		assert.match(text, /Payout\t8\/1 · Favourite/);
+		assert.doesNotMatch(text, /Payout|Favourite|Contender|Outsider|8\/1/);
 	});
 
 	it("card puts display name and host on separate lines", () => {

@@ -22,8 +22,6 @@ const MIN_LAST_LINE = 0.5;
  * @type {{ label: string, sel: string, rows?: number, gate?: boolean }[]}
  */
 const GROUPS = [
-	{ label: "offers", sel: ".offer-card .offer-body" },
-	{ label: "how it works", sel: ".step .step-body" },
 	{ label: "track record", sel: ".proof-item .proof-text" },
 	{ label: "race info", sel: ".race-info-card p" },
 ];

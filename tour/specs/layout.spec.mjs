@@ -253,7 +253,6 @@ test("home chapters each fit one screen on desktop sizes", async ({
 	test.skip(browserName !== "chromium" || isMobile, "desktop sizes, Chromium");
 	const chapters = [
 		"#screen-hero",
-		".services-chapter--offer",
 		".services-chapter--proof",
 		"#faq",
 		"#board",
@@ -353,7 +352,7 @@ test("phone hero lede is fully visible and book CTA clears the fold @gate", asyn
 					`${vp.width}×${vp.height}: book CTA bottom ${Math.round(result.bookBottom)} below fold ${result.vh}`,
 				);
 			if (
-				!/AI platform engineer and senior SRE\. I build the AI that fixes incidents/.test(
+				!/^DevOps engineer with twenty years keeping production up\./.test(
 					result.ledeText ?? "",
 				)
 			)
@@ -404,9 +403,9 @@ test("hero title keeps the full last line @gate", async ({
 		const label = `${vp.width}×${vp.height}`;
 		if (result.err) bad.push(`${label}: ${result.err}`);
 		else {
-			if (!/teach the AI to$/i.test(result.text ?? ""))
+			if (!/at a terminal in 15$/i.test(result.text ?? ""))
 				bad.push(
-					`${label}: title line is “${result.text}”, expected …teach the AI to`,
+					`${label}: title line is “${result.text}”, expected …at a terminal in 15`,
 				);
 			if (result.overflowsLine)
 				bad.push(`${label}: hero title line overflows its box`);
