@@ -38,8 +38,9 @@ describe("recruiters page", () => {
 		assert.doesNotMatch(html, /canonical[^>]+[?&]ref=/);
 	});
 
-	it("does not mention Mexico or publish rate numbers", () => {
-		assert.doesNotMatch(html, /mexico/i);
+	it("states the Mexico City location and publishes no rate numbers", () => {
+		assert.match(html, /based in Mexico City/);
+		assert.doesNotMatch(html, /living in Mexico/i);
 		assert.doesNotMatch(html, /\$[0-9]/);
 	});
 

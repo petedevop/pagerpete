@@ -126,7 +126,7 @@ describe("home structure", () => {
 		const heroChunk = heroSectionChunk(indexHtml);
 		assert.match(heroChunk, /class="hero-meta compose-pills-wrap"/);
 		assert.match(heroChunk, /class="compose-pills compose-pills-meta"/);
-		assert.match(heroChunk, /US Central time/);
+		assert.match(heroChunk, /Mexico City · US Central hours/);
 		assert.match(heroChunk, /id="face-linkedin"/);
 	});
 
@@ -188,15 +188,15 @@ describe("home structure", () => {
 	it("hero sell copy and Hire Pete contact card", () => {
 		assert.match(
 			indexHtml,
-			/id="hero-title"[^>]*class="hero-title"><span class="hero-title-line">I answer the pager,<\/span> <span class="hero-title-line">then teach the AI to<\/span><\/h1>\s*<p class="hero-lede">AI platform engineer and senior SRE\. I build the AI that fixes incidents on its own, backed by twenty years keeping production up\. Available now: full-time, on contract or fractional\.<\/p>/,
+			/id="hero-title"[^>]*class="hero-title"><span class="hero-title-line">I answer the pager,<\/span> <span class="hero-title-line">then teach the AI to<\/span><\/h1>\s*<p class="hero-lede">AI platform engineer and senior SRE\. I build the AI that fixes incidents on its own, backed by twenty years keeping production up\. Open to a full-time remote role, based in Mexico City, working US Central hours\.<\/p>/,
 		);
+		assert.match(indexHtml, /class="hero-chip">Full-time remote</);
 		assert.match(
 			indexHtml,
-			/class="hero-chip">Prices on inquiry · fair market rates</,
+			/class="hero-chip">Mexico City · US Central hours</,
 		);
-		assert.match(indexHtml, /class="hero-chip">Full-time</);
-		assert.match(indexHtml, /class="hero-chip">On-call</);
-		assert.match(indexHtml, /class="hero-chip">Day rate</);
+		assert.match(indexHtml, /class="hero-chip">Start immediately</);
+		assert.doesNotMatch(indexHtml, /fractional/i);
 		assert.doesNotMatch(indexHtml, /class="hero-proof meta"/);
 		assert.match(indexHtml, /<span class="hero-stat">24\/7 on call<\/span>/);
 		assert.match(indexHtml, /Ships with AI, reviewed by hand/);
@@ -205,7 +205,7 @@ describe("home structure", () => {
 			/id="hero-book"[^>]*href="https:\/\/cal\.com\/pagerpete\/chat"[^>]*data-book>Book a 20-minute call</,
 		);
 		assert.match(indexHtml, /class="hero-previously meta"/);
-		assert.match(indexHtml, /class="hero-previously-name">Paradigm</);
+		assert.match(indexHtml, /class="hero-previously-name">Paradigm \(Blink\)</);
 		assert.match(
 			indexHtml,
 			/class="hero-previously-name">Credit Suisse<\/span> · <span class="hero-previously-name">Barclays Capital<\/span><\/p>/,
@@ -333,22 +333,29 @@ describe("home structure", () => {
 		);
 	});
 
-	// Mexico City stays low-key: only the time-zone tooltip, the FAQ answer
-	// (+ its JSON-LD copy) and the hero screen-reader label. Never the hero,
-	// meta tags or prices.
-	it("public HTML mentions Mexico only in the low-key spots", () => {
+	// Mexico City appears only as the location line: "based in Mexico City",
+	// "Mexico City · US Central hours", or the FAQ answer. Never "living in".
+	it("public HTML mentions Mexico only as the location line", () => {
 		const allowed = [
 			'title="Based in Mexico City"',
-			"I’m based in Mexico City and work remotely on US Central time",
-			"Mexico City, US Central time",
+			"based in Mexico City",
+			"Based in Mexico City",
+			"I’m based in Mexico City",
+			"Mexico City · US Central hours",
+			"Mexico City, US Central hours",
 		];
 		for (const file of publicHtmlFiles(path.join(ROOT, "public"))) {
 			let html = readFileSync(file, "utf8");
 			for (const phrase of allowed) html = html.split(phrase).join("");
 			assert.doesNotMatch(html, /Mexico/i, path.relative(ROOT, file));
 		}
-		const mentions = indexHtml.match(/Mexico/g) ?? [];
-		assert.equal(mentions.length, 4, "tooltip, FAQ, FAQ JSON-LD, sr label");
+		for (const file of publicHtmlFiles(path.join(ROOT, "public"))) {
+			assert.doesNotMatch(
+				readFileSync(file, "utf8"),
+				/living in Mexico/i,
+				path.relative(ROOT, file),
+			);
+		}
 	});
 
 	it("payments tooltip opens via JS classes", () => {

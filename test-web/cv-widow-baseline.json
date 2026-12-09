@@ -16,27 +16,6 @@
 		},
 		{
 			"viewport": "1440x900",
-			"key": "3b3d464f81749bf0",
-			"id": "cv-role-0",
-			"lastLine": "and audited logs.",
-			"fill": 0.171
-		},
-		{
-			"viewport": "1440x900",
-			"key": "ee3d197b84a197c2",
-			"id": "cv-role-0",
-			"lastLine": "tuned the KV cache on top.",
-			"fill": 0.273
-		},
-		{
-			"viewport": "1440x900",
-			"key": "86f980fa445d7df2",
-			"id": "cv-role-0",
-			"lastLine": "the wrong signal for inference.",
-			"fill": 0.305
-		},
-		{
-			"viewport": "1440x900",
 			"key": "5d77a8fbd74e99ce",
 			"id": "cv-role-0",
 			"lastLine": "and starter docs in every repo.",
@@ -142,34 +121,6 @@
 		},
 		{
 			"viewport": "1024x768",
-			"key": "3b3d464f81749bf0",
-			"id": "cv-role-0",
-			"lastLine": "audited logs.",
-			"fill": 0.122
-		},
-		{
-			"viewport": "1024x768",
-			"key": "ee3d197b84a197c2",
-			"id": "cv-role-0",
-			"lastLine": "KV cache on top.",
-			"fill": 0.162
-		},
-		{
-			"viewport": "1024x768",
-			"key": "86f980fa445d7df2",
-			"id": "cv-role-0",
-			"lastLine": "signal for inference.",
-			"fill": 0.189
-		},
-		{
-			"viewport": "1024x768",
-			"key": "d0602cb2485fe1bb",
-			"id": "cv-role-0",
-			"lastLine": "it fast by fixing query growth and index decay.",
-			"fill": 0.441
-		},
-		{
-			"viewport": "1024x768",
 			"key": "5d77a8fbd74e99ce",
 			"id": "cv-role-0",
 			"lastLine": "docs in every repo.",
@@ -251,13 +202,6 @@
 			"id": "cv-role-0",
 			"lastLine": "still paged me directly.",
 			"fill": 0.45
-		},
-		{
-			"viewport": "390x844",
-			"key": "d0602cb2485fe1bb",
-			"id": "cv-role-0",
-			"lastLine": "growth and index decay.",
-			"fill": 0.488
 		},
 		{
 			"viewport": "390x844",

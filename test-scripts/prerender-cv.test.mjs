@@ -20,7 +20,7 @@ describe("prerendered CV", () => {
 		assert.match(html, /<span class="cv-skill-chip">Tailscale<\/span>/);
 		assert.match(html, /<span class="cv-skill-chip">Kandji MDM<\/span>/);
 		assert.match(html, /<span class="cv-skill-chip">Flux GitOps<\/span>/);
-		const paradigm = cv.roles?.find((r) => r.employer === "Paradigm");
+		const paradigm = cv.roles?.find((r) => r.employer === "Paradigm · Blink");
 		assert.ok(paradigm?.technologies?.includes("Tailscale"));
 		const algorand = cv.roles?.find((r) => r.employer === "Algorand");
 		assert.ok(algorand?.technologies?.includes("Flux"));

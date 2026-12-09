@@ -27,7 +27,7 @@ export const PHONE_RE = /\+?\d[\d\s().-]{8,}\d/g;
 export const REQUIRED_SNIPPETS = [
 	"AI Platform Engineer & SRE",
 	"AI platform engineer and senior SRE",
-	"SRE & AI Platform · Paradigm",
+	"SRE & AI Platform · Paradigm · Blink",
 	"Jun 2024 – Oct 2026",
 	"EXPERIENCE",
 	"MEV protection",
@@ -35,7 +35,7 @@ export const REQUIRED_SNIPPETS = [
 	"https://www.linkedin.com/in/peter-gilham/",
 	"https://t.me/pagerpete",
 	"https://github.com/petedevop",
-	"US Central time",
+	"US Central hours",
 ];
 
 /**

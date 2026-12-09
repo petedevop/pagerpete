@@ -1,9 +1,9 @@
 {
   "name": "Peter Gilham",
   "job_title": "AI Platform Engineer & SRE",
-  "headline": "20 years in production · available now",
-  "summary": "AI platform engineer and senior SRE. I answer the pager, then teach the AI to. Twenty years keeping production up, from trading floors and global banks to crypto.",
-  "location": "US Central time",
+  "headline": "20 years in production · open to a full-time remote role",
+  "summary": "AI platform engineer and senior SRE. I answer the pager, then teach the AI to. Twenty years keeping production up, from trading floors and global banks to crypto. Open to a full-time remote role, based in Mexico City, working US Central hours.",
+  "location": "Mexico City · US Central hours",
   "contacts": {
     "email": "pete@pagerpete.com",
     "website": "https://pagerpete.com",
@@ -13,39 +13,37 @@
   },
   "roles": [
     {
-      "employer": "Paradigm",
+      "employer": "Paradigm · Blink",
       "title": "SRE & AI Platform",
-      "display_heading": "SRE & AI Platform · Paradigm",
-      "shelf_label": "PARADIGM",
+      "display_heading": "SRE & AI Platform · Paradigm · Blink",
+      "shelf_label": "PARADIGM · BLINK",
       "start": "Jun 2024",
       "end": "Oct 2026",
-      "location": "Remote - Contractor",
+      "location": "Remote - Contractor · Blink and Reth",
       "technologies": [
-        "Kubernetes",
+        "Reth (Rust EVM node)",
+        "Kernel & NIC tuning",
         "Hetzner / OVH bare metal",
         "AWS",
+        "Kubernetes",
         "Pulumi / Terraform",
         "CockroachDB",
         "Kafka",
         "OpenTelemetry",
         "Datadog",
         "PagerDuty",
-        "Llama 3 70B (Hugging Face)",
-        "AWQ INT4 quantisation",
         "MCP",
-        "Kubernetes GPU scheduling",
         "Tailscale"
       ],
       "highlights": [
-        "Ran a ~800-node blockchain fleet at 25 ms p99 and 99.9% uptime, behind the cross-chain arbitrage, MEV protection and block building where every millisecond is money.",
-        "Moved part of the fleet off AWS onto Hetzner and OVH bare metal, saving ~$250K a year, with Pulumi, Terraform and Tailscale keeping the multi-cloud estate running as one.",
+        "Ran a ~800-node blockchain fleet for Blink at 25 ms p99 and 99.9% uptime, behind the cross-chain arbitrage, MEV protection and block building where every millisecond is money.",
+        "Moved the latency-critical fleet off cloud onto Hetzner and OVH bare metal, saving ~$250K a year, with Pulumi, Terraform and Tailscale keeping the multi-cloud estate running as one.",
+        "Tuned Reth, the new Rust Ethereum (EVM) node, for market advantage: kernel parameters, NIC tuning and internal parameters in both Reth and Rust, holding p50, p95 and p99 tight and consistent so trading data and arbitrage opportunities reached us first.",
+        "Won 80%+ of contested opportunities against Banana Gun, then the best arbitrage team around, whenever both of our systems went after the same trade in the same block.",
         "Beat surprise chain upgrades to the punch: I built a Slack feed of release news from every chain we ran and got myself into the validators' Discords, so most forks rolled out in sync and the surprises were caught and fixed before they cost us.",
         "Built the AI that closes P3 and P4 incidents on its own: I pulled every service repo into one meta-repo with an MCP server, so agents could see everything at once and make connections, fix the issue and post what they did to Slack for a human check, while the P1 and P2 incidents still paged me directly.",
         "Made that automation safe to switch on with dry runs, circuit breakers, canary rollouts, blast-radius limits and human approval; each alert arrived enriched with model predictions, a confidence score and repo context, and disk fill on the nodes was forecast ahead of time.",
-        "Kept sensitive ops data in-house on a self-hosted Llama 3 70B from Hugging Face: ~40 users and ~100M tokens a day on Kubernetes GPU scheduling, behind a gateway I built for routing, fallbacks, tracing and cost per token, with prompt-injection defence, sandboxed agents, MCP access control and audited logs.",
-        "Quantised Llama 3 70B with AWQ (INT4), cutting VRAM from ~140 GB to ~38 GB for a 1-3% MMLU drop, so a single A100 ran a high-quality model with GPU to spare, or two models side by side, and tuned the KV cache on top.",
-        "Kept CPU and GPU workloads fully separate on Kubernetes with taints and tolerations so they never contended, and autoscaled with HPA on queue depth and GPU utilisation rather than CPU, the wrong signal for inference.",
-        "Standardised traces, metrics and logs on OpenTelemetry, with custom spans for model inference latency, and moved off a costly large high-memory AWS database cluster onto CockroachDB, then kept it fast by fixing query growth and index decay.",
+        "Standardised traces, metrics and logs on OpenTelemetry, and moved a costly high-memory AWS database cluster onto CockroachDB, then kept it fast by fixing query growth and slow index decay.",
         "Championed Cursor and AI coding agents across engineering with a soft push rather than a mandate, and wrote the team's AI standards: usage policy, data-privacy rules, shared agent skills and starter docs in every repo."
       ],
       "links": [
@@ -54,14 +52,19 @@
           "url": "https://www.paradigm.xyz/about"
         },
         {
-          "label": "Blink (formerly Merkle)",
+          "label": "blinklabs.xyz",
           "url": "https://blinklabs.xyz/"
+        },
+        {
+          "label": "reth.rs",
+          "url": "https://reth.rs/"
         }
       ],
       "pdf_hide_highlights": [
-        2,
         4,
-        9
+        6,
+        7,
+        8
       ]
     },
     {
@@ -74,7 +77,9 @@
       "location": "Remote - Contractor",
       "technologies": [
         "AWS",
-        "ECS",
+        "EKS / ECS",
+        "PostgreSQL",
+        "Redis",
         "Cloudflare WAF",
         "Terraform",
         "Ansible",
@@ -87,7 +92,9 @@
       ],
       "highlights": [
         "Helped build out Gnosis's on-chain apps, from faucets and sites to trading apps, bridges and staking tools.",
+        "Ran VIP support for the large node operators as their troubleshooting consultant: when 10 or 20 of an investor's nodes were down and costing real money, I dropped in remotely, got close with their team, drilled into the servers, the host config and the node config, and fixed or migrated whatever it took, above all through network upgrades, so no big operator ever fell off the network mid-upgrade.",
         "Was the technical guide on large community and conference calls: a colleague presented the company and the coin, then I ran the technical half, teaching people to bring up their own nodes on the Gnosis network (Mycelium and other methods) and explaining the rewards. Airdrops and staking motivated operators in target regions to widen the chain's geographic spread, and I gave out my email and Slack and personally helped people get their nodes running in my spare time.",
+        "Tuned PostgreSQL and Redis and their provisioning, on single servers, shared hosts, managed cloud and Kubernetes, and ran AWS containers on EKS alongside ECS.",
         "Built observability on per-app metrics, log checks and cross-service traces, plus edge DDoS protection.",
         "Locked down ~40 company MacBooks in Kandji MDM: enforced updates and policies, instant lockout for leavers."
       ],
@@ -98,8 +105,10 @@
         }
       ],
       "pdf_hide_highlights": [
-        1,
-        3
+        2,
+        3,
+        4,
+        5
       ]
     },
     {
@@ -117,6 +126,8 @@
         "Terraform",
         "Flux",
         "HashiCorp Vault",
+        "PostgreSQL",
+        "Redis",
         "Python",
         "Datadog",
         "Prometheus / Grafana",
@@ -127,6 +138,7 @@
         "Was the hands-on SRE in a small team: I built the Datadog monitoring, fixed production when it broke and handled the day-to-day maintenance and incidents, with Pulumi and Terraform as one part of the job.",
         "Cut delivery from 4 months to 1 per project by templating Pulumi, Terraform and Kubernetes, so each new customer app, internal tool or website was mostly config.",
         "Kept a gold-backed stablecoin, wrapped-token minting and a DEX running with no hacks and no unplanned downtime.",
+        "Built a repeatable PostgreSQL and Redis provisioning process and tuned both, from single servers and shared hosts to cloud-managed instances and Kubernetes deployments.",
         "Recovered a failed mint by tracing the fault and leading an on-chain reboot to fix supply.",
         "Brought the on-call team back from alert fatigue by silencing noisy alerts and tuning what stayed.",
         "Modernised an inherited GCP estate: Flux on Kubernetes for git-as-truth deploys, Terraform with reviewed plans, Vault for secrets and regular network pen tests."
@@ -138,9 +150,9 @@
         }
       ],
       "pdf_hide_highlights": [
-        3,
         4,
-        5
+        5,
+        6
       ]
     },
     {
@@ -155,6 +167,7 @@
         "Jenkins",
         "Ansible",
         "Kafka",
+        "ETL",
         "Spark",
         "Linux",
         "VMware",
@@ -164,7 +177,7 @@
       "highlights": [
         "Built a self-service portal so dev and UAT could refresh a database or whole server (two tiers), with Jenkins underneath.",
         "Go-to engineer for ~40 teams across 3 London offices: gathered needs, built by hand, then automated once they were happy.",
-        "Ran ~80 dev and UAT stacks on VMs and bare metal with Kafka test data and large transforms."
+        "Ran ~80 dev and UAT stacks on VMs and bare metal, fed by Kafka test streams and the large ETL transforms behind them, which I tuned so data kept flowing to all forty teams."
       ],
       "links": [
         {
@@ -206,6 +219,7 @@
         }
       ],
       "pdf_hide_highlights": [
+        1,
         2
       ]
     },
@@ -222,12 +236,15 @@
         "Linux",
         "Kernel & NIC tuning",
         "Clustered servers",
+        "Kafka",
+        "ETL",
         "SQL",
         "Python",
         "Hadoop"
       ],
       "highlights": [
         "Kept front-office trade capture live for London traders and worked with them directly: clustered servers, high-volume feeds and an Oracle RAC cluster, with zero downtime tolerated in market hours.",
+        "Ran the live trade-capture system on vast Kafka streams under hard uptime pressure, tuning the data streams and the ETL behind them so every trade landed during market hours.",
         "Shaved latency off the feeds with kernel tweaks and NIC tuning, and worked with Oracle's engineers on database performance; I rewrote monstrous ORM-generated SQL by hand.",
         "Promoted to VP of Technology, mentoring three new joiners, while staying hands-on with the clustered Linux servers, the Oracle RAC layer and the Python and Hadoop tooling around trade capture."
       ],
@@ -238,7 +255,7 @@
         }
       ],
       "pdf_hide_highlights": [
-        1
+        2
       ]
     },
     {
@@ -307,11 +324,9 @@
       {
         "label": "AI platform",
         "items": [
-          "Self-hosted LLMs (Llama 3 70B, Hugging Face, Ollama)",
           "LLM gateways: routing, fallbacks, cost per token",
           "MCP & agents",
           "AI guardrails & security",
-          "Kubernetes GPU scheduling",
           "Cursor / Claude / Grok Bot"
         ]
       },
@@ -334,20 +349,21 @@
           "Terraform / Pulumi",
           "Ansible",
           "Flux GitOps",
-          "AWS / GCP",
+          "AWS (EKS) / GCP",
           "Hetzner / OVH",
           "Cloudflare",
-          "EVM nodes"
+          "Reth / EVM nodes"
         ]
       },
       {
         "label": "Low latency & data",
         "items": [
           "Kernel & NIC tuning",
-          "Kafka",
+          "Kafka streams & ETL",
           "CockroachDB",
           "Oracle",
           "PostgreSQL",
+          "Redis",
           "SQL tuning",
           "MEV & block building",
           "Cross-chain arbitrage infra"
@@ -367,6 +383,7 @@
         "label": "Code & delivery",
         "items": [
           "Python",
+          "Rust",
           "TypeScript",
           "Go",
           "Bash",
@@ -374,7 +391,7 @@
         ]
       }
     ],
-    "builds": "In my spare time I'm a keen dungeon master, building [a large D&D game](https://dnd.pagerpete.com/wiki/) and mobile app with AI, plus utility and ETL tools.",
+    "builds": "A passionate coder at work and at home: Python for utilities, Rust when performance counts. I've reviewed code throughout my career, and hacked plenty of it when a service needed a performance or resource-use fix, usually after drilling down through Datadog to find the cause. In my spare time I'm a keen dungeon master, building [a large D&D game](https://dnd.pagerpete.com/wiki/) and mobile app with AI.",
     "pdf_hide_groups": [
       "Security",
       "Code & delivery"
