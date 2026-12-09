@@ -92,7 +92,7 @@
       "highlights": [
         "Did the AWS build-out of Gnosis's on-chain apps, from faucets and sites to trading apps, bridges and staking tools.",
         "Built and kept running AWS EKS and ECS for critical systems: the mission-critical apps on EKS, and the simpler auxiliary and utility apps and websites on ECS.",
-        "Went deep on Kustomize: shared bases with per-environment overlays, patches, components and hashed ConfigMap and Secret generators, plus cluster add-ons for observability, performance and cost: kube-prometheus-stack with Alertmanager, Grafana dashboards (Node Exporter Full and per-app golden signals), Karpenter, HPA and Kubecost.",
+        "Went deep on Kustomize: shared bases with per-environment overlays, patches, components and hashed ConfigMap and Secret generators, plus cluster add-ons for observability, performance and cost: kube-prometheus-stack with Alertmanager, Grafana dashboards (Node Exporter Full and per-app golden signals), Karpenter and HPA.",
         "Spent about half my time building it all in Pulumi and Terraform, and half delivering, monitoring and tuning it and handling the P1 and P2 incidents it raised.",
         "Ran VIP support and the technical side of community calls: fixed big operators' nodes when 10 or 20 were down, kept them online through network upgrades, and taught people to run their own Gnosis nodes.",
         "Tuned PostgreSQL and Redis and their provisioning, on managed cloud and Kubernetes, behind Cloudflare WAF and edge DDoS protection.",

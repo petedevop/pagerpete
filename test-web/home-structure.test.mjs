@@ -140,7 +140,11 @@ describe("home structure", () => {
 			heroChunk,
 			/id="face-github"[^>]*href="https:\/\/github\.com\/petedevop"[^>]*aria-label="GitHub profile"/,
 		);
-		assert.equal((heroChunk.match(/hero-stat-link/g) || []).length, 2);
+		assert.equal((heroChunk.match(/hero-stat-link/g) || []).length, 3);
+		assert.match(
+			heroChunk,
+			/id="face-cv" href="\/cv\/Peter-Gilham-CV\.pdf" data-cv/,
+		);
 	});
 
 	it("hero portrait uses responsive webp with exact alt", () => {
