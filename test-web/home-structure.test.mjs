@@ -198,7 +198,7 @@ describe("home structure", () => {
 	it("hero sell copy and Hire Pete contact card", () => {
 		assert.match(
 			indexHtml,
-			/id="hero-title"[^>]*class="hero-title"><span class="hero-title-line">On call 24\/7,<\/span> <span class="hero-title-line">at a terminal in 15<\/span><\/h1>\s*<p class="hero-lede">DevOps engineer with twenty years keeping production up\. I acknowledge a page in 5 minutes and I&#39;m happy to commit fully to your team\. Open to a full-time remote role, based in Mexico City, working US Central hours\. Prices on inquiry, with a clear number on the first call\.<\/p>/,
+			/id="hero-title"[^>]*class="hero-title"><span class="hero-title-line">On call 24\/7,<\/span> <span class="hero-title-line">at a terminal in 15<\/span><\/h1>\s*<p class="hero-lede">DevOps engineer with twenty years keeping production up\. I acknowledge an alert in 5 minutes, 24\/7\. Open to a full-time remote role, based in Mexico City, working US Central hours\. Prices on inquiry, with a clear number on the first call\.<\/p>/,
 		);
 		assert.match(indexHtml, /class="hero-chip">Full-time remote</);
 		assert.match(

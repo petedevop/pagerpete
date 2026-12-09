@@ -27,7 +27,7 @@ export const PHONE_RE = /\+?\d[\d\s().-]{8,}\d/g;
 export const REQUIRED_SNIPPETS = [
 	"DevOps Engineer",
 	"On call 24/7, at a terminal in 15",
-	"SRE & AI Platform · Paradigm · Blink",
+	"SRE & DevOps · Paradigm · Blink",
 	"Jun 2024 – Oct 2026",
 	"EXPERIENCE",
 	"MEV protection",

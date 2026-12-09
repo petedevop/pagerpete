@@ -14,8 +14,8 @@
   "roles": [
     {
       "employer": "Paradigm · Blink",
-      "title": "SRE & AI Platform",
-      "display_heading": "SRE & AI Platform · Paradigm · Blink",
+      "title": "SRE & DevOps",
+      "display_heading": "SRE & DevOps · Paradigm · Blink",
       "shelf_label": "PARADIGM · BLINK",
       "start": "Jun 2024",
       "end": "Oct 2026",
@@ -42,7 +42,7 @@
         "Won 75%+ of contested opportunities against Banana Gun, then the best arbitrage team around, whenever both of our systems went after the same arbitrage opportunity.",
         "Beat surprise chain upgrades to the punch: I built a Slack feed of release news from every chain we ran and got myself into the validators' Discords, so most forks rolled out in sync and the surprises were caught and fixed before they cost us.",
         "Built the AI support system: I pulled every service repo into one meta-repo with an MCP server, so agents could see everything at once, fix P3 and P4 incidents behind dry runs and human approval, and post what they did to Slack for a check, while P1 and P2 incidents still paged me directly.",
-        "Standardised traces, metrics and logs on OpenTelemetry, and moved a costly high-memory AWS database cluster onto CockroachDB, then kept it fast by fixing query growth and slow index decay."
+        "Standardised traces, metrics and logs on OpenTelemetry, and moved a costly high-memory AWS database cluster onto CockroachDB, then kept it fast with CockroachDB-specific tuning."
       ],
       "links": [
         {
@@ -79,21 +79,18 @@
         "Cloudflare",
         "Terraform",
         "Pulumi",
-        "Ansible",
         "Kubernetes",
         "Kustomize",
         "GitLab CI/CD",
-        "Elastic",
         "Prometheus / Grafana",
         "Sentry",
         "IPFS",
         "Kandji MDM"
       ],
       "highlights": [
-        "Did the AWS build-out of Gnosis's on-chain apps, from faucets and sites to trading apps, bridges and staking tools.",
-        "Built and kept running AWS EKS and ECS for critical systems: the mission-critical apps on EKS, and the simpler auxiliary and utility apps and websites on ECS.",
+        "Did the AWS build-out of Gnosis's on-chain apps in Pulumi and Terraform, from faucets and sites to trading apps, bridges and staking tools.",
+        "Built and kept running AWS EKS and ECS: the mission-critical apps on EKS, and the simpler auxiliary and utility apps and websites on ECS. Monitored and tuned it all, and handled the P1 and P2 incidents it raised.",
         "Went deep on Kustomize: shared bases with per-environment overlays, patches, components and hashed ConfigMap and Secret generators, plus cluster add-ons for observability, performance and cost: kube-prometheus-stack with Alertmanager, Grafana dashboards (Node Exporter Full and per-app golden signals), Karpenter and HPA.",
-        "Spent about half my time building it all in Pulumi and Terraform, and half delivering, monitoring and tuning it and handling the P1 and P2 incidents it raised.",
         "Ran VIP support and the technical side of community calls: fixed big operators' nodes when 10 or 20 were down, kept them online through network upgrades, and taught people to run their own Gnosis nodes.",
         "Tuned PostgreSQL and Redis and their provisioning, on managed cloud and Kubernetes, behind Cloudflare and its edge DDoS protection.",
         "Locked down ~40 company MacBooks in Kandji MDM: enforced updates and policies, instant lockout for leavers."
@@ -130,6 +127,7 @@
         "Python",
         "Datadog",
         "Prometheus / Grafana",
+        "Elastic",
         "PagerDuty",
         "Pen testing"
       ],
@@ -139,7 +137,7 @@
         "Kept a gold-backed stablecoin, wrapped-token minting and a DEX running with no hacks and 99.9% uptime.",
         "Built a repeatable PostgreSQL and Redis provisioning process and tuned both, from single servers and shared hosts to cloud-managed instances and Kubernetes deployments.",
         "Recovered a failed mint by tracing the fault and leading an on-chain hotfix to fix supply.",
-        "Brought the on-call team back from alert fatigue by silencing noisy alerts and tuning what stayed.",
+        "Brought the on-call team back from alert fatigue by automating fixes for the noisy alerts and tuning what stayed.",
         "Modernised an inherited GCP estate: Flux on Kubernetes for git-as-truth deploys, Terraform with reviewed plans, Vault for secrets and regular network pen tests."
       ],
       "links": [
