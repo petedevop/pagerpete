@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
-  <meta name="description" content="AI training data, two ways: compliant crawlers built, run and delivered for you, or expert data from the partner you choose, streamed securely into your stack. Provenance on every row, S3 or Kafka delivery.">
+  <meta name="description" content="AI training data, two ways: compliant crawlers built, run and delivered for you, or expert data from the partner you choose, streamed securely into your stack. Provenance on every row, delivered to your cloud storage.">
   <title>AI training data — Pager Pete</title>
   <link rel="canonical" href="https://pagerpete.com/training-data/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pager Pete">
   <meta property="og:title" content="AI training data — Pager Pete">
-  <meta property="og:description" content="AI training data, two ways: compliant crawlers built, run and delivered for you, or expert data from the partner you choose, streamed securely into your stack. Provenance on every row, S3 or Kafka delivery.">
+  <meta property="og:description" content="AI training data, two ways: compliant crawlers built, run and delivered for you, or expert data from the partner you choose, streamed securely into your stack. Provenance on every row, delivered to your cloud storage.">
   <meta property="og:url" content="https://pagerpete.com/training-data/">
   <meta name="twitter:title" content="AI training data — Pager Pete">
-  <meta name="twitter:description" content="AI training data, two ways: compliant crawlers built, run and delivered for you, or expert data from the partner you choose, streamed securely into your stack. Provenance on every row, S3 or Kafka delivery.">
+  <meta name="twitter:description" content="AI training data, two ways: compliant crawlers built, run and delivered for you, or expert data from the partner you choose, streamed securely into your stack. Provenance on every row, delivered to your cloud storage.">
   <meta property="og:image" content="https://pagerpete.com/og.png">
   <meta property="og:image:alt" content="Pager Pete: Peter Gilham, Infrastructure &amp; DevOps Engineer. On call 24/7.">
   <meta property="og:image:width" content="1200">
@@ -63,7 +63,7 @@
         <div class="hero-copy">
           <p class="hero-eyebrow"><span class="hero-eyebrow-name">Pager Pete</span><span class="hero-eyebrow-role">AI training data</span></p>
           <h1 id="hero-title" class="hero-title"><span class="hero-title-line">Training data,</span> <span class="hero-title-line">run like production</span></h1>
-          <p class="hero-lede">Two ways to get the data your model needs, without the hassle. I build and run compliant crawlers and deliver clean, documented data to your S3 bucket or Kafka topic. Or, if you already work with an expert-data partner, I stream their data into your stack securely. Either way, we review it together every week.</p>
+          <p class="hero-lede">Two ways to get the data your model needs, without the hassle. I build and run compliant crawlers and deliver clean, documented data straight to your cloud storage. Or, if you already work with an expert-data partner, I stream their data into your stack securely. Either way, we review it together every week.</p>
           <ul class="hero-chips meta" aria-label="At a glance">
             <li class="hero-chip">Crawled data</li>
             <li class="hero-chip">Partner data</li>
@@ -78,7 +78,7 @@
         </div>
       </div>
       <ul class="td-stats" aria-label="Service levels">
-        <li class="td-stat"><span class="td-stat-value">99.9%</span><span class="td-stat-label">Delivery target, S3 and Kafka</span></li>
+        <li class="td-stat"><span class="td-stat-value">99.9%</span><span class="td-stat-label">Delivery availability target</span></li>
         <li class="td-stat"><span class="td-stat-value">24/7</span><span class="td-stat-label">Pipeline on call</span></li>
         <li class="td-stat"><span class="td-stat-value">Weekly</span><span class="td-stat-label">Requirements review</span></li>
         <li class="td-stat"><span class="td-stat-value">Every row</span><span class="td-stat-label">Source and licence recorded</span></li>
@@ -111,7 +111,7 @@
           <li class="td-step"><span class="td-step-name">Deduplicate</span><span class="td-step-detail">Exact · MinHash LSH</span></li>
           <li class="td-step"><span class="td-step-name">Score</span><span class="td-step-detail">Quality · domain tags</span></li>
           <li class="td-step"><span class="td-step-name">Protect</span><span class="td-step-detail">PII · toxicity · decontam</span></li>
-          <li class="td-step"><span class="td-step-name">Deliver</span><span class="td-step-detail">S3 · Kafka</span></li>
+          <li class="td-step"><span class="td-step-name">Deliver</span><span class="td-step-detail">S3 · GCS · Azure</span></li>
         </ol>
         <ul class="proof-list">
           <li class="proof-item"><h3 class="td-card-title"><span>Extract and deduplicate</span><span class="td-card-num">01</span></h3><p class="proof-text">Raw HTML to clean text with boilerplate stripped, language ID, then exact and near-duplicate removal with MinHash and LSH.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">MinHash</li><li class="td-tag">LSH</li><li class="td-tag">Lang ID</li></ul></li>
@@ -129,9 +129,9 @@
         <h2 id="delivery-title" class="services-subtitle">Delivery</h2>
         <p class="td-lede">Delivered where your training stack already reads, with documentation your legal team can file.</p>
         <ul class="proof-list">
-          <li class="proof-item"><h3 class="td-card-title"><span>Batch to S3</span><span class="td-card-num">01</span></h3><p class="proof-text">Versioned Parquet or JSONL releases written to your S3 bucket by cross-account role, each with a manifest, checksums, a data card and Croissant metadata.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Parquet</li><li class="td-tag">JSONL</li><li class="td-tag">Croissant</li></ul></li>
-          <li class="proof-item"><h3 class="td-card-title"><span>Streams on Kafka</span><span class="td-card-num">02</span></h3><p class="proof-text">A schema-registered Kafka topic for data that has to stay fresh, such as RAG and agent corpora, with provenance on every message.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Kafka · MSK</li><li class="td-tag">Schema registry</li></ul></li>
-          <li class="proof-item"><h3 class="td-card-title"><span>Run like production</span><span class="td-card-num">03</span></h3><p class="proof-text">Crawlers, pipeline and delivery run on AWS EKS and MSK, watched 24/7. The 99.9% target covers what I run: S3 publication, Kafka and the schema registry. Twenty years keeping production up, including a ~300-node fleet at Paradigm.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">EKS</li><li class="td-tag">99.9% target</li><li class="td-tag">24/7</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Releases to your bucket</span><span class="td-card-num">01</span></h3><p class="proof-text">Versioned Parquet or JSONL releases written to your S3, GCS or Azure storage, or shared into Snowflake. Each comes with a manifest, checksums, a data card and Croissant metadata.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Parquet</li><li class="td-tag">JSONL</li><li class="td-tag">Croissant</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Fresh data on a schedule</span><span class="td-card-num">02</span></h3><p class="proof-text">A full snapshot first, then daily or hourly delta updates for data that goes stale, such as RAG and agent corpora. Need a live stream instead? I can run one.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Delta updates</li><li class="td-tag">Daily refresh</li><li class="td-tag">Snapshots</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Run like production</span><span class="td-card-num">03</span></h3><p class="proof-text">Crawlers, pipeline and delivery run on AWS EKS, watched 24/7. The 99.9% target covers what I run: the pipeline and delivery to your storage. Twenty years keeping production up, including a ~300-node fleet at Paradigm.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">EKS</li><li class="td-tag">99.9% target</li><li class="td-tag">24/7</li></ul></li>
         </ul>
         <figure class="td-sample">
           <div class="td-sample-bar" aria-hidden="true">s3://your-bucket/release-v12/part-00042.jsonl</div>
