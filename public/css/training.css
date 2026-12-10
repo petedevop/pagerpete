@@ -185,6 +185,57 @@
   white-space: nowrap;
 }
 
+/* ---- Two offers: side by side from 900px, larger than service cards ---- */
+@media (min-width: 900px) {
+  .page-training .td-offers .proof-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .page-training .td-offers .proof-item {
+    padding: var(--space-3);
+  }
+}
+
+.page-training .td-offer-sub {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--type-title);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  color: var(--text);
+}
+
+.page-training .td-points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-1_5) 0 0;
+  border-top: var(--border-w) solid var(--hairline);
+  list-style: none;
+  font-size: var(--type-text);
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.page-training .td-points li {
+  position: relative;
+  padding-left: calc(var(--space-1) + var(--space-1_5));
+  text-wrap: pretty;
+}
+
+.page-training .td-points li::before {
+  content: "";
+  position: absolute;
+  top: 0.6em;
+  left: 0;
+  width: var(--space-1);
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
 /* ---- Pipeline flow: numbered stations on one rail ---- */
 .page-training .td-flow {
   position: relative;
