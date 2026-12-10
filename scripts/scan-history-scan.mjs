@@ -84,6 +84,9 @@ const skipPhoneRe =
 const postalRe =
 	/^\+[^+].*\b(P\.?\s*O\.?\s*Box|Post\s*Office\s*Box|Suite\s+[0-9]+|Ste\.?\s+[0-9]+|[0-9]+\s+[A-Za-z]+\s+(Street|St\.|Road|Rd\.|Avenue|Ave\.|Boulevard|Blvd\.))\b/i;
 
+/** Third-party dataset sample served at /training-data/sample/. */
+const DATASET_SAMPLE_DIR = "public/training-data/sample/";
+
 const hits = [];
 const MAX = 20;
 
@@ -107,6 +110,9 @@ function scanText(_cat, lineNo, text, file) {
 			return;
 		}
 	}
+	// The public dataset sample is Kubernetes docs text, whose examples carry
+	// made-up UUIDs. Secret patterns above still apply to it.
+	if (file.startsWith(DATASET_SAMPLE_DIR)) return;
 	const uuids = text.match(UUID_RE) ?? [];
 	if (uuids.some((u) => u.toLowerCase() !== committedD1Id)) {
 		pushHit("uuid-leak", lineNo, file);
