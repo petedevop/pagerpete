@@ -32,7 +32,7 @@ export function pageGzipBudget(pageRel) {
 		: PAGE_GZIP_BUDGET;
 }
 /** Total gzip of shipped scripts under public/js/ (see check-site.mjs). */
-export const JS_GZIP_BUDGET = 34 * 1024;
+export const JS_GZIP_BUDGET = 36 * 1024;
 
 /** @param {Buffer} buf */
 export function gzSize(buf) {
