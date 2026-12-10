@@ -3,36 +3,29 @@
 .page-training {
   --td-line: color-mix(in srgb, var(--accent) 35%, var(--hairline-strong));
   --td-dot: 0.75rem;
+  /* One vertical rhythm for the whole page: every section, the hero's
+     breathing room and the closing card sit this far apart. */
+  --td-rhythm: clamp(var(--space-5), 2rem + 3vw, var(--space-7));
 }
 
-/* ---- Section kicker: "01 · Sourcing", mono accent above each heading ---- */
-.page-training .td-kicker {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-1_5);
-  margin: var(--space-6) 0 calc(-1 * var(--space-3));
-  font-family: var(--font-meta);
-  font-size: var(--text-meta);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
+/* ---- Rhythm: same gap above every section heading, nothing else adds space ---- */
+.page-training .scene-services,
+.page-training #faq {
+  padding-block: 0;
 }
 
-.page-training .td-kicker::before,
-.page-training .td-kicker::after {
-  content: "";
-  width: var(--space-5);
-  height: var(--border-w);
-  background: linear-gradient(90deg, transparent, var(--td-line));
+.page-training .services-chapter {
+  padding-block: 0;
 }
 
-.page-training .td-kicker::after {
-  background: linear-gradient(90deg, var(--td-line), transparent);
+.page-training .services-subtitle,
+.page-training .services-chapter > .services-subtitle:first-child,
+.page-training #faq .scene-section-title {
+  margin: var(--td-rhythm) 0 0;
 }
 
 .page-training .td-lede {
-  margin: 0 auto var(--space-1);
+  margin: var(--space-1) auto var(--space-2);
   max-width: 38rem;
   font-size: var(--type-lead);
   line-height: var(--leading-body);
@@ -41,23 +34,66 @@
   color: var(--text-muted);
 }
 
-/* Home's wide hero has a right-hand Page Pete column; this page has none,
-   so centre the intro and run the stats band full width beneath it. */
+/* Hero buttons centre under the copy at every width (home left-aligns them
+   to its "Previously at" list, which this page does not have). */
+.page-training .scene-hero {
+  padding-bottom: 0;
+}
+
+.page-training .hero-book-stack {
+  align-items: center;
+  width: 100%;
+}
+
+.page-training .hero-book-stack .hero-cta {
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hero: content height, not a full screen, with the page rhythm below it. */
+@media (min-width: 900px) {
+  .page-training .scene-hero {
+    justify-content: flex-start;
+    min-height: 0;
+    padding-block: calc(var(--header-height) + var(--td-rhythm)) 0;
+  }
+
+  .page-training .hero-head {
+    margin-block: 0;
+  }
+}
+
+/* Home's wide hero has a right-hand Page Pete column; this page has none.
+   Centre the copy on the page with equal side columns, hang the portrait
+   in the left one beside the text, and centre the stats band beneath. */
 @media (min-width: 1200px) {
   .page-training .scene-hero {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "head"
       "meta";
+    row-gap: var(--space-5);
+  }
+
+  .page-training .hero-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 38rem) minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-3);
+  }
+
+  .page-training .hero-media {
+    justify-self: end;
+  }
+
+  .page-training .hero-copy {
+    grid-column: 2;
   }
 
   .page-training .td-stats {
     grid-area: meta;
+    margin-top: 0;
   }
-}
-
-.page-training #faq .td-kicker {
-  margin: var(--space-5) 0 calc(-1 * var(--space-1));
 }
 
 /* ---- Stats band under the hero ---- */
@@ -405,7 +441,7 @@
   position: relative;
   isolation: isolate;
   width: min(100% - 2 * var(--grid-margin), var(--content-max));
-  margin: var(--space-5) auto var(--space-6);
+  margin: var(--td-rhythm) auto;
   padding: var(--space-5) var(--space-3);
   border: var(--border-w) solid var(--td-line);
   border-radius: var(--radius-l);
