@@ -32,6 +32,9 @@ jobs:
        github.event.workflow_run.event == 'push' &&
        github.event.workflow_run.head_branch == 'main' &&
        github.event.workflow_run.head_repository.full_name == github.repository)
+    permissions:
+      contents: read
+      deployments: read
     outputs:
       should_deploy: ${{ steps.paths.outputs.should_deploy }}
       sha: ${{ steps.meta.outputs.sha }}
@@ -52,14 +55,35 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ steps.meta.outputs.sha }}
-          fetch-depth: 2
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version-file: .nvmrc
+      # Last commit that really reached production: the newest production
+      # deployment that ever reported success (superseded ones read inactive).
+      - id: deployed
+        if: github.event_name != 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          sha=""
+          for row in $(gh api "repos/$REPO/deployments?environment=production&per_page=30" --jq '.[] | "\(.id):\(.sha)"'); do
+            id="${row%%:*}"
+            states="$(gh api "repos/$REPO/deployments/$id/statuses?per_page=100" --jq '.[].state')"
+            if grep -qx success <<<"$states"; then
+              sha="${row#*:}"
+              break
+            fi
+          done
+          echo "last deployed: ${sha:-none}"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - id: paths
         env:
           EVENT_NAME: ${{ github.event_name }}
+          DEPLOYED_SHA: ${{ steps.deployed.outputs.sha }}
         run: |
           set -euo pipefail
           # A manual run always ships the current main.

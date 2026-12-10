@@ -49,7 +49,7 @@ jobs:
             fi
             files="$(git diff --name-only HEAD^ HEAD)"
           fi
-          if printf '%s\n' "$files" | grep -qE "$re"; then
+          if grep -qE "$re" <<<"$files"; then
             echo "browser=true" >> "$GITHUB_OUTPUT"
           else
             echo "browser=false" >> "$GITHUB_OUTPUT"
