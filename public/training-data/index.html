@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="/css/tokens.css?v=b015e492f61e">
   <link rel="stylesheet" href="/css/site.css?v=0c702d48731c">
   <link rel="stylesheet" href="/css/home.css?v=5c01b41e63cc">
-  <link rel="stylesheet" href="/css/training.css?v=acbeca8cf48e">
+  <link rel="stylesheet" href="/css/training.css?v=a1e90d709be0">
 </head>
 <body class="page-home page-shell page-training">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -79,7 +79,7 @@
       </div>
       <ul class="td-stats" aria-label="Service levels">
         <li class="td-stat"><span class="td-stat-value">99.9%</span><span class="td-stat-label">Delivery availability target</span></li>
-        <li class="td-stat"><span class="td-stat-value">24/7</span><span class="td-stat-label">Pipeline on call</span></li>
+        <li class="td-stat"><span class="td-stat-value">24/7</span><span class="td-stat-label">Monitoring and alerts</span></li>
         <li class="td-stat"><span class="td-stat-value">Weekly</span><span class="td-stat-label">Review with the engineer</span></li>
         <li class="td-stat"><span class="td-stat-value">Every row</span><span class="td-stat-label">Source and opt-outs recorded</span></li>
       </ul>
@@ -92,9 +92,9 @@
         <p class="td-lede">Tell me the domains, languages and volumes your model needs. I build and run the crawlers, clean what they collect, and deliver training-ready data on a schedule. Your team never touches a scraper.</p>
         <ul class="td-tags td-tags--centre" aria-label="Keywords"><li class="td-tag">Pretraining</li><li class="td-tag">Domain corpora</li><li class="td-tag">RAG</li><li class="td-tag">Evals</li></ul>
         <ul class="td-features">
-          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">01</span><h3 class="td-feature-title">Compliant by design</h3><p class="td-feature-text">Public pages only. robots.txt, site terms, rate limits and AI opt-outs are checked before every fetch, and each result is logged per URL as evidence for your legal team.</p></li>
-          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">02</span><h3 class="td-feature-title">Cleaned and measured</h3><p class="td-feature-text">Deduplication, quality scoring, PII masking and benchmark decontamination on every crawl, with a report of what each stage removed, how much, and why.</p></li>
-          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">03</span><h3 class="td-feature-title">Sample before you sign</h3><p class="td-feature-text">Download a sample below or ask for one on your sources. If it fits, a fixed-price pilot follows, then versioned releases and delta updates on your schedule.</p></li>
+          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">01</span><h3 class="td-feature-title">Compliant by design</h3><p class="td-feature-text">Public pages only. robots.txt, site terms, rate limits and AI opt-outs are checked before every fetch and logged per URL, as evidence for your legal team.</p></li>
+          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">02</span><h3 class="td-feature-title">Cleaned and measured</h3><p class="td-feature-text">Every crawl is deduplicated, quality-scored, PII-masked and checked for overlap with your eval benchmarks, with a report of what each stage removed and why.</p></li>
+          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">03</span><h3 class="td-feature-title">Sample before you sign</h3><p class="td-feature-text">Download the sample below, then we run a short proof of concept on your own sources. If it fits, we agree a monthly rate for releases on a schedule that suits you.</p></li>
         </ul>
         </div>
       </div>
@@ -104,12 +104,12 @@
       <div class="services-wrap">
         <div class="services-chapter services-chapter--proof">
         <h2 id="partner-title" class="services-subtitle">Partner data</h2>
-        <p class="td-lede">Already buying expert data or licensed content? Keep your partner. I connect to them, check every delivery and land it in your stack beside anything I crawl, so your team gets one clean feed.</p>
+        <p class="td-lede">Already buying expert data or licensed content? Keep your partner. I connect to their deliveries, check each batch against the agreed schema and design a clean, documented feed into your stack.</p>
         <ul class="td-tags td-tags--centre" aria-label="Keywords"><li class="td-tag">SFT</li><li class="td-tag">Preference data</li><li class="td-tag">Evals</li><li class="td-tag">Licensed content</li></ul>
         <ul class="td-features">
           <li class="td-feature"><span class="td-feature-num" aria-hidden="true">01</span><h3 class="td-feature-title">Secure intake</h3><p class="td-feature-text">I connect to your partner's bucket, API or SFTP with least-privilege access, encrypted in transit and at rest, and nothing is copied anywhere you have not approved.</p></li>
-          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">02</span><h3 class="td-feature-title">Checked on arrival</h3><p class="td-feature-text">Every batch is checked against the agreed schema, deduplicated and quality-scored. Failures go back to the partner with a clear reason, never on to your training run.</p></li>
-          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">03</span><h3 class="td-feature-title">One record, one feed</h3><p class="td-feature-text">Partner and crawled data share one provenance record, one delivery path and one weekly review, so your team gets one feed, not a pile of vendor exports.</p></li>
+          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">02</span><h3 class="td-feature-title">Checked on arrival</h3><p class="td-feature-text">Each batch is checked against the agreed schema and delivery note, with its provenance and licence recorded, and any overlap with your data flagged to your partner.</p></li>
+          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">03</span><h3 class="td-feature-title">Designed as a feed</h3><p class="td-feature-text">Versioned releases on a schedule, with the partner, licence and batch recorded on every row, a data card per release and a weekly review, instead of ad hoc file drops.</p></li>
         </ul>
         </div>
       </div>
@@ -119,20 +119,20 @@
       <div class="services-wrap">
         <div class="services-chapter services-chapter--proof">
         <h2 id="pipeline-title" class="services-subtitle">Pipeline</h2>
-        <p class="td-lede">Seven stages, the same ones behind open corpora like FineWeb and Dolma. Every release ships with a report of what each stage removed, so you see the quality instead of taking it on trust.</p>
+        <p class="td-lede">Seven stages, modelled on the open pipelines behind FineWeb and Dolma. Every release ships with a report of what each stage removed, so you see the quality instead of taking it on trust.</p>
         <ol class="td-flow" aria-label="Pipeline stages">
-          <li class="td-step"><span class="td-step-name">Source</span><span class="td-step-detail">Crawl · partner</span></li>
-          <li class="td-step"><span class="td-step-name">Extract</span><span class="td-step-detail">trafilatura · fastText</span></li>
-          <li class="td-step"><span class="td-step-name">Filter</span><span class="td-step-detail">Blocklists · Gopher · C4</span></li>
-          <li class="td-step"><span class="td-step-name">Deduplicate</span><span class="td-step-detail">URL · exact · MinHash</span></li>
-          <li class="td-step"><span class="td-step-name">Score</span><span class="td-step-detail">Classifier · domain tags</span></li>
-          <li class="td-step"><span class="td-step-name">Protect</span><span class="td-step-detail">PII · toxicity · decontam</span></li>
-          <li class="td-step"><span class="td-step-name">Deliver</span><span class="td-step-detail">Parquet · JSONL · API</span></li>
+          <li class="td-step"><span class="td-step-name">Source</span><ul class="td-step-tags"><li class="td-tag">Crawl</li><li class="td-tag">Partner</li></ul></li>
+          <li class="td-step"><span class="td-step-name">Extract</span><ul class="td-step-tags"><li class="td-tag">trafilatura</li><li class="td-tag">Language ID</li></ul></li>
+          <li class="td-step"><span class="td-step-name">Filter</span><ul class="td-step-tags"><li class="td-tag">URL blocklist</li><li class="td-tag">Quality rules</li></ul></li>
+          <li class="td-step"><span class="td-step-name">Deduplicate</span><ul class="td-step-tags"><li class="td-tag">Exact hash</li><li class="td-tag">MinHash LSH</li></ul></li>
+          <li class="td-step"><span class="td-step-name">Score</span><ul class="td-step-tags"><li class="td-tag">Quality model</li><li class="td-tag">Domain tags</li></ul></li>
+          <li class="td-step"><span class="td-step-name">Protect</span><ul class="td-step-tags"><li class="td-tag">PII masking</li><li class="td-tag">Decontaminate</li></ul></li>
+          <li class="td-step"><span class="td-step-name">Deliver</span><ul class="td-step-tags"><li class="td-tag">Parquet</li><li class="td-tag">Data card</li></ul></li>
         </ol>
         <ul class="proof-list">
-          <li class="proof-item"><h3 class="td-card-title"><span>Extract and filter</span><span class="td-card-num">01</span></h3><p class="proof-text">Raw HTML to clean text with trafilatura and fastText language ID, then URL blocklists and the Gopher and C4 quality rules for repetition, boilerplate, line length and symbol ratios.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">trafilatura</li><li class="td-tag">fastText</li><li class="td-tag">Gopher · C4</li></ul></li>
-          <li class="proof-item"><h3 class="td-card-title"><span>Deduplicate and score</span><span class="td-card-num">02</span></h3><p class="proof-text">URL, exact and near-duplicate removal with MinHash LSH at document and paragraph level, then a classifier quality score and domain tags, so you set thresholds and mixture weights.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">MinHash LSH</li><li class="td-tag">Quality classifier</li><li class="td-tag">Mixture weights</li></ul></li>
-          <li class="proof-item"><h3 class="td-card-title"><span>Protect and verify</span><span class="td-card-num">03</span></h3><p class="proof-text">Emails, IPs, phone numbers and secrets masked, toxicity filtered, and n-gram decontamination against the benchmarks you name, with tokens in and out reported for every pipeline stage, every release.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">PII masking</li><li class="td-tag">Decontamination</li><li class="td-tag">Funnel report</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Extract and filter</span><span class="td-card-num">01</span></h3><p class="proof-text">Blocklisted URLs are skipped, trafilatura extracts clean text and fastText or GlotLID tags the language. Gopher and C4 rules then drop thin, repetitive pages.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">trafilatura</li><li class="td-tag">Gopher, C4</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Deduplicate and score</span><span class="td-card-num">02</span></h3><p class="proof-text">Exact hashes and MinHash LSH drop duplicate documents and paragraphs. A trained classifier scores quality and tags domains, so you set thresholds and the mix.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">MinHash LSH</li><li class="td-tag">Quality model</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Protect and verify</span><span class="td-card-num">03</span></h3><p class="proof-text">Emails, IPs, phones and secrets are masked, toxicity scored and benchmark overlap removed. Every release reports tokens per stage and is spot-checked by hand.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">PII masking</li><li class="td-tag">Decontamination</li></ul></li>
         </ul>
         </div>
       </div>
@@ -144,9 +144,9 @@
         <h2 id="delivery-title" class="services-subtitle">Delivery</h2>
         <p class="td-lede">Delivered the way your training stack already reads it, with the paperwork your legal team needs.</p>
         <ul class="proof-list">
-          <li class="proof-item"><h3 class="td-card-title"><span>Releases to your bucket</span><span class="td-card-num">01</span></h3><p class="proof-text">Versioned Parquet or JSONL releases to your S3, GCS or Azure storage, or shared into Snowflake, with a manifest, checksums, a data card and Croissant metadata.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Parquet</li><li class="td-tag">JSONL</li><li class="td-tag">Croissant</li></ul></li>
-          <li class="proof-item"><h3 class="td-card-title"><span>Updates and API</span><span class="td-card-num">02</span></h3><p class="proof-text">A full snapshot first, then daily or hourly delta updates for data that goes stale, such as RAG and agent corpora. Prefer to pull? Query it through a versioned API.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Snapshots</li><li class="td-tag">Delta updates</li><li class="td-tag">API</li></ul></li>
-          <li class="proof-item"><h3 class="td-card-title"><span>Run like production</span><span class="td-card-num">03</span></h3><p class="proof-text">Crawlers, pipeline and delivery run on AWS EKS, monitored and on call 24/7 by the engineer who built them. The 99.9% target covers the pipeline, the API and delivery.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">EKS</li><li class="td-tag">99.9% target</li><li class="td-tag">24/7</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Versioned releases</span><span class="td-card-num">01</span></h3><p class="proof-text">Parquet or JSONL in your S3, GCS or Azure storage, each with a manifest, checksums, a data card and Croissant metadata, and re-runnable from its pinned config.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Parquet</li><li class="td-tag">Croissant</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Updates and API</span><span class="td-card-num">02</span></h3><p class="proof-text">A full snapshot first, then daily or weekly delta updates for data that goes stale, such as RAG and agent corpora. Prefer to pull? Query the same releases through an API.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Delta updates</li><li class="td-tag">API</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Run like production</span><span class="td-card-num">03</span></h3><p class="proof-text">Crawlers, pipeline and delivery run on AWS EKS with monitoring and 24/7 alerting, by the engineer who built them. The 99.9% target covers delivery of each release.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">AWS EKS</li><li class="td-tag">99.9% target</li></ul></li>
         </ul>
         <figure class="td-sample">
           <div class="td-sample-bar" aria-hidden="true">sample/kubernetes-concepts-sample.jsonl</div>
@@ -187,15 +187,15 @@
         <div class="faq-list">
           <details class="faq-item">
             <summary class="faq-q">Which option is right for me?</summary>
-            <p class="faq-a">If you need data from the open web, start with crawled data. If you already pay a partner for expert or licensed data and want it checked and landed in your stack, choose partner data. Plenty of teams need both, and both run through the same pipeline.</p>
+            <p class="faq-a">If you need data from the open web, start with crawled data. If you already pay a partner for expert or licensed data and want it checked and landed in your stack, choose partner data. Plenty of teams need both: each gets its own feed, with the same provenance, delivery and weekly review.</p>
           </details>
           <details class="faq-item">
             <summary class="faq-q">Can I see the data before I commit?</summary>
-            <p class="faq-a">Yes. After a short call and a written data spec, you get a sample with its manifest, data card and quality report. If it fits, we run a fixed-price pilot, then move to regular releases.</p>
+            <p class="faq-a">Yes. After a short call and a written data spec, you get a sample with its manifest, data card and quality report. If it fits, we run a short proof of concept on your sources, then agree a monthly rate for regular releases.</p>
           </details>
           <details class="faq-item">
             <summary class="faq-q">Who will I be working with?</summary>
-            <p class="faq-a">Me. You talk to the engineer who designs, runs and is on call for your pipeline, not an account manager. I'm independent, not owned by or tied to any AI lab, and your specs, sources and volumes are never shared with anyone.</p>
+            <p class="faq-a">Me. You talk to the engineer who designs, runs and monitors your pipeline, not an account manager. I'm independent, not owned by or tied to any AI lab, and your specs, sources and volumes are never shared with anyone.</p>
           </details>
           <details class="faq-item">
             <summary class="faq-q">Is crawled data safe to train on?</summary>
@@ -215,11 +215,11 @@
           </details>
           <details class="faq-item">
             <summary class="faq-q">How do you measure quality?</summary>
-            <p class="faq-a">Against numbers we agree up front: quality-score thresholds, duplicate, PII and contamination rates, and coverage by source, language and topic. Every release ships with a report showing what each pipeline stage removed. Partner data is checked on arrival against the schema and the quality bar you agreed with them.</p>
+            <p class="faq-a">Against numbers we agree up front: quality-score thresholds, duplicate, PII and contamination rates, and coverage by source, language and topic. Every release ships with a report showing what each pipeline stage removed. Partner data is checked on arrival against the schema and acceptance criteria agreed with them.</p>
           </details>
           <details class="faq-item">
             <summary class="faq-q">What does it cost?</summary>
-            <p class="faq-a">Prices are on inquiry, so you know the cost before you start. After a fixed-price pilot, work runs on a rolling monthly contract. I work as a contractor through Deel, or contract direct if your finance team prefers.</p>
+            <p class="faq-a">Prices are on inquiry, so you know the cost before you start. We begin with a short proof of concept, then agree a monthly contractor rate on a rolling contract. I work as a contractor through Deel, or contract direct if your finance team prefers.</p>
           </details>
         </div>
       </div>

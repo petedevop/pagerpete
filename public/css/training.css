@@ -366,11 +366,14 @@
   vertical-align: 0.2em;
 }
 
-.page-training .td-step-detail {
-  font-family: var(--font-meta);
-  font-size: var(--text-micro);
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
+/* Each station's tools as pills, wrapping under the name. */
+.page-training .td-step-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-0_5);
+  margin: var(--space-0_5) 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 /* Horizontal rail from tablets up. */
@@ -394,6 +397,12 @@
   .page-training .td-step {
     align-items: center;
     text-align: center;
+  }
+
+  /* One pill per line on the rail, so every station has the same shape. */
+  .page-training .td-step-tags {
+    flex-direction: column;
+    align-items: center;
   }
 
   .page-training .td-step::before {
