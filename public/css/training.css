@@ -57,8 +57,8 @@
   color: var(--text-muted);
 }
 
-/* Hero buttons centre under the copy at every width (home left-aligns them
-   to its "Previously at" list, which this page does not have). */
+/* Hero buttons and "Previously at" centre under the copy at every width
+   (home left-aligns the buttons to its "Previously at" list). */
 .page-training .scene-hero {
   padding-bottom: 0;
 }
@@ -71,6 +71,10 @@
 .page-training .hero-book-stack .hero-cta {
   align-items: center;
   justify-content: center;
+}
+
+.page-training .hero-previously {
+  text-align: center;
 }
 
 /* Hero: content height, not a full screen, with the page rhythm below it. */
@@ -86,36 +90,19 @@
   }
 }
 
-/* Home's wide hero has a right-hand Page Pete column; this page has none.
-   Centre the copy on the page with equal side columns, hang the portrait
-   in the left one beside the text, and centre the stats band beneath. */
+/* Wide hero: home's two columns (intro left, Page Pete right, pills under
+   both), plus one row for the stats band. */
 @media (min-width: 1200px) {
   .page-training .scene-hero {
-    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      "head"
-      "meta";
-    row-gap: var(--space-5);
-  }
-
-  .page-training .hero-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 38rem) minmax(0, 1fr);
-    align-items: center;
-    column-gap: var(--space-3);
-  }
-
-  .page-training .hero-media {
-    justify-self: end;
-  }
-
-  .page-training .hero-copy {
-    grid-column: 2;
+      "head page"
+      "meta meta"
+      "stats stats";
   }
 
   .page-training .td-stats {
-    grid-area: meta;
-    margin-top: 0;
+    grid-area: stats;
+    margin-top: var(--space-3);
   }
 }
 
@@ -577,40 +564,6 @@
       animation-range: entry 0% entry 55%;
     }
   }
-}
-
-/* ---- Contact: the home Page Pete composer, unframed so it is the one card ---- */
-.page-training .hero-previously {
-  text-align: center;
-}
-
-.page-training .td-contact {
-  border: 0;
-  background: none;
-  box-shadow: none;
-  padding-inline: 0;
-}
-
-.page-training .td-contact-layout {
-  margin-top: var(--space-3);
-  text-align: left;
-}
-
-/* Home hides these on phones and offsets them under its hero; here they are
-   the page's contact details, so show them everywhere, centred. */
-.page-training .td-contact .hero-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-1);
-  width: 100%;
-  margin: var(--space-3) 0 0;
-  padding-inline-start: 0;
-}
-
-.page-training .td-contact .hero-meta .compose-pills,
-.page-training .td-contact .hero-meta .compose-pills-meta > .compose-pills-meta-group {
-  justify-content: center;
 }
 
 /* ---- What I'm reading: one linked research card ---- */

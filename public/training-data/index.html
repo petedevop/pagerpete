@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="/css/tokens.css?v=b015e492f61e">
   <link rel="stylesheet" href="/css/site.css?v=0c702d48731c">
   <link rel="stylesheet" href="/css/home.css?v=5c01b41e63cc">
-  <link rel="stylesheet" href="/css/training.css?v=872cff3cd415">
+  <link rel="stylesheet" href="/css/training.css?v=08dfd47c679e">
 </head>
 <body class="page-home page-shell page-training">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -81,6 +81,60 @@
             </div>
           </div>
         </div>
+      </div>
+      <div class="hero-layout">
+        <section id="page" class="hero-compose page-compose" aria-labelledby="page-title">
+          <span class="hero-compose-beam" aria-hidden="true"></span>
+          <h2 id="page-title" class="scene-section-title scene-section-title-stack scene-section-title-centre">
+            <span class="scene-section-title-text">Page Pete</span>
+            <span class="scene-section-title-hint meta">I reply the same day</span>
+          </h2>
+          <form id="compose-form" class="compose-form">
+            <p class="compose-field">
+              <label class="visually-hidden" for="compose-need">Message</label>
+              <textarea id="compose-need" name="need" maxlength="1000" rows="5" enterkeyhint="send" placeholder="What data does your model need? Domains, languages, volumes, or your partner." aria-label="Message"></textarea>
+            </p>
+            <p class="compose-field">
+              <label class="visually-hidden" for="compose-contact">Reply to</label>
+              <input id="compose-contact" name="email" type="text" maxlength="200" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="you@company.com or @handle" aria-label="Reply to">
+            </p>
+            <div class="compose-hp" aria-hidden="true"><label for="compose-website">Leave this empty</label><input id="compose-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <input type="hidden" id="compose-tz" name="tz" value="">
+            <input type="hidden" id="compose-service" name="service" value="training">
+            <p class="compose-actions"><button type="submit" id="compose-send" class="btn btn-primary compose-send">Send</button></p>
+            <noscript><p class="micro">No JavaScript? <a href="mailto:pete@pagerpete.com?subject=Training%20data" data-mailto>Email Pete</a>.</p></noscript>
+          </form>
+          <p id="compose-live" class="visually-hidden" aria-live="polite"></p>
+          <p id="compose-sent" class="compose-sent meta" hidden role="status">Paged. You'll hear back from me, not a bot, the same day.</p>
+          <p class="direct-actions direct-actions--compact">
+            <span class="direct-email-wrap" data-email-copy-group>
+              <a class="btn direct-btn direct-btn--compact" data-mailto href="mailto:pete@pagerpete.com?subject=Training%20data" aria-label="Email Pete"><svg class="face-contact-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"/><path d="m4 7 8 5.2L20 7"/></svg><span>Email</span></a>
+              <button type="button" class="email-copy-btn email-copy-btn--direct email-copy-btn--compact" data-copy-email aria-label="Copy pete@pagerpete.com">Copy</button>
+              <span class="visually-hidden" data-copy-live aria-live="polite"></span>
+            </span>
+            <a class="btn direct-btn direct-btn--compact" data-telegram href="https://t.me/pagerpete" target="_blank" rel="noopener" aria-label="Telegram Pete"><svg class="face-contact-icon face-contact-icon--telegram" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.48-.52-.19L6.83 15.4l-4.27-1.32c-.92-.28-.92-1.12.11-1.4l16.57-6.38c.77-.29 1.44.21 1.19 1.15L17.9 18.4c-.24.93-1.01 1.15-1.72.71l-4.8-3.5-2.36 2.28c-.25.25-.47.13-.54-.15l-.9-3.54"/></svg><span>Telegram</span></a>
+          </p>
+        </section>
+      </div>
+      <div class="hero-meta compose-pills-wrap">
+        <ul class="compose-pills compose-pills-meta" aria-label="About Pete">
+          <li class="compose-pills-meta-group">
+            <span class="hero-stat" title="Based in Mexico City">Mexico City · US Central hours</span>
+            <span class="hero-stat">24/7 on call</span>
+            <span class="hero-stat">British English</span>
+            <span class="face-pay">
+              <button type="button" id="pay-tip-btn" class="hero-stat face-pay-btn" aria-label="How to pay" aria-describedby="pay-tip" aria-expanded="false" aria-controls="pay-tip">How to pay</button>
+              <span id="pay-tip" role="tooltip" class="face-pay-tip meta">US: ACH, wire or card · EU: SEPA or Wise<br>Deel, crypto, or whatever suits your finance team</span>
+            </span>
+          </li>
+        </ul>
+        <ul class="compose-pills row-list compose-pills-foot" aria-label="Pete on the web">
+          <li><span class="hero-stat">Ships with AI, reviewed by hand</span></li>
+          <li><a class="hero-stat hero-stat-link" id="face-cv" href="/cv/Peter-Gilham-CV.pdf" data-cv target="_blank" rel="noopener" aria-label="CV as PDF (opens in a new tab)"><svg class="hero-stat-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 1.5L18.5 9H13V3.5zM8 13h8v1.5H8V13zm0 3.5h8V18H8v-1.5z"/></svg><span>CV</span></a></li>
+          <li><a class="hero-stat hero-stat-link" id="face-linkedin" href="https://www.linkedin.com/in/peter-gilham/" data-linkedin target="_blank" rel="me noopener" aria-label="LinkedIn profile"><svg class="hero-stat-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a></li>
+          <li><a class="hero-stat hero-stat-link" id="face-github" href="https://github.com/petedevop" target="_blank" rel="me noopener" aria-label="GitHub profile"><svg class="hero-stat-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a></li>
+        </ul>
+        <p class="visually-hidden" id="face-name-hero">Peter Gilham, DevOps Engineer · open to a full-time remote role · Mexico City, US Central hours · 24/7 on call · British English · Pay by ACH, wire or card in the US, SEPA or Wise in the EU, Deel, or crypto</p>
       </div>
       <ul class="td-stats" aria-label="Service levels">
         <li class="td-stat"><span class="td-stat-value">99.9%</span><span class="td-stat-label">Delivery availability target</span></li>
@@ -135,7 +189,7 @@
           <li class="td-step"><span class="td-step-name">Deliver</span><ul class="td-step-tags"><li class="td-tag">Parquet</li><li class="td-tag">Data card</li></ul></li>
         </ol>
         <ul class="proof-list">
-          <li class="proof-item"><h3 class="td-card-title"><span>Extract and filter</span><span class="td-card-num">01</span></h3><p class="proof-text">Blocklisted URLs are skipped, trafilatura extracts clean text and fastText or GlotLID tags the language. Gopher and C4 rules then drop thin, repetitive pages.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">trafilatura</li><li class="td-tag">Gopher, C4</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Extract and filter</span><span class="td-card-num">01</span></h3><p class="proof-text">Blocklisted URLs are skipped, trafilatura extracts clean text and fastText or GlotLID tags the language. Gopher and C4 rules then drop thin and repetitive pages.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">trafilatura</li><li class="td-tag">Gopher, C4</li></ul></li>
           <li class="proof-item"><h3 class="td-card-title"><span>Deduplicate and score</span><span class="td-card-num">02</span></h3><p class="proof-text">Exact hashes and MinHash LSH drop duplicate documents and paragraphs. A trained classifier scores quality and tags domains, so you set thresholds and the mix.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">MinHash LSH</li><li class="td-tag">Quality model</li></ul></li>
           <li class="proof-item"><h3 class="td-card-title"><span>Protect and verify</span><span class="td-card-num">03</span></h3><p class="proof-text">Emails, IPs, phones and secrets are masked, toxicity scored and benchmark overlap removed. Every release reports tokens per stage and is spot-checked by hand.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">PII masking</li><li class="td-tag">Decontamination</li></ul></li>
         </ul>
@@ -245,64 +299,10 @@
       </div>
     </section>
 
-    <section class="td-cta td-contact" aria-labelledby="cta-title">
+    <section class="td-cta" aria-labelledby="cta-title">
       <h2 id="cta-title" class="td-cta-title">Tell me what your model is missing</h2>
-      <p class="td-cta-text">Send a line below or book twenty minutes to pick the right option and scope a sample, with the engineer who will build it.</p>
-      <p class="services-cta"><a class="btn btn-primary" href="https://cal.com/pagerpete/chat" target="_blank" rel="noopener" data-book>Book a 20-min call</a></p>
-      <div class="hero-layout td-contact-layout">
-        <div id="page" class="hero-compose page-compose" role="region" aria-labelledby="page-title">
-          <span class="hero-compose-beam" aria-hidden="true"></span>
-          <h3 id="page-title" class="scene-section-title scene-section-title-stack scene-section-title-centre">
-            <span class="scene-section-title-text">Page Pete</span>
-            <span class="scene-section-title-hint meta">I reply the same day</span>
-          </h3>
-          <form id="compose-form" class="compose-form">
-            <p class="compose-field">
-              <label class="visually-hidden" for="compose-need">Message</label>
-              <textarea id="compose-need" name="need" maxlength="1000" rows="5" enterkeyhint="send" placeholder="What data does your model need? Domains, languages, volumes, or your partner." aria-label="Message"></textarea>
-            </p>
-            <p class="compose-field">
-              <label class="visually-hidden" for="compose-contact">Reply to</label>
-              <input id="compose-contact" name="email" type="text" maxlength="200" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="you@company.com or @handle" aria-label="Reply to">
-            </p>
-            <div class="compose-hp" aria-hidden="true"><label for="compose-website">Leave this empty</label><input id="compose-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-            <input type="hidden" id="compose-tz" name="tz" value="">
-            <input type="hidden" id="compose-service" name="service" value="training">
-            <p class="compose-actions"><button type="submit" id="compose-send" class="btn btn-primary compose-send">Send</button></p>
-            <noscript><p class="micro">No JavaScript? <a href="mailto:pete@pagerpete.com?subject=Training%20data" data-mailto>Email Pete</a>.</p></noscript>
-          </form>
-          <p id="compose-live" class="visually-hidden" aria-live="polite"></p>
-          <p id="compose-sent" class="compose-sent meta" hidden role="status">Paged. You'll hear back from me, not a bot, the same day.</p>
-          <p class="direct-actions direct-actions--compact">
-            <span class="direct-email-wrap" data-email-copy-group>
-              <a class="btn direct-btn direct-btn--compact" data-mailto href="mailto:pete@pagerpete.com?subject=Training%20data" aria-label="Email Pete"><svg class="face-contact-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"/><path d="m4 7 8 5.2L20 7"/></svg><span>Email</span></a>
-              <button type="button" class="email-copy-btn email-copy-btn--direct email-copy-btn--compact" data-copy-email aria-label="Copy pete@pagerpete.com">Copy</button>
-              <span class="visually-hidden" data-copy-live aria-live="polite"></span>
-            </span>
-            <a class="btn direct-btn direct-btn--compact" data-telegram href="https://t.me/pagerpete" target="_blank" rel="noopener" aria-label="Telegram Pete"><svg class="face-contact-icon face-contact-icon--telegram" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.48-.52-.19L6.83 15.4l-4.27-1.32c-.92-.28-.92-1.12.11-1.4l16.57-6.38c.77-.29 1.44.21 1.19 1.15L17.9 18.4c-.24.93-1.01 1.15-1.72.71l-4.8-3.5-2.36 2.28c-.25.25-.47.13-.54-.15l-.9-3.54"/></svg><span>Telegram</span></a>
-          </p>
-        </div>
-      </div>
-      <div class="hero-meta compose-pills-wrap">
-        <ul class="compose-pills compose-pills-meta" aria-label="About Pete">
-          <li class="compose-pills-meta-group">
-            <span class="hero-stat" title="Based in Mexico City">Mexico City · US Central hours</span>
-            <span class="hero-stat">24/7 on call</span>
-            <span class="hero-stat">British English</span>
-            <span class="face-pay">
-              <button type="button" id="pay-tip-btn" class="hero-stat face-pay-btn" aria-label="How to pay" aria-describedby="pay-tip" aria-expanded="false" aria-controls="pay-tip">How to pay</button>
-              <span id="pay-tip" role="tooltip" class="face-pay-tip meta">US: ACH, wire or card · EU: SEPA or Wise<br>Deel, crypto, or whatever suits your finance team</span>
-            </span>
-          </li>
-        </ul>
-        <ul class="compose-pills row-list compose-pills-foot" aria-label="Pete on the web">
-          <li><span class="hero-stat">Ships with AI, reviewed by hand</span></li>
-          <li><a class="hero-stat hero-stat-link" id="face-cv" href="/cv/Peter-Gilham-CV.pdf" data-cv target="_blank" rel="noopener" aria-label="CV as PDF (opens in a new tab)"><svg class="hero-stat-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 1.5L18.5 9H13V3.5zM8 13h8v1.5H8V13zm0 3.5h8V18H8v-1.5z"/></svg><span>CV</span></a></li>
-          <li><a class="hero-stat hero-stat-link" id="face-linkedin" href="https://www.linkedin.com/in/peter-gilham/" data-linkedin target="_blank" rel="me noopener" aria-label="LinkedIn profile"><svg class="hero-stat-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a></li>
-          <li><a class="hero-stat hero-stat-link" id="face-github" href="https://github.com/petedevop" target="_blank" rel="me noopener" aria-label="GitHub profile"><svg class="hero-stat-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a></li>
-        </ul>
-        <p class="visually-hidden" id="face-name-hero">Peter Gilham, DevOps Engineer · open to a full-time remote role · Mexico City, US Central hours · 24/7 on call · British English · Pay by ACH, wire or card in the US, SEPA or Wise in the EU, Deel, or crypto</p>
-      </div>
+      <p class="td-cta-text">Page me or book twenty minutes to pick the right option and scope a sample, with the engineer who will build it.</p>
+      <p class="services-cta"><a class="btn btn-primary" href="https://cal.com/pagerpete/chat" target="_blank" rel="noopener" data-book>Book a 20-min call</a> <a class="btn" href="#page">Page Pete</a></p>
     </section>
   </main>
 
