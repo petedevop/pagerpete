@@ -1,0 +1,403 @@
+/* /training-data/: extra components on top of home.css. Tokens only. */
+
+.page-training {
+  --td-line: color-mix(in srgb, var(--accent) 35%, var(--hairline-strong));
+  --td-dot: 0.75rem;
+}
+
+/* ---- Section kicker: "01 · Sourcing", mono accent above each heading ---- */
+.page-training .td-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1_5);
+  margin: var(--space-6) 0 calc(-1 * var(--space-3));
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.page-training .td-kicker::before,
+.page-training .td-kicker::after {
+  content: "";
+  width: var(--space-5);
+  height: var(--border-w);
+  background: linear-gradient(90deg, transparent, var(--td-line));
+}
+
+.page-training .td-kicker::after {
+  background: linear-gradient(90deg, var(--td-line), transparent);
+}
+
+.page-training .td-lede {
+  margin: 0 auto var(--space-1);
+  max-width: 38rem;
+  font-size: var(--type-lead);
+  line-height: var(--leading-body);
+  text-align: center;
+  text-wrap: balance;
+  color: var(--text-muted);
+}
+
+/* Home's wide hero has a right-hand Page Pete column; this page has none,
+   so centre the intro and run the stats band full width beneath it. */
+@media (min-width: 1200px) {
+  .page-training .scene-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "meta";
+  }
+
+  .page-training .td-stats {
+    grid-area: meta;
+  }
+}
+
+.page-training #faq .td-kicker {
+  margin: var(--space-5) 0 calc(-1 * var(--space-1));
+}
+
+/* ---- Stats band under the hero ---- */
+.page-training .td-stats {
+  width: min(100% - 2 * var(--grid-margin), var(--content-max));
+  margin: var(--space-3) auto 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  border: var(--border-w) solid var(--hairline-strong);
+  border-radius: var(--radius-l);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  box-shadow: var(--shadow-card);
+  overflow: clip;
+}
+
+.page-training .td-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-0_5);
+  padding: var(--space-3) var(--space-2);
+  text-align: center;
+}
+
+.page-training .td-stat:nth-child(odd) {
+  border-right: var(--border-w) solid var(--hairline);
+}
+
+.page-training .td-stat:nth-child(-n + 2) {
+  border-bottom: var(--border-w) solid var(--hairline);
+}
+
+.page-training .td-stat-value {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  color: var(--text);
+}
+
+.page-training .td-stat-label {
+  font-family: var(--font-meta);
+  font-size: var(--text-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+@media (min-width: 900px) {
+  .page-training .td-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .page-training .td-stat:nth-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .page-training .td-stat:not(:last-child) {
+    border-right: var(--border-w) solid var(--hairline);
+  }
+}
+
+/* ---- Cards: title on top, accent rule that lights on hover ---- */
+.page-training .proof-item {
+  overflow: clip;
+}
+
+.page-training .proof-item::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent 80%);
+  opacity: 0.35;
+  transition: opacity var(--dur-base) var(--ease-emphasis);
+}
+
+.page-training .proof-item:hover {
+  border-color: var(--td-line);
+  box-shadow: var(--pill-hover-glow);
+}
+
+.page-training .proof-item:hover::before {
+  opacity: 1;
+}
+
+.page-training .td-card-title {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1);
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  font-weight: var(--weight);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.page-training .td-card-num {
+  color: var(--text-muted);
+  letter-spacing: var(--tracking-meta);
+}
+
+.page-training .td-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-0_5);
+  margin: auto 0 0;
+  padding: var(--space-1) 0 0;
+  list-style: none;
+}
+
+.page-training .td-tag {
+  padding: 0.2em 0.55em;
+  border: var(--border-w) solid var(--hairline-strong);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-meta);
+  font-size: var(--text-micro);
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ---- Pipeline flow: numbered stations on one rail ---- */
+.page-training .td-flow {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  margin: var(--space-1) 0 var(--space-2);
+  padding: 0 0 0 calc(var(--td-dot) + var(--space-2));
+  list-style: none;
+  counter-reset: td-step;
+}
+
+/* Vertical rail on phones. */
+.page-training .td-flow::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--td-dot) / 2);
+  bottom: calc(var(--td-dot) / 2);
+  left: calc(var(--td-dot) / 2 - var(--border-w) / 2);
+  width: var(--border-w);
+  background: linear-gradient(180deg, var(--accent), var(--td-line) 60%, var(--hairline-strong));
+}
+
+.page-training .td-step {
+  position: relative;
+  counter-increment: td-step;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0_5);
+}
+
+.page-training .td-step::before {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  left: calc(-1 * (var(--td-dot) + var(--space-2)));
+  width: var(--td-dot);
+  height: var(--td-dot);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  box-sizing: border-box;
+}
+
+.page-training .td-step:last-child::before {
+  background: var(--accent);
+  box-shadow: var(--race-lead-glow);
+}
+
+.page-training .td-step-name {
+  font-family: var(--font-display);
+  font-size: var(--type-title);
+  line-height: var(--leading-tight);
+  color: var(--text);
+}
+
+.page-training .td-step-name::before {
+  content: counter(td-step, decimal-leading-zero) " ";
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-meta);
+  color: var(--accent);
+  vertical-align: 0.2em;
+}
+
+.page-training .td-step-detail {
+  font-family: var(--font-meta);
+  font-size: var(--text-micro);
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+/* Horizontal rail from tablets up. */
+@media (min-width: 768px) {
+  .page-training .td-flow {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-1_5);
+    padding: calc(var(--td-dot) + var(--space-2)) 0 0;
+  }
+
+  .page-training .td-flow::before {
+    top: calc(var(--td-dot) / 2 - var(--border-w) / 2);
+    bottom: auto;
+    left: calc(100% / 12);
+    right: calc(100% / 12);
+    width: auto;
+    height: var(--border-w);
+    background: linear-gradient(90deg, var(--accent), var(--td-line) 60%, var(--accent));
+  }
+
+  .page-training .td-step {
+    align-items: center;
+    text-align: center;
+  }
+
+  .page-training .td-step::before {
+    top: calc(-1 * (var(--td-dot) + var(--space-2)));
+    left: calc(50% - var(--td-dot) / 2);
+  }
+
+  .page-training .td-step-name::before {
+    display: block;
+    margin-bottom: var(--space-0_5);
+    vertical-align: 0;
+  }
+}
+
+/* ---- Sample record: what lands in your bucket ---- */
+.page-training .td-sample {
+  margin: var(--space-2) 0 0;
+  border: var(--border-w) solid var(--hairline-strong);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  overflow: clip;
+}
+
+.page-training .td-sample-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-bottom: var(--border-w) solid var(--hairline);
+  font-family: var(--font-meta);
+  font-size: var(--text-micro);
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.page-training .td-sample-bar::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--status-ok);
+}
+
+.page-training .td-sample pre {
+  margin: 0;
+  padding: var(--space-2);
+  overflow-x: auto;
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  line-height: 1.7;
+  color: var(--text-muted);
+  tab-size: 2;
+}
+
+.page-training .td-sample pre:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: calc(-1 * var(--focus-offset));
+}
+
+.page-training .td-k { color: var(--text); }
+.page-training .td-s { color: var(--accent); }
+.page-training .td-n { color: var(--status-ok); }
+
+.page-training .td-sample figcaption {
+  padding: var(--space-1) var(--space-2) var(--space-1_5);
+  border-top: var(--border-w) solid var(--hairline);
+  font-size: var(--text-meta);
+  color: var(--text-muted);
+}
+
+/* ---- Closing call to action ---- */
+.page-training .td-cta {
+  position: relative;
+  isolation: isolate;
+  width: min(100% - 2 * var(--grid-margin), var(--content-max));
+  margin: var(--space-5) auto var(--space-6);
+  padding: var(--space-5) var(--space-3);
+  border: var(--border-w) solid var(--td-line);
+  border-radius: var(--radius-l);
+  background:
+    radial-gradient(80% 120% at 50% 0%, var(--accent-soft), transparent 70%),
+    color-mix(in srgb, var(--surface) 70%, transparent);
+  box-shadow: var(--accent-glow);
+  text-align: center;
+}
+
+.page-training .td-cta-title {
+  margin: 0 0 var(--space-1_5);
+  font-family: var(--font-display);
+  font-size: var(--type-header);
+  font-weight: var(--weight);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.page-training .td-cta-text {
+  margin: 0 auto var(--space-3);
+  max-width: 34rem;
+  font-size: var(--type-lead);
+  line-height: var(--leading-body);
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.page-training .td-cta .services-cta {
+  margin: 0;
+}
+
+/* ---- Motion: same reveal as the home track record ---- */
+@media not (prefers-reduced-motion: reduce) {
+  @supports (animation-timeline: view()) {
+    .page-training .td-step,
+    .page-training .td-stat,
+    .page-training .td-sample,
+    .page-training .td-cta {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}

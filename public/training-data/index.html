@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="/css/tokens.css?v=b015e492f61e">
   <link rel="stylesheet" href="/css/site.css?v=0c702d48731c">
   <link rel="stylesheet" href="/css/home.css?v=5c01b41e63cc">
+  <link rel="stylesheet" href="/css/training.css?v=d5efa89b71ff">
 </head>
 <body class="page-home page-shell page-training">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -76,16 +77,24 @@
           </div>
         </div>
       </div>
+      <ul class="td-stats" aria-label="Service levels">
+        <li class="td-stat"><span class="td-stat-value">99.9%</span><span class="td-stat-label">Delivery availability target</span></li>
+        <li class="td-stat"><span class="td-stat-value">24/7</span><span class="td-stat-label">Pipeline on call</span></li>
+        <li class="td-stat"><span class="td-stat-value">Weekly</span><span class="td-stat-label">Requirements review</span></li>
+        <li class="td-stat"><span class="td-stat-value">Every row</span><span class="td-stat-label">Source and licence tracked</span></li>
+      </ul>
     </section>
 
     <section id="sourcing" class="scene scene-services" aria-labelledby="sourcing-title">
       <div class="services-wrap">
         <div class="services-chapter services-chapter--proof">
+        <p class="td-kicker">01 · Sourcing</p>
         <h2 id="sourcing-title" class="services-subtitle">Sourcing</h2>
+        <p class="td-lede">Licensed first, collected carefully, and every record traceable to where it came from.</p>
         <ul class="proof-list">
-          <li class="proof-item"><p class="proof-text">I go to the companies that hold the data you need, negotiate access and put a data licensing agreement in place, so every record you train on has a clear licence and a named source.</p><p class="proof-src meta">Licensed partnerships</p></li>
-          <li class="proof-item"><p class="proof-text">I build and run collectors that honour robots.txt, site terms, rate limits and machine-readable AI and text-and-data-mining opt-outs, and log what was fetched, when and from where.</p><p class="proof-src meta">Compliant collection</p></li>
-          <li class="proof-item"><p class="proof-text">Pretraining corpora by domain, SFT instruction and response pairs, chosen and rejected preference pairs for RLHF and DPO, held-out eval sets, and fresh corpora for RAG.</p><p class="proof-src meta">What you can order</p></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Licensed partnerships</span><span class="td-card-num">01</span></h3><p class="proof-text">I go to the companies that hold the data you need, negotiate access and put a data licensing agreement in place, so every record you train on has a clear licence and a named source.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Data licensing</li><li class="td-tag">Named source</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Compliant collection</span><span class="td-card-num">02</span></h3><p class="proof-text">I build and run collectors that honour robots.txt, site terms, rate limits and machine-readable AI and text-and-data-mining opt-outs, and log what was fetched, when and from where.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">robots.txt</li><li class="td-tag">TDM opt-out</li><li class="td-tag">Rate limits</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>What you can order</span><span class="td-card-num">03</span></h3><p class="proof-text">Pretraining corpora by domain, SFT instruction and response pairs, chosen and rejected preference pairs for RLHF and DPO, held-out eval sets, and fresh corpora for RAG.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Pretraining</li><li class="td-tag">SFT</li><li class="td-tag">RLHF · DPO</li><li class="td-tag">Eval</li><li class="td-tag">RAG</li></ul></li>
         </ul>
         </div>
       </div>
@@ -94,11 +103,21 @@
     <section id="pipeline" class="scene scene-services" aria-labelledby="pipeline-title">
       <div class="services-wrap">
         <div class="services-chapter services-chapter--proof">
+        <p class="td-kicker">02 · Pipeline</p>
         <h2 id="pipeline-title" class="services-subtitle">Pipeline</h2>
+        <p class="td-lede">Six stages between raw sources and your training run, each one measured and versioned.</p>
+        <ol class="td-flow" aria-label="Pipeline stages">
+          <li class="td-step"><span class="td-step-name">Source</span><span class="td-step-detail">Licensed · collected</span></li>
+          <li class="td-step"><span class="td-step-name">Extract</span><span class="td-step-detail">HTML to text · lang ID</span></li>
+          <li class="td-step"><span class="td-step-name">Deduplicate</span><span class="td-step-detail">Exact · MinHash LSH</span></li>
+          <li class="td-step"><span class="td-step-name">Score</span><span class="td-step-detail">Quality · perplexity</span></li>
+          <li class="td-step"><span class="td-step-name">Protect</span><span class="td-step-detail">PII · toxicity · decontam</span></li>
+          <li class="td-step"><span class="td-step-name">Deliver</span><span class="td-step-detail">S3 · Kafka</span></li>
+        </ol>
         <ul class="proof-list">
-          <li class="proof-item"><p class="proof-text">HTML to clean text with boilerplate removed, language ID, then exact and near-duplicate removal with MinHash and LSH at document and line level.</p><p class="proof-src meta">Extract and deduplicate</p></li>
-          <li class="proof-item"><p class="proof-text">Heuristic filters, perplexity scoring and classifier quality scores, then domain mixture weights and source caps you can re-tune every week, all against thresholds agreed in your data spec.</p><p class="proof-src meta">Quality scoring and weighting</p></li>
-          <li class="proof-item"><p class="proof-text">PII detection and redaction, toxicity filtering, and n-gram decontamination against the benchmarks you name, so your eval scores stay honest.</p><p class="proof-src meta">Safety, privacy and decontamination</p></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Extract and deduplicate</span><span class="td-card-num">01</span></h3><p class="proof-text">HTML to clean text with boilerplate removed, language ID, then exact and near-duplicate removal with MinHash and LSH at document and line level.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">MinHash</li><li class="td-tag">LSH</li><li class="td-tag">Lang ID</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Scoring and weighting</span><span class="td-card-num">02</span></h3><p class="proof-text">Heuristic filters, perplexity scoring and classifier quality scores, then domain mixture weights and source caps you can re-tune every week, all against thresholds agreed in your data spec.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Perplexity</li><li class="td-tag">Classifier score</li><li class="td-tag">Mixture weights</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Safety and privacy</span><span class="td-card-num">03</span></h3><p class="proof-text">PII detection and redaction, toxicity filtering, and n-gram decontamination against the benchmarks you name, so your eval scores stay honest.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">PII redaction</li><li class="td-tag">Toxicity</li><li class="td-tag">n-gram decontam</li></ul></li>
         </ul>
         </div>
       </div>
@@ -107,18 +126,37 @@
     <section id="delivery" class="scene scene-services" aria-labelledby="delivery-title">
       <div class="services-wrap">
         <div class="services-chapter services-chapter--proof">
+        <p class="td-kicker">03 · Delivery</p>
         <h2 id="delivery-title" class="services-subtitle">Delivery</h2>
+        <p class="td-lede">Landed where your training stack already reads from, on infrastructure run like production.</p>
         <ul class="proof-list">
-          <li class="proof-item"><p class="proof-text">Versioned snapshots in Parquet, JSONL or WebDataset shards, written to your S3 bucket by cross-account role, each with a manifest, checksums and a data card.</p><p class="proof-src meta">Batch to S3</p></li>
-          <li class="proof-item"><p class="proof-text">Continuous feeds on Kafka with a schema registry, for corpora that have to stay fresh, consumed straight into your own pipeline.</p><p class="proof-src meta">Streams on Kafka</p></li>
-          <li class="proof-item"><p class="proof-text">Collection, processing and delivery run on AWS EKS and MSK, monitored and on call 24/7 by me, against a 99.9% availability target. Twenty years keeping production up, including a ~300-node latency-critical fleet at Paradigm.</p><p class="proof-src meta">Run like production</p></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Batch to S3</span><span class="td-card-num">01</span></h3><p class="proof-text">Versioned snapshots in Parquet, JSONL or WebDataset shards, written to your S3 bucket by cross-account role, each with a manifest, checksums and a data card.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Parquet</li><li class="td-tag">JSONL</li><li class="td-tag">WebDataset</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Streams on Kafka</span><span class="td-card-num">02</span></h3><p class="proof-text">Continuous feeds on Kafka with a schema registry, for corpora that have to stay fresh, consumed straight into your own pipeline.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Kafka · MSK</li><li class="td-tag">Schema registry</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Run like production</span><span class="td-card-num">03</span></h3><p class="proof-text">Collection, processing and delivery run on AWS EKS and MSK, monitored and on call 24/7 by me, against a 99.9% availability target. Twenty years keeping production up, including a ~300-node latency-critical fleet at Paradigm.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">EKS</li><li class="td-tag">99.9% target</li><li class="td-tag">24/7</li></ul></li>
         </ul>
+        <figure class="td-sample">
+          <div class="td-sample-bar" aria-hidden="true">s3://your-bucket/release-v12/part-00042.jsonl</div>
+          <pre tabindex="0" aria-label="Sample delivered record"><code>{
+  <span class="td-k">"id"</span>: <span class="td-s">"doc_7f3a9c"</span>,
+  <span class="td-k">"text"</span>: <span class="td-s">"…"</span>,
+  <span class="td-k">"source"</span>: <span class="td-s">"partner:licensed-legal-archive"</span>,
+  <span class="td-k">"license"</span>: <span class="td-s">"commercial-dla-2026-014"</span>,
+  <span class="td-k">"collected_week"</span>: <span class="td-s">"2026-W49"</span>,
+  <span class="td-k">"lang"</span>: <span class="td-s">"en"</span>,
+  <span class="td-k">"quality_score"</span>: <span class="td-n">0.91</span>,
+  <span class="td-k">"minhash_cluster"</span>: <span class="td-s">"c_18842"</span>,
+  <span class="td-k">"pii_redacted"</span>: <span class="td-n">true</span>,
+  <span class="td-k">"pipeline_version"</span>: <span class="td-s">"v1.4.2"</span>
+}</code></pre>
+          <figcaption>One delivered record. Every row carries its source, licence, collection time and pipeline version.</figcaption>
+        </figure>
         </div>
       </div>
     </section>
 
     <section id="faq" class="scene scene-faq" aria-labelledby="faq-title">
       <div class="faq-wrap">
+        <p class="td-kicker">04 · Working together</p>
         <h2 id="faq-title" class="scene-section-title">FAQ</h2>
         <div class="faq-list">
           <details class="faq-item">
@@ -142,8 +180,13 @@
             <p class="faq-a">Prices are on inquiry and depend on volume, sources and licensing costs, with a clear number once the data spec is agreed.</p>
           </details>
         </div>
-        <p class="services-cta"><a class="btn btn-primary" href="https://cal.com/pagerpete/chat" target="_blank" rel="noopener" data-book>Book a 20-min call</a> <a class="btn" href="mailto:pete@pagerpete.com?subject=Training%20data" data-mailto>Email Pete</a></p>
       </div>
+    </section>
+
+    <section class="td-cta" aria-labelledby="cta-title">
+      <h2 id="cta-title" class="td-cta-title">Tell me what your model is missing</h2>
+      <p class="td-cta-text">A 20-minute call is enough to scope the data, the sources and a pilot sample.</p>
+      <p class="services-cta"><a class="btn btn-primary" href="https://cal.com/pagerpete/chat" target="_blank" rel="noopener" data-book>Book a 20-min call</a> <a class="btn" href="mailto:pete@pagerpete.com?subject=Training%20data" data-mailto>Email Pete</a></p>
     </section>
   </main>
 
