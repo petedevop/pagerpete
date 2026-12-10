@@ -153,7 +153,7 @@ export function loadCvWidowBaseline() {
 
 /** @param {CvWidowBaseline} baseline */
 export function writeCvWidowBaseline(baseline) {
-	writeFileSync(BASELINE_PATH, `${JSON.stringify(baseline, null, 2)}\n`);
+	writeFileSync(BASELINE_PATH, `${JSON.stringify(baseline, null, "\t")}\n`);
 }
 
 /**

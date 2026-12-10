@@ -16,7 +16,11 @@ import { expect, test } from "../lib/fixtures.mjs";
 const baseline = JSON.parse(readFileSync(BASELINE_PATH, "utf8"));
 
 test.describe("CV widow ratchet /", () => {
-	test.beforeEach(async ({ page }) => {
+	test.beforeEach(async ({ page }, info) => {
+		test.skip(
+			info.project.name !== "desktop-chromium",
+			"baseline is measured on desktop Chromium only (GATE.md)",
+		);
 		await prepareCvForWidowMeasure(page);
 	});
 
