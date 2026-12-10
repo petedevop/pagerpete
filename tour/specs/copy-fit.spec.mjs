@@ -1,6 +1,7 @@
 // @ts-check
 /**
- * Copy fit on the home page, measured in a real browser at every project size:
+ * Copy fit on the home and training-data pages, measured in a real browser at
+ * every project size:
  *
  *   - boxes in a group that sit side by side wrap to the same number of lines
  *   - no body ends on a stub line (a word or two hanging off the bottom)
@@ -24,6 +25,14 @@ const MIN_LAST_LINE = 0.5;
 const GROUPS = [
 	{ label: "track record", sel: ".proof-item .proof-text" },
 	{ label: "race info", sel: ".race-info-card p" },
+];
+
+/** /training-data/: every three-up row of cards. Clean at every size, so gated. */
+const TRAINING_GROUPS = [
+	{ label: "crawled data", sel: "#crawled .td-feature-text", gate: true },
+	{ label: "partner data", sel: "#partner .td-feature-text", gate: true },
+	{ label: "pipeline", sel: "#pipeline .proof-text", gate: true },
+	{ label: "delivery", sel: "#delivery .proof-text", gate: true },
 ];
 
 /**
@@ -72,19 +81,9 @@ function measure(page, sel) {
 	);
 }
 
-test.describe("copy fit /", () => {
-	test.beforeEach(async ({ page }) => {
-		await page.goto("/?fixtures=ok");
-		await page.waitForLoadState("networkidle");
-		await page.evaluate(() => document.fonts.ready);
-		// The race info cards are closed by default; open them to measure.
-		await page.evaluate(() => {
-			const info = document.getElementById("race-info");
-			if (info) info.hidden = false;
-		});
-	});
-
-	for (const g of GROUPS) {
+/** @param {{ label: string, sel: string, rows?: number, gate?: boolean }[]} groups */
+function groupTests(groups) {
+	for (const g of groups) {
 		const tags = g.gate ? "@copy @gate" : "@copy";
 		test(`${g.label}: side-by-side boxes share a line count ${tags}`, async ({
 			page,
@@ -120,6 +119,21 @@ test.describe("copy fit /", () => {
 			}
 		});
 	}
+}
+
+test.describe("copy fit /", () => {
+	test.beforeEach(async ({ page }) => {
+		await page.goto("/?fixtures=ok");
+		await page.waitForLoadState("networkidle");
+		await page.evaluate(() => document.fonts.ready);
+		// The race info cards are closed by default; open them to measure.
+		await page.evaluate(() => {
+			const info = document.getElementById("race-info");
+			if (info) info.hidden = false;
+		});
+	});
+
+	groupTests(GROUPS);
 
 	test("hero title lines fit their box @copy", async ({ page }) => {
 		const over = await page.$$eval(".hero-title-line", (els) =>
@@ -149,4 +163,14 @@ test.describe("copy fit /", () => {
 				.soft(o.px, `hero “${o.line}” overflows by ${o.px.toFixed(1)}px`)
 				.toBeLessThanOrEqual(0.5);
 	});
+});
+
+test.describe("copy fit /training-data/", () => {
+	test.beforeEach(async ({ page }) => {
+		await page.goto("/training-data/");
+		await page.waitForLoadState("networkidle");
+		await page.evaluate(() => document.fonts.ready);
+	});
+
+	groupTests(TRAINING_GROUPS);
 });

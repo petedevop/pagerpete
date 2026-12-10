@@ -1,0 +1,175 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "sc": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "dct": "http://purl.org/dc/terms/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "format": "cr:format",
+    "jsonPath": "cr:jsonPath",
+    "recordSet": "cr:recordSet",
+    "source": "cr:source"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "kubernetes-concepts-sample",
+  "description": "37 Kubernetes concept pages, crawled with robots.txt and AI opt-out checks, extracted, filtered, deduplicated and PII-masked. A public sample of the Pager Pete training-data pipeline.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://pagerpete.com/training-data/",
+  "citeAs": "Kubernetes Documentation, (c) The Kubernetes Authors, CC BY 4.0",
+  "version": "sample-1.0",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "kubernetes-concepts-sample.jsonl",
+      "name": "kubernetes-concepts-sample.jsonl",
+      "contentUrl": "https://pagerpete.com/training-data/sample/kubernetes-concepts-sample.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "1aeaf32410c9e62eb2480c9657013af92eb2dd5164be19d252484ce4b6a0be9d"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "documents",
+      "name": "documents",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "documents/id",
+          "name": "id",
+          "description": "Stable record ID, doc_ + first 12 hex of sha256.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "kubernetes-concepts-sample.jsonl"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/title",
+          "name": "title",
+          "description": "Page title.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "kubernetes-concepts-sample.jsonl"
+            },
+            "extract": {
+              "column": "title"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/text",
+          "name": "text",
+          "description": "Extracted, cleaned text: Markdown headings, lists and fenced code.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "kubernetes-concepts-sample.jsonl"
+            },
+            "extract": {
+              "column": "text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/source_url",
+          "name": "source_url",
+          "description": "Page the text was collected from.",
+          "dataType": "sc:URL",
+          "source": {
+            "fileObject": {
+              "@id": "kubernetes-concepts-sample.jsonl"
+            },
+            "extract": {
+              "column": "source_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/license",
+          "name": "license",
+          "description": "SPDX licence identifier of the source.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "kubernetes-concepts-sample.jsonl"
+            },
+            "extract": {
+              "column": "license"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/quality_score",
+          "name": "quality_score",
+          "description": "Heuristic quality score, 0 to 1.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "kubernetes-concepts-sample.jsonl"
+            },
+            "extract": {
+              "column": "quality_score"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/minhash_cluster",
+          "name": "minhash_cluster",
+          "description": "Near-duplicate cluster after MinHash LSH.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "kubernetes-concepts-sample.jsonl"
+            },
+            "extract": {
+              "column": "minhash_cluster"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/pii_spans_masked",
+          "name": "pii_spans_masked",
+          "description": "Spans replaced by <EMAIL>, <IP_ADDRESS>, <PHONE> or <SECRET>.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "kubernetes-concepts-sample.jsonl"
+            },
+            "extract": {
+              "column": "pii_spans_masked"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

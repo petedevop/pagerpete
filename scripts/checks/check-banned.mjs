@@ -13,6 +13,15 @@ import {
 	walk,
 } from "./common.mjs";
 
+/**
+ * Hex identifiers (sha256 digests, record ids like doc_22747335768b) can hold
+ * long digit runs by chance. A hex token of 12+ chars with an a-f letter in it
+ * is never a phone number, so drop those before the digit checks.
+ * @param {string} s
+ */
+const stripHexIds = (s) =>
+	s.replace(/(?<![0-9a-f])(?=[0-9a-f]*[a-f])[0-9a-f]{12,}(?![0-9a-f])/gi, "");
+
 /** @param {ReturnType<import("./common.mjs").createCheckContext>} ctx */
 export async function checkPhoneNumbers(ctx) {
 	let sectionFailed = false;
@@ -20,18 +29,21 @@ export async function checkPhoneNumbers(ctx) {
 	for (const f of files) {
 		const rel = path.relative(PUBLIC, f).replace(/\\/g, "/");
 		if (/\.codepoints\.json$/i.test(rel)) continue;
+		// The public dataset sample is third-party text (byte counts, Unix times);
+		// its build masks phone numbers itself (ops/training-sample/build_sample.py).
+		if (rel.startsWith("training-data/sample/")) continue;
 		if (!/\.(html|txt|js|json|css|svg)$/i.test(f)) continue;
 		const content = await readFile(f, "utf8");
 		let scrubbed = content.replace(/\d{4}-\d{2}-\d{2}(T[\d:.]+Z)?/g, "");
 		// Content-hash ?v= stamps are hex and can be all digits by chance.
-		scrubbed = scrubbed.replace(/\?v=[a-f0-9]+/gi, "");
+		scrubbed = stripHexIds(scrubbed.replace(/\?v=[a-f0-9]+/gi, ""));
 		for (const _seq of scrubbed.match(TEN_DIGITS_RE) || []) {
 			ctx.fail(`10+ digit sequence in ${path.relative(PUBLIC, f)}`);
 			sectionFailed = true;
 			break;
 		}
 		if (/\.html$/i.test(f)) {
-			const vis = visibleText(content);
+			const vis = stripHexIds(visibleText(content));
 			for (const p of vis.match(PHONE_RE) || []) {
 				ctx.fail(
 					`phone-like text in ${path.relative(PUBLIC, f)}: ${p.slice(0, 12)}…`,
@@ -54,7 +66,9 @@ export async function checkNoMessagingLinks(ctx) {
 	let sectionFailed = false;
 	for (const f of await walk(PUBLIC, [])) {
 		if (
-			!/\.(html|txt|js|mjs|json|css|svg|xml|webmanifest)$/i.test(f) &&
+			!/\.(html|txt|js|mjs|json|jsonl|jsonld|css|svg|xml|webmanifest)$/i.test(
+				f,
+			) &&
 			!f.endsWith("_headers")
 		)
 			continue;

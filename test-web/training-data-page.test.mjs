@@ -42,3 +42,66 @@ describe("training-data page", () => {
 		assert.doesNotMatch(html, /\$[0-9]/);
 	});
 });
+
+describe("training-data sample dataset", () => {
+	const dir = path.join(ROOT, "public/training-data/sample");
+	const file = "kubernetes-concepts-sample.jsonl";
+	const raw = readFileSync(path.join(dir, file), "utf8");
+	const rows = raw
+		.trimEnd()
+		.split("\n")
+		.map((l) => JSON.parse(l));
+
+	it("every row parses and carries provenance", () => {
+		assert.ok(rows.length >= 20, `only ${rows.length} rows`);
+		const ids = new Set();
+		for (const r of rows) {
+			for (const k of [
+				"id",
+				"text",
+				"source_url",
+				"license",
+				"attribution",
+				"robots_txt",
+				"ai_opt_out",
+				"collected_week",
+				"quality_score",
+				"sha256",
+				"pipeline_version",
+			])
+				assert.ok(r[k] !== undefined && r[k] !== "", `${r.id} lacks ${k}`);
+			assert.match(r.source_url, /^https:\/\/kubernetes\.io\/docs\//);
+			assert.equal(r.license, "CC-BY-4.0");
+			assert.equal(r.robots_txt, "allowed");
+			assert.ok(r.quality_score >= 0 && r.quality_score <= 1);
+			assert.ok(!ids.has(r.id), `duplicate id ${r.id}`);
+			ids.add(r.id);
+		}
+	});
+
+	it("Croissant and funnel report match the file", async () => {
+		const { createHash } = await import("node:crypto");
+		const sha = createHash("sha256").update(raw).digest("hex");
+		const cr = JSON.parse(
+			readFileSync(path.join(dir, "croissant.jsonld"), "utf8"),
+		);
+		assert.equal(cr.distribution[0].sha256, sha);
+		const report = JSON.parse(
+			readFileSync(path.join(dir, "funnel-report.jsonl"), "utf8"),
+		);
+		assert.equal(report.file.sha256, sha);
+		assert.equal(report.funnel_documents.delivered, rows.length);
+		const card = readFileSync(path.join(dir, "DATACARD.md"), "utf8");
+		assert.ok(card.includes(sha), "data card names the file checksum");
+	});
+
+	it("the page links every sample file", () => {
+		for (const f of [
+			file,
+			"DATACARD.md",
+			"funnel-report.jsonl",
+			"croissant.jsonld",
+		])
+			assert.ok(html.includes(`href="/training-data/sample/${f}"`), f);
+	});
+});

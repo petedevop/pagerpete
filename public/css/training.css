@@ -221,55 +221,84 @@
   white-space: nowrap;
 }
 
-/* ---- Two offers: side by side from 900px, larger than service cards ---- */
-@media (min-width: 900px) {
-  .page-training .td-offers .proof-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-2);
-  }
-
-  .page-training .td-offers .proof-item {
-    padding: var(--space-3);
-  }
+/* Card copy in a row: balanced lines, so no card ends on a one- or
+   two-word line (guarded by tour/specs/text-balance.spec.mjs). */
+/* Card copy: balanced lines, so side-by-side cards wrap alike and none ends
+   on a stub (tour/specs/copy-fit.spec.mjs, `make tour-copy`). */
+.page-training .proof-text,
+.page-training .td-feature-text {
+  text-wrap: balance;
 }
 
-.page-training .td-offer-sub {
+/* Keyword row under a section lede: one centred line. */
+.page-training .td-tags--centre {
+  justify-content: center;
+  margin: 0 0 var(--space-2);
+  padding: 0;
+}
+
+/* ---- Feature panel (Crawled data, Partner data): one framed panel split
+   into three columns by hairlines, numbered like the pipeline rail ---- */
+.page-training .td-features {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: var(--border-w) solid var(--hairline-strong);
+  border-radius: var(--radius-l);
+  background:
+    radial-gradient(70% 90% at 50% 0%, var(--accent-soft), transparent 70%),
+    color-mix(in srgb, var(--surface) 60%, transparent);
+  box-shadow: var(--shadow-card);
+  overflow: clip;
+}
+
+.page-training .td-feature {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+}
+
+.page-training .td-feature + .td-feature {
+  border-top: var(--border-w) solid var(--hairline);
+}
+
+.page-training .td-feature-num {
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-meta);
+  color: var(--accent);
+}
+
+.page-training .td-feature-title {
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--type-title);
+  font-weight: var(--weight);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-display);
   color: var(--text);
 }
 
-.page-training .td-points {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+.page-training .td-feature-text {
   margin: 0;
-  padding: var(--space-1_5) 0 0;
-  border-top: var(--border-w) solid var(--hairline);
-  list-style: none;
   font-size: var(--type-text);
-  line-height: 1.45;
-  color: var(--text-muted);
+  line-height: var(--leading-body);
+  color: color-mix(in srgb, var(--text) 78%, var(--text-muted));
 }
 
-.page-training .td-points li {
-  position: relative;
-  padding-left: calc(var(--space-1) + var(--space-1_5));
-  text-wrap: pretty;
-}
+@media (min-width: 900px) {
+  .page-training .td-features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 
-.page-training .td-points li::before {
-  content: "";
-  position: absolute;
-  top: 0.6em;
-  left: 0;
-  width: var(--space-1);
-  height: 2px;
-  border-radius: var(--radius-pill);
-  background: var(--accent);
+  .page-training .td-feature + .td-feature {
+    border-top: 0;
+    border-left: var(--border-w) solid var(--hairline);
+  }
 }
 
 /* ---- Pipeline flow: numbered stations on one rail ---- */
@@ -347,7 +376,7 @@
 /* Horizontal rail from tablets up. */
 @media (min-width: 768px) {
   .page-training .td-flow {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: var(--space-1_5);
     padding: calc(var(--td-dot) + var(--space-2)) 0 0;
   }
@@ -355,8 +384,8 @@
   .page-training .td-flow::before {
     top: calc(var(--td-dot) / 2 - var(--border-w) / 2);
     bottom: auto;
-    left: calc(100% / 12);
-    right: calc(100% / 12);
+    left: calc(100% / 14);
+    right: calc(100% / 14);
     width: auto;
     height: var(--border-w);
     background: linear-gradient(90deg, var(--accent), var(--td-line) 60%, var(--accent));
@@ -436,6 +465,55 @@
   color: var(--text-muted);
 }
 
+/* Sample files: a row of download links along the bottom of the panel. */
+.page-training .td-downloads {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--border-w) solid var(--hairline);
+}
+
+.page-training .td-downloads li + li {
+  border-top: var(--border-w) solid var(--hairline);
+}
+
+@media (min-width: 720px) {
+  .page-training .td-downloads {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .page-training .td-downloads li + li {
+    border-top: 0;
+    border-left: var(--border-w) solid var(--hairline);
+  }
+}
+
+.page-training .td-downloads a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  min-height: 2.75rem;
+  padding: var(--space-1) var(--space-2);
+  color: var(--accent);
+  font-size: var(--text-meta);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) ease;
+}
+
+.page-training .td-downloads a:hover,
+.page-training .td-downloads a:focus-visible {
+  background: var(--accent-soft);
+}
+
+.page-training .td-dl-meta {
+  font-family: var(--font-meta);
+  font-size: var(--text-micro);
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
 /* ---- Closing call to action ---- */
 .page-training .td-cta {
   position: relative;
@@ -480,6 +558,7 @@
   @supports (animation-timeline: view()) {
     .page-training .td-step,
     .page-training .td-stat,
+    .page-training .td-feature,
     .page-training .td-sample,
     .page-training .td-cta {
       animation: reveal-up linear both;
