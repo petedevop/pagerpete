@@ -6,15 +6,38 @@
   /* One vertical rhythm for the whole page: every section, the hero's
      breathing room and the closing card sit this far apart. */
   --td-rhythm: clamp(var(--space-5), 2rem + 3vw, var(--space-7));
+  /* Framed panels (stats, features, reading card) and their body copy. */
+  --td-panel-fill: color-mix(in srgb, var(--surface) 60%, transparent);
+  --td-panel-glow: radial-gradient(70% 90% at 50% 0%, var(--accent-soft), transparent 70%);
+  --td-copy: color-mix(in srgb, var(--text) 78%, var(--text-muted));
+  --td-tracking-label: 0.06em;
+}
+
+/* One frame for every panel on the page. */
+.page-training :is(.td-stats, .td-features, .td-paper) {
+  border: var(--border-w) solid var(--hairline-strong);
+  border-radius: var(--radius-l);
+  background: var(--td-panel-fill);
+  box-shadow: var(--shadow-card);
+}
+
+.page-training :is(.td-features, .td-paper) {
+  background: var(--td-panel-glow), var(--td-panel-fill);
+}
+
+/* Unstyled lists of pills: keyword rows and pipeline tool tags. */
+.page-training :is(.td-tags, .td-step-tags) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-0_5);
+  padding: 0;
+  list-style: none;
 }
 
 /* ---- Rhythm: same gap above every section heading, nothing else adds space ---- */
 .page-training .scene-services,
+.page-training .services-chapter,
 .page-training #faq {
-  padding-block: 0;
-}
-
-.page-training .services-chapter {
   padding-block: 0;
 }
 
@@ -104,10 +127,6 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   list-style: none;
-  border: var(--border-w) solid var(--hairline-strong);
-  border-radius: var(--radius-l);
-  background: color-mix(in srgb, var(--surface) 60%, transparent);
-  box-shadow: var(--shadow-card);
   overflow: clip;
 }
 
@@ -202,12 +221,8 @@
 }
 
 .page-training .td-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-0_5);
   margin: auto 0 0;
-  padding: var(--space-1) 0 0;
-  list-style: none;
+  padding-top: var(--space-1);
 }
 
 .page-training .td-tag {
@@ -216,13 +231,11 @@
   border-radius: var(--radius-pill);
   font-family: var(--font-meta);
   font-size: var(--text-micro);
-  letter-spacing: 0.06em;
+  letter-spacing: var(--td-tracking-label);
   color: var(--text-muted);
   white-space: nowrap;
 }
 
-/* Card copy in a row: balanced lines, so no card ends on a one- or
-   two-word line (guarded by tour/specs/text-balance.spec.mjs). */
 /* Card copy: balanced lines, so side-by-side cards wrap alike and none ends
    on a stub (tour/specs/copy-fit.spec.mjs, `make tour-copy`). */
 .page-training .proof-text,
@@ -245,12 +258,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border: var(--border-w) solid var(--hairline-strong);
-  border-radius: var(--radius-l);
-  background:
-    radial-gradient(70% 90% at 50% 0%, var(--accent-soft), transparent 70%),
-    color-mix(in srgb, var(--surface) 60%, transparent);
-  box-shadow: var(--shadow-card);
   overflow: clip;
 }
 
@@ -287,7 +294,7 @@
   margin: 0;
   font-size: var(--type-text);
   line-height: var(--leading-body);
-  color: color-mix(in srgb, var(--text) 78%, var(--text-muted));
+  color: var(--td-copy);
 }
 
 @media (min-width: 900px) {
@@ -368,12 +375,7 @@
 
 /* Each station's tools as pills, wrapping under the name. */
 .page-training .td-step-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-0_5);
   margin: var(--space-0_5) 0 0;
-  padding: 0;
-  list-style: none;
 }
 
 /* Horizontal rail from tablets up. */
@@ -519,7 +521,7 @@
 .page-training .td-dl-meta {
   font-family: var(--font-meta);
   font-size: var(--text-micro);
-  letter-spacing: 0.06em;
+  letter-spacing: var(--td-tracking-label);
   color: var(--text-muted);
 }
 
@@ -619,12 +621,6 @@
   max-width: 40rem;
   margin: 0 auto;
   padding: var(--space-3);
-  border: var(--border-w) solid var(--hairline-strong);
-  border-radius: var(--radius-l);
-  background:
-    radial-gradient(70% 90% at 50% 0%, var(--accent-soft), transparent 70%),
-    color-mix(in srgb, var(--surface) 60%, transparent);
-  box-shadow: var(--shadow-card);
   color: inherit;
   text-decoration: none;
   transition: border-color var(--dur-fast) ease;
@@ -655,5 +651,5 @@
   font-size: var(--type-text);
   line-height: var(--leading-body);
   text-wrap: pretty;
-  color: color-mix(in srgb, var(--text) 78%, var(--text-muted));
+  color: var(--td-copy);
 }
