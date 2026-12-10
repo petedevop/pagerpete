@@ -1,5 +1,5 @@
 // @ts-check
-import { buildMailtoResult, composeHasMessage, contactLooksReachable } from "./compose.js?v=10c3723fc4da";
+import { buildMailtoResult, composeHasMessage, contactLooksReachable } from "./compose.js?v=14222197a747";
 import { scrollIntoViewRespectingMotion } from "./motion.js?v=439279e0bba4";
 import { readStoredUtm } from "./utm-events.js?v=d375544a46ad";
 
@@ -12,6 +12,8 @@ function readCompose() {
 		contact: val("compose-contact").slice(0, 200),
 		tz: val("compose-tz"),
 		website: val("compose-website"),
+		// Set on /training-data/ (hidden input) so leads say where they came from.
+		service: val("compose-service"),
 	};
 }
 

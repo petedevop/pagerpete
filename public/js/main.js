@@ -2,7 +2,7 @@
 import { onLive, shouldShowFixtureBanner, shouldShowQuota, shouldShowStale, startPolling } from "./api.js?v=8cd448347fb8";
 import { bindContactChrome, CV_PATH, EMAIL, LINKEDIN, showToast } from "./contact.js?v=3871595ad7aa";
 import { bindKeys, initHelpOverlay } from "./keys.js?v=6145fff58403";
-import { bindComposer, openComposer } from "./pager-form.js?v=e88fbe7c5957";
+import { bindComposer, openComposer } from "./pager-form.js?v=60d481af4282";
 import { summaryBanner } from "./render.js?v=954da3a373fc";
 import { initUtmEvents } from "./utm-events.js?v=d375544a46ad";
 

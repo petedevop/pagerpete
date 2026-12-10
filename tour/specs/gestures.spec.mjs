@@ -31,7 +31,7 @@ async function stubClipboard(context) {
 const copies = (page) =>
 	page.evaluate(() => /** @type {any} */ (window).__copied);
 
-for (const route of ["/", "/security/"]) {
+for (const route of ["/", "/security/", "/training-data/"]) {
 	test.describe(`copy email on ${route}`, () => {
 		test.beforeEach(async ({ page, context }) => {
 			await stubClipboard(context);

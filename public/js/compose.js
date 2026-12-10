@@ -10,6 +10,7 @@ export const SERVICES = /** @type {Record<string, string>} */ ({
 	buildout: "Cloud, cost or database",
 	audit: "Security, audit or recovery",
 	oncall: "On-call or incident rescue",
+	training: "AI training data",
 	other: "Something else",
 });
 

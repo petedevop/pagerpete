@@ -22,60 +22,62 @@ async function insideViewport(loc, page) {
 	return bad.join(", ");
 }
 
-test.describe("pay tip", () => {
-	test.beforeEach(async ({ page }) => {
-		await page.goto("/");
-		await jumpTo(page, "#pay-tip-btn");
-	});
+for (const route of ["/", "/training-data/"]) {
+	test.describe(`pay tip on ${route}`, () => {
+		test.beforeEach(async ({ page }) => {
+			await page.goto(route);
+			await jumpTo(page, "#pay-tip-btn");
+		});
 
-	test("hover shows it, leaving hides it", async ({ page, isMobile }) => {
-		test.skip(isMobile, "no hover on touch");
-		const tip = page.locator("#pay-tip");
-		await expect(tip).toBeHidden();
-		await page.locator("#pay-tip-btn").hover();
-		await expect(tip).toBeVisible();
-		expect(await insideViewport(tip, page)).toBe("");
-		await page.mouse.move(2, 2);
-		await expect(tip).toBeHidden();
-	});
+		test("hover shows it, leaving hides it", async ({ page, isMobile }) => {
+			test.skip(isMobile, "no hover on touch");
+			const tip = page.locator("#pay-tip");
+			await expect(tip).toBeHidden();
+			await page.locator("#pay-tip-btn").hover();
+			await expect(tip).toBeVisible();
+			expect(await insideViewport(tip, page)).toBe("");
+			await page.mouse.move(2, 2);
+			await expect(tip).toBeHidden();
+		});
 
-	test("keyboard focus shows it; Escape hides it and keeps focus @gate", async ({
-		page,
-		isMobile,
-	}) => {
-		test.skip(isMobile, "no hardware keyboard on mobile");
-		const btn = page.locator("#pay-tip-btn");
-		const tip = page.locator("#pay-tip");
-		await btn.focus();
-		await expect(tip).toBeVisible();
-		await expect(btn).toHaveAttribute("aria-describedby", "pay-tip");
-		await page.keyboard.press("Escape");
-		await expect(tip).toBeHidden();
-		await expect(btn).toBeFocused();
-		await expect(btn).toHaveAttribute("aria-expanded", "false");
-	});
+		test("keyboard focus shows it; Escape hides it and keeps focus @gate", async ({
+			page,
+			isMobile,
+		}) => {
+			test.skip(isMobile, "no hardware keyboard on mobile");
+			const btn = page.locator("#pay-tip-btn");
+			const tip = page.locator("#pay-tip");
+			await btn.focus();
+			await expect(tip).toBeVisible();
+			await expect(btn).toHaveAttribute("aria-describedby", "pay-tip");
+			await page.keyboard.press("Escape");
+			await expect(tip).toBeHidden();
+			await expect(btn).toBeFocused();
+			await expect(btn).toHaveAttribute("aria-expanded", "false");
+		});
 
-	test("tap/click toggles it; outside click closes it; it stays on screen @gate", async ({
-		page,
-		isMobile,
-	}) => {
-		// Hero meta pills (incl. How to pay) are display:none under 600px.
-		test.skip(isMobile, "pay tip lives in desktop/tablet hero meta pills");
-		const btn = page.locator("#pay-tip-btn");
-		const tip = page.locator("#pay-tip");
-		await btn.click();
-		await expect(btn).toHaveAttribute("aria-expanded", "true");
-		await expect(tip).toBeVisible();
-		expect(await insideViewport(tip, page)).toBe("");
-		await btn.click();
-		await expect(btn).toHaveAttribute("aria-expanded", "false");
-		await btn.click();
-		await expect(tip).toBeVisible();
-		await page.locator("#hero-title").click();
-		await expect(btn).toHaveAttribute("aria-expanded", "false");
-		await expect(tip).toBeHidden();
+		test("tap/click toggles it; outside click closes it; it stays on screen @gate", async ({
+			page,
+			isMobile,
+		}) => {
+			// Hero meta pills (incl. How to pay) are display:none under 600px.
+			test.skip(isMobile, "pay tip lives in desktop/tablet hero meta pills");
+			const btn = page.locator("#pay-tip-btn");
+			const tip = page.locator("#pay-tip");
+			await btn.click();
+			await expect(btn).toHaveAttribute("aria-expanded", "true");
+			await expect(tip).toBeVisible();
+			expect(await insideViewport(tip, page)).toBe("");
+			await btn.click();
+			await expect(btn).toHaveAttribute("aria-expanded", "false");
+			await btn.click();
+			await expect(tip).toBeVisible();
+			await page.locator("#hero-title").click();
+			await expect(btn).toHaveAttribute("aria-expanded", "false");
+			await expect(tip).toBeHidden();
+		});
 	});
-});
+}
 
 test("pay pill never glows (hover, focus, tap)", async ({ page, isMobile }) => {
 	test.skip(isMobile, "pay tip glow check is pointer/hover desktop");

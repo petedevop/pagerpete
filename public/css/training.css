@@ -576,3 +576,37 @@
     }
   }
 }
+
+/* ---- Contact: the home Page Pete composer, unframed so it is the one card ---- */
+.page-training .hero-previously {
+  text-align: center;
+}
+
+.page-training .td-contact {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding-inline: 0;
+}
+
+.page-training .td-contact-layout {
+  margin-top: var(--space-3);
+  text-align: left;
+}
+
+/* Home hides these on phones and offsets them under its hero; here they are
+   the page's contact details, so show them everywhere, centred. */
+.page-training .td-contact .hero-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  margin: var(--space-3) 0 0;
+  padding-inline-start: 0;
+}
+
+.page-training .td-contact .hero-meta .compose-pills,
+.page-training .td-contact .hero-meta .compose-pills-meta > .compose-pills-meta-group {
+  justify-content: center;
+}

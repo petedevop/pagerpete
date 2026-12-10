@@ -13,13 +13,31 @@ const html = readFileSync(
 const sitemap = readFileSync(path.join(ROOT, "public/sitemap.xml"), "utf8");
 
 describe("training-data page", () => {
-	it("loads only the tap.js module", async () => {
-		const tapV = (await computeStamps()).get("js/tap.js");
+	it("loads tap.js, the pay tooltip and the composer module", async () => {
+		const stamps = await computeStamps();
 		const scripts = [...html.matchAll(/<script\b[^>]*>/gi)]
 			.map((m) => m[0])
 			.filter((t) => !/type="application\/ld\+json"/.test(t));
-		assert.equal(scripts.length, 1);
-		assert.match(scripts[0], new RegExp(`src="/js/tap\\.js\\?v=${tapV}"`));
+		const want = ["js/tap.js", "js/payments-tip.js", "js/training.js"];
+		assert.equal(scripts.length, want.length);
+		want.forEach((f, i) => {
+			const v = stamps.get(f);
+			assert.match(
+				scripts[i],
+				new RegExp(`src="/${f.replace(".", "\\.")}\\?v=${v}"`),
+			);
+		});
+	});
+
+	it("has the Page Pete composer, tagged as a training-data lead", () => {
+		assert.match(html, /id="page"/);
+		assert.match(html, /<form id="compose-form"/);
+		assert.match(
+			html,
+			/<input type="hidden" id="compose-service" name="service" value="training">/,
+		);
+		assert.match(html, /href="#page">Request a sample</);
+		assert.match(html, /class="hero-previously meta"/);
 	});
 
 	it("uses the home page layout", () => {

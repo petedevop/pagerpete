@@ -24,8 +24,8 @@ const nonce = (tag) =>
 	`tour-${tag}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
 /** @param {import('@playwright/test').Page} page */
-async function openForm(page) {
-	await page.goto("/");
+async function openForm(page, route = "/") {
+	await page.goto(route);
 	await jumpTo(page, "#compose-form");
 }
 
@@ -98,6 +98,28 @@ test.describe("@local message form → local D1", () => {
 		});
 	}
 
+	test("sends from /training-data/ tagged as AI training data @gate", async ({
+		page,
+	}) => {
+		const tag = nonce("training");
+		mine.push(tag);
+		await openForm(page, "/training-data/");
+		await fill(
+			page,
+			`Need 10B legal tokens ${tag}`,
+			"tour.visitor@example.com",
+		);
+		const posted = page.waitForResponse(
+			(r) => r.url().endsWith("/api/lead") && r.request().method() === "POST",
+		);
+		await page.locator("#compose-send").click();
+		expect((await posted).status()).toBe(201);
+		await expect(page.locator("#compose-sent")).toHaveText(SENT);
+		const rows = leadsWith(tag);
+		expect(rows).toHaveLength(1);
+		expect(String(rows[0].need)).toMatch(/^\[AI training data\] /);
+	});
+
 	test("filled honeypot looks sent but stores nothing", async ({ page }) => {
 		const tag = nonce("honeypot");
 		mine.push(tag);
@@ -110,6 +132,20 @@ test.describe("@local message form → local D1", () => {
 		await expect(page.locator("#compose-sent")).toHaveText(SENT);
 		expect(leadsWith(tag)).toHaveLength(0);
 	});
+});
+
+test("/training-data/: empty message is refused in place, nothing is posted @gate", async ({
+	page,
+}) => {
+	await openForm(page, "/training-data/");
+	const posts = countPosts(page);
+	await page.locator("#compose-contact").fill("tour.visitor@example.com");
+	await page.locator("#compose-send").click();
+	await expect(page.locator("#compose-live")).toHaveText(
+		"Type what you need first.",
+	);
+	await expect(page.locator("#compose-need")).toBeFocused();
+	expect(posts.n).toBe(0);
 });
 
 test.describe("message form validation and failure modes", () => {

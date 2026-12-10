@@ -176,6 +176,22 @@ describe("POST /api/lead", () => {
 		]);
 	});
 
+	it("tags leads from /training-data/ as AI training data", async () => {
+		expect(
+			(
+				await postLead({
+					need: "10B tokens of legal text",
+					contact: "a@b.co",
+					service: "training",
+				})
+			).status,
+		).toBe(201);
+		const rows = await env.DB.prepare("SELECT need FROM leads").all();
+		expect(rows.results.map((r) => r.need)).toEqual([
+			"[AI training data] 10B tokens of legal text",
+		]);
+	});
+
 	it("drops honeypot submissions silently", async () => {
 		const res = await postLead({
 			need: "buy",

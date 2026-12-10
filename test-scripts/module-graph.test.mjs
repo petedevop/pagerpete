@@ -15,6 +15,7 @@ const HTML_ENTRY_SCRIPTS = [
 	"/js/main.js",
 	"/js/home-cv.js",
 	"/js/tap.js",
+	"/js/training.js",
 ];
 
 function listJsFiles() {

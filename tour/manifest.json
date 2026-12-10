@@ -33,12 +33,12 @@
 				"field textarea#compose-need": "messages.spec.mjs",
 				"form form#compose-form": "messages.spec.mjs",
 				"tooltip button#pay-tip-btn": "tooltips.spec.mjs",
+				"tooltip div#race-form-row-tip": "tooltips.spec.mjs",
 				"tooltip span#pay-tip": "tooltips.spec.mjs",
 				"tooltip span.hero-stat": "tooltips.spec.mjs",
 				"tooltip span.race-card-k": "tooltips.spec.mjs",
 				"tooltip span.race-card-v": "tooltips.spec.mjs",
-				"tooltip span.race-lane-form-tip": "tooltips.spec.mjs",
-				"tooltip div#race-form-row-tip": "tooltips.spec.mjs"
+				"tooltip span.race-lane-form-tip": "tooltips.spec.mjs"
 			}
 		},
 		"/security/": {
@@ -46,6 +46,34 @@
 			"required": ["[data-copy-email]", "a[href='/.well-known/security.txt']"],
 			"inventory": {
 				"button button[data-copy-email]": "gestures.spec.mjs"
+			}
+		},
+		"/training-data/": {
+			"title": "AI training data",
+			"required": [
+				"a[href='#main']",
+				"#hero-title",
+				"#crawled",
+				"#partner",
+				"#pipeline",
+				"#delivery",
+				"#faq",
+				"#compose-form",
+				"#compose-service",
+				"a[href='/training-data/sample/kubernetes-concepts-sample.jsonl']"
+			],
+			"inventory": {
+				"button button#compose-send": "messages.spec.mjs",
+				"button button#pay-tip-btn": "tooltips.spec.mjs",
+				"button button[data-copy-email]": "gestures.spec.mjs",
+				"details details.faq-item": "disclosure.spec.mjs",
+				"field input#compose-contact": "messages.spec.mjs",
+				"field input#compose-website": "messages.spec.mjs",
+				"field textarea#compose-need": "messages.spec.mjs",
+				"form form#compose-form": "messages.spec.mjs",
+				"tooltip button#pay-tip-btn": "tooltips.spec.mjs",
+				"tooltip span#pay-tip": "tooltips.spec.mjs",
+				"tooltip span.hero-stat": "tooltips.spec.mjs"
 			}
 		}
 	}

@@ -26,13 +26,14 @@ const LEAD_LIMITS = {
 
 const NO_STORE = { "Cache-Control": "no-store" };
 
-/** Legacy optional service key from older clients. Unknown values are ignored. */
+/** Optional service key: legacy picker values, plus "training" from /training-data/. Unknown values are ignored. */
 const LEAD_SERVICES: Record<string, string> = {
 	crypto: "Crypto & node infrastructure",
 	app: "App, AI or data work",
 	buildout: "Cloud, cost or database",
 	audit: "Security, audit or recovery",
 	oncall: "On-call or incident rescue",
+	training: "AI training data",
 	other: "Something else",
 };
 
