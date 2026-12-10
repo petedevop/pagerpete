@@ -8,19 +8,13 @@ import path from "node:path";
 import {
 	brSize,
 	gzSize,
-	HOME_PAGE_GZIP_BUDGET,
 	JS_GZIP_BUDGET,
 	jsGzipTotal,
 	listHtmlPages,
-	PAGE_GZIP_BUDGET,
+	pageGzipBudget,
 	pageGzipFromGraph,
 	readServed,
 } from "./site-weight.mjs";
-
-/** @param {string} pageRel */
-function pageGzipBudget(pageRel) {
-	return pageRel === "index.html" ? HOME_PAGE_GZIP_BUDGET : PAGE_GZIP_BUDGET;
-}
 
 const pages = await listHtmlPages();
 const rows = [];

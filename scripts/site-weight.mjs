@@ -17,8 +17,20 @@ const DEFAULT_ROOT = path.join(
  * readable source. Re-baselined 2026-12-06 at served size + small headroom.
  */
 export const PAGE_GZIP_BUDGET = 45 * 1024;
-/** Owner-approved extra headroom on home only (portrait, CV). */
+/** Owner-approved extra headroom on home-layout pages (portrait, home.css, CV). */
 export const HOME_PAGE_GZIP_BUDGET = 82 * 1024;
+/** Pages built on the home layout (portrait + home.css). */
+export const HOME_LAYOUT_PAGES = new Set([
+	"index.html",
+	"training-data/index.html",
+]);
+
+/** @param {string} pageRel */
+export function pageGzipBudget(pageRel) {
+	return HOME_LAYOUT_PAGES.has(pageRel)
+		? HOME_PAGE_GZIP_BUDGET
+		: PAGE_GZIP_BUDGET;
+}
 /** Total gzip of shipped scripts under public/js/ (see check-site.mjs). */
 export const JS_GZIP_BUDGET = 34 * 1024;
 

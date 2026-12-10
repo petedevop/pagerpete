@@ -1,17 +1,11 @@
 import {
-	HOME_PAGE_GZIP_BUDGET,
 	JS_GZIP_BUDGET,
 	jsGzipTotal,
 	listHtmlPages,
-	PAGE_GZIP_BUDGET,
+	pageGzipBudget,
 	pageGzipFromGraph,
 } from "../site-weight.mjs";
 import { PUBLIC } from "./common.mjs";
-
-/** @param {string} pageRel */
-function pageGzipBudget(pageRel) {
-	return pageRel === "index.html" ? HOME_PAGE_GZIP_BUDGET : PAGE_GZIP_BUDGET;
-}
 
 /** @param {ReturnType<import("./common.mjs").createCheckContext>} ctx */
 export async function checkWeight(ctx) {
