@@ -9,34 +9,6 @@
 		},
 		{
 			"viewport": "1440x900",
-			"key": "09ff78d153f00a9c",
-			"id": "cv-role-0",
-			"lastLine": "me directly.",
-			"fill": 0.115
-		},
-		{
-			"viewport": "1440x900",
-			"key": "5d77a8fbd74e99ce",
-			"id": "cv-role-0",
-			"lastLine": "and starter docs in every repo.",
-			"fill": 0.304
-		},
-		{
-			"viewport": "1440x900",
-			"key": "219514c32e844171",
-			"id": "cv-role-1",
-			"lastLine": "bridges and staking.",
-			"fill": 0.199
-		},
-		{
-			"viewport": "1440x900",
-			"key": "d07ae979709923f4",
-			"id": "cv-role-1",
-			"lastLine": "each one.",
-			"fill": 0.095
-		},
-		{
-			"viewport": "1440x900",
 			"key": "36149feaa206cddf",
 			"id": "cv-role-1",
 			"lastLine": "lockout for leavers.",
@@ -48,13 +20,6 @@
 			"id": "cv-role-2",
 			"lastLine": "part of the job.",
 			"fill": 0.144
-		},
-		{
-			"viewport": "1440x900",
-			"key": "763963da0024ebd6",
-			"id": "cv-role-2",
-			"lastLine": "unplanned downtime.",
-			"fill": 0.212
 		},
 		{
 			"viewport": "1440x900",
@@ -121,20 +86,6 @@
 		},
 		{
 			"viewport": "1024x768",
-			"key": "5d77a8fbd74e99ce",
-			"id": "cv-role-0",
-			"lastLine": "docs in every repo.",
-			"fill": 0.18
-		},
-		{
-			"viewport": "1024x768",
-			"key": "219514c32e844171",
-			"id": "cv-role-1",
-			"lastLine": "and staking.",
-			"fill": 0.115
-		},
-		{
-			"viewport": "1024x768",
 			"key": "36149feaa206cddf",
 			"id": "cv-role-1",
 			"lastLine": "for leavers.",
@@ -146,13 +97,6 @@
 			"id": "cv-role-2",
 			"lastLine": "the job.",
 			"fill": 0.07
-		},
-		{
-			"viewport": "1024x768",
-			"key": "763963da0024ebd6",
-			"id": "cv-role-2",
-			"lastLine": "unplanned downtime.",
-			"fill": 0.203
 		},
 		{
 			"viewport": "1024x768",
@@ -198,27 +142,6 @@
 		},
 		{
 			"viewport": "390x844",
-			"key": "09ff78d153f00a9c",
-			"id": "cv-role-0",
-			"lastLine": "still paged me directly.",
-			"fill": 0.45
-		},
-		{
-			"viewport": "390x844",
-			"key": "219514c32e844171",
-			"id": "cv-role-1",
-			"lastLine": "bridges and staking.",
-			"fill": 0.404
-		},
-		{
-			"viewport": "390x844",
-			"key": "d07ae979709923f4",
-			"id": "cv-role-1",
-			"lastLine": "each one.",
-			"fill": 0.192
-		},
-		{
-			"viewport": "390x844",
 			"key": "36149feaa206cddf",
 			"id": "cv-role-1",
 			"lastLine": "lockout for leavers.",
@@ -237,13 +160,6 @@
 			"id": "cv-role-2",
 			"lastLine": "mostly config.",
 			"fill": 0.28
-		},
-		{
-			"viewport": "390x844",
-			"key": "763963da0024ebd6",
-			"id": "cv-role-2",
-			"lastLine": "unplanned downtime.",
-			"fill": 0.431
 		},
 		{
 			"viewport": "390x844",

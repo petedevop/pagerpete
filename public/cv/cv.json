@@ -37,12 +37,12 @@
       ],
       "highlights": [
         "Ran a ~300-node blockchain fleet for Blink at 25 ms p99 and 99.9% uptime, behind the cross-chain arbitrage, MEV protection and block building where every millisecond is money.",
-        "Moved part of the fleet off AWS onto OVH and Hetzner bare metal, saving ~$250K a year, provisioning the servers with Pulumi, Terraform and Jenkins.",
-        "Tuned Reth, the new Rust Ethereum (EVM) node, for market advantage, working directly with the lead developer and the team building it inside Paradigm: kernel parameters, NIC tuning and internal parameters in both Reth and Rust, holding p50, p95 and p99 tight and consistent so trading data and arbitrage opportunities reached us first.",
+        "Moved part of the fleet off AWS onto OVH and Hetzner bare-metal servers, saving roughly $250K a year, provisioning the servers with Pulumi, Terraform and Jenkins.",
+        "Tuned Reth, the new Rust Ethereum (EVM) node, for market advantage, working directly with the lead developer and the team building it inside Paradigm: kernel parameters, NIC tuning and internal parameters in both Reth and Rust, holding p50, p95 and p99 tight and consistent so trading data and arbitrage opportunities reached us before anyone else.",
         "Won 75%+ of contested opportunities against Banana Gun, then the best arbitrage team around, whenever both of our systems went after the same arbitrage opportunity.",
         "Beat surprise chain upgrades to the punch: I built a Slack feed of release news from every chain we ran and got myself into the validators' Discords, so most forks rolled out in sync and the surprises were caught and fixed before they cost us.",
-        "Built the AI support system: I pulled every service repo into one meta-repo with an MCP server, so agents could see everything at once, fix P3 and P4 incidents behind dry runs and human approval, and post what they did to Slack for a check, while P1 and P2 incidents still paged me directly.",
-        "Standardised traces, metrics and logs on OpenTelemetry, and moved a costly high-memory AWS database cluster onto CockroachDB, then kept it fast with CockroachDB-specific tuning."
+        "Built the AI support system: I put every service repo into one meta-repo with an MCP server, so agents could see it all at once, fix P3 and P4 incidents behind dry runs and human approval, and post what they did to Slack for a check, while P1 and P2 incidents still paged me directly.",
+        "Standardised traces, metrics and logs on OpenTelemetry, and moved a costly high-memory AWS database cluster onto CockroachDB, then kept it fast with CockroachDB-specific tuning of my own."
       ],
       "links": [
         {
@@ -88,11 +88,11 @@
         "Kandji MDM"
       ],
       "highlights": [
-        "Did the AWS build-out of Gnosis's on-chain apps in Pulumi and Terraform, from faucets and sites to trading apps, bridges and staking tools.",
-        "Built and kept running AWS EKS and ECS: the mission-critical apps on EKS, and the simpler auxiliary and utility apps and websites on ECS. Monitored and tuned it all, and handled the P1 and P2 incidents it raised.",
-        "Went deep on Kustomize: shared bases with per-environment overlays, patches, components and hashed ConfigMap and Secret generators, plus cluster add-ons for observability, performance and cost: kube-prometheus-stack with Alertmanager, Grafana dashboards (Node Exporter Full and per-app golden signals), Karpenter and HPA.",
-        "Ran VIP support and the technical side of community calls: fixed big operators' nodes when 10 or 20 were down, kept them online through network upgrades, and taught people to run their own Gnosis nodes.",
-        "Tuned PostgreSQL and Redis and their provisioning, on managed cloud and Kubernetes, behind Cloudflare and its edge DDoS protection.",
+        "Did the AWS build-out of Gnosis's on-chain applications in Pulumi and Terraform, from faucets and websites through to trading apps, bridges and staking tools.",
+        "Built and ran AWS EKS and ECS: mission-critical apps on EKS, and the simpler auxiliary and utility apps and sites on ECS. Monitored and tuned it all, and handled the P1 and P2 incidents it raised.",
+        "Went deep on Kustomize: shared bases with per-environment overlays, patches, components and hashed ConfigMap and Secret generators, plus cluster add-ons for observability, performance and cost: kube-prometheus-stack with Alertmanager, Grafana dashboards (Node Exporter Full and per-app golden signals), Karpenter for nodes and HPA for pods.",
+        "Ran VIP support and the tech side of community calls: fixed big operators' nodes when 10 or 20 were down, kept them up through upgrades, and taught people to run Gnosis nodes.",
+        "Tuned PostgreSQL and Redis and their provisioning, on managed cloud services and on Kubernetes, with everything sitting behind Cloudflare and its edge DDoS protection.",
         "Locked down ~40 company MacBooks in Kandji MDM: enforced updates and policies, instant lockout for leavers."
       ],
       "links": [
@@ -134,10 +134,10 @@
       "highlights": [
         "Was the hands-on SRE in a small team: I built the Datadog monitoring, fixed production when it broke and handled the day-to-day maintenance and incidents, with Pulumi and Terraform as one part of the job.",
         "Cut delivery from 4 months to 1 per project by templating Pulumi, Terraform and Kubernetes, so each new customer app, internal tool or website was mostly config.",
-        "Kept a gold-backed stablecoin, wrapped-token minting and a DEX running with no hacks and 99.9% uptime.",
+        "Ran a gold-backed stablecoin, wrapped-token minting and a DEX: no hacks, 99.9% uptime.",
         "Built a repeatable PostgreSQL and Redis provisioning process and tuned both, from single servers and shared hosts to cloud-managed instances and Kubernetes deployments.",
         "Recovered a failed mint by tracing the fault and leading an on-chain hotfix to fix supply.",
-        "Brought the on-call team back from alert fatigue by automating fixes for the noisy alerts and tuning what stayed.",
+        "Brought on-call back from alert fatigue by automating noisy-alert fixes and tuning the rest.",
         "Modernised an inherited GCP estate: Flux on Kubernetes for git-as-truth deploys, Terraform with reviewed plans, Vault for secrets and regular network pen tests."
       ],
       "links": [
@@ -208,7 +208,7 @@
       "highlights": [
         "Brought a failed Oracle cluster back after a 55-hour, round-the-clock recovery, working with 8 engineers and Oracle's own technicians while senior management stayed in the room; standby databases kept the application up read-only throughout, so users could keep working during the main recovery.",
         "Took the worst P1 and P2 tickets as the contractor on a permanent on-call rota covering every production team across 3 London towers, helping hold 99.9% uptime for a 30,000-employee bank.",
-        "Handled SOC 2 audits from the technical side, dealing directly with compliance to make sure production met our auditing requirements.",
+        "Ran the technical side of SOC 2 audits with compliance, keeping production audit-ready.",
         "Ran weekend migrations and tuned the worst SQL, whether dev teams sent it or I found it first."
       ],
       "links": [
