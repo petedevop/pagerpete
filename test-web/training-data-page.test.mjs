@@ -36,8 +36,15 @@ describe("training-data page", () => {
 			html,
 			/<input type="hidden" id="compose-service" name="service" value="training">/,
 		);
-		assert.match(html, /href="#page">Request a sample</);
-		assert.match(html, /class="hero-previously meta"/);
+		assert.match(
+			html,
+			/placeholder="What data does your model need\?&#10;Request a sample\."/,
+		);
+		assert.match(html, /id="prev-tip-btn"[^>]*aria-describedby="prev-tip"/);
+		assert.match(
+			html,
+			/id="prev-tip"[^>]*>[\s\S]*Paradigm · Gnosis · Algorand/,
+		);
 	});
 
 	it("uses the home page layout", () => {
@@ -121,5 +128,64 @@ describe("training-data sample dataset", () => {
 			"croissant.jsonld",
 		])
 			assert.ok(html.includes(`href="/training-data/sample/${f}"`), f);
+	});
+});
+
+describe("training-data industry samples", async () => {
+	const { recordHtml } = await import("../public/js/td-samples.js");
+	const data = JSON.parse(
+		readFileSync(
+			path.join(ROOT, "public/training-data/sample/industries.json"),
+			"utf8",
+		),
+	);
+	const items = data.industries;
+
+	it("lists 8 to 12 industries, each an option in the picker", () => {
+		assert.ok(items.length >= 8 && items.length <= 12, `${items.length}`);
+		assert.equal(new Set(items.map((i) => i.id)).size, items.length);
+		for (const i of items)
+			assert.ok(
+				html.includes(`<option value="${i.id}">${i.label}</option>`),
+				i.id,
+			);
+	});
+
+	it("only the software record claims to be real, and it is in the dataset", () => {
+		const real = items.filter((i) => i.real);
+		assert.deepEqual(
+			real.map((i) => i.id),
+			["software"],
+		);
+		const jsonl = readFileSync(
+			path.join(
+				ROOT,
+				"public/training-data/sample/kubernetes-concepts-sample.jsonl",
+			),
+			"utf8",
+		);
+		assert.ok(
+			jsonl.includes(`"id": "${real[0].record.id}"`) ||
+				jsonl.includes(`"id":"${real[0].record.id}"`),
+		);
+		for (const i of items.filter((x) => !x.real)) {
+			assert.match(i.caption, /illustrative/, i.id);
+			for (const k of ["id", "origin", "license", "pipeline_version"])
+				assert.ok(i.record[k] !== undefined, `${i.id} lacks ${k}`);
+		}
+	});
+
+	it("renders each record as highlighted JSON that parses back", () => {
+		for (const i of items) {
+			const out = recordHtml(i.record)
+				.replace(/<[^>]+>/g, "")
+				.replace(/&quot;/g, '"')
+				.replace(/&#39;/g, "'")
+				.replace(/&lt;/g, "<")
+				.replace(/&gt;/g, ">")
+				.replace(/&amp;/g, "&");
+			assert.deepEqual(JSON.parse(out), i.record, i.id);
+		}
+		assert.match(recordHtml({ x: "<b>" }), /&lt;b&gt;/);
 	});
 });

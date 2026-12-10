@@ -1,6 +1,17 @@
 // @ts-check
-/** /training-data/: the Page Pete composer (leads tagged service=training). */
-import { bindComposer } from "./pager-form.js?v=60d481af4282";
+// /training-data/: composer (service=training), Previously-at tip, sample picker.
 
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bindComposer);
-else bindComposer();
+import { bindComposer } from "./pager-form.js?v=60d481af4282";
+import { bindPaymentsTip } from "./payments-tip.js?v=3283c156d872";
+import { bindIndustrySamples } from "./td-samples.js?v=5010343022d4";
+
+function boot() {
+	bindComposer();
+	const btn = /** @type {HTMLButtonElement | null} */ (document.getElementById("prev-tip-btn"));
+	const root = /** @type {HTMLElement | undefined} */ (btn?.closest(".face-pay"));
+	if (btn && root) bindPaymentsTip(document, { root, btn });
+	bindIndustrySamples(document);
+}
+
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+else boot();

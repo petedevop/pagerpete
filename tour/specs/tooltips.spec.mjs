@@ -79,6 +79,41 @@ for (const route of ["/", "/training-data/"]) {
 	});
 }
 
+test.describe("previously-at tip on /training-data/", () => {
+	test.beforeEach(async ({ page }) => {
+		await page.goto("/training-data/");
+		await jumpTo(page, "#prev-tip-btn");
+	});
+
+	test("focus shows the firms, Escape hides them; click toggles @gate", async ({
+		page,
+		isMobile,
+	}) => {
+		// Hero meta pills are display:none under 600px, as on home.
+		test.skip(
+			isMobile,
+			"previously-at lives in desktop/tablet hero meta pills",
+		);
+		const btn = page.locator("#prev-tip-btn");
+		const tip = page.locator("#prev-tip");
+		await expect(tip).toBeHidden();
+		await btn.focus();
+		await expect(tip).toBeVisible();
+		await expect(tip).toContainText("Paradigm");
+		await expect(tip).toContainText("Barclays Capital");
+		await page.keyboard.press("Escape");
+		await expect(tip).toBeHidden();
+		await expect(btn).toBeFocused();
+		await btn.blur();
+		await btn.click();
+		await expect(btn).toHaveAttribute("aria-expanded", "true");
+		await expect(tip).toBeVisible();
+		expect(await insideViewport(tip, page)).toBe("");
+		await page.locator("#hero-title").click();
+		await expect(tip).toBeHidden();
+	});
+});
+
 test("pay pill never glows (hover, focus, tap)", async ({ page, isMobile }) => {
 	test.skip(isMobile, "pay tip glow check is pointer/hover desktop");
 	await page.goto("/");

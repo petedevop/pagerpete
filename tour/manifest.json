@@ -65,14 +65,18 @@
 			"inventory": {
 				"button button#compose-send": "messages.spec.mjs",
 				"button button#pay-tip-btn": "tooltips.spec.mjs",
+				"button button#prev-tip-btn": "tooltips.spec.mjs",
 				"button button[data-copy-email]": "gestures.spec.mjs",
 				"details details.faq-item": "disclosure.spec.mjs",
 				"field input#compose-contact": "messages.spec.mjs",
 				"field input#compose-website": "messages.spec.mjs",
+				"field select#td-industry": "samples.spec.mjs",
 				"field textarea#compose-need": "messages.spec.mjs",
 				"form form#compose-form": "messages.spec.mjs",
 				"tooltip button#pay-tip-btn": "tooltips.spec.mjs",
+				"tooltip button#prev-tip-btn": "tooltips.spec.mjs",
 				"tooltip span#pay-tip": "tooltips.spec.mjs",
+				"tooltip span#prev-tip": "tooltips.spec.mjs",
 				"tooltip span.hero-stat": "tooltips.spec.mjs"
 			}
 		}

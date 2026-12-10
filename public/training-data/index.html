@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="/css/tokens.css?v=b015e492f61e">
   <link rel="stylesheet" href="/css/site.css?v=0c702d48731c">
   <link rel="stylesheet" href="/css/home.css?v=5c01b41e63cc">
-  <link rel="stylesheet" href="/css/training.css?v=08dfd47c679e">
+  <link rel="stylesheet" href="/css/training.css?v=6508b361a89d">
 </head>
 <body class="page-home page-shell page-training">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -72,13 +72,7 @@
           <div class="hero-book-stack">
             <p class="hero-cta">
               <a class="btn btn-primary" href="https://cal.com/pagerpete/chat" target="_blank" rel="noopener" data-book>Book a 20-minute call</a>
-              <a class="btn" href="#page">Request a sample</a>
             </p>
-            <div class="hero-previously meta" aria-label="Previously at">
-              <p class="hero-previously-label">Previously at</p>
-              <p class="hero-previously-row"><span class="hero-previously-name">Paradigm</span> · <span class="hero-previously-name">Gnosis</span> · <span class="hero-previously-name">Algorand</span></p>
-              <p class="hero-previously-row"><span class="hero-previously-name">Credit Suisse</span> · <span class="hero-previously-name">Barclays Capital</span></p>
-            </div>
           </div>
         </div>
       </div>
@@ -92,7 +86,7 @@
           <form id="compose-form" class="compose-form">
             <p class="compose-field">
               <label class="visually-hidden" for="compose-need">Message</label>
-              <textarea id="compose-need" name="need" maxlength="1000" rows="5" enterkeyhint="send" placeholder="What data does your model need? Domains, languages, volumes, or your partner." aria-label="Message"></textarea>
+              <textarea id="compose-need" name="need" maxlength="1000" rows="5" enterkeyhint="send" placeholder="What data does your model need?&#10;Request a sample." aria-label="Message"></textarea>
             </p>
             <p class="compose-field">
               <label class="visually-hidden" for="compose-contact">Reply to</label>
@@ -129,6 +123,12 @@
           </li>
         </ul>
         <ul class="compose-pills row-list compose-pills-foot" aria-label="Pete on the web">
+          <li>
+            <span class="face-pay face-prev">
+              <button type="button" id="prev-tip-btn" class="hero-stat face-pay-btn" aria-describedby="prev-tip" aria-expanded="false" aria-controls="prev-tip">Previously at</button>
+              <span id="prev-tip" role="tooltip" class="face-pay-tip face-prev-tip"><span class="face-prev-row">Paradigm · Gnosis · Algorand</span><span class="face-prev-row">Credit Suisse · Barclays Capital</span></span>
+            </span>
+          </li>
           <li><span class="hero-stat">Ships with AI, reviewed by hand</span></li>
           <li><a class="hero-stat hero-stat-link" id="face-cv" href="/cv/Peter-Gilham-CV.pdf" data-cv target="_blank" rel="noopener" aria-label="CV as PDF (opens in a new tab)"><svg class="hero-stat-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 1.5L18.5 9H13V3.5zM8 13h8v1.5H8V13zm0 3.5h8V18H8v-1.5z"/></svg><span>CV</span></a></li>
           <li><a class="hero-stat hero-stat-link" id="face-linkedin" href="https://www.linkedin.com/in/peter-gilham/" data-linkedin target="_blank" rel="me noopener" aria-label="LinkedIn profile"><svg class="hero-stat-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a></li>
@@ -137,10 +137,10 @@
         <p class="visually-hidden" id="face-name-hero">Peter Gilham, DevOps Engineer · open to a full-time remote role · Mexico City, US Central hours · 24/7 on call · British English · Pay by ACH, wire or card in the US, SEPA or Wise in the EU, Deel, or crypto</p>
       </div>
       <ul class="td-stats" aria-label="Service levels">
-        <li class="td-stat"><span class="td-stat-value">99.9%</span><span class="td-stat-label">Delivery availability target</span></li>
+        <li class="td-stat"><span class="td-stat-value">99.9%</span><span class="td-stat-label">Delivery availability</span></li>
         <li class="td-stat"><span class="td-stat-value">24/7</span><span class="td-stat-label">Monitoring and alerts</span></li>
         <li class="td-stat"><span class="td-stat-value">Weekly</span><span class="td-stat-label">Review with the engineer</span></li>
-        <li class="td-stat"><span class="td-stat-value">Every row</span><span class="td-stat-label">Source and opt-outs recorded</span></li>
+        <li class="td-stat"><span class="td-stat-value">Every row</span><span class="td-stat-label">Source, licence, opt-outs</span></li>
       </ul>
     </section>
 
@@ -148,7 +148,7 @@
       <div class="services-wrap">
         <div class="services-chapter services-chapter--proof">
         <h2 id="crawled-title" class="services-subtitle">Crawled data</h2>
-        <p class="td-lede">Tell me the domains, languages and volumes your model needs. I build and run the crawlers, clean what they collect, and deliver training-ready data on a schedule. Your team never touches a scraper.</p>
+        <p class="td-lede">Tell me the domains, languages and volumes your model needs. I build and run the crawlers, clean what they collect, and deliver training-ready data on a schedule. Your team never has to touch a scraper.</p>
         <ul class="td-tags td-tags--centre" aria-label="Keywords"><li class="td-tag">Pretraining</li><li class="td-tag">Domain corpora</li><li class="td-tag">RAG</li><li class="td-tag">Evals</li></ul>
         <ul class="td-features">
           <li class="td-feature"><span class="td-feature-num" aria-hidden="true">01</span><h3 class="td-feature-title">Compliant by design</h3><p class="td-feature-text">Public pages only. robots.txt, site terms, rate limits and AI opt-outs are checked before every fetch and logged per URL, as evidence for your legal team.</p></li>
@@ -178,7 +178,7 @@
       <div class="services-wrap">
         <div class="services-chapter services-chapter--proof">
         <h2 id="pipeline-title" class="services-subtitle">Pipeline</h2>
-        <p class="td-lede">Seven stages, modelled on the open pipelines behind FineWeb and Dolma. Every release ships with a report of what each stage removed, so you see the quality instead of taking it on trust.</p>
+        <p class="td-lede">A seven-stage pipeline built on industry best practice. Every release ships with a report of what each stage removed, so you see the quality instead of taking it on trust.</p>
         <ol class="td-flow" aria-label="Pipeline stages">
           <li class="td-step"><span class="td-step-name">Source</span><ul class="td-step-tags"><li class="td-tag">Crawl</li><li class="td-tag">Partner</li></ul></li>
           <li class="td-step"><span class="td-step-name">Extract</span><ul class="td-step-tags"><li class="td-tag">trafilatura</li><li class="td-tag">Language ID</li></ul></li>
@@ -190,8 +190,8 @@
         </ol>
         <ul class="proof-list">
           <li class="proof-item"><h3 class="td-card-title"><span>Extract and filter</span><span class="td-card-num">01</span></h3><p class="proof-text">Blocklisted URLs are skipped, trafilatura extracts clean text and fastText or GlotLID tags the language. Gopher and C4 rules then drop thin and repetitive pages.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">trafilatura</li><li class="td-tag">Gopher, C4</li></ul></li>
-          <li class="proof-item"><h3 class="td-card-title"><span>Deduplicate and score</span><span class="td-card-num">02</span></h3><p class="proof-text">Exact hashes and MinHash LSH drop duplicate documents and paragraphs. A trained classifier scores quality and tags domains, so you set thresholds and the mix.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">MinHash LSH</li><li class="td-tag">Quality model</li></ul></li>
-          <li class="proof-item"><h3 class="td-card-title"><span>Protect and verify</span><span class="td-card-num">03</span></h3><p class="proof-text">Emails, IPs, phones and secrets are masked, toxicity scored and benchmark overlap removed. Every release reports tokens per stage and is spot-checked by hand.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">PII masking</li><li class="td-tag">Decontamination</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Deduplicate and score</span><span class="td-card-num">02</span></h3><p class="proof-text">Exact hashes and MinHash LSH drop duplicate documents and paragraphs. A trained classifier scores quality and tags domains, so you set the thresholds and the mix.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">MinHash LSH</li><li class="td-tag">Quality model</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Protect and verify</span><span class="td-card-num">03</span></h3><p class="proof-text">Emails, IPs, phones and secrets are masked, toxicity scored and benchmark overlap removed. Every release reports the tokens kept per stage and is spot-checked by hand.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">PII masking</li><li class="td-tag">Decontamination</li></ul></li>
         </ul>
         </div>
       </div>
@@ -207,9 +207,10 @@
           <li class="proof-item"><h3 class="td-card-title"><span>Updates and API</span><span class="td-card-num">02</span></h3><p class="proof-text">A full snapshot first, then daily or weekly delta updates for data that goes stale, such as RAG and agent corpora. Prefer to pull? Query the same releases through an API.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Delta updates</li><li class="td-tag">API</li></ul></li>
           <li class="proof-item"><h3 class="td-card-title"><span>Run like production</span><span class="td-card-num">03</span></h3><p class="proof-text">Crawlers, pipeline and delivery run on AWS EKS with monitoring and 24/7 alerting, by the engineer who built them. The 99.9% target covers delivery of each release.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">AWS EKS</li><li class="td-tag">99.9% target</li></ul></li>
         </ul>
+        <p class="td-sample-pick" hidden><label for="td-industry">Sample record for</label> <span class="td-select"><select id="td-industry"><option value="software">Software and developer docs</option><option value="healthcare">Healthcare and life sciences</option><option value="finance">Financial services</option><option value="legal">Legal</option><option value="support">Customer support</option><option value="ecommerce">E-commerce and retail</option><option value="research">Scientific research</option><option value="news">News and media</option><option value="security">Cybersecurity</option><option value="education">Education</option><option value="public-sector">Public sector</option><option value="manufacturing">Manufacturing and engineering</option></select></span></p>
         <figure class="td-sample">
-          <div class="td-sample-bar" aria-hidden="true">sample/kubernetes-concepts-sample.jsonl</div>
-          <pre tabindex="0" aria-label="A real record from the sample dataset"><code>{
+          <div class="td-sample-bar" id="td-sample-file" aria-hidden="true">sample/kubernetes-concepts-sample.jsonl</div>
+          <pre tabindex="0" aria-label="Sample record"><code id="td-sample-code">{
   <span class="td-k">"id"</span>: <span class="td-s">&quot;doc_22747335768b&quot;</span>,
   <span class="td-k">"title"</span>: <span class="td-s">&quot;Leases&quot;</span>,
   <span class="td-k">"text"</span>: <span class="td-s">&quot;Distributed systems often have a need for leases, which provide a…&quot;</span>,
@@ -228,7 +229,7 @@
   <span class="td-k">"pii_spans_masked"</span>: <span class="td-n">0</span>,
   <span class="td-k">"pipeline_version"</span>: <span class="td-s">&quot;sample-1.0&quot;</span>
 }</code></pre>
-          <figcaption>A real record from the sample below: Kubernetes documentation, collected under CC BY 4.0. Every row says where it came from and whether we were allowed to take it; partner rows carry the partner, the licence and the batch instead.</figcaption>
+          <figcaption id="td-sample-caption">A real record from the sample below: Kubernetes documentation, collected under CC BY 4.0. Every row says where it came from and whether we were allowed to take it; partner rows carry the partner, the licence and the batch instead.</figcaption>
           <ul class="td-downloads">
             <li><a href="/training-data/sample/kubernetes-concepts-sample.jsonl" download>Sample dataset<span class="td-dl-meta">JSONL · 37 docs · 400 KB</span></a></li>
             <li><a href="/training-data/sample/DATACARD.md">Data card<span class="td-dl-meta">Markdown</span></a></li>
@@ -311,6 +312,6 @@
   </footer>
   <script type="module" src="/js/tap.js?v=278bd7c9ef38"></script>
   <script type="module" src="/js/payments-tip.js?v=3283c156d872"></script>
-  <script type="module" src="/js/training.js?v=efe3eb05c231"></script>
+  <script type="module" src="/js/training.js?v=3cc9a242b3c8"></script>
 </body>
 </html>

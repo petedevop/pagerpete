@@ -57,8 +57,8 @@
   color: var(--text-muted);
 }
 
-/* Hero buttons and "Previously at" centre under the copy at every width
-   (home left-aligns the buttons to its "Previously at" list). */
+/* Hero buttons centre under the copy at every width (home left-aligns them
+   to its "Previously at" list; here that list is a pill). */
 .page-training .scene-hero {
   padding-bottom: 0;
 }
@@ -73,8 +73,23 @@
   justify-content: center;
 }
 
-.page-training .hero-previously {
+/* "Previously at" pill: the How to pay tip, set as a centred name plate. */
+.page-training .face-prev-tip {
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-0_5);
+  width: max-content;
+  max-width: calc(100vw - var(--space-4));
+  padding: var(--space-2) var(--space-3);
+  border-color: var(--td-line);
+  box-shadow: var(--shadow-card), var(--pill-hover-glow);
+  font-family: var(--font-display);
+  font-size: var(--type-title);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  word-spacing: 0.25em;
   text-align: center;
+  white-space: nowrap;
 }
 
 /* Hero: content height, not a full screen, with the page rhythm below it. */
@@ -365,16 +380,19 @@
   margin: var(--space-0_5) 0 0;
 }
 
-/* Horizontal rail from tablets up. */
+/* Horizontal rail from tablets up: each station's number sits above the
+   line, its name below. --td-num-h is the number's line box. */
 @media (min-width: 768px) {
   .page-training .td-flow {
+    --td-num-h: 1.25rem;
+    --td-above: calc(var(--td-num-h) + var(--space-1));
     grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: var(--space-1_5);
-    padding: calc(var(--td-dot) + var(--space-2)) 0 0;
+    padding: calc(var(--td-above) + var(--td-dot) + var(--space-2)) 0 0;
   }
 
   .page-training .td-flow::before {
-    top: calc(var(--td-dot) / 2 - var(--border-w) / 2);
+    top: calc(var(--td-above) + var(--td-dot) / 2 - var(--border-w) / 2);
     bottom: auto;
     left: calc(100% / 14);
     right: calc(100% / 14);
@@ -400,13 +418,75 @@
   }
 
   .page-training .td-step-name::before {
-    display: block;
-    margin-bottom: var(--space-0_5);
+    position: absolute;
+    top: calc(-1 * (var(--td-dot) + var(--space-2) + var(--td-above)));
+    inset-inline: 0;
+    line-height: var(--td-num-h);
     vertical-align: 0;
   }
 }
 
 /* ---- Sample record: what lands in your bucket ---- */
+/* Industry picker above the panel (shown once its data loads). */
+.page-training .td-sample-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-meta);
+  color: var(--text-muted);
+}
+
+.page-training .td-sample-pick[hidden] {
+  display: none;
+}
+
+.page-training .td-select {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Caret: a rotated corner, so the native arrow can go. */
+.page-training .td-select::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: var(--space-2);
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: var(--border-w) solid var(--accent);
+  border-bottom: var(--border-w) solid var(--accent);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.page-training .td-select select {
+  appearance: none;
+  min-height: var(--tap-min);
+  padding: 0 calc(var(--space-2) * 2 + 0.4rem) 0 var(--space-2);
+  border: var(--border-w) solid var(--td-line);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--accent);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-emphasis);
+}
+
+.page-training .td-select select:hover {
+  border-color: var(--accent);
+}
+
+.page-training .td-select select:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
 .page-training .td-sample {
   margin: var(--space-2) 0 0;
   border: var(--border-w) solid var(--hairline-strong);

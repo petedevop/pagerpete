@@ -1,0 +1,266 @@
+{
+	"note": "Example records per industry for /training-data/. Only \"software\" is a real row (from kubernetes-concepts-sample.jsonl); the rest show the fields each industry usually asks for, with illustrative values.",
+	"industries": [
+		{
+			"id": "software",
+			"label": "Software and developer docs",
+			"file": "sample/kubernetes-concepts-sample.jsonl",
+			"real": true,
+			"caption": "A real record from the sample below: Kubernetes documentation, collected under CC BY 4.0. Every row says where it came from and whether we were allowed to take it; partner rows carry the partner, the licence and the batch instead.",
+			"record": {
+				"id": "doc_22747335768b",
+				"title": "Leases",
+				"text": "Distributed systems often have a need for leases, which provide a…",
+				"origin": "crawl",
+				"source_url": "https://kubernetes.io/docs/concepts/architecture/leases/",
+				"license": "CC-BY-4.0",
+				"robots_txt": "allowed",
+				"ai_opt_out": "none found",
+				"collected_week": "2026-W50",
+				"lang": "en",
+				"domain": "software-docs/kubernetes/architecture",
+				"word_count": 734,
+				"quality_score": 0.85,
+				"quality_method": "heuristic-v1",
+				"minhash_cluster": "c_0005",
+				"pii_spans_masked": 0,
+				"pipeline_version": "sample-1.0"
+			}
+		},
+		{
+			"id": "healthcare",
+			"label": "Healthcare and life sciences",
+			"file": "example/healthcare.jsonl",
+			"caption": "Example record: open-access clinical literature, with the de-identification check and evidence level health teams ask for. Values are illustrative; your real sample is built from your sources before you sign.",
+			"record": {
+				"id": "doc_5c1e90a4b7d2",
+				"title": "Glycaemic targets in older adults with type 2 diabetes",
+				"text": "In adults over 65, targets are often relaxed to lower the risk of…",
+				"origin": "crawl",
+				"source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC…/",
+				"license": "CC-BY-4.0",
+				"doc_type": "review_article",
+				"section": "discussion",
+				"mesh_terms": ["Diabetes Mellitus, Type 2", "Aged"],
+				"evidence_level": "systematic review",
+				"phi_check": "none found",
+				"lang": "en",
+				"quality_score": 0.91,
+				"pipeline_version": "sample-1.0"
+			}
+		},
+		{
+			"id": "finance",
+			"label": "Financial services",
+			"file": "example/finance.jsonl",
+			"caption": "Example record: public company filings, split by section with the filing metadata finance models need. Values are illustrative; your real sample is built from your sources before you sign.",
+			"record": {
+				"id": "doc_8f03d6e21a9c",
+				"form_type": "10-K",
+				"item": "7. Management's Discussion and Analysis",
+				"fiscal_year": 2025,
+				"filed_date": "2026-02-14",
+				"text": "Net revenue rose 12% year over year, driven mainly by…",
+				"origin": "crawl",
+				"source_url": "https://www.sec.gov/Archives/edgar/data/…",
+				"license": "public record",
+				"currency": "USD",
+				"tables_extracted": 3,
+				"lang": "en",
+				"quality_score": 0.88,
+				"pipeline_version": "sample-1.0"
+			}
+		},
+		{
+			"id": "legal",
+			"label": "Legal",
+			"file": "example/legal.jsonl",
+			"caption": "Example record: published court opinions, with the court, date and citation legal teams filter on. Values are illustrative; your real sample is built from your sources before you sign.",
+			"record": {
+				"id": "doc_b2a7c40e9f16",
+				"doc_type": "opinion",
+				"court": "US Court of Appeals, 9th Circuit",
+				"jurisdiction": "US-federal",
+				"decision_date": "2026-06-18",
+				"practice_area": "contracts",
+				"text": "The district court correctly held that the limitation clause…",
+				"origin": "crawl",
+				"source_url": "https://www.courtlistener.com/opinion/…/",
+				"license": "public domain",
+				"cited_cases": 14,
+				"lang": "en",
+				"quality_score": 0.9,
+				"pipeline_version": "sample-1.0"
+			}
+		},
+		{
+			"id": "support",
+			"label": "Customer support",
+			"file": "example/support.jsonl",
+			"caption": "Example record: support conversations from your partner, as turns with intent and outcome, personal data masked. Values are illustrative; your real sample is built from your sources before you sign.",
+			"record": {
+				"id": "conv_41d9e07ab3c5",
+				"origin": "partner",
+				"partner": "your-data-partner",
+				"license": "partner agreement",
+				"batch": "2026-W49-03",
+				"channel": "chat",
+				"turns": [
+					{ "role": "customer", "text": "My invoice shows two charges for…" },
+					{ "role": "agent", "text": "Thanks, I can see the duplicate and…" }
+				],
+				"intent": "billing.duplicate_charge",
+				"resolution": "refunded",
+				"pii_spans_masked": 3,
+				"lang": "en",
+				"pipeline_version": "sample-1.0"
+			}
+		},
+		{
+			"id": "ecommerce",
+			"label": "E-commerce and retail",
+			"file": "example/ecommerce.jsonl",
+			"caption": "Example record: a product catalogue from your partner, normalised into one schema with structured attributes. Values are illustrative; your real sample is built from your sources before you sign.",
+			"record": {
+				"id": "prod_9a6f2c18e04b",
+				"origin": "partner",
+				"partner": "your-data-partner",
+				"license": "partner agreement",
+				"batch": "2026-W49-01",
+				"category": "Home > Kitchen > Cookware",
+				"title": "5 L stainless steel stockpot with glass lid",
+				"description": "Tri-ply base for even heat on gas, electric and…",
+				"attributes": { "material": "stainless steel", "capacity_l": 5 },
+				"price": { "amount": 49.0, "currency": "USD" },
+				"locale": "en-US",
+				"schema_check": "pass",
+				"pipeline_version": "sample-1.0"
+			}
+		},
+		{
+			"id": "research",
+			"label": "Scientific research",
+			"file": "example/research.jsonl",
+			"caption": "Example record: openly licensed preprints, split by section, with subject categories and licence checked per paper. Values are illustrative; your real sample is built from your sources before you sign.",
+			"record": {
+				"id": "doc_e7c2b9014fa8",
+				"title": "Sparse attention for long-context retrieval",
+				"section": "abstract",
+				"text": "We show that a learned sparsity pattern keeps recall within…",
+				"origin": "crawl",
+				"source_url": "https://arxiv.org/abs/…",
+				"license": "CC-BY-4.0",
+				"categories": ["cs.LG", "cs.CL"],
+				"has_equations": true,
+				"references": 42,
+				"lang": "en",
+				"quality_score": 0.93,
+				"pipeline_version": "sample-1.0"
+			}
+		},
+		{
+			"id": "news",
+			"label": "News and media",
+			"file": "example/news.jsonl",
+			"caption": "Example record: licensed news from your partner, with the publication date and the training rights carried on every article. Values are illustrative; your real sample is built from your sources before you sign.",
+			"record": {
+				"id": "art_3b8e51d07c2f",
+				"origin": "partner",
+				"partner": "your-data-partner",
+				"license": "licensed for training",
+				"rights_expire": "2028-12-31",
+				"batch": "2026-W50-02",
+				"section": "business",
+				"headline": "Port volumes recover as shipping rates ease",
+				"text": "Container volumes at the region's largest ports rose for…",
+				"published_at": "2026-12-08T14:20:00Z",
+				"lang": "en",
+				"quality_score": 0.87,
+				"pipeline_version": "sample-1.0"
+			}
+		},
+		{
+			"id": "security",
+			"label": "Cybersecurity",
+			"file": "example/security.jsonl",
+			"caption": "Example record: public vulnerability records, with the CVE, weakness class and severity security models train on. Values are illustrative; your real sample is built from your sources before you sign.",
+			"record": {
+				"id": "doc_0d4a7e93b61c",
+				"cve_id": "CVE-2026-…",
+				"cwe": "CWE-79",
+				"cvss_v3_1": 6.1,
+				"severity": "medium",
+				"text": "A cross-site scripting issue in the admin console allows…",
+				"origin": "crawl",
+				"source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-…",
+				"license": "public domain",
+				"published": "2026-11-21",
+				"references": 5,
+				"lang": "en",
+				"pipeline_version": "sample-1.0"
+			}
+		},
+		{
+			"id": "education",
+			"label": "Education",
+			"file": "example/education.jsonl",
+			"caption": "Example record: openly licensed textbooks, turned into question and answer pairs tagged by subject and level. Values are illustrative; your real sample is built from your sources before you sign.",
+			"record": {
+				"id": "qa_6f1c08b2d9e4",
+				"subject": "biology",
+				"level": "introductory college",
+				"chapter": "Cell structure",
+				"item_type": "qa_pair",
+				"question": "Why do cells stay small rather than growing larger?",
+				"answer": "As a cell grows, its volume rises faster than its surface…",
+				"origin": "crawl",
+				"source_url": "https://openstax.org/books/biology-2e/pages/…",
+				"license": "CC-BY-4.0",
+				"lang": "en",
+				"pipeline_version": "sample-1.0"
+			}
+		},
+		{
+			"id": "public-sector",
+			"label": "Public sector",
+			"file": "example/public-sector.jsonl",
+			"caption": "Example record: government publications, with the agency, document type and dates policy teams need. Values are illustrative; your real sample is built from your sources before you sign.",
+			"record": {
+				"id": "doc_a95e3f20c7b8",
+				"agency": "Environmental Protection Agency",
+				"doc_type": "final rule",
+				"jurisdiction": "US-federal",
+				"published": "2026-11-03",
+				"effective_date": "2027-01-02",
+				"text": "This rule updates reporting requirements for facilities that…",
+				"origin": "crawl",
+				"source_url": "https://www.federalregister.gov/documents/…",
+				"license": "public domain",
+				"lang": "en",
+				"quality_score": 0.89,
+				"pipeline_version": "sample-1.0"
+			}
+		},
+		{
+			"id": "manufacturing",
+			"label": "Manufacturing and engineering",
+			"file": "example/manufacturing.jsonl",
+			"caption": "Example record: equipment manuals from your partner, split into procedures with units and safety flags kept. Values are illustrative; your real sample is built from your sources before you sign.",
+			"record": {
+				"id": "doc_72c0e8a5f1d3",
+				"origin": "partner",
+				"partner": "your-data-partner",
+				"license": "partner agreement",
+				"batch": "2026-W48-04",
+				"doc_type": "maintenance manual",
+				"equipment": "centrifugal pump",
+				"section": "7.2 Mechanical seal replacement",
+				"text": "Isolate the pump and relieve casing pressure before…",
+				"steps": 9,
+				"units": "SI",
+				"safety_critical": true,
+				"pipeline_version": "sample-1.0"
+			}
+		}
+	]
+}
