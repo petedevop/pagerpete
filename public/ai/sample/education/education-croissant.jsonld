@@ -1,0 +1,532 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "sc": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "dct": "http://purl.org/dc/terms/",
+    "conformsTo": "dct:conformsTo",
+    "citeAs": "cr:citeAs",
+    "recordSet": "cr:recordSet",
+    "field": "cr:field",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "source": "cr:source",
+    "extract": "cr:extract",
+    "column": "cr:column",
+    "fileObject": "cr:fileObject",
+    "fileProperty": "cr:fileProperty",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "md5": "cr:md5",
+    "sha256": "sc:sha256"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "education-sample",
+  "description": "Education: documents collected, filtered, de-duplicated, scored and masked by the pipeline in this repository from run edu-20261211b. 60 documents in the full file.",
+  "version": "1.4",
+  "datePublished": "2026-12-11",
+  "license": [
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "education-sample.jsonl",
+      "name": "education-sample.jsonl",
+      "contentUrl": "education-sample.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "dde75635c1a9fb7e558c0b71cdb68cc29fa8602b58d1941b07f2d0b1823e6bcb"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "education-full.jsonl.gz",
+      "name": "education-full.jsonl.gz",
+      "contentUrl": "education-full.jsonl.gz",
+      "encodingFormat": "application/gzip",
+      "sha256": "78392e61043d0a202a2f572f1f4e0fe2f2e43677030ba920d4976b5911d8884b"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "documents",
+      "name": "documents",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "documents/ai_opt_out",
+          "name": "ai_opt_out",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "ai_opt_out"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/attribution",
+          "name": "attribution",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "attribution"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/char_count",
+          "name": "char_count",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "char_count"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/code_ratio",
+          "name": "code_ratio",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "code_ratio"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/custom_fields",
+          "name": "custom_fields",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "custom_fields"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/decontam_weak",
+          "name": "decontam_weak",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "decontam_weak"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/doc_type",
+          "name": "doc_type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "doc_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/edu_score",
+          "name": "edu_score",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "edu_score"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/fetched_at",
+          "name": "fetched_at",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "fetched_at"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/id",
+          "name": "id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/lang",
+          "name": "lang",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "lang"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/languages",
+          "name": "languages",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "languages"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/license",
+          "name": "license",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "license"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/license_evidence",
+          "name": "license_evidence",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "license_evidence"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/license_tier",
+          "name": "license_tier",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "license_tier"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/minhash_cluster",
+          "name": "minhash_cluster",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "minhash_cluster"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/opt_out_checks",
+          "name": "opt_out_checks",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "opt_out_checks"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/pii_counts",
+          "name": "pii_counts",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "pii_counts"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/quality_parts",
+          "name": "quality_parts",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "quality_parts"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/quality_score",
+          "name": "quality_score",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "quality_score"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/scorer",
+          "name": "scorer",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "scorer"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/source",
+          "name": "source",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/source_meta",
+          "name": "source_meta",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "source_meta"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/split",
+          "name": "split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "split"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/terms_check",
+          "name": "terms_check",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "terms_check"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/text",
+          "name": "text",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/text_sha256",
+          "name": "text_sha256",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "text_sha256"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/title",
+          "name": "title",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "title"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/tokens",
+          "name": "tokens",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "tokens"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/topics",
+          "name": "topics",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "topics"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/toxicity_score",
+          "name": "toxicity_score",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "toxicity_score"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/url",
+          "name": "url",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/word_count",
+          "name": "word_count",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "education-sample.jsonl"
+            },
+            "extract": {
+              "column": "word_count"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "rai:dataCollection": "Collected by our own pipeline from public, officially provided sources. Every record carries its source URL, licence, licence evidence, robots.txt / AI opt-out evidence and the terms check that applied (`url`, `license`, `license_evidence`, `ai_opt_out`, `opt_out_checks`, `terms_check`).",
+  "rai:dataCollectionType": "Web scraping / API retrieval",
+  "rai:dataPreprocessingProtocol": "Extract, filter (language, quality rules), exact and near-duplicate removal, quality scoring, PII masking, benchmark decontamination and toxicity scoring. Funnel: crawled pages: 60 docs; extracted: 60 docs; filtered: 60 docs; deduped: 60 docs; scored: 60 docs; protected: 60 docs; release: 60 docs.",
+  "rai:dataLimitations": "Page- or day-capped collection: coverage of the source is partial. Quality scores are heuristic ranking aids, not calibrated. PII masking is regex-based and does not detect personal names or street addresses.",
+  "rai:personalSensitiveInformation": "Emails, phone numbers and public IP addresses are masked with typed placeholders; counts per document are in `pii_counts`. Names and street addresses are not detected.",
+  "rai:dataUseCases": "Training and evaluating language models on domain documents.",
+  "rai:dataReleaseMaintenancePlan": "Re-collected on request; each release is versioned and checksummed in the manifest. Takedown requests are honoured by the licensing layer before delivery."
+}

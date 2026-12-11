@@ -1,0 +1,5 @@
+{
+  "_readme": "Leads from these IPs or countries are silently dropped (the sender sees 'sent'); Pete gets one Telegram note per IP per day. ips: exact IPv4/IPv6 or IPv4 CIDR like 203.0.113.0/24 or an IPv6 /64 like 2001:db8:1:2::/64. countries: ISO 3166-1 alpha-2, e.g. \"XX\". Edit, commit, deploy.",
+  "ips": [],
+  "countries": []
+}

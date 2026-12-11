@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /dev/
+Disallow: /api/
+
+Sitemap: https://pagerpete.com/sitemap.xml

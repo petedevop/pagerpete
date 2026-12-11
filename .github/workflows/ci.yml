@@ -1,0 +1,204 @@
+name: CI
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  site-changed:
+    name: site-changed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      browser: ${{ steps.detect.outputs.browser }}
+    env:
+      EVENT_NAME: ${{ github.event_name }}
+      PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Detect site-impacting paths
+        id: detect
+        run: |
+          set -euo pipefail
+          if [ "${EVENT_NAME}" = "workflow_dispatch" ]; then
+            echo "browser=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          re='^(public/|src/|test-web/|tour/|scripts/|\.githooks/|\.github/workflows/|Makefile|package\.json|package-lock\.json)'
+          if [ "${EVENT_NAME}" = "pull_request" ]; then
+            base="${PR_BASE_SHA}"
+            head="${PR_HEAD_SHA}"
+            files="$(git diff --name-only "$base" "$head")"
+          else
+            if [ "$(git rev-list --count HEAD)" -lt 2 ]; then
+              echo "browser=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            files="$(git diff --name-only HEAD^ HEAD)"
+          fi
+          if grep -qE "$re" <<<"$files"; then
+            echo "browser=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "browser=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  gates:
+    name: gates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      WRANGLER_SEND_METRICS: "false"
+      BANNED_WORD_HASHES: ${{ secrets.BANNED_WORD_HASHES }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: node scripts/scan-docs-ai.mjs
+      - run: make check
+      # Date-sensitive suites again in Pete's zone (the rest of make check is
+      # zone-free; running all of it twice only cost time).
+      - run: TZ=America/Mexico_City make test test-web test-scripts
+      - run: node scripts/check-site.mjs --strict
+      # Catch a generated file (stamped ?v= hashes, prerendered pages) that was
+      # changed by the checks but never committed: deploy ships what's on disk.
+      - name: Tree unchanged after checks
+        run: |
+          set -euo pipefail
+          dirty="$(git status --porcelain)"
+          if [ -n "$dirty" ]; then
+            echo "::error::checks changed tracked or untracked files; run make stamp / make dist locally and commit:"
+            echo "$dirty"
+            exit 1
+          fi
+      - run: node scripts/size-report.mjs
+      - run: make test-hooks
+      - run: make scan-history
+      - name: security.txt expiry
+        run: node scripts/check-security-txt-expiry.mjs
+
+  browser:
+    name: browser
+    needs: [site-changed]
+    # Runs on every site-touching push to main as well as PRs, in parallel with
+    # `gates`. Deploy waits for the whole CI run, so a red browser gate blocks
+    # production instead of relying on a local pre-push hook.
+    if: >-
+      needs.site-changed.outputs.browser == 'true' &&
+      !(github.event_name == 'pull_request' && github.event.pull_request.draft)
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579 # v1.65.1
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    env:
+      WRANGLER_SEND_METRICS: "false"
+      SKIP_PW_INSTALL: "1"
+      CI: "true"
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install job OS tools
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends make curl
+      - run: npm ci
+      - name: scan-docs-ai tests as pwuser
+        run: |
+          chown -R pwuser:pwuser "$GITHUB_WORKSPACE"
+          su pwuser -s /bin/bash -c "cd '$GITHUB_WORKSPACE' && export CI=\"$CI\" SKIP_PW_INSTALL=\"$SKIP_PW_INSTALL\" WRANGLER_SEND_METRICS=\"$WRANGLER_SEND_METRICS\" PLAYWRIGHT_BROWSERS_PATH=\"$PLAYWRIGHT_BROWSERS_PATH\" PATH=\"$PATH\" && node --test test-web/scan-docs-ai.test.mjs"
+      - name: Tour gate (Playwright Test @gate, Chromium + WebKit)
+        shell: bash
+        run: |
+          chown -R pwuser:pwuser "$GITHUB_WORKSPACE"
+          mkdir -p "$GITHUB_WORKSPACE/.browser-verify"
+          chown -R pwuser:pwuser "$GITHUB_WORKSPACE/.browser-verify"
+          set -o pipefail
+          su pwuser -s /bin/bash -c "cd '$GITHUB_WORKSPACE' && export CI=\"$CI\" SKIP_PW_INSTALL=\"$SKIP_PW_INSTALL\" WRANGLER_SEND_METRICS=\"$WRANGLER_SEND_METRICS\" PLAYWRIGHT_BROWSERS_PATH=\"$PLAYWRIGHT_BROWSERS_PATH\" PATH=\"$PATH\" && make tour-gate-full" 2>&1 | tee "$GITHUB_WORKSPACE/.browser-verify/ci-tour-gate.log"
+          if grep -qiE 'downloading (chromium|webkit)|playwright install' "$GITHUB_WORKSPACE/.browser-verify/ci-tour-gate.log"; then
+            echo "FAIL: tour gate attempted a Playwright browser download (expected image browsers)" >&2
+            exit 1
+          fi
+          want_major="$(sed 's/^v//' .nvmrc | cut -d. -f1)"
+          got_major="$(su pwuser -s /bin/bash -c "cd '$GITHUB_WORKSPACE' && export PATH=\"$PATH\" && node -p \"process.version.slice(1).split('.')[0]\"")"
+          echo "browser job Node major: want=${want_major} got=${got_major}"
+          test "$got_major" = "$want_major"
+        # ~5 min typical for 132 tests × 3 browsers on 2 workers; slow runners
+        # hit 10, so leave headroom.
+        timeout-minutes: 15
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: failure()
+        with:
+          name: browser-verify
+          path: .browser-verify
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
+
+  line-breaks:
+    name: line-breaks (macOS)
+    needs: [site-changed]
+    # Copy-fit and CV widow checks measure where lines break. Their rules and
+    # baseline are tuned on macOS Chromium (Linux wraps a few words
+    # differently), so they run here on a macOS runner, free on a public repo.
+    # Deploy waits for this job like any other.
+    if: >-
+      needs.site-changed.outputs.browser == 'true' &&
+      !(github.event_name == 'pull_request' && github.event.pull_request.draft)
+    runs-on: macos-15
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      WRANGLER_SEND_METRICS: "false"
+      CI: "true"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Playwright Chromium (same version as package.json)
+        # The Makefile's tour targets read browsers from ~/.cache/ms-playwright;
+        # macOS would otherwise install under ~/Library/Caches.
+        run: PLAYWRIGHT_BROWSERS_PATH="$HOME/.cache/ms-playwright" npx playwright install chromium
+      - name: Line-break checks (desktop Chromium)
+        run: make tour-gate ARGS="tour/specs/copy-fit.spec.mjs tour/specs/cv-widows.spec.mjs"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: failure()
+        with:
+          name: line-breaks-verify
+          path: .browser-verify
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7

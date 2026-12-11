@@ -1,0 +1,21 @@
+{
+	"v": 2,
+	"generated_at": "2026-11-01T12:00:00.000Z",
+	"colo": "DFW",
+	"head": {
+		"block": 123,
+		"agree": 7
+	},
+	"summary": {
+		"status": "operational",
+		"up": 0,
+		"total": 0
+	},
+	"services": [],
+	"pipeline": {
+		"target_pct": 99,
+		"runs_expected_24h": 1440,
+		"runs_ok_24h": 719,
+		"last_ok_at": "2026-11-01T11:58:00.000Z"
+	}
+}

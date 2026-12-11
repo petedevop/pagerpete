@@ -1,0 +1,142 @@
+/* Inlined by scripts/gen-cv-pdf.mjs — not linked from public pages. */
+
+:root {
+	--ink: #1a1a1a;
+	--muted: #555;
+	--rule: #d0d0d0;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	font-size: 10.5pt;
+	line-height: 1.32;
+	color: var(--ink);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+}
+
+h1 {
+	margin: 0 0 0.35rem;
+	font-size: 1.4rem;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+.cv-job-title {
+	margin: 0 0 0.25rem;
+	font-size: 1.1rem;
+	font-weight: 600;
+}
+
+.cv-headline {
+	margin: 0 0 0.5rem;
+	font-size: 1.05rem;
+	color: var(--muted);
+}
+
+.cv-location {
+	margin: 0 0 0.65rem;
+	font-size: 0.95rem;
+	color: var(--muted);
+}
+
+.cv-summary {
+	margin: 0 0 1rem;
+	font-size: 0.95rem;
+	line-height: 1.5;
+}
+
+.cv-contacts {
+	margin: 0 0 1rem;
+	font-size: 0.9rem;
+	line-height: 1.5;
+	word-break: break-word;
+}
+
+.cv-contacts a {
+	color: var(--ink);
+	text-decoration: none;
+}
+
+.cv-skill-line a.cv-inline-link {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-thickness: 0.5pt;
+	text-underline-offset: 1.5pt;
+}
+
+.cv-section {
+	margin-top: 0.6rem;
+}
+
+h2 {
+	margin: 0 0 0.5rem;
+	font-size: 0.68rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	color: var(--muted);
+	border-bottom: 1px solid var(--rule);
+	padding-bottom: 0.25rem;
+}
+
+.cv-role {
+	margin: 0 0 0.45rem;
+	break-inside: avoid;
+}
+
+.cv-role-title {
+	margin: 0;
+	font-weight: 600;
+	font-size: 1rem;
+	line-height: 1.35;
+}
+
+.cv-role-dates {
+	margin: 0.12rem 0 0;
+	font-family: ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
+	font-size: 0.82rem;
+	color: var(--muted);
+}
+
+.cv-role-meta {
+	margin: 0.12rem 0 0;
+	font-size: 0.88rem;
+	color: var(--muted);
+}
+
+.cv-highlights {
+	margin: 0.3rem 0 0;
+	padding-left: 1.1rem;
+	font-size: 0.92rem;
+	line-height: 1.4;
+}
+
+.cv-role-summary {
+	margin: 0.3rem 0 0;
+	font-size: 0.92rem;
+	line-height: 1.4;
+}
+
+.cv-highlights li {
+	margin-bottom: 0.1rem;
+}
+
+.cv-edu-row {
+	margin: 0 0 0.45rem;
+}
+
+.cv-edu-degree {
+	margin: 0;
+	font-weight: 600;
+	font-size: 1rem;
+}
+
+.cv-skill-line {
+	margin: 0.22rem 0 0;
+	font-size: 0.9rem;
+	line-height: 1.45;
+}

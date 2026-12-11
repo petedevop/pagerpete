@@ -1,0 +1,109 @@
+name: Live posture checks
+on:
+  schedule:
+    - cron: "11 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-posture-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  live-posture:
+    name: live-posture
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read # checkout scripts/live-posture.mjs
+      issues: write # open, comment on and close the live-check-failed issue
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .nvmrc
+      - name: First live posture check
+        id: first
+        run: |
+          set +e
+          node scripts/live-posture.mjs > "$RUNNER_TEMP/live-posture-1.json"
+          echo "exit=$?" >> "$GITHUB_OUTPUT"
+        env:
+          NODE_OPTIONS: --no-warnings
+      - name: Retry after two minutes
+        if: steps.first.outputs.exit != '0'
+        run: sleep 120
+      - name: Second live posture check
+        id: second
+        if: steps.first.outputs.exit != '0'
+        run: |
+          set +e
+          node scripts/live-posture.mjs > "$RUNNER_TEMP/live-posture-2.json"
+          echo "exit=$?" >> "$GITHUB_OUTPUT"
+      - name: Summarize failing checks
+        if: steps.first.outputs.exit != '0' && steps.second.outputs.exit != '0'
+        run: |
+          set -euo pipefail
+          {
+            echo "## Live posture failures"
+            echo
+            for f in "$RUNNER_TEMP/live-posture-1.json" "$RUNNER_TEMP/live-posture-2.json"; do
+              echo "### $(basename "$f")"
+              node -e '
+                const fs = require("node:fs");
+                const p = process.argv[1];
+                const r = JSON.parse(fs.readFileSync(p, "utf8"));
+                for (const c of r.checks || []) {
+                  if (!c.ok) {
+                    console.log("- " + c.name + (c.detail ? ": " + c.detail : ""));
+                  }
+                }
+              ' "$f"
+              echo
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: steps.first.outputs.exit != '0' && steps.second.outputs.exit != '0'
+        with:
+          name: live-posture-reports
+          path: |
+            ${{ runner.temp }}/live-posture-1.json
+            ${{ runner.temp }}/live-posture-2.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Close issue on recovery
+        if: steps.first.outputs.exit == '0' || steps.second.outputs.exit == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mapfile -t nums < <(gh issue list --repo "${GITHUB_REPOSITORY}" --label live-check-failed --state open --json number --jq '.[].number')
+          for n in "${nums[@]}"; do
+            gh issue close "$n" --repo "${GITHUB_REPOSITORY}" --comment "Live posture check recovered ($(date -u +%Y-%m-%dT%H:%MZ))."
+          done
+      - name: Open or update failure issue
+        if: steps.first.outputs.exit != '0' && steps.second.outputs.exit != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh label create live-check-failed --repo "${GITHUB_REPOSITORY}" --force --color B60205 --description "Scheduled live posture check failed twice in one workflow run"
+          body="$RUNNER_TEMP/issue-body.md"
+          {
+            echo "Live posture checks failed twice in this run (initial attempt and retry after 2 minutes)."
+            echo
+            echo "Failing check names are in the workflow **Job summary** for this run. Full JSON reports are attached as the **live-posture-reports** artifact (retention 7 days)."
+            echo
+            echo "Workflow run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          } > "$body"
+          existing="$(gh issue list --repo "${GITHUB_REPOSITORY}" --label live-check-failed --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "${GITHUB_REPOSITORY}" --body-file "$body"
+          else
+            gh issue create --repo "${GITHUB_REPOSITORY}" --title "Live posture check failed" --label live-check-failed --body-file "$body"
+          fi
+          exit 1

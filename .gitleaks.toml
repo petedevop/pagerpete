@@ -1,0 +1,10 @@
+title = "pagerpete.com gitleaks"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "sample email in gates"
+regexes = [
+	'''a@b\.co''',
+]

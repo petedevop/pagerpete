@@ -1,0 +1,61 @@
+{
+	"$comment": "Soft comfort bands for the UX audit (make tour-ux). Outside a band is a warning with a severity score, never a failure. Device classes come from viewport width: phone < 600, tablet < 1200, desktop < 1800, big >= 1800.",
+	"bands": {
+		"bodyFontPx": {
+			"phone": [15, 20],
+			"tablet": [15, 21],
+			"desktop": [15, 22],
+			"big": [16, 24],
+			"why": "Body text much smaller is hard to read; much larger wastes space."
+		},
+		"lineLengthChars": {
+			"all": [40, 85],
+			"why": "Comfortable reading is roughly 45–75 characters per line."
+		},
+		"tapTargetPx": {
+			"phone": [44, 200],
+			"tablet": [40, 200],
+			"why": "Apple asks for 44pt and Android 48dp touch targets; WCAG's hard floor (24px) is checked by layout.spec."
+		},
+		"h1ToBodyRatio": {
+			"all": [1.8, 5],
+			"why": "The page title should clearly lead the body text without shouting."
+		},
+		"contentWidthPct": {
+			"phone": [85, 100],
+			"tablet": [70, 100],
+			"desktop": [45, 95],
+			"big": [40, 85],
+			"why": "How much of the screen width the main content uses: a thin strip on a big screen, or cramped on a phone."
+		},
+		"primaryCtaAboveFold": {
+			"all": [1, 1],
+			"why": "The main action (Send / Message) should be visible on the first screen."
+		},
+		"imageUpscale": {
+			"all": [0, 1.15],
+			"why": "Images shown larger than their pixels look soft (rendered × devicePixelRatio ÷ natural width)."
+		},
+		"imageOversize": {
+			"all": [0, 2.5],
+			"why": "Images much bigger than shown waste bytes (natural width ÷ rendered × devicePixelRatio)."
+		},
+		"lcpMs": {
+			"all": [0, 2500],
+			"why": "Largest Contentful Paint under 2.5s is Google's 'good' (local server, so this mostly catches render blockers)."
+		},
+		"cls": {
+			"all": [0, 0.1],
+			"why": "Layout shift under 0.1 is 'good'."
+		}
+	},
+	"outliers": {
+		"$comment": "A key element's share of the screen compared with the median for its device class. Outside [low, high] times the median is flagged.",
+		"low": 0.5,
+		"high": 2
+	},
+	"overTime": {
+		"$comment": "Size change of a key element since the previous run that gets flagged.",
+		"pct": 15
+	}
+}

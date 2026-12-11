@@ -1,0 +1,27 @@
+.env*
+!.env.example
+.dev.vars
+!.dev.vars.example
+.wrangler/
+node_modules/
+.DS_Store
+.pagerpete/
+.local/
+.browser-verify/
+test-results/
+.d1-export/
+.typecheck-web/
+.cache/
+dist/
+coverage/
+docs/ai/plans/
+wrangler.deploy.jsonc*
+*.log
+*.pem
+*.key
+.idea/
+
+# Plans, notes and drafts live outside this public repo
+reports/
+research_notes/
+docs/drafts/

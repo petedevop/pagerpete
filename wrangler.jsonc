@@ -1,0 +1,40 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "pagerpete",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-11-03",
+	"workers_dev": false,
+	"preview_urls": true,
+	"upload_source_maps": true,
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS",
+		"run_worker_first": ["/*", "!/css/*", "!/js/*", "!/img/*", "!/fonts/*"],
+		"not_found_handling": "404-page"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "pagerpete",
+			"database_id": "8869e974-5bc6-4e96-a629-51d2189c1ddb",
+			"migrations_dir": "migrations"
+		}
+	],
+	"triggers": {
+		"crons": ["*/1 * * * *", "7 0 * * *"]
+	},
+	"routes": [
+		{ "pattern": "pagerpete.com", "custom_domain": true },
+		{ "pattern": "www.pagerpete.com", "custom_domain": true },
+		{ "pattern": "mta-sts.pagerpete.com", "custom_domain": true }
+	],
+	"observability": {
+		"enabled": true,
+		"head_sampling_rate": 1,
+		"logs": {
+			"enabled": true,
+			"head_sampling_rate": 1,
+			"invocation_logs": true
+		}
+	}
+}

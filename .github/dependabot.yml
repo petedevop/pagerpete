@@ -1,0 +1,51 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    labels:
+      - dependencies
+    commit-message:
+      prefix: deps
+    # One grouped PR a week for minor/patch action pins (the scheduled job's
+    # GITHUB_TOKEN cannot push workflow edits). Majors stay manual.
+    open-pull-requests-limit: 2
+    groups:
+      github-actions:
+        patterns: ["*"]
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    labels:
+      - dependencies
+    commit-message:
+      prefix: deps
+    open-pull-requests-limit: 0
+    # Playwright npm packages stay ungrouped (manual): bump package.json and the
+    # mcr.microsoft.com/playwright image digest in .github/workflows/ci.yml together.
+    groups:
+      npm-minor-patch:
+        patterns: ["*"]
+        exclude-patterns:
+          - "playwright"
+          - "@playwright/test"
+        update-types:
+          - minor
+          - patch
+      npm-major:
+        patterns: ["*"]
+        exclude-patterns:
+          - "playwright"
+          - "@playwright/test"
+        update-types:
+          - major

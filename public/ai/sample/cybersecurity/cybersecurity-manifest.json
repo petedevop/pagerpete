@@ -1,0 +1,143 @@
+{
+  "industry": "cybersecurity",
+  "label": "Cybersecurity",
+  "release": "security-sample",
+  "schema_version": "1.4",
+  "source_run": "sec-20261211b",
+  "generated_at": "2026-12-11T16:45:31+00:00",
+  "documents_full": 57,
+  "documents_sample": 20,
+  "words_full": 64029,
+  "tokens_full": 148766,
+  "licenses": {
+    "CC-BY-4.0": 57
+  },
+  "doc_types": {
+    "advisory": 57
+  },
+  "tokenizer": "tiktoken o200k_base",
+  "sample_selection": {
+    "rule": "highest quality_score first, spread across doc_type",
+    "n": 20,
+    "min_words": 150,
+    "max_words": 6000
+  },
+  "funnel": [
+    {
+      "stage": "crawled pages",
+      "docs": 60,
+      "words": null,
+      "tokens": null
+    },
+    {
+      "stage": "extracted",
+      "docs": 60,
+      "words": 69310,
+      "tokens": 171444
+    },
+    {
+      "stage": "filtered",
+      "docs": 57,
+      "words": 64507,
+      "tokens": 150438
+    },
+    {
+      "stage": "deduped",
+      "docs": 57,
+      "words": 64029,
+      "tokens": 148825
+    },
+    {
+      "stage": "scored",
+      "docs": 57,
+      "words": 64029,
+      "tokens": 148825
+    },
+    {
+      "stage": "protected",
+      "docs": 57,
+      "words": 64029,
+      "tokens": 148766
+    },
+    {
+      "stage": "release",
+      "docs": 57,
+      "words": 64029,
+      "tokens": 148766
+    }
+  ],
+  "fill_rate": {
+    "ai_opt_out": 1.0,
+    "attribution": 1.0,
+    "char_count": 1.0,
+    "code_ratio": 1.0,
+    "doc_type": 1.0,
+    "edu_score": 1.0,
+    "fetched_at": 1.0,
+    "id": 1.0,
+    "lang": 1.0,
+    "languages": 0.667,
+    "license": 1.0,
+    "license_evidence": 1.0,
+    "license_tier": 1.0,
+    "minhash_cluster": 1.0,
+    "opt_out_checks": 1.0,
+    "pii_counts": 0.105,
+    "quality_parts": 1.0,
+    "quality_score": 1.0,
+    "scorer": 1.0,
+    "source": 1.0,
+    "source_meta.cve_id": 1.0,
+    "source_meta.cvss_v3_score": 0.877,
+    "source_meta.cvss_v3_vector": 0.877,
+    "source_meta.cwe_ids": 1.0,
+    "source_meta.doc_type": 1.0,
+    "source_meta.ecosystems": 1.0,
+    "source_meta.epss": 1.0,
+    "source_meta.epss_date": 1.0,
+    "source_meta.epss_percentile": 1.0,
+    "source_meta.ghsa_id": 1.0,
+    "source_meta.has_fix_commit": 1.0,
+    "source_meta.kev_date_added": 0.035,
+    "source_meta.kev_ransomware_use": 0.035,
+    "source_meta.known_exploited": 1.0,
+    "source_meta.outline": 1.0,
+    "source_meta.packages": 1.0,
+    "source_meta.patched": 1.0,
+    "source_meta.published": 1.0,
+    "source_meta.severity": 1.0,
+    "source_meta.source_code_location": 1.0,
+    "source_meta.topics": 1.0,
+    "split": 1.0,
+    "terms_check": 1.0,
+    "text": 1.0,
+    "text_sha256": 1.0,
+    "title": 1.0,
+    "tokens": 1.0,
+    "topics": 1.0,
+    "toxicity_score": 1.0,
+    "url": 1.0,
+    "word_count": 1.0
+  },
+  "files": {
+    "cybersecurity-sample.jsonl": {
+      "bytes": 356060,
+      "sha256": "f8c448af7c8db8a6b6c6ac07769bc45c3c2bcd86adf6cc668e5c7bac3137add5",
+      "rows": 20
+    },
+    "cybersecurity-full.jsonl.gz": {
+      "bytes": 196329,
+      "sha256": "e810338d82138aa77d936577128d6655333bbb98f1e692942fb51b323a6c71b3",
+      "rows": 57
+    },
+    "cybersecurity-DATACARD.md": {
+      "bytes": 4126,
+      "sha256": "23b9b0729e6a1b838cdd655ef4cb36dbc174d179f3783f94839556c35752b65b",
+      "rows": null
+    },
+    "cybersecurity-croissant.jsonld": {
+      "bytes": 15225,
+      "sha256": "4affa64560eca0fde1cc5594b159f5b25fada616165626e3995a7500547fd402"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+# shellcheck source=scripts/githook-lib.sh
+source "$ROOT/scripts/githook-lib.sh"
+
+while IFS= read -r path; do
+	[[ -n "$path" ]] || continue
+	if githook_precommit_blocked_path "$path"; then
+		githook_fail "refusing staged path $path"
+	fi
+	githook_precommit_size_limit "$path"
+	githook_precommit_scan_public_html "$path"
+	githook_precommit_scan_public_text_banned "$path"
+done < <(githook_staged_paths)
+
+exit 0
