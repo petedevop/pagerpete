@@ -13,21 +13,21 @@ Linux/CI (or with `TOUR_FIREFOX=1`; Playwright Firefox is broken on macOS 27).
 
 ## Commands
 
-| Command                  | What                                                                                                                                                                               |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `make tour`              | Everything across the device matrix (~8–10 min).                                                                                                                                   |
-| `make tour-gate`         | `@gate` on **desktop Chromium only** (quiet: headless, muted). Pre-push hook and `make gates`. Agents: run **once** after a real UI/routing change — not on a timer or every edit. |
-| `make tour-gate-full`    | `@gate` on desktop Chromium + iPhone. **CI browser job** (PRs and manual runs only) and before release.                                                                            |
-| `make tour-ux`           | Fuzzy UX audit across the matrix → `.browser-verify/tour/runs/latest/ux/index.html` (soft; `UX_STRICT=1` / `AI=1` optional).                                                       |
-| `make tour-chaos`        | Long seeded abuse runs (`SEED=1234` to replay). The gate already runs a short `@gate` chaos slice.                                                                                 |
-| `make tour-ui`           | Playwright UI mode — watch it click, step through, re-run one test.                                                                                                                |
-| `make tour-report`       | Open the last HTML report (traces for failures).                                                                                                                                   |
-| `make tour-copy`         | Home copy fit across the matrix: equal line counts per card group, no stub last lines, hero title fits. Soft (not in the gate).                                                    |
-| `make tour-findings`     | Run the tests guarding known site bugs for real. A pass means the bug is fixed — delete its `finding(...)` line.                                                                   |
-| `make tour-coverage`     | Tour with Chromium JS coverage → `.browser-verify/tour/runs/latest/js-coverage.md` (functions no test ran).                                                                        |
-| `make tour-shots-update` | Accept the current look as the visual baselines.                                                                                                                                   |
-| `make tour-clean`        | Delete `.browser-verify/tour` (runs + baselines).                                                                                                                                  |
-| `make tour-live`         | Read-only run against https://pagerpete.com (skips `@local`; sends `x-pp-tour: 1` so page views aren't counted — needs the analytics skip deployed first).                         |
+| Command                  | What                                                                                                                                                                                                   |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `make tour`              | Everything across the device matrix (~8–10 min).                                                                                                                                                       |
+| `make tour-gate`         | `@gate` on **desktop Chromium only** (quiet: headless, muted). `make gates`; pre-push only with `RUN_TOUR_GATE=1`. Agents: run **once** after a real UI/routing change — not on a timer or every edit. |
+| `make tour-gate-full`    | `@gate` on desktop Chromium + iPhone. **CI browser job** on every site-touching push to `main` and PR (Deploy waits for it).                                                                           |
+| `make tour-ux`           | Fuzzy UX audit across the matrix → `.browser-verify/tour/runs/latest/ux/index.html` (soft; `UX_STRICT=1` / `AI=1` optional).                                                                           |
+| `make tour-chaos`        | Long seeded abuse runs (`SEED=1234` to replay). The gate already runs a short `@gate` chaos slice.                                                                                                     |
+| `make tour-ui`           | Playwright UI mode — watch it click, step through, re-run one test.                                                                                                                                    |
+| `make tour-report`       | Open the last HTML report (traces for failures).                                                                                                                                                       |
+| `make tour-copy`         | Home copy fit across the matrix: equal line counts per card group, no stub last lines, hero title fits. Soft (not in the gate).                                                                        |
+| `make tour-findings`     | Run the tests guarding known site bugs for real. A pass means the bug is fixed — delete its `finding(...)` line.                                                                                       |
+| `make tour-coverage`     | Tour with Chromium JS coverage → `.browser-verify/tour/runs/latest/js-coverage.md` (functions no test ran).                                                                                            |
+| `make tour-shots-update` | Accept the current look as the visual baselines.                                                                                                                                                       |
+| `make tour-clean`        | Delete `.browser-verify/tour` (runs + baselines).                                                                                                                                                      |
+| `make tour-live`         | Read-only run against https://pagerpete.com (skips `@local`; sends `x-pp-tour: 1` so page views aren't counted — needs the analytics skip deployed first).                                             |
 
 Extra Playwright args: `make tour ARGS='race --project=iphone'`.
 

@@ -35,7 +35,7 @@ Binding rules enforced in CI:
 - **CSP / HSTS parity** between `public/_headers` and `src/security-headers.ts` (`test-scripts/header-parity.test.mjs`).
 - **Page and JS gzip budgets** — see [GATE.md](GATE.md) and `scripts/site-weight.mjs` / `scripts/check-site.mjs`.
 
-Browser and accessibility gates (Playwright Test + axe, Chromium + WebKit): `make tour-gate` (runs on every push), or `make tour` for everything. See `tour/README.md`.
+Browser and accessibility gates (Playwright Test + axe, Chromium + WebKit): `make tour-gate` (GitHub CI runs it on every site-touching push and PR; locally it is opt-in: `RUN_TOUR_GATE=1 git push`), or `make tour` for everything. See `tour/README.md`.
 
 ## Layout and deploy
 

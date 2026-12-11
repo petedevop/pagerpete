@@ -7,10 +7,10 @@ GitHub Actions runs **three jobs** on **pushes to `main`** and on **pull request
 | Job | Environment | What it runs |
 |-----|-------------|--------------|
 | **`gates`** | `ubuntu-24.04` | Docs scan through size report, hook smoke tests, history scan, security.txt expiry (no Playwright) |
-| **`browser`** | `ubuntu-24.04` + **`mcr.microsoft.com/playwright:v1.64.1-noble`** (digest-pinned) | `make tour-gate-full` (Chromium + iPhone) after `gates` succeeds — **pull requests and manual runs only** (pushes to `main` skip it so deploys stay fast) |
+| **`browser`** | `ubuntu-24.04` + **`mcr.microsoft.com/playwright:v1.65.1-noble`** (digest-pinned) | `make tour-gate-full` (Chromium + iPhone), **in parallel with `gates`**, on every push to `main` and every PR that touches site paths. Deploy waits for it. |
 | **`workflow-lint`** | `ubuntu-24.04` | actionlint, zizmor; dependency review on public-repo PRs only |
 | **`live-checks`** (`.github/workflows/live-checks.yml`) | `ubuntu-24.04` | Scheduled / manual read-only `scripts/live-posture.mjs` against production (no secrets) |
-| **`Deploy`** (`.github/workflows/deploy.yml`) | `ubuntu-24.04` | After green **CI** on **`main`** push (or `workflow_dispatch`); skips docs/tests-only; needs Environment **`production`** Cloudflare secrets |
+| **`Deploy`** (`.github/workflows/deploy.yml`) | `ubuntu-24.04` | After the whole **CI** run is green on a **`main`** push (or `workflow_dispatch`); skips docs/tests-only; then `/api/health` and `scripts/smoke.sh` against production |
 
 The **`browser`** job sets `SKIP_PW_INSTALL=1` (Chromium from the image). **`make tour-gate-full`** and **`scan-docs-ai`** tests run as container user **`pwuser`** via `su`; on failure CI uploads **`.browser-verify/`** as the `browser-verify` artifact.
 
@@ -128,7 +128,7 @@ Desktop **Chromium** only. Opens every FAQ answer, then sweeps `/training-data/`
 make tour-gate
 ```
 
-**Proves:** Seeded local D1, wrangler dev over https on **127.0.0.1:8798**, the `@gate` tests of `tour/specs/` on desktop Chromium and mobile WebKit: links, page presence and inventory, page contracts, layout, motion policy, axe on every page in both schemes, load CLS, the message form and race smoke. Also runs in the pre-push hook. Writes under **`.browser-verify/tour/runs/latest/`**. The full suite is `make tour` (ad hoc).
+**Proves:** Seeded local D1, wrangler dev over https on **127.0.0.1:8798**, the `@gate` tests of `tour/specs/` on desktop Chromium and mobile WebKit: links, page presence and inventory, page contracts, layout, motion policy, axe on every page in both schemes, load CLS, the message form and race smoke. Runs in CI's `browser` job on every site-touching push; locally opt-in in the pre-push hook (`RUN_TOUR_GATE=1 git push`). Writes under **`.browser-verify/tour/runs/latest/`**. The full suite is `make tour` (ad hoc).
 
 **Pass:** Playwright exits 0.
 
@@ -164,7 +164,7 @@ Routine changes ship as **push to `main`**. CI must be green on that commit; fol
 | Command | When |
 |---------|------|
 | `bash scripts/smoke.sh --local http://127.0.0.1:8787` | With `make dev` |
-| `make tour` | Full Playwright Test click-through on Chromium + WebKit (desktop + mobile): links, inventory guard, disclosures, tooltips, long press/drag, scroll, message form → local D1, race game, layout, visual baselines, keyboard + axe in states. ~4 min. See `tour/README.md`. Pre-push hook runs `make tour-gate` (Chromium only); CI `browser` job runs `make tour-gate-full` |
+| `make tour` | Full Playwright Test click-through on Chromium + WebKit (desktop + mobile): links, inventory guard, disclosures, tooltips, long press/drag, scroll, message form → local D1, race game, layout, visual baselines, keyboard + axe in states. ~4 min. See `tour/README.md`. CI `browser` job runs `make tour-gate-full` on every site-touching push; the pre-push hook runs `make tour-gate` only with `RUN_TOUR_GATE=1` |
 | `make tour-findings` | Runs the tests that guard known site bugs (`docs/verification/tour-findings.md`) for real: a pass means a fix closed one |
 | `make live-posture` | Read-only production posture JSON (`scripts/live-posture.mjs`); `--expect-mta-sts` checks enforce policy body + apex 404 (use after deploy) |
 

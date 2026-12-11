@@ -17,9 +17,15 @@
 
    `0006_retire_incidents.sql` drops old tables: deploy the Worker first, then apply it (see [runbook.md](runbook.md)). Time Travel bookmarks: [d1-backup-restore.md](d1-backup-restore.md).
 
-## CI auto-deploy (default)
+## CI auto-deploy (default — this is how the site ships)
 
-Push to **`main`**. Workflow **CI** must go green; then **Deploy** (`.github/workflows/deploy.yml`) runs for commits that touch shipping paths (`public/`, `src/`, `migrations/`, `wrangler.jsonc`, `package.json` / lockfile, `Makefile`). Docs/tests-only commits skip deploy. Manual **workflow_dispatch** on Deploy is available.
+**Push to `main`. That is the deploy.** Nobody (human or agent) needs to run `make release` for a normal change.
+
+1. **CI** runs on the push: `gates` (lint, types, unit/web/script tests, schema, site copy, dist, dry-run, history scan, size) and `browser` (Playwright @gate tour on Chromium + WebKit/iPhone, for site-touching commits) **in parallel**, about 4 minutes.
+2. When the whole CI run is green, **Deploy** (`.github/workflows/deploy.yml`) ships commits that touch shipping paths (`public/`, `src/`, `migrations/`, `wrangler.jsonc`, `package.json` / lockfile, `Makefile`), then checks `/api/health` and runs `scripts/smoke.sh` against production. Docs/tests-only commits skip deploy.
+3. A red CI run ships nothing; fix forward with another push. Manual **workflow_dispatch** on Deploy re-ships the current `main`.
+
+Watch it with `gh run watch` or `gh run list -L 5`.
 
 ### One-time GitHub setup (owner)
 
@@ -30,9 +36,11 @@ Push to **`main`**. Workflow **CI** must go green; then **Deploy** (`.github/wor
    - Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`
 3. Confirm Actions can write deployments via that environment.
 
-Until those secrets exist, Deploy will fail on the wrangler step — Mac `make release` still works.
+Both secrets are set (Deploy has shipped every green push since early December 2026).
 
-## Every release (Mac / manual)
+## Manual release from the Mac (fallback only)
+
+Use this only for something CI cannot do: DNS-adjacent work, a D1 migration that must be applied before the Worker, or GitHub Actions being down.
 
 | Step | Kind |
 |------|------|

@@ -1,7 +1,9 @@
 name: Dependency updates
 # Weekly direct-to-main minor/patch bumps (Mondays), replacing Dependabot PR automerge.
 # npm: devDependencies + compatible lockfile (npm-minor-patch policy in .github/dependabot.yml).
-# Playwright npm packages and npm-major stay manual; GitHub Actions majors stay manual.
+# Playwright npm packages and npm-major stay manual. GitHub Actions pins come
+# as Dependabot PRs (github-actions group): GITHUB_TOKEN cannot push edits to
+# .github/workflows, which is what failed this job on 2026-12-08.
 # On failing make check: open/update dependabot-automerge-failed (same label as the old automerge job).
 on:
   schedule:
@@ -33,6 +35,7 @@ jobs:
       - name: Apply minor and patch updates
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          DEPS_SKIP_ACTIONS: "1"
         run: node scripts/dependency-updates.mjs
       - name: Verify with make check
         id: check

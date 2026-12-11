@@ -145,3 +145,8 @@ jobs:
           test "$code" = "200"
           grep -q '"ok":true' /tmp/pp-health.json
           echo "health ok at $DEPLOY_SHA"
+      # Read-only HTTP checks on the live site: pages, redirects, headers, 404.
+      # Retries once in case the edge is still rolling the new version out.
+      - name: Production smoke
+        if: steps.creds.outputs.ok == 'true'
+        run: bash scripts/smoke.sh https://pagerpete.com || { sleep 30; bash scripts/smoke.sh https://pagerpete.com; }

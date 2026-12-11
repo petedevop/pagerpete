@@ -4,6 +4,8 @@
  * - Direct devDependencies: latest minor/patch only (never major); Playwright npm packages skipped.
  * - Transitive lockfile packages: minor/patch with Playwright packages skipped.
  * - GitHub Actions uses: SHA pins, minor/patch within same major; version comment updated.
+ *   DEPS_SKIP_ACTIONS=1 skips this (CI: GITHUB_TOKEN may not push workflow edits;
+ *   Dependabot opens those as PRs instead).
  * - Skips versions published less than 3 days ago (matches .github/dependabot.yml cooldown).
  */
 import { execFileSync } from "node:child_process";
@@ -358,7 +360,9 @@ async function main() {
 	}
 	if (await updateTransitiveLockfile()) changed = true;
 	if (await applyCompatibleAuditFixes()) changed = true;
-	if (await updateGithubActions()) changed = true;
+	if (process.env.DEPS_SKIP_ACTIONS === "1")
+		log("skip GitHub Actions pins (DEPS_SKIP_ACTIONS=1)");
+	else if (await updateGithubActions()) changed = true;
 	if (!changed) log("no updates available");
 }
 

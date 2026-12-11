@@ -27,7 +27,8 @@ if [[ "${1:-}" == "--skip-health" ]]; then
 	shift || true
 fi
 
-HERO="I build your platform, write the code it needs, run it in production and carry your pager end to end."
+# Structural markers, not marketing copy: copy changes often and must not break the smoke.
+HERO_MARK='<h1'
 
 # Args: location header line or URL, expected hostname
 location_is_https_host() {
@@ -69,15 +70,18 @@ if [[ "$LOCAL" -eq 1 ]]; then
 	echo "ok: local meta.probe freshness"
 fi
 
-# Home + hero (meta description includes pitch)
-body="$(curl_body /)"
-code="$(curl -sS -o /dev/null -w '%{http_code}' "${BASE}/")"
-[[ "$code" == "200" ]] || { echo "FAIL: / HTTP $code" >&2; exit 1; }
-if ! grep -qF "$HERO" <<<"$body"; then
-	echo "FAIL: / missing hero pitch: $HERO" >&2
-	exit 1
-fi
-echo "ok: / 200 hero pitch"
+# Each public page answers 200 and renders its heading.
+for page in / /training-data/ /security/; do
+	code="$(curl -sS -o /tmp/smoke-page.$$ -w '%{http_code}' "${BASE}${page}")"
+	[[ "$code" == "200" ]] || { echo "FAIL: ${page} HTTP $code" >&2; rm -f /tmp/smoke-page.$$; exit 1; }
+	if ! grep -qF "$HERO_MARK" /tmp/smoke-page.$$; then
+		echo "FAIL: ${page} missing <h1>" >&2
+		rm -f /tmp/smoke-page.$$
+		exit 1
+	fi
+	rm -f /tmp/smoke-page.$$
+	echo "ok: ${page} 200 h1"
+done
 
 status_code="$(curl -sS -o /dev/null -w '%{http_code}' -I "${BASE}/status/")"
 status_loc="$(curl -sS -I "${BASE}/status/" | tr -d '\r' | grep -i '^location:' | head -1 || true)"

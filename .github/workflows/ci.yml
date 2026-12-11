@@ -76,9 +76,21 @@ jobs:
       - run: npm ci
       - run: node scripts/scan-docs-ai.mjs
       - run: make check
-      - run: TZ=America/Mexico_City make check
+      # Date-sensitive suites again in Pete's zone (the rest of make check is
+      # zone-free; running all of it twice only cost time).
+      - run: TZ=America/Mexico_City make test test-web test-scripts
       - run: node scripts/check-site.mjs --strict
-      - run: make predeploy
+      # Catch a generated file (stamped ?v= hashes, prerendered pages) that was
+      # changed by the checks but never committed: deploy ships what's on disk.
+      - name: Tree unchanged after checks
+        run: |
+          set -euo pipefail
+          dirty="$(git status --porcelain)"
+          if [ -n "$dirty" ]; then
+            echo "::error::checks changed tracked or untracked files; run make stamp / make dist locally and commit:"
+            echo "$dirty"
+            exit 1
+          fi
       - run: node scripts/size-report.mjs
       - run: make test-hooks
       - run: make scan-history
@@ -87,15 +99,13 @@ jobs:
 
   browser:
     name: browser
-    needs: [gates, site-changed]
-    # Browser gate runs on pull requests and manual runs only; pushes to main
-    # go straight from `gates` to the Deploy workflow (local pre-push still
-    # runs the desktop @gate tour).
+    needs: [site-changed]
+    # Runs on every site-touching push to main as well as PRs, in parallel with
+    # `gates`. Deploy waits for the whole CI run, so a red browser gate blocks
+    # production instead of relying on a local pre-push hook.
     if: >-
-      always() && needs.gates.result == 'success' &&
       needs.site-changed.outputs.browser == 'true' &&
-      (github.event_name == 'workflow_dispatch' ||
-       (github.event_name == 'pull_request' && github.event.pull_request.draft == false))
+      !(github.event_name == 'pull_request' && github.event.pull_request.draft)
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579 # v1.65.1

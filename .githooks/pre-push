@@ -4,17 +4,15 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-# Work pushes straight to main (AGENTS.md).
-# Every push runs the fast gate plus the @gate slice of the browser tour
-# (Chromium + WebKit, ~2-3 min). Force-push is blocked by the Cursor shell guard.
-# Skip the browser part only in an emergency: SKIP_TOUR_GATE=1 git push (CI still runs it).
+# Work pushes straight to main. GitHub CI runs every gate on each push (fast
+# gate + Chromium/WebKit browser tour) and Deploy ships only after it is green,
+# so this hook stays quick: the ~15s fast gate. Opt in to the local browser
+# gate with RUN_TOUR_GATE=1 git push.
 
 echo "pre-push: running make check (fast gate)…"
 make check
 
-if [[ "${SKIP_TOUR_GATE:-}" == "1" ]]; then
-	echo "pre-push: SKIP_TOUR_GATE=1 — browser gate left to CI"
-else
+if [[ "${RUN_TOUR_GATE:-}" == "1" ]]; then
 	echo "pre-push: running make tour-gate (browser gate)…"
 	make tour-gate
 fi

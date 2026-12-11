@@ -12,15 +12,17 @@ describe("browser tour wiring", () => {
 	const workflow = read(".github/workflows/ci.yml");
 	const pkg = JSON.parse(read("package.json"));
 
-	it("pre-push runs make check then the tour gate", () => {
+	it("pre-push runs make check; the tour gate is opt-in locally", () => {
 		const hook = read(".githooks/pre-push");
 		assert.match(hook, /make check/);
-		assert.match(hook, /make tour-gate/);
+		assert.match(hook, /RUN_TOUR_GATE[\s\S]*make tour-gate/);
 	});
 
 	it("CI browser job: pinned Playwright image, image browsers, tour gate", () => {
 		assert.match(workflow, /^\s+browser:/m);
-		assert.match(workflow, /needs: \[gates, site-changed\]/);
+		// Parallel with gates, and on pushes to main too (Deploy waits for CI).
+		assert.match(workflow, /needs: \[site-changed\]/);
+		assert.doesNotMatch(workflow, /needs\.gates\.result/);
 		assert.match(
 			workflow,
 			/mcr\.microsoft\.com\/playwright:v1\.65\.1-noble@sha256:[0-9a-f]{64}/,
