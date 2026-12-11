@@ -120,6 +120,10 @@ node scripts/check-security-txt-expiry.mjs
 
 Headless desktop **Chromium** only (muted, no new beeps). Expands every CV role `details` and skills tile, then measures each home CV bullet (`.cv-highlights li`), summary (`.cv-summary`), and education line (`.cv-edu-degree`, `.cv-edu-meta`) at **1440×900**, **1024×768**, and **390×844** using `Range.getClientRects` line merging. Multi-line blocks fail when the **last line** is under **50%** of the content width or has fewer than **four words** (single-line blocks are ignored). Offenders are checked against `test-web/cv-widow-baseline.json`: listed entries are allowed, **new** offenders fail, and stale baseline rows fail until removed — the baseline may only shrink. After fixing copy, run **`make cv-widows-update`** (never adds entries).
 
+### Training-data copy fit (`tour/specs/copy-fit.spec.mjs`)
+
+Desktop **Chromium** only. Opens every FAQ answer, then sweeps `/training-data/` at **390, 768, 1024, 1280, 1440, 1920** px and at **1440 px with 125% browser text** (the page column is in `rem`, so a raised default font wraps like 100%). Every prose block (hero and section ledes, card copy, FAQ answers, closing CTA) fails when its **last line** has fewer than **three words** or fills under **a third** of the width. Every three-card row that sits side by side must wrap to the **same line count**. No baseline: fix the copy. To try wording without pushing, run `make tour-gate ARGS="-g 'every text block'"`.
+
 ```sh
 make tour-gate
 ```

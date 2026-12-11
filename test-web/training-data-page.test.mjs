@@ -43,7 +43,7 @@ describe("training-data page", () => {
 		assert.match(html, /id="prev-tip-btn"[^>]*aria-describedby="prev-tip"/);
 		assert.match(
 			html,
-			/id="prev-tip"[^>]*>[\s\S]*Paradigm · Gnosis · Algorand/,
+			/id="prev-tip"[^>]*>[\s\S]*Paradigm[\s\S]*Barclays Capital/,
 		);
 	});
 

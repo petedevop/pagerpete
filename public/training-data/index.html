@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="/css/tokens.css?v=b015e492f61e">
   <link rel="stylesheet" href="/css/site.css?v=0c702d48731c">
   <link rel="stylesheet" href="/css/home.css?v=5c01b41e63cc">
-  <link rel="stylesheet" href="/css/training.css?v=6508b361a89d">
+  <link rel="stylesheet" href="/css/training.css?v=d1f9f9f16339">
 </head>
 <body class="page-home page-shell page-training">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -126,7 +126,7 @@
           <li>
             <span class="face-pay face-prev">
               <button type="button" id="prev-tip-btn" class="hero-stat face-pay-btn" aria-describedby="prev-tip" aria-expanded="false" aria-controls="prev-tip">Previously at</button>
-              <span id="prev-tip" role="tooltip" class="face-pay-tip face-prev-tip"><span class="face-prev-row">Paradigm · Gnosis · Algorand</span><span class="face-prev-row">Credit Suisse · Barclays Capital</span></span>
+              <span id="prev-tip" role="tooltip" class="face-pay-tip face-prev-tip"><span class="face-prev-col"><span class="face-prev-label">Crypto</span> <span>Paradigm</span> <span>Gnosis</span> <span>Algorand</span></span> <span class="face-prev-col"><span class="face-prev-label">Banking</span> <span>Credit Suisse</span> <span>Barclays Capital</span></span></span>
             </span>
           </li>
           <li><span class="hero-stat">Ships with AI, reviewed by hand</span></li>
@@ -152,7 +152,7 @@
         <ul class="td-tags td-tags--centre" aria-label="Keywords"><li class="td-tag">Pretraining</li><li class="td-tag">Domain corpora</li><li class="td-tag">RAG</li><li class="td-tag">Evals</li></ul>
         <ul class="td-features">
           <li class="td-feature"><span class="td-feature-num" aria-hidden="true">01</span><h3 class="td-feature-title">Compliant by design</h3><p class="td-feature-text">Public pages only. robots.txt, site terms, rate limits and AI opt-outs are checked before every fetch and logged per URL, as evidence for your legal team.</p></li>
-          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">02</span><h3 class="td-feature-title">Cleaned and measured</h3><p class="td-feature-text">Every crawl is deduplicated, quality-scored, PII-masked and checked for overlap with your eval benchmarks, with a report of what each stage removed and why.</p></li>
+          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">02</span><h3 class="td-feature-title">Cleaned and measured</h3><p class="td-feature-text">Every crawl is deduplicated, quality-scored, PII-masked and checked for overlap with your eval benchmarks, with a report of what each stage removed.</p></li>
           <li class="td-feature"><span class="td-feature-num" aria-hidden="true">03</span><h3 class="td-feature-title">Sample before you sign</h3><p class="td-feature-text">Download the sample below, then we run a short proof of concept on your own sources. If it fits, we agree a monthly rate for releases on a schedule that suits you.</p></li>
         </ul>
         </div>
@@ -167,8 +167,8 @@
         <ul class="td-tags td-tags--centre" aria-label="Keywords"><li class="td-tag">SFT</li><li class="td-tag">Preference data</li><li class="td-tag">Evals</li><li class="td-tag">Licensed content</li></ul>
         <ul class="td-features">
           <li class="td-feature"><span class="td-feature-num" aria-hidden="true">01</span><h3 class="td-feature-title">Secure intake</h3><p class="td-feature-text">I connect to your partner's bucket, API or SFTP with least-privilege access, encrypted in transit and at rest, and nothing is copied anywhere you have not approved.</p></li>
-          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">02</span><h3 class="td-feature-title">Checked on arrival</h3><p class="td-feature-text">Each batch is checked against the agreed schema and delivery note, with its provenance and licence recorded, and any overlap with your data flagged to your partner.</p></li>
-          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">03</span><h3 class="td-feature-title">Designed as a feed</h3><p class="td-feature-text">Versioned releases on a schedule, with the partner, licence and batch recorded on every row, a data card per release and a weekly review, instead of ad hoc file drops.</p></li>
+          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">02</span><h3 class="td-feature-title">Checked on arrival</h3><p class="td-feature-text">Each batch is checked against the agreed schema and delivery note, with provenance and licence recorded, and any overlap with your data flagged to your partner.</p></li>
+          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">03</span><h3 class="td-feature-title">Designed as a feed</h3><p class="td-feature-text">Versioned releases on a schedule, with the partner, licence and batch on every row, a data card per release and a weekly review, instead of ad hoc file drops.</p></li>
         </ul>
         </div>
       </div>
@@ -189,9 +189,9 @@
           <li class="td-step"><span class="td-step-name">Deliver</span><ul class="td-step-tags"><li class="td-tag">Parquet</li><li class="td-tag">Data card</li></ul></li>
         </ol>
         <ul class="proof-list">
-          <li class="proof-item"><h3 class="td-card-title"><span>Extract and filter</span><span class="td-card-num">01</span></h3><p class="proof-text">Blocklisted URLs are skipped, trafilatura extracts clean text and fastText or GlotLID tags the language. Gopher and C4 rules then drop thin and repetitive pages.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">trafilatura</li><li class="td-tag">Gopher, C4</li></ul></li>
-          <li class="proof-item"><h3 class="td-card-title"><span>Deduplicate and score</span><span class="td-card-num">02</span></h3><p class="proof-text">Exact hashes and MinHash LSH drop duplicate documents and paragraphs. A trained classifier scores quality and tags domains, so you set the thresholds and the mix.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">MinHash LSH</li><li class="td-tag">Quality model</li></ul></li>
-          <li class="proof-item"><h3 class="td-card-title"><span>Protect and verify</span><span class="td-card-num">03</span></h3><p class="proof-text">Emails, IPs, phones and secrets are masked, toxicity scored and benchmark overlap removed. Every release reports the tokens kept per stage and is spot-checked by hand.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">PII masking</li><li class="td-tag">Decontamination</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Extract and filter</span><span class="td-card-num">01</span></h3><p class="proof-text">Blocklisted URLs are skipped, trafilatura extracts clean text and fastText or GlotLID tags each page's language. Gopher and C4 rules then drop thin, boilerplate and repetitive pages.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">trafilatura</li><li class="td-tag">Gopher, C4</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Deduplicate and score</span><span class="td-card-num">02</span></h3><p class="proof-text">Exact hashes and MinHash LSH drop duplicate documents and paragraphs across every crawl. A trained classifier scores quality and tags domains, so you set the thresholds and the mix yourself.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">MinHash LSH</li><li class="td-tag">Quality model</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Protect and verify</span><span class="td-card-num">03</span></h3><p class="proof-text">Emails, IPs, phones and secrets are masked, toxicity scored and benchmark overlap removed. Every release reports the tokens kept at each stage and is spot-checked by hand before it ships.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">PII masking</li><li class="td-tag">Decontamination</li></ul></li>
         </ul>
         </div>
       </div>
@@ -262,11 +262,11 @@
         <div class="faq-list">
           <details class="faq-item">
             <summary class="faq-q">Which option is right for me?</summary>
-            <p class="faq-a">If you need data from the open web, start with crawled data. If you already pay a partner for expert or licensed data and want it checked and landed in your stack, choose partner data. Plenty of teams need both: each gets its own feed, with the same provenance, delivery and weekly review.</p>
+            <p class="faq-a">If you need data from the open web, start with crawled data. If you already pay a partner for expert or licensed data and want it checked and landed in your stack, choose partner data. Plenty of teams need both: each gets its own feed, with the same provenance checks, delivery and weekly review with me.</p>
           </details>
           <details class="faq-item">
             <summary class="faq-q">Can I see the data before I commit?</summary>
-            <p class="faq-a">Yes. After a short call and a written data spec, you get a sample with its manifest, data card and quality report. If it fits, we run a short proof of concept on your sources, then agree a monthly rate for regular releases.</p>
+            <p class="faq-a">Yes. After a short call and a written data spec, you get a sample with its manifest, data card and quality report. If it fits, we run a short proof of concept on your sources, then agree a monthly rate for regular, scheduled releases.</p>
           </details>
           <details class="faq-item">
             <summary class="faq-q">Who will I be working with?</summary>
@@ -278,23 +278,23 @@
           </details>
           <details class="faq-item">
             <summary class="faq-q">How is my data kept secure?</summary>
-            <p class="faq-a">Releases land in storage you own, through a cross-account role you can revoke at any time. Everything is encrypted in transit and at rest, access is least-privilege and logged, and working copies are deleted when an engagement ends.</p>
+            <p class="faq-a">Releases land in storage you own, through a cross-account role you can revoke at any time. All data is encrypted in transit and at rest, access is least-privilege and logged, and working copies are deleted when the engagement ends.</p>
           </details>
           <details class="faq-item">
             <summary class="faq-q">What happens in the weekly review?</summary>
-            <p class="faq-a">We go through the latest release and its metrics together, and you tell me what to change: add or drop sources, tighten a filter, adjust a transform, re-weight the mix or change the schema. The change ships in the next release. Every release is versioned, so you can always compare or roll back.</p>
+            <p class="faq-a">We go through the latest release and its metrics together, and you tell me what to change: add or drop sources, tighten a filter, adjust a transform, re-weight the mix or change the schema. The change ships in the next release. Every release is versioned, so you can always compare releases or roll back.</p>
           </details>
           <details class="faq-item">
             <summary class="faq-q">Do you supply human expert data yourself?</summary>
-            <p class="faq-a">No. SFT demonstrations, preference pairs and rubric grading need large vetted expert networks, and specialist firms do that well. I work with the partner you choose and make sure their data reaches you securely, validated and documented.</p>
+            <p class="faq-a">No. SFT demonstrations, preference pairs and rubric grading call for large, vetted expert networks, and dedicated firms do that well. I work with the partner you choose and make sure their data reaches you securely, validated and documented.</p>
           </details>
           <details class="faq-item">
             <summary class="faq-q">How do you measure quality?</summary>
-            <p class="faq-a">Against numbers we agree up front: quality-score thresholds, duplicate, PII and contamination rates, and coverage by source, language and topic. Every release ships with a report showing what each pipeline stage removed. Partner data is checked on arrival against the schema and acceptance criteria agreed with them.</p>
+            <p class="faq-a">Against numbers we agree up front: quality-score thresholds, duplicate, PII and contamination rates, and coverage by source, language and topic. Every release ships with a report showing what each pipeline stage removed and why. Partner data is checked on arrival against the schema and the acceptance criteria your partner signed up to.</p>
           </details>
           <details class="faq-item">
             <summary class="faq-q">What does it cost?</summary>
-            <p class="faq-a">Prices are on inquiry, so you know the cost before you start. We begin with a short proof of concept, then agree a monthly contractor rate on a rolling contract. I work as a contractor through Deel, or contract direct if your finance team prefers.</p>
+            <p class="faq-a">Prices are on inquiry, so you know the cost before you start. We begin with a short proof of concept, then agree a monthly rate on a rolling contract. I can work through Deel, or contract direct if your finance team prefers.</p>
           </details>
         </div>
       </div>

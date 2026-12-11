@@ -11,6 +11,9 @@
   --td-panel-glow: radial-gradient(70% 90% at 50% 0%, var(--accent-soft), transparent 70%);
   --td-copy: color-mix(in srgb, var(--text) 78%, var(--text-muted));
   --td-tracking-label: 0.06em;
+  /* Home's 960px column in rem, so it grows with the reader's text size and
+     lines break the same at any browser font setting (60rem = 960px at 16px). */
+  --content-max: 60rem;
 }
 
 /* One frame for every panel on the page. */
@@ -73,23 +76,50 @@
   justify-content: center;
 }
 
-/* "Previously at" pill: the How to pay tip, set as a centred name plate. */
+/* "Previously at" pill: the How to pay tip as a two-column ledger, firms
+   grouped under accent labels, with a caret pointing at the pill. */
 .page-training .face-prev-tip {
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-0_5);
+  gap: var(--space-3);
   width: max-content;
   max-width: calc(100vw - var(--space-4));
   padding: var(--space-2) var(--space-3);
   border-color: var(--td-line);
+  background: var(--td-panel-glow), var(--surface);
   box-shadow: var(--shadow-card), var(--pill-hover-glow);
-  font-family: var(--font-display);
-  font-size: var(--type-title);
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-display);
-  word-spacing: 0.25em;
-  text-align: center;
   white-space: nowrap;
+}
+
+.page-training .face-prev-tip::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 0.6rem;
+  height: 0.6rem;
+  border: inherit;
+  border-width: var(--border-w) 0 0 var(--border-w);
+  background: var(--surface);
+  transform: translate(-50%, 50%) rotate(45deg);
+}
+
+.page-training .face-prev-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0_5);
+}
+
+.page-training .face-prev-col + .face-prev-col {
+  padding-inline-start: var(--space-3);
+  border-inline-start: var(--border-w) solid var(--hairline);
+}
+
+.page-training .face-prev-label {
+  margin-bottom: var(--space-0_5);
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  letter-spacing: var(--td-tracking-label);
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
 /* Hero: content height, not a full screen, with the page rhythm below it. */
@@ -118,6 +148,13 @@
   .page-training .td-stats {
     grid-area: stats;
     margin-top: var(--space-3);
+  }
+
+  /* Home offsets the pills to its "Previously at" list; here they centre on
+     the stats band below. */
+  .page-training .hero-meta {
+    justify-content: center;
+    padding-inline-start: 0;
   }
 }
 
