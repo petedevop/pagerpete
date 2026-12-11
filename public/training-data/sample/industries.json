@@ -31,19 +31,55 @@
 			"id": "healthcare",
 			"label": "Healthcare and life sciences",
 			"file": "example/healthcare.jsonl",
-			"caption": "Example record: open-access clinical literature, with the de-identification check and evidence level health teams ask for. Values are illustrative; your real sample is built from your sources before you sign.",
+			"caption": "Example record: a systematic review from the PMC commercial-use subset, with MeSH and clinical codes, a PICO frame, GRADE certainty and a Safe Harbor PHI check. Values are illustrative; your real sample is built from your sources before you sign.",
 			"record": {
 				"id": "doc_5c1e90a4b7d2",
-				"title": "Glycaemic targets in older adults with type 2 diabetes",
-				"text": "In adults over 65, targets are often relaxed to lower the risk of…",
+				"pmcid": "PMC…",
+				"pmid": "…",
+				"publication_type": "Systematic Review",
+				"title": "Relaxed HbA1c targets in older adults with type 2 diabetes",
+				"section": "results",
+				"text": "A target below 8.0% cut severe hypoglycaemia versus below 7.0%…",
+				"mesh": [
+					{
+						"id": "D003924",
+						"term": "Diabetes Mellitus, Type 2"
+					},
+					{
+						"id": "D000368",
+						"term": "Aged"
+					},
+					{
+						"id": "D007003",
+						"term": "Hypoglycemia"
+					}
+				],
+				"codes": {
+					"icd10cm": "E11.649",
+					"snomed_ct": "44054006",
+					"loinc": "4548-4"
+				},
+				"pico": {
+					"population": "adults 65+ with type 2 diabetes",
+					"intervention": "HbA1c target <8.0%",
+					"comparator": "HbA1c target <7.0%",
+					"outcome": "severe hypoglycaemia"
+				},
+				"effect": {
+					"measure": "RR",
+					"value": 0.72,
+					"ci95": [
+						0.58,
+						0.89
+					]
+				},
+				"grade_certainty": "moderate",
+				"retraction_check": "clear",
+				"phi_check": "HIPAA Safe Harbor: 0 of 18 identifiers",
 				"origin": "crawl",
 				"source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC…/",
 				"license": "CC-BY-4.0",
-				"doc_type": "review_article",
-				"section": "discussion",
-				"mesh_terms": ["Diabetes Mellitus, Type 2", "Aged"],
-				"evidence_level": "systematic review",
-				"phi_check": "none found",
+				"pmc_oa_group": "oa_comm",
 				"lang": "en",
 				"quality_score": 0.91,
 				"pipeline_version": "sample-1.0"
@@ -53,19 +89,45 @@
 			"id": "finance",
 			"label": "Financial services",
 			"file": "example/finance.jsonl",
-			"caption": "Example record: public company filings, split by section with the filing metadata finance models need. Values are illustrative; your real sample is built from your sources before you sign.",
+			"caption": "Example record: a 10-K split at the Item boundaries, with inline XBRL facts tied to the text, forward-looking statements flagged and Loughran-McDonald tone counts. Values are illustrative; your real sample is built from your sources before you sign.",
 			"record": {
 				"id": "doc_8f03d6e21a9c",
+				"cik": "000…",
+				"accession_no": "000…-26-000…",
 				"form_type": "10-K",
-				"item": "7. Management's Discussion and Analysis",
+				"is_amendment": false,
+				"sic": {
+					"code": "4731",
+					"desc": "Arrangement of Transportation of Freight & Cargo"
+				},
 				"fiscal_year": 2025,
-				"filed_date": "2026-02-14",
-				"text": "Net revenue rose 12% year over year, driven mainly by…",
+				"period_end": "2025-12-31",
+				"filed_date": "2026-02-24",
+				"item": "7",
+				"item_title": "Management's Discussion and Analysis",
+				"text": "Net revenue rose 12% year over year, driven mainly by contract…",
+				"xbrl_facts": [
+					{
+						"concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+						"value": 1840000000,
+						"unit": "USD",
+						"decimals": -6
+					}
+				],
+				"forward_looking": true,
+				"lm_tone": {
+					"negative": 4,
+					"uncertainty": 7,
+					"litigious": 0
+				},
+				"tables": {
+					"extracted": 3,
+					"format": "markdown"
+				},
+				"boilerplate_ratio": 0.08,
 				"origin": "crawl",
 				"source_url": "https://www.sec.gov/Archives/edgar/data/…",
 				"license": "public record",
-				"currency": "USD",
-				"tables_extracted": 3,
 				"lang": "en",
 				"quality_score": 0.88,
 				"pipeline_version": "sample-1.0"
@@ -75,19 +137,37 @@
 			"id": "legal",
 			"label": "Legal",
 			"file": "example/legal.jsonl",
-			"caption": "Example record: published court opinions, with the court, date and citation legal teams filter on. Values are illustrative; your real sample is built from your sources before you sign.",
+			"caption": "Example record: a published appellate opinion with its procedural posture, standard of review and every citation parsed with its treatment. Proprietary headnotes are left out. Values are illustrative; your real sample is built from your sources before you sign.",
 			"record": {
 				"id": "doc_b2a7c40e9f16",
-				"doc_type": "opinion",
-				"court": "US Court of Appeals, 9th Circuit",
+				"citation": "… F.4th … (9th Cir. 2026)",
+				"court": "ca9",
+				"court_name": "US Court of Appeals, 9th Circuit",
 				"jurisdiction": "US-federal",
 				"decision_date": "2026-06-18",
+				"precedential_status": "Published",
+				"opinion_type": "majority",
+				"panel_size": 3,
 				"practice_area": "contracts",
-				"text": "The district court correctly held that the limitation clause…",
+				"procedural_posture": "appeal from summary judgment",
+				"standard_of_review": "de novo",
+				"disposition": "affirmed in part, reversed in part",
+				"text": "We review summary judgment de novo. The limitation clause…",
+				"cites": [
+					{
+						"cite": "… U.S. … (1986)",
+						"treatment": "followed"
+					},
+					{
+						"cite": "… F.3d … (9th Cir. 2009)",
+						"treatment": "distinguished"
+					}
+				],
+				"citation_parser": "eyecite",
+				"headnotes": "excluded (proprietary)",
 				"origin": "crawl",
 				"source_url": "https://www.courtlistener.com/opinion/…/",
 				"license": "public domain",
-				"cited_cases": 14,
 				"lang": "en",
 				"quality_score": 0.9,
 				"pipeline_version": "sample-1.0"
@@ -97,7 +177,7 @@
 			"id": "support",
 			"label": "Customer support",
 			"file": "example/support.jsonl",
-			"caption": "Example record: support conversations from your partner, as turns with intent and outcome, personal data masked. Values are illustrative; your real sample is built from your sources before you sign.",
+			"caption": "Example record: a partner's chat transcript as timed turns, with the intent taxonomy, resolution, CSAT and handle time, and personal data replaced by typed placeholders. Values are illustrative; your real sample is built from your sources before you sign.",
 			"record": {
 				"id": "conv_41d9e07ab3c5",
 				"origin": "partner",
@@ -105,13 +185,49 @@
 				"license": "partner agreement",
 				"batch": "2026-W49-03",
 				"channel": "chat",
+				"agent_type": "human",
 				"turns": [
-					{ "role": "customer", "text": "My invoice shows two charges for…" },
-					{ "role": "agent", "text": "Thanks, I can see the duplicate and…" }
+					{
+						"role": "customer",
+						"t": 0,
+						"text": "I was charged twice this month, card ending [CARD_LAST4]."
+					},
+					{
+						"role": "agent",
+						"t": 41,
+						"text": "Sorry, [NAME]. I can see the duplicate charge and…"
+					},
+					{
+						"role": "customer",
+						"t": 95,
+						"text": "OK, how long until it's back?"
+					}
 				],
 				"intent": "billing.duplicate_charge",
+				"secondary_intents": [
+					"billing.refund_timeline"
+				],
+				"kb_refs": [
+					"KB-1042"
+				],
 				"resolution": "refunded",
-				"pii_spans_masked": 3,
+				"first_contact_resolution": true,
+				"escalated": false,
+				"handle_time_s": 312,
+				"csat": 5,
+				"sentiment": {
+					"start": -0.6,
+					"end": 0.4
+				},
+				"pii": {
+					"masked": 3,
+					"types": [
+						"CARD_LAST4",
+						"NAME",
+						"EMAIL"
+					],
+					"method": "presidio+rules"
+				},
 				"lang": "en",
 				"pipeline_version": "sample-1.0"
 			}
@@ -120,18 +236,52 @@
 			"id": "ecommerce",
 			"label": "E-commerce and retail",
 			"file": "example/ecommerce.jsonl",
-			"caption": "Example record: a product catalogue from your partner, normalised into one schema with structured attributes. Values are illustrative; your real sample is built from your sources before you sign.",
+			"caption": "Example record: a partner's catalogue normalised to one schema, with the Google product category, typed attributes, variants and cross-retailer duplicates grouped. Values are illustrative; your real sample is built from your sources before you sign.",
 			"record": {
 				"id": "prod_9a6f2c18e04b",
 				"origin": "partner",
 				"partner": "your-data-partner",
 				"license": "partner agreement",
 				"batch": "2026-W49-01",
-				"category": "Home > Kitchen > Cookware",
-				"title": "5 L stainless steel stockpot with glass lid",
-				"description": "Tri-ply base for even heat on gas, electric and…",
-				"attributes": { "material": "stainless steel", "capacity_l": 5 },
-				"price": { "amount": 49.0, "currency": "USD" },
+				"gtin_check": "valid check digit",
+				"google_product_category": {
+					"id": 663,
+					"path": "… > Cookware & Bakeware > Cookware > Stock Pots"
+				},
+				"title": "Tri-ply stainless steel stockpot, 5 L, with glass lid",
+				"title_raw": "STOCKPOT 5QT S/S W/LID **BEST SELLER**",
+				"description": "Aluminium core runs up the sides for even heat on gas and…",
+				"attributes": {
+					"material": "18/10 stainless steel",
+					"construction": "tri-ply",
+					"capacity_l": 4.7,
+					"induction": true,
+					"oven_safe_c": 260,
+					"dishwasher_safe": true
+				},
+				"units_normalised": {
+					"capacity": "5 qt → 4.7 L"
+				},
+				"variants": [
+					{
+						"capacity_l": 2.8,
+						"sku": "…"
+					},
+					{
+						"capacity_l": 7.6,
+						"sku": "…"
+					}
+				],
+				"price": {
+					"amount": 49.0,
+					"currency": "USD"
+				},
+				"reviews": {
+					"count": 1284,
+					"avg": 4.6
+				},
+				"attribute_fill_rate": 0.92,
+				"dedup_group": "g_7731",
 				"locale": "en-US",
 				"schema_check": "pass",
 				"pipeline_version": "sample-1.0"
@@ -141,18 +291,32 @@
 			"id": "research",
 			"label": "Scientific research",
 			"file": "example/research.jsonl",
-			"caption": "Example record: openly licensed preprints, split by section, with subject categories and licence checked per paper. Values are illustrative; your real sample is built from your sources before you sign.",
+			"caption": "Example record: an arXiv paper kept only because its own licence allows reuse, split by section with LaTeX math intact, references resolved and a retraction check. Values are illustrative; your real sample is built from your sources before you sign.",
 			"record": {
 				"id": "doc_e7c2b9014fa8",
+				"arxiv_id": "2611.…",
+				"version": "v2",
 				"title": "Sparse attention for long-context retrieval",
-				"section": "abstract",
-				"text": "We show that a learned sparsity pattern keeps recall within…",
-				"origin": "crawl",
-				"source_url": "https://arxiv.org/abs/…",
+				"section": "3. Method",
+				"text": "We learn a sparse mask $M_{ij} \\in \\{0,1\\}$ that keeps…",
+				"math": "latex",
+				"source_format": "latex",
+				"categories": [
+					"cs.LG",
+					"cs.CL"
+				],
+				"references": {
+					"count": 42,
+					"resolved_doi": 38,
+					"resolver": "OpenAlex"
+				},
+				"figures": 4,
+				"has_code": true,
+				"retraction_check": "clear",
 				"license": "CC-BY-4.0",
-				"categories": ["cs.LG", "cs.CL"],
-				"has_equations": true,
-				"references": 42,
+				"license_rule": "keep CC BY, CC BY-SA, CC0; drop arXiv default",
+				"origin": "crawl",
+				"source_url": "https://arxiv.org/abs/2611.…",
 				"lang": "en",
 				"quality_score": 0.93,
 				"pipeline_version": "sample-1.0"
@@ -162,18 +326,38 @@
 			"id": "news",
 			"label": "News and media",
 			"file": "example/news.jsonl",
-			"caption": "Example record: licensed news from your partner, with the publication date and the training rights carried on every article. Values are illustrative; your real sample is built from your sources before you sign.",
+			"caption": "Example record: licensed partner news with IPTC Media Topics, wire copies grouped, corrections tracked and training rights kept apart from display rights. Values are illustrative; your real sample is built from your sources before you sign.",
 			"record": {
 				"id": "art_3b8e51d07c2f",
 				"origin": "partner",
 				"partner": "your-data-partner",
 				"license": "licensed for training",
-				"rights_expire": "2028-12-31",
 				"batch": "2026-W50-02",
-				"section": "business",
+				"rights": {
+					"training": true,
+					"rag_display": false,
+					"expires": "2028-12-31"
+				},
 				"headline": "Port volumes recover as shipping rates ease",
-				"text": "Container volumes at the region's largest ports rose for…",
+				"dateline": "ROTTERDAM",
 				"published_at": "2026-12-08T14:20:00Z",
+				"updated_at": "2026-12-08T17:05:00Z",
+				"text": "Container volumes at the region's largest ports rose for…",
+				"genre": "news",
+				"is_opinion": false,
+				"iptc_media_topics": [
+					{
+						"qcode": "medtop:04000000",
+						"label": "economy, business and finance"
+					},
+					{
+						"qcode": "medtop:20000343",
+						"label": "waterway and maritime transport"
+					}
+				],
+				"wire_cluster": "w_0419",
+				"is_wire_copy": false,
+				"corrections": 1,
 				"lang": "en",
 				"quality_score": 0.87,
 				"pipeline_version": "sample-1.0"
@@ -183,19 +367,45 @@
 			"id": "security",
 			"label": "Cybersecurity",
 			"file": "example/security.jsonl",
-			"caption": "Example record: public vulnerability records, with the CVE, weakness class and severity security models train on. Values are illustrative; your real sample is built from your sources before you sign.",
+			"caption": "Example record: a CVE joined to CWE, CAPEC and ATT&CK, with both CVSS vectors, EPSS, KEV status and CISA's SSVC decision points. Values are illustrative; your real sample is built from your sources before you sign.",
 			"record": {
 				"id": "doc_0d4a7e93b61c",
 				"cve_id": "CVE-2026-…",
-				"cwe": "CWE-79",
-				"cvss_v3_1": 6.1,
-				"severity": "medium",
-				"text": "A cross-site scripting issue in the admin console allows…",
+				"published": "2026-11-21",
+				"text": "A stored XSS issue in the admin console lets an attacker…",
+				"cwe": {
+					"id": "CWE-79",
+					"name": "Improper Neutralization of Input During Web Page Generation"
+				},
+				"capec": [
+					"CAPEC-63"
+				],
+				"attack_techniques": [
+					"T1190"
+				],
+				"cvss_v3_1": {
+					"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+					"score": 6.1
+				},
+				"cvss_v4_0": {
+					"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+				},
+				"epss": {
+					"score": 0.0031,
+					"percentile": 0.54
+				},
+				"kev": false,
+				"ssvc": {
+					"exploitation": "poc",
+					"automatable": "no",
+					"technical_impact": "partial"
+				},
+				"cpe": "cpe:2.3:a:…:…:*:*:*:*:*:*:*:*",
+				"affected": "< 4.2.7",
+				"fixed_in": "4.2.7",
 				"origin": "crawl",
 				"source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-…",
 				"license": "public domain",
-				"published": "2026-11-21",
-				"references": 5,
 				"lang": "en",
 				"pipeline_version": "sample-1.0"
 			}
@@ -204,15 +414,34 @@
 			"id": "education",
 			"label": "Education",
 			"file": "example/education.jsonl",
-			"caption": "Example record: openly licensed textbooks, turned into question and answer pairs tagged by subject and level. Values are illustrative; your real sample is built from your sources before you sign.",
+			"caption": "Example record: a question built from an open textbook, tagged by Bloom's level, with distractors tied to known misconceptions and the answer traced to its source passage. Values are illustrative; your real sample is built from your sources before you sign.",
 			"record": {
 				"id": "qa_6f1c08b2d9e4",
 				"subject": "biology",
 				"level": "introductory college",
-				"chapter": "Cell structure",
-				"item_type": "qa_pair",
-				"question": "Why do cells stay small rather than growing larger?",
-				"answer": "As a cell grows, its volume rises faster than its surface…",
+				"book": "Biology 2e",
+				"chapter": "4. Cell Structure",
+				"item_type": "multiple_choice",
+				"blooms_level": "understand",
+				"question": "Why do most cells stay microscopic?",
+				"options": [
+					"A. Larger cells cannot divide",
+					"B. Volume grows faster than surface area",
+					"C. Membranes cannot stretch",
+					"D. DNA limits cell size"
+				],
+				"answer": "B",
+				"rationale": "Volume grows as r³ but surface only as r², so large cells…",
+				"distractor_misconceptions": {
+					"A": "size limits division",
+					"C": "membranes are rigid"
+				},
+				"answer_span": {
+					"start": 1312,
+					"end": 1490
+				},
+				"reading_level_fk": 10.8,
+				"authoring": "drafted from source, reviewed by subject expert",
 				"origin": "crawl",
 				"source_url": "https://openstax.org/books/biology-2e/pages/…",
 				"license": "CC-BY-4.0",
@@ -224,15 +453,26 @@
 			"id": "public-sector",
 			"label": "Public sector",
 			"file": "example/public-sector.jsonl",
-			"caption": "Example record: government publications, with the agency, document type and dates policy teams need. Values are illustrative; your real sample is built from your sources before you sign.",
+			"caption": "Example record: a Federal Register final rule, linked to its docket, RIN and CFR parts, with the dates and review flags policy teams track. Values are illustrative; your real sample is built from your sources before you sign.",
 			"record": {
 				"id": "doc_a95e3f20c7b8",
+				"fr_citation": "91 FR …",
+				"fr_doc_number": "2026-…",
 				"agency": "Environmental Protection Agency",
-				"doc_type": "final rule",
-				"jurisdiction": "US-federal",
+				"action": "final rule",
+				"rin": "2060-A…",
+				"docket_id": "EPA-HQ-OAR-2026-…",
+				"cfr_affected": [
+					"40 CFR Part 98"
+				],
 				"published": "2026-11-03",
 				"effective_date": "2027-01-02",
+				"significant_eo12866": true,
+				"cra_major_rule": true,
+				"section": "II. Summary of Final Amendments",
 				"text": "This rule updates reporting requirements for facilities that…",
+				"comments_received": 1146,
+				"responds_to_comments": true,
 				"origin": "crawl",
 				"source_url": "https://www.federalregister.gov/documents/…",
 				"license": "public domain",
@@ -245,7 +485,7 @@
 			"id": "manufacturing",
 			"label": "Manufacturing and engineering",
 			"file": "example/manufacturing.jsonl",
-			"caption": "Example record: equipment manuals from your partner, split into procedures with units and safety flags kept. Values are illustrative; your real sample is built from your sources before you sign.",
+			"caption": "Example record: a partner's pump manual split into numbered steps, with ISO 14224 equipment and failure codes, torque values in SI and lockout steps flagged. Values are illustrative; your real sample is built from your sources before you sign.",
 			"record": {
 				"id": "doc_72c0e8a5f1d3",
 				"origin": "partner",
@@ -253,11 +493,45 @@
 				"license": "partner agreement",
 				"batch": "2026-W48-04",
 				"doc_type": "maintenance manual",
-				"equipment": "centrifugal pump",
+				"doc_rev": "C",
+				"equipment": {
+					"class": "PU",
+					"desc": "centrifugal pump",
+					"seal": "API 682 cartridge"
+				},
+				"failure_mode": {
+					"code": "ELP",
+					"desc": "external leakage, process medium"
+				},
 				"section": "7.2 Mechanical seal replacement",
-				"text": "Isolate the pump and relieve casing pressure before…",
-				"steps": 9,
-				"units": "SI",
+				"steps": [
+					{
+						"n": 1,
+						"text": "Isolate the pump and apply lockout/tagout.",
+						"safety": "LOTO"
+					},
+					{
+						"n": 2,
+						"text": "Drain and relieve casing pressure.",
+						"safety": "WARNING"
+					},
+					{
+						"n": 5,
+						"text": "Torque gland nuts evenly in a cross pattern.",
+						"torque": {
+							"value": 25,
+							"unit": "N·m"
+						}
+					}
+				],
+				"tools": [
+					"torque wrench",
+					"seal setting clips"
+				],
+				"units": "SI (converted from imperial)",
+				"figures_referenced": [
+					"Fig. 7-4"
+				],
 				"safety_critical": true,
 				"pipeline_version": "sample-1.0"
 			}
