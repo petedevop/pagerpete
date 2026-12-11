@@ -1,0 +1,1990 @@
+/* Home page (index.html).
+ *
+ * Mobile-first. One section per component, in page order:
+ *   1. Page        tokens, shell, shared section pieces
+ *   2. Header      home variant of .site-header
+ *   3. Hero        backdrop, portrait, intro copy, CTA
+ *   4. Page Pete   contact card and form
+ *   5. Hero meta   pills under the hero (time zone, payments, links)
+ *   6. Services    track record
+ *   7. FAQ
+ *   8. Derby       home wrapper around the race game (game itself: race.css)
+ *   9. Footer
+ *  10. Motion      every animation; all of it drops out under reduced motion
+ *
+ * Breakpoints: 480 / 600 / 768 / 900 (section screens) / 1200 (two-column hero).
+ * The CV section lives in cv.css.
+ */
+
+/* ==================================================================
+   1. Page
+   ================================================================== */
+
+.page-home {
+  /* FAQ column width (ceiling enforced by scripts/checks/check-faq-layout.mjs). */
+  --faq-panel-max: 32rem;
+  /* Width shared by the services blocks so their edges line up. */
+  --content-max: 960px;
+}
+
+/* From 900px each section is sized to the viewport height, so spacing
+   breathes with the screen: tight on short laptops, roomier on tall ones. */
+@media (min-width: 900px) {
+  .page-home {
+    --section-pad: clamp(0.5625rem, 0.375rem + 0.9vh, 1.5rem);
+    --section-gap: clamp(0.3rem, 0.1875rem + 0.3375vh, 0.75rem);
+    --card-pad: clamp(0.55rem, 0.4rem + 0.35vh, 1rem);
+  }
+}
+
+.page-home.page-shell {
+  padding-bottom: calc(var(--space-6) + var(--safe-bottom));
+}
+
+.page-home [hidden] {
+  display: none !important;
+}
+
+.page-home ::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+  color: var(--text);
+}
+
+html:has(.page-home) {
+  scrollbar-color: color-mix(in srgb, var(--accent) 35%, var(--surface)) var(--bg);
+}
+
+.page-home .scene {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--grid-margin);
+}
+
+/* Anchor jumps land below the sticky header. */
+.page-home .scene,
+.page-home #page,
+.page-home #compose-need,
+.page-home #faq-cost,
+.page-home .services-chapter {
+  scroll-margin-top: calc(var(--header-height) + var(--space-3));
+}
+
+.page-home .scene-section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-l);
+  font-weight: var(--weight);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+}
+
+.page-home .scene-section-title-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.page-home .scene-section-title-centre {
+  align-items: center;
+  text-align: center;
+}
+
+.page-home .scene-section-title-hint {
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  font-weight: var(--weight);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.page-home .section-eyebrow {
+  margin: 0;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Collapsible sections (CV, live board) */
+.page-home .scene-fold-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.page-home .scene-fold-summary::-webkit-details-marker {
+  display: none;
+}
+
+.page-home .scene-fold-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.page-home .scene-fold-body .race-game,
+.page-home .cv-wrap .cv-body {
+  width: 100%;
+}
+
+/* Shared CTA row: solid Page Pete + outlined booking link */
+.page-home .services-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  text-align: center;
+}
+
+.page-home .services-cta .btn {
+  min-height: var(--tap-min);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: var(--type-button);
+  letter-spacing: 0.02em;
+}
+
+.page-home .services-cta .btn:not(.btn-primary) {
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  color: var(--accent);
+}
+
+.page-home .services-cta .btn:not(.btn-primary):hover,
+.page-home .services-cta .btn:not(.btn-primary):focus-visible {
+  border-color: var(--accent);
+  box-shadow: var(--accent-glow);
+}
+
+/* Shared card surface */
+.page-home .testimonial-card {
+  position: relative;
+  padding: var(--space-3);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-l);
+  background:
+    radial-gradient(90% 70% at 0% 0%, var(--accent-soft), transparent 60%),
+    color-mix(in srgb, var(--surface) 75%, transparent);
+}
+
+/* ==================================================================
+   2. Header
+   ================================================================== */
+
+.page-home .site-header {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  min-height: 36px;
+  padding-block: 5px;
+  background: color-mix(in srgb, var(--bg) 62%, transparent);
+  backdrop-filter: blur(var(--blur-header)) saturate(1.4);
+  border-bottom-color: transparent;
+}
+
+/* Hairline beam under the header; lights up on scroll (see Motion). */
+.page-home .site-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 70%, transparent), transparent);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.page-home .site-brand {
+  flex: 0 0 auto;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  letter-spacing: var(--tracking-display);
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease-emphasis);
+}
+
+.page-home .site-brand:hover,
+.page-home .site-brand:focus-visible {
+  color: var(--accent);
+}
+
+/* One row always: at 200% text the nav scrolls inside the header instead of
+   pushing the page sideways (WCAG 1.4.4 / 1.4.10). */
+.page-home .site-header nav {
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  gap: 0;
+  min-width: 0;
+  max-width: calc(100vw - 2 * var(--grid-margin));
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.page-home .site-header nav a {
+  justify-content: center;
+  min-width: 28px;
+  padding-inline: 4px;
+  font-size: 0.6875rem;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* Page Pete: the header's one solid button — a whisker shorter so it sits
+   inside the header band instead of filling it edge to edge. */
+.page-home .site-header nav a[href="#page"] {
+  order: 3;
+  margin-inline-start: var(--space-1);
+  padding: 5px 14px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-body);
+  font-size: var(--type-button);
+  letter-spacing: 0.02em;
+  transition:
+    box-shadow var(--dur-base) var(--ease-emphasis),
+    transform var(--dur-fast) var(--ease-emphasis);
+}
+
+.page-home .site-header nav a[href="#page"]:hover,
+.page-home .site-header nav a[href="#page"]:focus-visible {
+  color: var(--on-accent);
+  box-shadow: var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+/* Tiny phones */
+@media (max-width: 359px) {
+  .page-home .site-header nav a {
+    padding-inline: 6px;
+  }
+
+  .page-home .site-header nav a[href="#page"] {
+    margin-inline-start: 2px;
+    padding-inline: 12px;
+  }
+}
+
+/* Phones: Services, CV and FAQ fit; the live board is a scroll away. */
+@media (max-width: 479px) {
+  .page-home .site-brand {
+    font-size: 1.0625rem;
+  }
+
+  .page-home .site-header nav a[href="#board"] {
+    display: none;
+  }
+
+  /* If the links ever overflow, they scroll under the button; it never scrolls away. */
+  .page-home .site-header nav a[href="#page"] {
+    position: sticky;
+    right: 0;
+  }
+}
+
+@media (min-width: 480px) {
+  .page-home .site-header nav {
+    gap: 2px;
+  }
+
+  .page-home .site-header nav a {
+    justify-content: normal;
+    min-width: auto;
+    padding-inline: var(--space-1_5);
+    font-size: var(--text-meta);
+    letter-spacing: var(--tracking-meta);
+  }
+
+}
+
+/* Normal phones: a touch bigger and airier than the old 11px links. */
+@media (min-width: 360px) and (max-width: 479px) {
+  .page-home .site-header nav a {
+    padding-inline: 9px;
+    font-size: 0.75rem;
+  }
+}
+
+/* Wide phones / small tablets: all four links plus the button must fit in one
+   row without Derby sliding under Page Pete, so trim the brand and padding a little. */
+@media (min-width: 480px) and (max-width: 599px) {
+  .page-home .site-brand {
+    font-size: 1.0625rem;
+  }
+
+  .page-home .site-header nav a {
+    padding-inline: 9px;
+  }
+
+  .page-home .site-header nav a[href="#page"] {
+    margin-inline-start: 6px;
+    padding-inline: 14px;
+  }
+}
+
+@media (min-width: 600px) {
+  .page-home .site-header nav {
+    gap: var(--space-1);
+  }
+}
+
+/* ==================================================================
+   3. Hero
+   ================================================================== */
+
+.page-home .scene-hero {
+  position: relative;
+  isolation: isolate;
+  gap: var(--space-1);
+  width: min(100%, var(--grid-max));
+  margin-inline: auto;
+  /* Slightly tighter under the sticky nav before the eyebrow. */
+  padding-block: var(--space-1_5);
+  overflow: clip;
+}
+
+/* Soft accent glow (drifts slowly, see Motion) */
+.page-home .hero-backdrop {
+  position: absolute;
+  inset: -20% -10%;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 55% 45% at 30% 40%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 70% 60%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 72%);
+  filter: blur(var(--blur-hero));
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Control-room grid, fading out from the centre */
+.page-home .scene-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, var(--hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hairline) 1px, transparent 1px);
+  background-position: center top;
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 30%, black 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 60% 55% at 50% 30%, black 10%, transparent 75%);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.page-home .hero-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  width: min(100%, 880px);
+  margin-inline: auto;
+}
+
+/* Portrait in an accent ring, with a pulsing "on call" light */
+.page-home .hero-media {
+  position: relative;
+  flex-shrink: 0;
+  align-self: center;
+  margin: 0;
+  padding: 3px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 210deg,
+    color-mix(in srgb, var(--accent) 70%, transparent),
+    transparent 40%,
+    color-mix(in srgb, var(--accent) 35%, transparent) 75%,
+    color-mix(in srgb, var(--accent) 70%, transparent)
+  );
+  box-shadow: 0 20px 60px -20px color-mix(in srgb, var(--accent) 45%, transparent);
+  line-height: 0;
+}
+
+.page-home .hero-media::before,
+.page-home .hero-media::after {
+  content: "";
+  position: absolute;
+  right: 8%;
+  bottom: 8%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.page-home .hero-media::before {
+  opacity: 0.5;
+}
+
+.page-home .hero-media::after {
+  box-shadow: 0 0 0 3px var(--bg);
+}
+
+.page-home .hero-portrait {
+  display: block;
+  width: 4.75rem;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.page-home .hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+
+.page-home .hero-eyebrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15em;
+  width: 100%;
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.page-home .hero-eyebrow-name,
+.page-home .hero-eyebrow-role {
+  display: block;
+  white-space: nowrap;
+}
+
+.page-home .hero-title {
+  /* Fill the copy column and scale type so “built, fixed and on call” never
+     overflows — scene-hero is overflow:clip, so a too-wide nowrap line reads as “on cal”. */
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto var(--space-1);
+  padding-bottom: 0.04em;
+  font-size: clamp(1.15rem, 0.35rem + 4.1vw, 2.25rem);
+  line-height: 1.02;
+  text-align: center;
+  background: linear-gradient(180deg, var(--text) 30%, color-mix(in srgb, var(--text) 62%, var(--accent)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  overflow: visible;
+}
+
+.page-home .hero-title-line {
+  display: block;
+  width: 100%;
+  white-space: nowrap;
+  /* End pad so background-clip doesn’t shave the last glyph. */
+  padding-inline: 0.08em;
+  box-sizing: border-box;
+}
+
+.page-home .hero-lede {
+  max-width: 46ch;
+  margin: var(--space-1) auto 0;
+  font-size: 0.9375rem;
+  line-height: var(--leading-body);
+  text-align: center;
+  text-wrap: balance;
+  color: color-mix(in srgb, var(--text-muted) 45%, var(--text));
+}
+
+.page-home .hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  width: 100%;
+  max-width: 42ch;
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 399px) {
+  .page-home .hero-chips {
+    gap: 0.35rem;
+    max-width: 100%;
+  }
+
+  .page-home .hero-chip {
+    padding: 0.24em 0.48em;
+    font-size: 0.5625rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+.page-home .hero-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.26em 0.55em;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--hairline-strong));
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--accent);
+}
+
+.page-home .hero-cta {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  margin: var(--space-1) 0 0;
+}
+
+@media (max-width: 359px) {
+  .page-home .hero-cta {
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+}
+
+.page-home .hero-cta .btn-primary {
+  min-height: 44px;
+  padding-inline: var(--space-4);
+}
+
+.page-home .hero-book-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: center;
+  width: max-content;
+  max-width: 100%;
+  margin: var(--space-1) auto 0;
+}
+
+.page-home .hero-book-stack .hero-cta {
+  margin: 0;
+  width: auto;
+  justify-content: flex-start;
+}
+
+.page-home .hero-previously {
+  width: 100%;
+  max-width: 100%;
+  margin: var(--space-1_5) 0 0;
+  text-align: left;
+  color: var(--text-muted);
+}
+
+.page-home .hero-previously-label {
+  margin: 0;
+  font-size: var(--text-meta);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.page-home .hero-previously-row {
+  margin: 0.35em 0 0;
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-meta);
+  line-height: 1.45;
+}
+
+.page-home .hero-previously-name {
+  white-space: nowrap;
+}
+
+.page-home .hero-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: min(100%, 704px);
+  margin: var(--space-4) auto 0;
+}
+
+@media (min-width: 600px) {
+  .page-home .scene-hero {
+    gap: var(--space-2);
+    padding-block: var(--space-1_5) var(--space-3);
+  }
+
+  .page-home .hero-head {
+    gap: var(--space-3);
+  }
+
+  .page-home .hero-media {
+    padding: 4px;
+  }
+
+  .page-home .hero-portrait {
+    width: 7.5rem;
+  }
+
+  .page-home .hero-eyebrow {
+    margin-bottom: var(--space-2);
+  }
+
+  .page-home .hero-title {
+    font-size: var(--text-hero);
+  }
+
+  .page-home .hero-lede {
+    margin-top: var(--space-2);
+    font-size: 1.0625rem;
+  }
+
+  .page-home .hero-chips {
+    gap: var(--space-2);
+    max-width: none;
+    margin-top: var(--space-2);
+  }
+
+  .page-home .hero-chip {
+    padding: 0.32em 0.7em;
+    font-size: 0.6875rem;
+  }
+
+  .page-home .hero-cta {
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+}
+
+@media (min-width: 768px) {
+  .page-home .hero-portrait {
+    width: 9rem;
+  }
+}
+
+/* Section screens: the hero fills the viewport, content sits low. */
+@media (min-width: 900px) {
+  .page-home .scene-hero {
+    justify-content: center;
+    min-height: 100svh;
+    padding-block: calc(var(--header-height) + clamp(0.15rem, 0.27vh, 0.4rem)) clamp(0.15rem, 0.27vh, 0.4rem);
+  }
+
+  .page-home .hero-head,
+  .page-home .hero-layout {
+    /* Leave a little bottom room so the stack sits ~20% higher under the nav. */
+    margin-block: auto clamp(0.75rem, 5vh, 3rem);
+  }
+
+  .page-home .hero-portrait {
+    width: clamp(8rem, 6.5rem + 7vh, 14rem);
+  }
+
+  .page-home .hero-title {
+    font-size: clamp(1.65rem, 1.25rem + 2.2vw, var(--text-xxl));
+    /* Lines size from the title's own width: as big as the column allows,
+       never wider than it (“built, fixed and on call” is ~7em incl. padding). */
+    container-type: inline-size;
+  }
+
+  .page-home .hero-title-line {
+    font-size: min(13.5cqi, var(--hero-title-max, 4rem));
+  }
+
+  .page-home .hero-lede {
+    font-size: clamp(0.875rem, 0.8rem + 0.35vh, 1.05rem);
+  }
+}
+
+/* Two columns: intro on the left, Page Pete card on the right, so a buyer
+   can page Pete without scrolling. Content is capped at ~1240px. */
+@media (min-width: 1200px) {
+  .page-home .scene-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 26rem);
+    grid-template-areas:
+      "head page"
+      "meta meta";
+    align-content: safe center;
+    align-items: center;
+    gap: var(--space-2) var(--space-5);
+    /* Extra bottom pad biases the centred stack up; keep it modest so the
+       meta pills sit closer to “Three ways to work together”. */
+    padding-block: calc(var(--header-height) + clamp(0.15rem, 0.27vh, 0.4rem))
+      calc(clamp(0.15rem, 0.27vh, 0.4rem) + clamp(0.8rem, 3.6vh, 2.4rem));
+    /* % padding would resolve against the page, so measure from the hero's own width. */
+    padding-inline: max(var(--grid-margin), calc((min(100%, var(--grid-max)) - 1240px) / 2));
+    /* Shared with .hero-meta so the pills can centre on text + card, not the portrait. */
+    --hero-portrait-w: clamp(8rem, 6.5rem + 7vh, 14rem);
+  }
+
+  .page-home .hero-portrait {
+    width: var(--hero-portrait-w);
+  }
+
+  .page-home .hero-layout {
+    display: contents;
+  }
+
+  .page-home .hero-head {
+    grid-area: head;
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--space-4);
+    width: 100%;
+    margin-block: 0;
+  }
+
+  /* Keep the sell stack centred in the left column (title → chips → CTAs). */
+  .page-home .hero-copy,
+  .page-home .hero-eyebrow,
+  .page-home .hero-chips,
+  .page-home .hero-cta {
+    align-items: center;
+  }
+
+  .page-home .hero-copy,
+  .page-home .hero-title,
+  .page-home .hero-lede {
+    text-align: center;
+  }
+
+  .page-home .hero-eyebrow {
+    width: 100%;
+  }
+
+  .page-home .hero-title {
+    /* Fallback size where cqi isn't supported; the lines size from the
+       column width (see the 900px block), so “on call” never clips. */
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+    font-size: clamp(1.35rem, 0.55rem + 1.55vw, 2.45rem);
+  }
+
+  .page-home .hero-lede {
+    margin-inline: auto;
+  }
+
+  .page-home .hero-book-stack {
+    margin-top: var(--space-1_5);
+  }
+
+  .page-home .hero-book-stack .hero-previously {
+    margin-top: var(--space-1);
+  }
+
+  .page-home .hero-lede {
+    margin-top: var(--space-1_5);
+  }
+
+  .page-home .hero-chips {
+    margin-top: var(--space-1_5);
+  }
+}
+
+@media (min-width: 1200px) and (max-height: 820px) {
+  .page-home .scene-hero {
+    --hero-portrait-w: clamp(7.25rem, 5.5rem + 6vh, 12rem);
+  }
+}
+
+/* ==================================================================
+   4. Page Pete (contact card)
+   ================================================================== */
+
+/* The card's border is a light beam: an oversized spinning gradient in its
+   own clipped layer (.hero-compose-beam), with ::after painting the face.
+   The card itself never clips, so the payments tip can overflow it. */
+.page-home .hero-compose {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-l);
+  background: var(--hairline-strong);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.page-home .hero-compose::after {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  z-index: -1;
+  border-radius: calc(var(--radius-l) - 1.5px);
+  background:
+    radial-gradient(120% 80% at 50% 0%, var(--accent-soft), transparent 60%),
+    var(--surface-raised);
+}
+
+.page-home .hero-compose-beam {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.page-home .hero-compose-beam::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -2;
+  width: 200%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    var(--accent) 50deg,
+    transparent 110deg,
+    transparent 180deg,
+    color-mix(in srgb, var(--accent) 40%, transparent) 220deg,
+    transparent 270deg
+  );
+  opacity: 0.9;
+}
+
+.page-home .hero-compose .scene-section-title-stack {
+  margin-bottom: var(--space-1);
+}
+
+.page-home .hero-compose .scene-section-title-text {
+  font-size: var(--text-xl);
+  letter-spacing: var(--tracking-display);
+}
+
+/* Terminal caret after "tell me what you need" (blinks, see Motion) */
+.page-home .hero-compose .scene-section-title-hint::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-inline-start: 0.35em;
+  vertical-align: -0.18em;
+  background: var(--accent);
+}
+
+.page-home .compose-form {
+  width: 100%;
+  text-align: center;
+}
+
+.page-home .compose-field {
+  margin: 0;
+}
+
+.page-home .compose-form textarea,
+.page-home .compose-field input {
+  width: 100%;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-m);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: max(16px, var(--text-body));
+  /* Left-aligned: centred text in a box you type into reads as broken. */
+  text-align: start;
+  transition:
+    border-color var(--dur-fast) var(--ease-emphasis),
+    box-shadow var(--dur-base) var(--ease-emphasis);
+}
+
+.page-home .compose-form textarea {
+  min-height: 3.25rem;
+  margin: 0;
+  padding: var(--space-2) 18px;
+  line-height: var(--leading-body);
+  resize: vertical;
+}
+
+.page-home .compose-field input {
+  min-height: 52px;
+  margin-top: var(--space-1);
+  padding: 0 18px;
+}
+
+.page-home .compose-form textarea::placeholder,
+.page-home .compose-field input::placeholder {
+  /* Hint is centred for neatness; typed text and caret stay left. Native
+     behaviour keeps the hint until the first keystroke (not on focus). */
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.page-home .compose-form textarea:focus-visible,
+.page-home .compose-field input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+/* Honeypot: off-screen, never shown */
+.page-home .compose-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.page-home .compose-actions {
+  margin: var(--space-1) 0 var(--space-2);
+}
+
+.page-home .compose-send {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  /* Busting, not full-bleed — centred with room either side of the card. */
+  width: fit-content;
+  min-width: min(100%, 12.5rem);
+  max-width: 100%;
+  min-height: 40px;
+  margin-inline: auto;
+  padding-inline: 2.75rem;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Shine sweep on hover */
+.page-home .compose-send::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.page-home .compose-send:hover::after,
+.page-home .compose-send:focus-visible::after {
+  transform: translateX(120%);
+  transition: transform 700ms var(--ease-emphasis);
+}
+
+.page-home .compose-form[aria-busy="true"] .compose-send {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.page-home #compose-live.compose-live-visible {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: var(--space-1) 0 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  color: var(--status-warn);
+}
+
+.page-home .compose-sent {
+  margin-top: var(--space-2);
+  font-size: 0.875rem;
+  color: var(--accent);
+}
+
+/* Email / Copy / Telegram row under the form */
+.page-home .direct-actions {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+}
+
+.page-home .direct-email-wrap {
+  display: flex;
+  flex: 1.08 1 0;
+  align-items: stretch;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.page-home .direct-btn {
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding-inline: calc(var(--space-1) * 0.85);
+  border: 1px solid color-mix(in srgb, var(--accent) 72%, var(--hairline-strong));
+  border-radius: var(--radius-m);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 14%, transparent), transparent 55%),
+    color-mix(in srgb, var(--surface) 70%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--n-0) 18%, transparent),
+    0 2px 0 color-mix(in srgb, var(--accent) 28%, var(--bg)),
+    0 8px 18px -14px color-mix(in srgb, var(--accent) 55%, transparent);
+  font-size: 0.8125rem;
+  color: var(--accent);
+  text-decoration: none;
+  transition:
+    background var(--dur-fast) var(--ease-emphasis),
+    color var(--dur-fast) var(--ease-emphasis),
+    border-color var(--dur-fast) var(--ease-emphasis),
+    box-shadow var(--dur-fast) var(--ease-emphasis),
+    transform var(--dur-fast) var(--ease-emphasis),
+    filter var(--dur-fast) var(--ease-emphasis);
+}
+
+.page-home .direct-email-wrap .direct-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.page-home .direct-btn[data-telegram] {
+  flex: 0.96 1 0;
+  border-color: color-mix(in srgb, var(--accent) 68%, var(--hairline-strong));
+}
+
+.page-home .direct-btn:hover,
+.page-home .direct-btn:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--n-0) 35%, transparent),
+    0 3px 0 color-mix(in srgb, var(--accent) 40%, var(--bg)),
+    0 0 18px color-mix(in srgb, var(--accent) 45%, transparent),
+    0 0 36px color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--bg);
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+.page-home .direct-btn:active {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--n-0) 20%, transparent),
+    0 1px 0 color-mix(in srgb, var(--accent) 30%, var(--bg));
+  filter: none;
+  transform: translateY(1px);
+}
+
+.page-home .email-copy-btn--direct {
+  flex: 0 0 auto;
+  align-self: center;
+  min-height: 44px;
+  padding-inline: var(--space-2);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-m);
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+.page-home .face-contact-icon {
+  display: block;
+  flex: 0 0 1.125rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.page-home .face-contact-icon--telegram {
+  fill: currentColor;
+  stroke: none;
+}
+
+@media (max-width: 599px) and (max-height: 600px) {
+  .page-home .compose-form textarea {
+    min-height: 2.75rem;
+  }
+}
+
+@media (min-width: 600px) {
+  .page-home .hero-compose {
+    padding: var(--space-3) var(--space-5) var(--space-4);
+  }
+
+  .page-home .hero-compose .scene-section-title-stack {
+    margin-bottom: var(--space-2);
+  }
+
+  .page-home .compose-form textarea {
+    min-height: 9rem;
+  }
+
+  .page-home .compose-actions {
+    margin: var(--space-2) 0 var(--space-3);
+  }
+
+  .page-home .compose-send {
+    min-width: 14rem;
+    min-height: 46px;
+    padding-inline: 3.25rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .page-home .hero-compose {
+    grid-area: page;
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+  }
+
+  .page-home .compose-form textarea {
+    min-height: 9rem;
+  }
+}
+
+@media (min-width: 1200px) and (max-height: 820px) {
+  .page-home .compose-form textarea {
+    min-height: clamp(6rem, 15vh, 9rem);
+  }
+}
+
+/* ==================================================================
+   5. Hero meta pills (hidden on phones)
+   ================================================================== */
+
+.page-home .hero-meta {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .page-home .hero-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    width: 100%;
+    margin-top: var(--space-2);
+  }
+}
+
+@media (min-width: 1200px) {
+  /* Both pill rows start where “Previously at / Credit Suisse” starts.
+     That block is centred in the copy column, which runs from after the
+     portrait (+ 4px frame each side + gap) to the Page Pete card (26rem +
+     column gap). 100% here is the meta grid area's width.
+     --hero-prev-half: half the block's width (“Credit Suisse · Barclays
+     Capital” in the meta font); tour/specs/layout.spec.mjs checks it. */
+  /* The top row starts a whisker (--hero-pills-nudge) right of that line; the
+     rows share one max-content column, so the second row centres under the
+     first. */
+  .page-home .hero-meta {
+    --hero-prev-half: 8.4rem;
+    --hero-pills-nudge: 0.75rem;
+    grid-area: meta;
+    display: grid;
+    grid-template-columns: max-content;
+    justify-content: start;
+    width: 100%;
+    margin: var(--space-1) 0 0;
+    padding-inline-start: calc(
+      (var(--hero-portrait-w) + 8px + var(--space-4) + 100% - 26rem - var(--space-5)) / 2 -
+        var(--hero-prev-half) + var(--hero-pills-nudge)
+    );
+  }
+
+  .page-home .hero-meta .compose-pills,
+  .page-home .hero-meta .compose-pills-meta > .compose-pills-meta-group {
+    justify-content: center;
+  }
+}
+
+.page-home .compose-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-home .compose-pills.row-list {
+  border: 0;
+}
+
+.page-home .compose-pills.row-list > li {
+  flex: 0 0 auto;
+  width: auto;
+  padding: 0;
+  border: 0;
+}
+
+.page-home .compose-pills > li {
+  max-width: 100%;
+}
+
+.page-home .compose-pills-meta > .compose-pills-meta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+}
+
+.page-home .hero-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 36px;
+  padding: 10px var(--space-2);
+  border: var(--border-w) solid var(--hairline-strong);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-meta);
+  white-space: nowrap;
+  color: var(--text);
+  text-decoration: none;
+  touch-action: manipulation;
+  transition:
+    color var(--dur-fast) var(--ease-emphasis),
+    border-color var(--dur-fast) var(--ease-emphasis);
+}
+
+.page-home .compose-pills-meta .hero-stat {
+  min-height: 32px;
+  padding: 8px 12px;
+}
+
+/* Accent dot before every pill */
+.page-home .hero-stat::before {
+  content: "";
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.page-home .hero-stat-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+/* "How to pay" is a pill-styled button with a tooltip */
+.page-home .face-pay {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.page-home .face-pay-btn {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: var(--tap-min);
+  padding: 10px var(--space-2);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-meta);
+  line-height: normal;
+  white-space: nowrap;
+  color: var(--text);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    color var(--dur-fast) var(--ease-emphasis),
+    border-color var(--dur-fast) var(--ease-emphasis);
+}
+
+.page-home .hero-stat-link:hover,
+.page-home .hero-stat-link:focus-visible,
+.page-home .face-pay-btn:hover,
+.page-home .face-pay-btn:focus-visible,
+.page-home .face-pay:focus-within .face-pay-btn,
+.page-home .face-pay.is-open .face-pay-btn,
+.page-home .face-pay.is-pointer-hover .face-pay-btn,
+.page-home .face-pay.is-keyboard-focus .face-pay-btn {
+  border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+  color: var(--accent);
+}
+
+.page-home .face-pay-btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* display: none while closed: a laid-out hidden tip widened the page at 200% text. */
+.page-home .face-pay-tip {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  left: 50%;
+  z-index: 12;
+  display: none;
+  width: min(22rem, calc(100vw - var(--space-4)));
+  margin: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  line-height: var(--leading-body);
+  text-align: left;
+  color: var(--text);
+  transform: translateX(-50%);
+}
+
+.page-home .face-pay.is-open .face-pay-tip,
+.page-home .face-pay.is-pointer-hover .face-pay-tip,
+.page-home .face-pay.is-keyboard-focus .face-pay-tip {
+  display: inline-flex;
+}
+
+/* ==================================================================
+   6. Services
+   ================================================================== */
+
+.page-home #services,
+.page-home #faq {
+  width: 100%;
+  max-width: var(--grid-max);
+  margin-inline: auto;
+  padding: var(--space-6) var(--grid-margin);
+}
+
+.page-home .services-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-3) * 0.68);
+  width: min(100%, var(--content-max));
+  margin-inline: auto;
+}
+
+/* Track record / FAQ share one heading style. */
+.page-home #services .scene-section-title,
+.page-home .services-subtitle,
+.page-home #faq .scene-section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--type-header);
+  font-weight: var(--weight);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  text-align: center;
+}
+
+/* Section headings sit closer to their own cards than to the section above,
+   with the same air everywhere. */
+.page-home .services-subtitle {
+  margin: var(--space-5) 0 var(--space-2);
+}
+
+/* Phones: .services-wrap's 16px gap already sits above a chapter's first heading. */
+@media (max-width: 899px) {
+  .page-home .services-chapter > .services-subtitle:first-child {
+    margin-top: var(--space-3_5);
+  }
+}
+
+.page-home .proof-refs {
+  margin: var(--space-3) 0 0;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.page-home .proof-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-home .proof-item {
+  transition:
+    border-color var(--dur-fast) var(--ease-emphasis),
+    transform var(--dur-base) var(--ease-emphasis),
+    box-shadow var(--dur-base) var(--ease-emphasis);
+}
+
+/* Track record — company sits under copy (no space-between stretch gap). */
+.page-home .proof-item {
+  position: relative;
+  padding: var(--space-3);
+  border: 1px solid var(--hairline-strong);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--space-1_5);
+  border-left-width: 2px;
+  border-radius: var(--radius-m);
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+}
+
+.page-home .proof-text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--type-lead);
+  line-height: 1.45;
+  text-wrap: pretty;
+  color: var(--text);
+}
+
+/* Even last lines in the three-up track-record row at laptop width. */
+@media (min-width: 1280px) and (max-width: 1919px) {
+  .page-home .proof-text {
+    text-wrap: balance;
+  }
+}
+
+@media (max-width: 430px) {
+  .page-home .proof-text {
+    text-wrap: balance;
+  }
+}
+
+
+.page-home .proof-src {
+  margin: 0;
+}
+
+/* Testimonials (baked from config/testimonials.json; absent when empty) */
+.page-home .testimonials {
+  margin-top: var(--space-4);
+}
+
+.page-home .testimonials .services-subtitle {
+  margin-top: 0;
+}
+
+.page-home .testimonial-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-home .testimonial-figure,
+.page-home .testimonial-quote,
+.page-home .testimonial-quote p {
+  margin: 0;
+}
+
+.page-home .testimonial-cite {
+  display: block;
+  margin-top: var(--space-2);
+}
+
+.page-home .testimonial-name {
+  font-weight: 600;
+}
+
+.page-home .testimonial-role {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .page-home .testimonial-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .page-home .testimonial-card:only-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Section screens: Services is one screen of track record. */
+@media (min-width: 900px) {
+  .page-home #services {
+    max-width: none;
+    padding: 0;
+  }
+
+  .page-home .services-wrap {
+    gap: 0;
+    width: 100%;
+  }
+
+  .page-home .services-chapter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--section-gap);
+    padding: var(--space-1) var(--grid-margin) var(--space-1_5);
+    overflow: clip;
+  }
+
+  .page-home .services-chapter > * {
+    width: min(100%, var(--content-max));
+  }
+
+  /* The chapter's flex gap already sits under the heading (and above it,
+     unless it opens the chapter). */
+  .page-home .services-subtitle {
+    --heading-above: clamp(1.25rem, 0.5rem + 2vh, var(--space-5));
+    margin: var(--heading-above) 0 calc(var(--space-2) - var(--section-gap));
+  }
+
+  /* A chapter that opens with a heading drops its top padding, so the air
+     above every heading is the same (heading-above + section-gap). */
+  .page-home .services-chapter:has(> .services-subtitle:first-child) {
+    padding-top: 0;
+  }
+
+  .page-home .services-chapter > .services-subtitle:first-child {
+    margin-top: calc(var(--heading-above) + var(--section-gap));
+  }
+
+  .page-home .testimonials .services-subtitle {
+    margin-top: 0;
+  }
+
+  .page-home .proof-list {
+    gap: var(--section-gap);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .page-home .proof-item {
+    padding: var(--card-pad);
+  }
+
+}
+
+/* ==================================================================
+   7. FAQ
+   One fixed column. Open answers must not widen it: .faq-a has width 0 +
+   min-width 100% (regressed before; enforced by check-faq-layout).
+   ================================================================== */
+
+.page-home #faq {
+  padding-top: 0;
+  padding-bottom: var(--space-3);
+}
+
+.page-home .faq-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Title to the first question: 16px, like every section title. */
+  gap: var(--space-2);
+  width: fit-content;
+  max-width: min(var(--faq-panel-max), 100%);
+  margin-inline: auto;
+}
+
+.page-home .faq-list {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: calc(var(--space-1) * 0.85);
+  width: var(--faq-panel-max);
+  max-width: min(var(--faq-panel-max), 100%);
+  margin-inline: auto;
+}
+
+.page-home .faq-item {
+  width: 100%;
+  max-width: min(var(--faq-panel-max), 100%);
+  min-width: 0;
+  border: var(--border-w) solid var(--hairline-strong);
+  border-radius: var(--radius-m);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+}
+
+.page-home .faq-q {
+  min-height: var(--tap-min);
+  padding: calc(var(--space-2) * 0.85) var(--space-3);
+  list-style-position: inside;
+  font-family: var(--font-display);
+  /* A touch larger than shared --type-title so the questions read easier. */
+  font-size: calc(var(--type-title) * 1.1);
+  letter-spacing: var(--tracking-display);
+  text-wrap: pretty;
+  color: var(--text);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.page-home .faq-q:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.page-home .faq-item[open] .faq-q {
+  color: var(--accent);
+}
+
+.page-home .faq-a {
+  width: 0;
+  min-width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 var(--space-3) calc(var(--space-3) * 0.85);
+  line-height: var(--leading-body);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  color: var(--text-muted);
+}
+
+@media (max-width: 599px) {
+  .page-home .faq-wrap,
+  .page-home .faq-list {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 900px) {
+  .page-home #faq {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* ~25% less air under the sticky header before the FAQ title. */
+    padding-block: calc(var(--header-height) + var(--section-pad) * 0.75) var(--space-3_5);
+    overflow: clip;
+  }
+
+  .page-home .faq-q {
+    padding-block: var(--card-pad);
+  }
+
+  .page-home .faq-a {
+    padding-bottom: var(--card-pad);
+    font-size: var(--type-text);
+  }
+}
+
+/* ==================================================================
+   8. Ethereum Server Derby (race game)
+   ================================================================== */
+
+.page-home #board {
+  width: 100%;
+  max-width: var(--grid-max);
+  margin-inline: auto;
+  padding: var(--space-4) var(--grid-margin) var(--space-4);
+}
+
+/* Fading hairline above the section */
+.page-home #board::before {
+  content: "";
+  display: block;
+  width: min(100%, 760px);
+  height: 1px;
+  margin: 0 auto var(--space-4);
+  background: linear-gradient(90deg, transparent, var(--hairline-strong), transparent);
+}
+
+.page-home #board .scene-section-title {
+  font-size: var(--text-xl);
+}
+
+.page-home .race-board {
+  position: relative;
+  width: min(100%, 1008px);
+  margin-inline: auto;
+}
+
+.page-home .race-board-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  min-height: 2.75rem;
+  margin: 0 0 var(--space-2);
+  padding-inline: var(--space-2);
+}
+
+.page-home .race-board-head .scene-section-title {
+  text-align: center;
+}
+
+.page-home .race-board > .race-info {
+  width: 100%;
+  margin: var(--space-3) 0 0;
+}
+
+.page-home .race-board-lede {
+  max-width: 54ch;
+  margin: var(--space-2) auto 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  text-align: center;
+  text-wrap: balance;
+  color: var(--text-muted);
+}
+
+/* Technical footnotes under the CEO-readable hook (two centred lines). */
+.page-home .race-board-sub {
+  max-width: 54ch;
+  margin: var(--space-1) auto 0;
+  font-size: var(--text-micro);
+  letter-spacing: var(--tracking-meta);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.page-home .race-board-sub + .race-board-sub {
+  margin-top: 0.15rem;
+}
+
+/* Slide · Check form · Tap/Click to add chips · Wait — centred over the track */
+.page-home .race-steps .race-step-click {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .page-home .race-steps .race-step-tap {
+    display: none;
+  }
+
+  .page-home .race-steps .race-step-click {
+    display: inline;
+  }
+}
+
+.page-home .race-steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-3);
+  margin: var(--space-3) 0 var(--space-2);
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+@media (min-width: 600px) {
+  .page-home .race-steps {
+    column-gap: var(--space-5);
+  }
+}
+
+.page-home .race-steps li {
+  display: inline-flex;
+  align-items: center;
+  /* The last step carries the race clock (moved in by race-view.js). */
+  gap: calc(var(--space-2) + var(--space-0_5));
+}
+
+/* Clock inside the steps row: a touch smaller, no label (the step says it). */
+.page-home .race-steps .race-clock-face {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.page-home .race-steps .race-clock-label {
+  display: none;
+}
+
+/* Phones: steps wrap; last row is “Wait for the race ◷”; a slightly smaller clock. */
+@media (max-width: 599px) {
+  .page-home .race-steps li {
+    gap: var(--space-1);
+  }
+
+  .page-home .race-steps .race-clock-face {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+/* The board's fold is always open; its summary is not shown. */
+.page-home #board .scene-fold {
+  width: 100%;
+}
+
+.page-home #board .scene-fold-summary.race-board-fold {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .page-home #board {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-block: calc(var(--header-height) + var(--space-1)) calc(var(--space-3) + 1.75rem);
+    overflow: clip;
+    /* Let the Place bet pill's glow spill past the bottom padding. */
+    overflow-clip-margin: 2rem;
+  }
+
+  .page-home #board::before {
+    display: none;
+  }
+
+  .page-home #board .scene-section-title {
+    font-size: var(--type-header);
+  }
+
+  .page-home #board .race-board-head {
+    margin-bottom: var(--section-gap);
+  }
+
+  /* Track fills the panel; hollow PICK overlays names (no side gutters). */
+  .page-home #board .race-track-panel {
+    margin-inline: 0;
+  }
+
+  .page-home #board .race-track {
+    min-height: clamp(9rem, 36vh, 14rem);
+    margin-inline: 0;
+    padding: clamp(0.35rem, 0.6vh, var(--space-2));
+    gap: clamp(0.1rem, 0.35vh, var(--space-1));
+  }
+
+  .page-home #board .race-layout {
+    min-height: clamp(9rem, 38vh, 14rem);
+  }
+
+  .page-home #board .race-lane {
+    min-height: clamp(1.85rem, 3.4vh, 2.75rem);
+    padding-block: clamp(0.1rem, 0.35vh, calc(var(--space-1) * 0.65));
+  }
+
+  .page-home #board .race-lane-name {
+    font-size: clamp(0.75rem, 0.68rem + 0.2vw, 0.9375rem);
+  }
+}
+
+/* ==================================================================
+   9. Footer
+   ================================================================== */
+
+.page-home .site-footer {
+  padding-block: var(--space-4);
+  text-align: center;
+}
+
+/* ==================================================================
+   10. Motion
+   Transform/opacity only; nothing here runs under reduced motion.
+   ================================================================== */
+
+@media not (prefers-reduced-motion: reduce) {
+  .page-home .hero-backdrop {
+    animation: hero-drift var(--hero-drift) var(--ease-emphasis) infinite alternate;
+  }
+
+  .page-home .hero-media::before {
+    animation: oncall-pulse 2.4s var(--ease-emphasis) infinite;
+  }
+
+  .page-home .hero-compose-beam::before {
+    animation: beam-spin 9s linear infinite;
+  }
+
+  .page-home .hero-compose .scene-section-title-hint::after {
+    animation: caret-blink 1.1s steps(1, end) infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    .page-home .site-header::after {
+      animation: header-beam linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 240px;
+    }
+
+    .page-home #services .scene-section-title,
+    .page-home .proof-item {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+
+    .page-home #cv .scene-section-title,
+    .page-home #board .scene-section-title,
+    .page-home .cv-role-row,
+    .page-home .cv-skill-tile {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+
+  @keyframes hero-drift {
+    from { transform: translate3d(-4%, -2%, 0) scale(1); }
+    to { transform: translate3d(5%, 3%, 0) scale(1.06); }
+  }
+
+  @keyframes oncall-pulse {
+    from { transform: scale(1); opacity: 0.55; }
+    to { transform: scale(2.6); opacity: 0; }
+  }
+
+  @keyframes beam-spin {
+    to { transform: rotate(1turn); }
+  }
+
+  @keyframes caret-blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  @keyframes header-beam {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes reveal-up {
+    from { opacity: 0; transform: translateY(28px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-home .direct-btn,
+  .page-home .hero-stat,
+  .page-home .face-pay-btn {
+    transition: none;
+  }
+
+  .page-home .direct-btn:hover,
+  .page-home .direct-btn:focus-visible,
+  .page-home .direct-btn:active {
+    transform: none;
+  }
+}

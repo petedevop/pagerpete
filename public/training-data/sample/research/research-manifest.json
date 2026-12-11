@@ -1,0 +1,138 @@
+{
+  "industry": "research",
+  "label": "Scientific research",
+  "release": "research-sample",
+  "schema_version": "1.4",
+  "source_run": "res-20261211b",
+  "generated_at": "2026-12-11T18:45:38+00:00",
+  "documents_full": 59,
+  "documents_sample": 20,
+  "words_full": 501459,
+  "tokens_full": 773639,
+  "licenses": {
+    "CC-BY-4.0": 59
+  },
+  "doc_types": {
+    "research-article": 59
+  },
+  "tokenizer": "tiktoken o200k_base",
+  "sample_selection": {
+    "rule": "highest quality_score first, spread across field",
+    "n": 20,
+    "min_words": 150,
+    "max_words": 8000
+  },
+  "funnel": [
+    {
+      "stage": "crawled pages",
+      "docs": 60,
+      "words": null,
+      "tokens": null
+    },
+    {
+      "stage": "extracted",
+      "docs": 60,
+      "words": 511563,
+      "tokens": 794292
+    },
+    {
+      "stage": "filtered",
+      "docs": 59,
+      "words": 501459,
+      "tokens": 773639
+    },
+    {
+      "stage": "deduped",
+      "docs": 59,
+      "words": 501459,
+      "tokens": 773639
+    },
+    {
+      "stage": "scored",
+      "docs": 59,
+      "words": 501459,
+      "tokens": 773639
+    },
+    {
+      "stage": "protected",
+      "docs": 59,
+      "words": 501459,
+      "tokens": 773639
+    },
+    {
+      "stage": "release",
+      "docs": 59,
+      "words": 501459,
+      "tokens": 773639
+    }
+  ],
+  "fill_rate": {
+    "ai_opt_out": 1.0,
+    "attribution": 1.0,
+    "char_count": 1.0,
+    "code_ratio": 1.0,
+    "doc_type": 1.0,
+    "edu_score": 1.0,
+    "fetched_at": 1.0,
+    "id": 1.0,
+    "lang": 1.0,
+    "license": 1.0,
+    "license_evidence": 1.0,
+    "license_tier": 1.0,
+    "minhash_cluster": 1.0,
+    "opt_out_checks": 1.0,
+    "quality_parts": 1.0,
+    "quality_score": 1.0,
+    "scorer": 1.0,
+    "source": 1.0,
+    "source_meta.authors": 1.0,
+    "source_meta.doc_type": 1.0,
+    "source_meta.doi": 1.0,
+    "source_meta.field": 1.0,
+    "source_meta.figures": 1.0,
+    "source_meta.funders": 0.627,
+    "source_meta.has_data_availability": 1.0,
+    "source_meta.journal": 1.0,
+    "source_meta.license_url": 1.0,
+    "source_meta.outline": 1.0,
+    "source_meta.published": 1.0,
+    "source_meta.publisher": 1.0,
+    "source_meta.references_count": 1.0,
+    "source_meta.subject_areas": 1.0,
+    "source_meta.subjects": 1.0,
+    "source_meta.tables": 1.0,
+    "source_meta.topics": 1.0,
+    "source_meta.year": 1.0,
+    "split": 1.0,
+    "terms_check": 1.0,
+    "text": 1.0,
+    "text_sha256": 1.0,
+    "title": 1.0,
+    "tokens": 1.0,
+    "topics": 1.0,
+    "toxicity_score": 1.0,
+    "url": 1.0,
+    "word_count": 1.0
+  },
+  "files": {
+    "research-sample.jsonl": {
+      "bytes": 896685,
+      "sha256": "f44b69ae1e13b0e491a10b66446559a5900f67b92dec144ff7ca6ecaa18cd1d4",
+      "rows": 20
+    },
+    "research-full.jsonl.gz": {
+      "bytes": 1134937,
+      "sha256": "bac9c3a0a3692353ece282b1633bff30f2e7fe34d7429ff7dd8f864afd6f112d",
+      "rows": 59
+    },
+    "research-DATACARD.md": {
+      "bytes": 3999,
+      "sha256": "30f7e8b6e0abba252a9c787c485dd67c0b3da7db3ebcb3323354ac6b89919f32",
+      "rows": null
+    },
+    "research-croissant.jsonld": {
+      "bytes": 15031,
+      "sha256": "409a79f17be009ef4e7035fe54bfa7da26692ed2867426492ca8fb38bdb1304f"
+    }
+  }
+}

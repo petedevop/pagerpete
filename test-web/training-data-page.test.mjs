@@ -1,0 +1,245 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
+import { computeStamps } from "../scripts/stamp-assets.mjs";
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const html = readFileSync(
+	path.join(ROOT, "public/training-data/index.html"),
+	"utf8",
+);
+const sitemap = readFileSync(path.join(ROOT, "public/sitemap.xml"), "utf8");
+
+describe("training-data page", () => {
+	it("loads tap.js, the pay tooltip and the composer module", async () => {
+		const stamps = await computeStamps();
+		const scripts = [...html.matchAll(/<script\b[^>]*>/gi)]
+			.map((m) => m[0])
+			.filter((t) => !/type="application\/ld\+json"/.test(t));
+		const want = ["js/tap.js", "js/payments-tip.js", "js/training.js"];
+		assert.equal(scripts.length, want.length);
+		want.forEach((f, i) => {
+			const v = stamps.get(f);
+			assert.match(
+				scripts[i],
+				new RegExp(`src="/${f.replace(".", "\\.")}\\?v=${v}"`),
+			);
+		});
+	});
+
+	it("has the Page Pete composer, tagged as a training-data lead", () => {
+		assert.match(html, /id="page"/);
+		assert.match(html, /<form id="compose-form"/);
+		assert.match(
+			html,
+			/<input type="hidden" id="compose-service" name="service" value="training">/,
+		);
+		assert.match(
+			html,
+			/placeholder="What data does your model need\?&#10;Request a sample\."/,
+		);
+		assert.match(html, /id="prev-tip-btn"[^>]*aria-describedby="prev-tip"/);
+		assert.match(
+			html,
+			/id="prev-tip"[^>]*>[\s\S]*Paradigm[\s\S]*Barclays Capital/,
+		);
+	});
+
+	it("uses the home page layout", () => {
+		assert.match(html, /<body class="page-home page-shell page-training">/);
+		assert.match(html, /class="scene scene-hero"/);
+		assert.match(html, /class="faq-item"/);
+	});
+
+	it("is indexable, canonical and in sitemap.xml", () => {
+		assert.match(
+			html,
+			/<link rel="canonical" href="https:\/\/pagerpete\.com\/training-data\/">/,
+		);
+		assert.doesNotMatch(html, /name="robots" content="noindex/);
+		assert.match(sitemap, /https:\/\/pagerpete\.com\/training-data\//);
+	});
+
+	it("has no inline styles and publishes no prices", () => {
+		assert.doesNotMatch(html, /\sstyle="/i);
+		assert.doesNotMatch(html, /\$[0-9]/);
+	});
+});
+
+describe("training-data sample dataset", () => {
+	const dir = path.join(ROOT, "public/training-data/sample");
+	const file = "kubernetes-concepts-sample.jsonl";
+	const raw = readFileSync(path.join(dir, file), "utf8");
+	const rows = raw
+		.trimEnd()
+		.split("\n")
+		.map((l) => JSON.parse(l));
+
+	it("every row parses and carries provenance", () => {
+		assert.ok(rows.length >= 20, `only ${rows.length} rows`);
+		const ids = new Set();
+		for (const r of rows) {
+			for (const k of [
+				"id",
+				"text",
+				"source_url",
+				"license",
+				"attribution",
+				"robots_txt",
+				"ai_opt_out",
+				"collected_week",
+				"quality_score",
+				"sha256",
+				"pipeline_version",
+			])
+				assert.ok(r[k] !== undefined && r[k] !== "", `${r.id} lacks ${k}`);
+			assert.match(r.source_url, /^https:\/\/kubernetes\.io\/docs\//);
+			assert.equal(r.license, "CC-BY-4.0");
+			assert.equal(r.robots_txt, "allowed");
+			assert.ok(r.quality_score >= 0 && r.quality_score <= 1);
+			assert.ok(!ids.has(r.id), `duplicate id ${r.id}`);
+			ids.add(r.id);
+		}
+	});
+
+	it("Croissant and funnel report match the file", async () => {
+		const { createHash } = await import("node:crypto");
+		const sha = createHash("sha256").update(raw).digest("hex");
+		const cr = JSON.parse(
+			readFileSync(path.join(dir, "croissant.jsonld"), "utf8"),
+		);
+		assert.equal(cr.distribution[0].sha256, sha);
+		const report = JSON.parse(
+			readFileSync(path.join(dir, "funnel-report.jsonl"), "utf8"),
+		);
+		assert.equal(report.file.sha256, sha);
+		assert.equal(report.funnel_documents.delivered, rows.length);
+		const card = readFileSync(path.join(dir, "DATACARD.md"), "utf8");
+		assert.ok(card.includes(sha), "data card names the file checksum");
+	});
+
+	it("the page links every sample file", () => {
+		for (const f of [
+			file,
+			"DATACARD.md",
+			"funnel-report.jsonl",
+			"croissant.jsonld",
+		])
+			assert.ok(html.includes(`href="/training-data/sample/${f}"`), f);
+	});
+});
+
+describe("training-data industry samples", async () => {
+	const { recordHtml } = await import("../public/js/td-samples.js");
+	const data = JSON.parse(
+		readFileSync(
+			path.join(ROOT, "public/training-data/sample/industries.json"),
+			"utf8",
+		),
+	);
+	const items = data.industries;
+
+	it("lists only real industries, each an option in the picker", () => {
+		assert.ok(items.length >= 5 && items.length <= 12, `${items.length}`);
+		assert.ok(
+			items.every((i) => i.real),
+			"no illustrative examples",
+		);
+		assert.equal(new Set(items.map((i) => i.id)).size, items.length);
+		for (const i of items)
+			assert.ok(
+				html.includes(`<option value="${i.id}">${i.label}</option>`),
+				i.id,
+			);
+	});
+
+	it("real records come from their own sample files, with downloads that exist", () => {
+		const real = items.filter((i) => i.real);
+		assert.deepEqual(
+			real.map((i) => i.id),
+			["software", "security", "research", "education", "public-sector"],
+		);
+		assert.ok(items[0].real, "the baked first record is real");
+		for (const i of real) {
+			const jsonl = readFileSync(
+				path.join(ROOT, "public/training-data", i.file),
+				"utf8",
+			);
+			assert.ok(
+				jsonl.includes(`"id": "${i.record.id}"`) ||
+					jsonl.includes(`"id":"${i.record.id}"`),
+				i.id,
+			);
+			assert.ok(i.downloads.length >= 4, i.id);
+			for (const d of i.downloads)
+				assert.ok(
+					existsSync(path.join(ROOT, "public/training-data/sample", d.href)),
+					d.href,
+				);
+			assert.doesNotMatch(i.caption, /illustrative/, i.id);
+		}
+	});
+
+	it("each real sample ships a gzip of the full set and a manifest that counts it", async () => {
+		const { gunzipSync } = await import("node:zlib");
+		for (const i of items.filter((x) => x.real && x.id !== "software")) {
+			const dir = path.dirname(path.join(ROOT, "public/training-data", i.file));
+			const ind = path.basename(dir);
+			const full = gunzipSync(
+				readFileSync(path.join(dir, `${ind}-full.jsonl.gz`)),
+			)
+				.toString("utf8")
+				.trimEnd()
+				.split("\n");
+			const man = JSON.parse(
+				readFileSync(path.join(dir, `${ind}-manifest.json`), "utf8"),
+			);
+			assert.equal(full.length, man.documents_full, ind);
+			for (const r of full.map((l) => JSON.parse(l)))
+				for (const k of [
+					"id",
+					"text",
+					"url",
+					"license",
+					"ai_opt_out",
+					"quality_score",
+				])
+					assert.ok(
+						r[k] !== undefined && r[k] !== "",
+						`${ind} ${r.id} lacks ${k}`,
+					);
+		}
+	});
+
+	it("the page has the picker order and first record baked in (make td-samples)", async () => {
+		const { bake } = await import("../scripts/prerender-td-samples.mjs");
+		assert.equal(bake(html, items), html);
+	});
+
+	it("the real row shows the enrichment fields the data card documents", () => {
+		const real = items.find((i) => i.id === "software").record;
+		for (const k of [
+			"docs_version",
+			"upstream_commit",
+			"feature_states",
+			"split",
+		])
+			assert.ok(real[k] !== undefined, k);
+	});
+
+	it("renders each record as highlighted JSON that parses back", () => {
+		for (const i of items) {
+			const out = recordHtml(i.record)
+				.replace(/<[^>]+>/g, "")
+				.replace(/&quot;/g, '"')
+				.replace(/&#39;/g, "'")
+				.replace(/&lt;/g, "<")
+				.replace(/&gt;/g, ">")
+				.replace(/&amp;/g, "&");
+			assert.deepEqual(JSON.parse(out), i.record, i.id);
+		}
+		assert.match(recordHtml({ x: "<b>" }), /&lt;b&gt;/);
+	});
+});

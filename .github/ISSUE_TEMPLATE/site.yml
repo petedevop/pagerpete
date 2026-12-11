@@ -1,0 +1,23 @@
+name: Site issue
+description: Copy, layout, accessibility, or content on pagerpete.com
+title: "[site]: "
+labels: ["site"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For security issues, use GitHub private vulnerability reporting or the contact in `/security/`, not this form.
+  - type: input
+    id: page
+    attributes:
+      label: Page or path
+      placeholder: /, /cv/, /recruiters/, etc.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should change or what is wrong?
+      description: Include viewport (mobile/desktop) if layout-related
+    validations:
+      required: true

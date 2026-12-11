@@ -1,0 +1,143 @@
+{
+  "industry": "public-sector",
+  "label": "Public sector",
+  "release": "public-sector-sample",
+  "schema_version": "1.4",
+  "source_run": "ps-20261211",
+  "generated_at": "2026-12-11T16:39:13+00:00",
+  "documents_full": 54,
+  "documents_sample": 20,
+  "words_full": 886368,
+  "tokens_full": 1232654,
+  "licenses": {
+    "USGov": 54
+  },
+  "doc_types": {
+    "proposed-rule": 29,
+    "final-rule": 22,
+    "correction": 3
+  },
+  "tokenizer": "tiktoken o200k_base",
+  "sample_selection": {
+    "rule": "highest quality_score first, spread across doc_type",
+    "n": 20,
+    "min_words": 150,
+    "max_words": 6000
+  },
+  "funnel": [
+    {
+      "stage": "crawled pages",
+      "docs": 60,
+      "words": null,
+      "tokens": null
+    },
+    {
+      "stage": "extracted",
+      "docs": 60,
+      "words": 1816123,
+      "tokens": 2496807
+    },
+    {
+      "stage": "filtered",
+      "docs": 54,
+      "words": 890090,
+      "tokens": 1238700
+    },
+    {
+      "stage": "deduped",
+      "docs": 54,
+      "words": 886368,
+      "tokens": 1233579
+    },
+    {
+      "stage": "scored",
+      "docs": 54,
+      "words": 886368,
+      "tokens": 1233579
+    },
+    {
+      "stage": "protected",
+      "docs": 54,
+      "words": 886368,
+      "tokens": 1232654
+    },
+    {
+      "stage": "release",
+      "docs": 54,
+      "words": 886368,
+      "tokens": 1232654
+    }
+  ],
+  "fill_rate": {
+    "ai_opt_out": 1.0,
+    "char_count": 1.0,
+    "code_ratio": 1.0,
+    "doc_type": 1.0,
+    "edu_score": 1.0,
+    "fetched_at": 1.0,
+    "id": 1.0,
+    "lang": 1.0,
+    "license": 1.0,
+    "license_evidence": 1.0,
+    "license_tier": 1.0,
+    "minhash_cluster": 1.0,
+    "opt_out_checks": 1.0,
+    "pii_counts": 0.537,
+    "quality_parts": 1.0,
+    "quality_score": 1.0,
+    "scorer": 1.0,
+    "source": 1.0,
+    "source_meta.abstract": 1.0,
+    "source_meta.action": 1.0,
+    "source_meta.agencies": 1.0,
+    "source_meta.amendatory_instructions": 1.0,
+    "source_meta.authority": 0.87,
+    "source_meta.cfr_affected": 1.0,
+    "source_meta.comments_close_on": 0.556,
+    "source_meta.comments_received": 1.0,
+    "source_meta.doc_type": 1.0,
+    "source_meta.docket_ids": 0.889,
+    "source_meta.document_number": 1.0,
+    "source_meta.document_type": 1.0,
+    "source_meta.effective_date": 0.5,
+    "source_meta.fr_citation": 1.0,
+    "source_meta.has_regulatory_text": 1.0,
+    "source_meta.outline": 1.0,
+    "source_meta.published": 1.0,
+    "source_meta.related": 0.056,
+    "source_meta.rin": 1.0,
+    "source_meta.significant_eo12866": 0.833,
+    "source_meta.topics": 0.889,
+    "split": 1.0,
+    "terms_check": 1.0,
+    "text": 1.0,
+    "text_sha256": 1.0,
+    "title": 1.0,
+    "tokens": 1.0,
+    "topics": 0.889,
+    "toxicity_score": 1.0,
+    "url": 1.0,
+    "word_count": 1.0
+  },
+  "files": {
+    "public-sector-sample.jsonl": {
+      "bytes": 380018,
+      "sha256": "1645669d2fe78e309bf105a9d32541c5a6fab2ec95f761d908a6884ccdeac476",
+      "rows": 20
+    },
+    "public-sector-full.jsonl.gz": {
+      "bytes": 1593211,
+      "sha256": "b61a01e784ebdfa56bfd0c125cef6f61005ec38447fd19710ac7f43b1bdd387d",
+      "rows": 54
+    },
+    "public-sector-DATACARD.md": {
+      "bytes": 4083,
+      "sha256": "24738a4adf55e6077ccabbbfb0c0aa26287d3e862e56bf813997715ca3db6dce",
+      "rows": null
+    },
+    "public-sector-croissant.jsonld": {
+      "bytes": 15215,
+      "sha256": "55641ecd009408d54ba78cbab7be88f7bf7a0853acfe45e141ce172007b8ad85"
+    }
+  }
+}

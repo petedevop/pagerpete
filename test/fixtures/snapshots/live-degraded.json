@@ -1,0 +1,35 @@
+{
+	"v": 2,
+	"generated_at": "2026-11-02T12:00:00.000Z",
+	"colo": "DFW",
+	"head": {
+		"block": 21000000,
+		"agree": 7
+	},
+	"summary": {
+		"status": "degraded",
+		"up": 7,
+		"total": 8
+	},
+	"services": [
+		{
+			"id": "mevblocker",
+			"name": "MEV Blocker",
+			"host": "rpc.mevblocker.io",
+			"status": "degraded",
+			"latency_ms": 200,
+			"lag": 3,
+			"chain_ok": true,
+			"err": null,
+			"uptime_pct": 100,
+			"days": [],
+			"recent": [[1, 200]]
+		}
+	],
+	"pipeline": {
+		"target_pct": 99,
+		"runs_expected_24h": 1440,
+		"runs_ok_24h": 1440,
+		"last_ok_at": "2026-11-02T12:00:00.000Z"
+	}
+}

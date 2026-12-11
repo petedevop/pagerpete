@@ -1,0 +1,387 @@
+{
+  "name": "Peter Gilham",
+  "job_title": "DevOps Engineer",
+  "headline": "20 years in production · open to a full-time remote role",
+  "summary": "DevOps engineer. On call 24/7, at a terminal in 15. Twenty years keeping production up, from trading floors and global banks to crypto. Open to a full-time remote role, based in Mexico City, working US Central hours.",
+  "location": "Mexico City · US Central hours",
+  "contacts": {
+    "email": "pete@pagerpete.com",
+    "website": "https://pagerpete.com",
+    "telegram": "https://t.me/pagerpete",
+    "linkedin": "https://www.linkedin.com/in/peter-gilham/",
+    "github": "https://github.com/petedevop"
+  },
+  "roles": [
+    {
+      "employer": "Paradigm · Blink",
+      "title": "SRE & DevOps",
+      "display_heading": "SRE & DevOps · Paradigm · Blink",
+      "shelf_label": "PARADIGM · BLINK",
+      "start": "Jun 2024",
+      "end": "Oct 2026",
+      "location": "Remote - Contractor · Blink and Reth",
+      "technologies": [
+        "Reth (Rust EVM node)",
+        "Kernel & NIC tuning",
+        "Hetzner / OVH bare metal",
+        "AWS",
+        "Kubernetes",
+        "Pulumi / Terraform",
+        "Jenkins",
+        "CockroachDB",
+        "Kafka",
+        "OpenTelemetry",
+        "Datadog",
+        "PagerDuty",
+        "MCP"
+      ],
+      "highlights": [
+        "Ran a ~300-node blockchain fleet for Blink at 25 ms p99 and 99.9% uptime, behind the cross-chain arbitrage, MEV protection and block building where every millisecond is money.",
+        "Moved part of the fleet off AWS onto OVH and Hetzner bare-metal servers, saving roughly $250K a year, provisioning the servers with Pulumi, Terraform and Jenkins.",
+        "Tuned Reth, the new Rust Ethereum (EVM) node, for market advantage, working directly with the lead developer and the team building it inside Paradigm: kernel parameters, NIC tuning and internal parameters in both Reth and Rust, holding p50, p95 and p99 tight and consistent so trading data and arbitrage opportunities reached us before anyone else.",
+        "Won 75%+ of contested opportunities against Banana Gun, then the best arbitrage team around, whenever both of our systems went after the same arbitrage opportunity.",
+        "Beat surprise chain upgrades to the punch: I built a Slack feed of release news from every chain we ran and got myself into the validators' Discords, so most forks rolled out in sync and the surprises were caught and fixed before they cost us.",
+        "Built the AI support system: I put every service repo into one meta-repo with an MCP server, so agents could see it all at once, fix P3 and P4 incidents behind dry runs and human approval, and post what they did to Slack for a check, while P1 and P2 incidents still paged me directly.",
+        "Standardised traces, metrics and logs on OpenTelemetry, and moved a costly high-memory AWS database cluster onto CockroachDB, then kept it fast with CockroachDB-specific tuning of my own."
+      ],
+      "links": [
+        {
+          "label": "paradigm.xyz",
+          "url": "https://www.paradigm.xyz/about"
+        },
+        {
+          "label": "blinklabs.xyz",
+          "url": "https://blinklabs.xyz/"
+        },
+        {
+          "label": "reth.rs",
+          "url": "https://reth.rs/"
+        }
+      ],
+      "pdf_summary": "Ran a ~300-node blockchain fleet for Blink at 25 ms p99 and 99.9% uptime, behind the cross-chain arbitrage, MEV protection and block building where every millisecond is money. Tuned Reth, the Rust Ethereum (EVM) node, with its lead developer and the team building it inside Paradigm: kernel, NIC and internal Reth and Rust parameters, holding p50 to p99 tight so we won 75%+ of contested opportunities against Banana Gun, then the best arbitrage team around. Moved part of the fleet off AWS onto OVH and Hetzner bare metal with Pulumi, Terraform and Jenkins, saving roughly $250K a year. Built an AI support system on an MCP meta-repo, so agents fixed P3 and P4 incidents behind dry runs and human approval while P1 and P2 paged me. Caught surprise chain upgrades through a Slack release feed and validators' Discords, standardised telemetry on OpenTelemetry and moved a costly AWS database cluster onto CockroachDB."
+    },
+    {
+      "employer": "Gnosis Builders - Gnosis Chain",
+      "title": "DevOps Engineer · Gnosis Builders · Gnosis Chain",
+      "display_heading": "DevOps Engineer - Gnosis Builders - Gnosis Chain",
+      "shelf_label": "GNOSIS",
+      "start": "Sep 2022",
+      "end": "Jun 2024",
+      "location": "Remote - Contractor",
+      "technologies": [
+        "AWS",
+        "EKS / ECS",
+        "PostgreSQL",
+        "Redis",
+        "Cloudflare",
+        "Terraform",
+        "Pulumi",
+        "Kubernetes",
+        "Kustomize",
+        "GitLab CI/CD",
+        "Prometheus / Grafana",
+        "Sentry",
+        "IPFS",
+        "Kandji MDM"
+      ],
+      "highlights": [
+        "Did the AWS build-out of Gnosis's on-chain applications in Pulumi and Terraform, from faucets and websites through to trading apps, bridges and staking tools.",
+        "Built and ran AWS EKS and ECS: mission-critical apps on EKS, and the simpler auxiliary and utility apps and sites on ECS. Monitored and tuned it all, and handled the P1 and P2 incidents it raised.",
+        "Went deep on Kustomize: shared bases with per-environment overlays, patches, components and hashed ConfigMap and Secret generators, plus cluster add-ons for observability, performance and cost: kube-prometheus-stack with Alertmanager, Grafana dashboards (Node Exporter Full and per-app golden signals), Karpenter for nodes and HPA for pods.",
+        "Ran VIP support and the tech side of community calls: fixed big operators' nodes when 10 or 20 were down, kept them up through upgrades, and taught people to run Gnosis nodes.",
+        "Tuned PostgreSQL and Redis and their provisioning, on managed cloud services and on Kubernetes, with everything sitting behind Cloudflare and its edge DDoS protection.",
+        "Locked down ~40 company MacBooks in Kandji MDM: enforced updates and policies, instant lockout for leavers."
+      ],
+      "links": [
+        {
+          "label": "gnosis.io",
+          "url": "https://www.gnosis.io/chain"
+        }
+      ],
+      "pdf_summary": "Did the AWS build-out of Gnosis's on-chain applications in Pulumi and Terraform, from faucets and websites to trading apps, bridges and staking tools. Ran mission-critical apps on EKS and the simpler utility apps on ECS, monitoring and tuning it all and handling the P1 and P2 incidents. Went deep on Kustomize bases, overlays and generators, with kube-prometheus-stack, Grafana golden-signal dashboards, Karpenter and HPA. Tuned PostgreSQL and Redis behind Cloudflare's DDoS protection, ran VIP support that kept big operators' nodes up through upgrades and outages, and locked down ~40 MacBooks in Kandji MDM."
+    },
+    {
+      "employer": "Algorand",
+      "title": "DevOps Engineer",
+      "display_heading": "DevOps Engineer - Algorand Chain",
+      "shelf_label": "ALGORAND",
+      "start": "Jan 2020",
+      "end": "Sep 2022",
+      "location": "Remote - Contractor",
+      "technologies": [
+        "GCP",
+        "Kubernetes",
+        "Pulumi",
+        "Terraform",
+        "Flux",
+        "HashiCorp Vault",
+        "PostgreSQL",
+        "Redis",
+        "Python",
+        "Datadog",
+        "Prometheus / Grafana",
+        "Elastic",
+        "PagerDuty",
+        "Pen testing"
+      ],
+      "highlights": [
+        "Was the hands-on SRE in a small team: I built the Datadog monitoring, fixed production when it broke and handled the day-to-day maintenance and incidents, with Pulumi and Terraform as one part of the job.",
+        "Cut delivery from 4 months to 1 per project by templating Pulumi, Terraform and Kubernetes, so each new customer app, internal tool or website was mostly config.",
+        "Ran a gold-backed stablecoin, wrapped-token minting and a DEX: no hacks, 99.9% uptime.",
+        "Built a repeatable PostgreSQL and Redis provisioning process and tuned both, from single servers and shared hosts to cloud-managed instances and Kubernetes deployments.",
+        "Recovered a failed mint by tracing the fault and leading an on-chain hotfix to fix supply.",
+        "Brought on-call back from alert fatigue by automating noisy-alert fixes and tuning the rest.",
+        "Modernised an inherited GCP estate: Flux on Kubernetes for git-as-truth deploys, Terraform with reviewed plans, Vault for secrets and regular network pen tests."
+      ],
+      "links": [
+        {
+          "label": "algorand.co",
+          "url": "https://algorand.co/"
+        }
+      ],
+      "pdf_summary": "Hands-on SRE in a small team: built the Datadog monitoring, fixed production when it broke and brought on-call back from alert fatigue. Ran a gold-backed stablecoin, wrapped-token minting and a DEX with no hacks and 99.9% uptime, and led the on-chain hotfix that recovered a failed mint. Cut delivery from 4 months to 1 per project by templating Pulumi, Terraform and Kubernetes. Modernised an inherited GCP estate with Flux, reviewed Terraform plans, Vault and regular pen tests, and built repeatable PostgreSQL and Redis provisioning."
+    },
+    {
+      "employer": "Royal Bank of Scotland",
+      "title": "Development Infrastructure Engineer",
+      "display_heading": "Development Infrastructure Engineer - Royal Bank of Scotland",
+      "shelf_label": "Royal Bank of Scotland",
+      "start": "Jan 2018",
+      "end": "Jan 2020",
+      "location": "London - Contractor",
+      "technologies": [
+        "Jenkins",
+        "Ansible",
+        "Kafka",
+        "ETL",
+        "Spark",
+        "Linux",
+        "VMware",
+        "Bare metal",
+        "Git"
+      ],
+      "highlights": [
+        "Built a self-service portal so dev and UAT could refresh a database or whole server (two tiers), with Jenkins underneath.",
+        "Go-to engineer for ~40 teams across 3 London offices: gathered needs, built by hand, then automated once they were happy.",
+        "Ran ~80 dev and UAT stacks on VMs and bare metal, fed by Kafka test streams and the large ETL transforms behind them, which I tuned so data kept flowing to all forty teams."
+      ],
+      "links": [
+        {
+          "label": "natwestgroup.com",
+          "url": "https://www.natwestgroup.com/who-we-are.html"
+        }
+      ],
+      "pdf_summary": "Go-to engineer for ~40 teams across 3 London offices, running ~80 dev and UAT stacks on VMs and bare metal, fed by Kafka test streams and large ETL transforms I tuned to keep data flowing. Built a self-service Jenkins portal so teams could refresh a database or a whole server themselves."
+    },
+    {
+      "employer": "Credit Suisse",
+      "title": "Production Infrastructure Engineer",
+      "display_heading": "Production Infrastructure Engineer - Credit Suisse",
+      "shelf_label": "CREDIT SUISSE",
+      "start": "Jan 2015",
+      "end": "Dec 2017",
+      "location": "London - Contractor",
+      "technologies": [
+        "Oracle RAC",
+        "Linux",
+        "SQL tuning",
+        "Ansible",
+        "Jenkins",
+        "Jira",
+        "Incident management",
+        "SOC 2"
+      ],
+      "highlights": [
+        "Brought a failed Oracle cluster back after a 55-hour, round-the-clock recovery, working with 8 engineers and Oracle's own technicians while senior management stayed in the room; standby databases kept the application up read-only throughout, so users could keep working during the main recovery.",
+        "Took the worst P1 and P2 tickets as the contractor on a permanent on-call rota covering every production team across 3 London towers, helping hold 99.9% uptime for a 30,000-employee bank.",
+        "Ran the technical side of SOC 2 audits with compliance, keeping production audit-ready.",
+        "Ran weekend migrations and tuned the worst SQL, whether dev teams sent it or I found it first."
+      ],
+      "links": [
+        {
+          "label": "Credit Suisse (now UBS)",
+          "url": "https://en.wikipedia.org/wiki/Credit_Suisse"
+        }
+      ],
+      "pdf_summary": "Brought a failed Oracle cluster back after a 55-hour, round-the-clock recovery with 8 engineers and Oracle's own technicians, while standby databases kept users working read-only. Took the worst P1 and P2 tickets on a permanent on-call rota across 3 London towers, helping hold 99.9% uptime for a 30,000-employee bank, and ran SOC 2 audits, weekend migrations and SQL tuning."
+    },
+    {
+      "employer": "Barclays Capital",
+      "title": "Data Engineer → VP of Technology",
+      "display_heading": "Data Engineer → VP of Technology - Barclays Capital",
+      "shelf_label": "Barclays Capital",
+      "start": "Jun 2011",
+      "end": "Dec 2014",
+      "location": "London - Employee",
+      "technologies": [
+        "Oracle RAC",
+        "Linux",
+        "Kernel & NIC tuning",
+        "Clustered servers",
+        "Kafka",
+        "ETL",
+        "SQL",
+        "Python",
+        "Hadoop"
+      ],
+      "highlights": [
+        "Kept front-office trade capture live for London traders and worked with them directly: clustered servers, high-volume feeds and an Oracle RAC cluster, with zero downtime tolerated in market hours.",
+        "Ran the live trade-capture system on vast Kafka streams under hard uptime pressure, tuning the data streams and the ETL behind them so every trade landed during market hours.",
+        "Shaved latency off the feeds with kernel tweaks and NIC tuning, and worked with Oracle's engineers on database performance; I rewrote monstrous ORM-generated SQL by hand.",
+        "Promoted to VP of Technology, mentoring three new joiners, while staying hands-on with the clustered Linux servers, the Oracle RAC layer and the Python and Hadoop tooling around trade capture."
+      ],
+      "links": [
+        {
+          "label": "ib.barclays",
+          "url": "https://www.ib.barclays/"
+        }
+      ],
+      "pdf_summary": "Kept front-office trade capture live for London traders on clustered servers, Kafka feeds and an Oracle RAC cluster, with zero downtime tolerated in market hours: tuned the ETL, kernel and NICs, and rewrote ORM-generated SQL by hand. Promoted to VP of Technology, mentoring three new joiners while staying hands-on."
+    },
+    {
+      "employer": "BSkyB",
+      "title": "Infrastructure Engineer",
+      "display_heading": "Infrastructure Engineer - BSkyB",
+      "shelf_label": "BSkyB",
+      "start": "Jan 2008",
+      "end": "Jun 2011",
+      "location": "London - Employee",
+      "technologies": [
+        "TeamCity",
+        "Mac Pro build servers",
+        "Linux",
+        "VMware",
+        "Java",
+        "Oracle",
+        "Networking"
+      ],
+      "highlights": [
+        "Brought continuous integration in years ahead of most of the industry: a room of Mac Pro build servers running TeamCity, with build boards on big TVs so every broken build was spotted and fixed fast.",
+        "Ran the Linux and VMware estate hands-on, keeping the build, Java and Oracle services behind it running and working through the hard problems with vendors."
+      ],
+      "links": [
+        {
+          "label": "skygroup.sky",
+          "url": "https://www.skygroup.sky/about/our-company"
+        }
+      ],
+      "pdf_summary": "Brought in continuous integration years ahead of most of the industry: Mac Pro build servers running TeamCity, with build boards on big TVs. Ran the Linux and VMware estate behind the build, Java and Oracle services."
+    },
+    {
+      "employer": "BAE Systems",
+      "title": "Consultant",
+      "display_heading": "Consultant - BAE Systems",
+      "shelf_label": "BAE SYSTEMS",
+      "start": "Jun 2006",
+      "end": "Dec 2007",
+      "location": "London - Contractor",
+      "technologies": [
+        "Java",
+        "PL/SQL",
+        "Linux",
+        "Geolocation",
+        "High-clearance"
+      ],
+      "highlights": [
+        "Built lawful-intercept and geolocation tools on site under high clearance, turning requirements into software that never left the building.",
+        "Started straight after my Master's degree in Physics at the University of Nottingham, taking a physicist's habit of measuring first and guessing never from the lab straight into live production software."
+      ],
+      "links": [
+        {
+          "label": "BAE Systems Digital Intelligence",
+          "url": "https://www.baesystems.com/en-uk/uk-businesses/digital-intelligence/our-story"
+        }
+      ],
+      "pdf_summary": "Built lawful-intercept and geolocation tools on site under high clearance, straight after a Master's in Physics at the University of Nottingham."
+    }
+  ],
+  "skills": {
+    "technology_groups": [
+      {
+        "label": "AI platform",
+        "items": [
+          "LLM gateways: routing, fallbacks, cost per token",
+          "MCP & agents",
+          "AI guardrails & security",
+          "Cursor / Claude / Grok Bot"
+        ]
+      },
+      {
+        "label": "Observability & AIOps",
+        "items": [
+          "OpenTelemetry",
+          "Datadog",
+          "Prometheus / Grafana",
+          "PagerDuty",
+          "SLOs & error budgets",
+          "Anomaly detection & forecasting"
+        ]
+      },
+      {
+        "label": "Infrastructure",
+        "items": [
+          "Linux & bare metal",
+          "Kubernetes / Helm",
+          "Terraform / Pulumi",
+          "Ansible",
+          "Flux GitOps",
+          "AWS (EKS) / GCP",
+          "Hetzner / OVH",
+          "Cloudflare",
+          "Reth / EVM nodes"
+        ]
+      },
+      {
+        "label": "Low latency & data",
+        "items": [
+          "Kernel & NIC tuning",
+          "Kafka streams & ETL",
+          "CockroachDB",
+          "Oracle",
+          "PostgreSQL",
+          "Redis",
+          "SQL tuning",
+          "MEV & block building",
+          "Cross-chain arbitrage infra"
+        ]
+      },
+      {
+        "label": "Security",
+        "items": [
+          "HashiCorp Vault",
+          "Tailscale / WireGuard",
+          "WAF & DDoS mitigation",
+          "Pen testing",
+          "Kandji MDM"
+        ]
+      },
+      {
+        "label": "Code & delivery",
+        "items": [
+          "Python",
+          "Rust",
+          "TypeScript",
+          "Go",
+          "Bash",
+          "GitHub Actions / GitLab CI / Jenkins"
+        ]
+      }
+    ],
+    "builds": "A passionate coder at work and at home: Python for utilities, Rust when performance counts. I've reviewed code throughout my career, and hacked plenty of it when a service needed a performance or resource-use fix. In my spare time I'm a keen dungeon master, building [a large D&D game](https://dnd.pagerpete.com/wiki/) and mobile app with AI.",
+    "pdf_hide_groups": [
+      "Security",
+      "Code & delivery"
+    ],
+    "pdf_hide_builds": true
+  },
+  "education": [
+    {
+      "institution": "University of Nottingham",
+      "degree": "MSc Physics",
+      "grade": "1st (Hons)",
+      "start": "Sep 2001",
+      "end": "Oct 2005"
+    }
+  ],
+  "pdf": "/cv/Peter-Gilham-CV.pdf"
+}

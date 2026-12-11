@@ -1,0 +1,136 @@
+{
+  "industry": "education",
+  "label": "Education",
+  "release": "education-sample",
+  "schema_version": "1.4",
+  "source_run": "edu-20261211b",
+  "generated_at": "2026-12-11T18:45:38+00:00",
+  "documents_full": 60,
+  "documents_sample": 20,
+  "words_full": 184794,
+  "tokens_full": 274560,
+  "licenses": {
+    "CC-BY-4.0": 60
+  },
+  "doc_types": {
+    "textbook-section": 60
+  },
+  "tokenizer": "tiktoken o200k_base",
+  "sample_selection": {
+    "rule": "highest quality_score first, spread across book",
+    "n": 20,
+    "min_words": 150,
+    "max_words": 4000
+  },
+  "funnel": [
+    {
+      "stage": "crawled pages",
+      "docs": 60,
+      "words": null,
+      "tokens": null
+    },
+    {
+      "stage": "extracted",
+      "docs": 60,
+      "words": 184890,
+      "tokens": 274672
+    },
+    {
+      "stage": "filtered",
+      "docs": 60,
+      "words": 184890,
+      "tokens": 274672
+    },
+    {
+      "stage": "deduped",
+      "docs": 60,
+      "words": 184794,
+      "tokens": 274560
+    },
+    {
+      "stage": "scored",
+      "docs": 60,
+      "words": 184794,
+      "tokens": 274560
+    },
+    {
+      "stage": "protected",
+      "docs": 60,
+      "words": 184794,
+      "tokens": 274560
+    },
+    {
+      "stage": "release",
+      "docs": 60,
+      "words": 184794,
+      "tokens": 274560
+    }
+  ],
+  "fill_rate": {
+    "ai_opt_out": 1.0,
+    "attribution": 1.0,
+    "char_count": 1.0,
+    "code_ratio": 1.0,
+    "doc_type": 1.0,
+    "edu_score": 1.0,
+    "fetched_at": 1.0,
+    "id": 1.0,
+    "lang": 1.0,
+    "license": 1.0,
+    "license_evidence": 1.0,
+    "license_tier": 1.0,
+    "minhash_cluster": 1.0,
+    "opt_out_checks": 1.0,
+    "quality_parts": 1.0,
+    "quality_score": 1.0,
+    "scorer": 1.0,
+    "source": 1.0,
+    "source_meta.book": 1.0,
+    "source_meta.chapter": 1.0,
+    "source_meta.doc_type": 1.0,
+    "source_meta.equations": 1.0,
+    "source_meta.exercises": 1.0,
+    "source_meta.figures": 1.0,
+    "source_meta.glossary_terms": 1.0,
+    "source_meta.module_id": 1.0,
+    "source_meta.outline": 0.867,
+    "source_meta.section_number": 1.0,
+    "source_meta.solutions": 1.0,
+    "source_meta.tables": 1.0,
+    "source_meta.topics": 1.0,
+    "source_meta.unit": 0.25,
+    "source_meta.upstream_commit": 1.0,
+    "source_meta.worked_examples": 1.0,
+    "split": 1.0,
+    "terms_check": 1.0,
+    "text": 1.0,
+    "text_sha256": 1.0,
+    "title": 1.0,
+    "tokens": 1.0,
+    "topics": 1.0,
+    "toxicity_score": 1.0,
+    "url": 1.0,
+    "word_count": 1.0
+  },
+  "files": {
+    "education-sample.jsonl": {
+      "bytes": 348267,
+      "sha256": "dde75635c1a9fb7e558c0b71cdb68cc29fa8602b58d1941b07f2d0b1823e6bcb",
+      "rows": 20
+    },
+    "education-full.jsonl.gz": {
+      "bytes": 389257,
+      "sha256": "78392e61043d0a202a2f572f1f4e0fe2f2e43677030ba920d4976b5911d8884b",
+      "rows": 60
+    },
+    "education-DATACARD.md": {
+      "bytes": 3966,
+      "sha256": "ca37bc59ade5746525d5fb71e72af48eadd9e92d0d4980628db307b4bc9c4902",
+      "rows": null
+    },
+    "education-croissant.jsonld": {
+      "bytes": 15061,
+      "sha256": "f4089270fc83371bd5b6daeaa6ea94deef705846acb41364f861ccd46d1cd752"
+    }
+  }
+}

@@ -1,0 +1,786 @@
+/* /training-data/: extra components on top of home.css. Tokens only. */
+
+.page-training {
+  --td-line: color-mix(in srgb, var(--accent) 35%, var(--hairline-strong));
+  --td-dot: 0.75rem;
+  /* One vertical rhythm for the whole page: every section, the hero's
+     breathing room and the closing card sit this far apart. */
+  --td-rhythm: clamp(var(--space-5), 2rem + 3vw, var(--space-7));
+  /* Framed panels (stats, features, reading card) and their body copy. */
+  --td-panel-fill: color-mix(in srgb, var(--surface) 60%, transparent);
+  --td-panel-glow: radial-gradient(70% 90% at 50% 0%, var(--accent-soft), transparent 70%);
+  --td-copy: color-mix(in srgb, var(--text) 78%, var(--text-muted));
+  --td-tracking-label: 0.06em;
+  /* Home's 960px column in rem, so it grows with the reader's text size and
+     lines break the same at any browser font setting (60rem = 960px at 16px). */
+  --content-max: 60rem;
+}
+
+/* One frame for every panel on the page. */
+.page-training :is(.td-stats, .td-features, .td-paper) {
+  border: var(--border-w) solid var(--hairline-strong);
+  border-radius: var(--radius-l);
+  background: var(--td-panel-fill);
+  box-shadow: var(--shadow-card);
+}
+
+.page-training :is(.td-features, .td-paper) {
+  background: var(--td-panel-glow), var(--td-panel-fill);
+}
+
+/* Unstyled lists of pills: keyword rows and pipeline tool tags. */
+.page-training :is(.td-tags, .td-step-tags) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-0_5);
+  padding: 0;
+  list-style: none;
+}
+
+/* ---- Rhythm: same gap above every section heading, nothing else adds space ---- */
+.page-training .scene-services,
+.page-training .services-chapter,
+.page-training #faq {
+  padding-block: 0;
+}
+
+.page-training .services-subtitle,
+.page-training .services-chapter > .services-subtitle:first-child,
+.page-training #faq .scene-section-title {
+  margin: var(--td-rhythm) 0 0;
+}
+
+.page-training .td-lede {
+  margin: var(--space-1) auto var(--space-2);
+  max-width: 38rem;
+  font-size: var(--type-lead);
+  line-height: var(--leading-body);
+  text-align: center;
+  text-wrap: balance;
+  color: var(--text-muted);
+}
+
+/* Hero buttons centre under the copy at every width (home left-aligns them
+   to its "Previously at" list; here that list is a pill). */
+.page-training .scene-hero {
+  padding-bottom: 0;
+}
+
+.page-training .hero-book-stack {
+  align-items: center;
+  width: 100%;
+}
+
+.page-training .hero-book-stack .hero-cta {
+  align-items: center;
+  justify-content: center;
+}
+
+/* "Previously at" pill: the How to pay tip as a two-column ledger, firms
+   grouped under accent labels, with a caret pointing at the pill. */
+.page-training .face-prev-tip {
+  gap: var(--space-3);
+  width: max-content;
+  max-width: calc(100vw - var(--space-4));
+  padding: var(--space-2) var(--space-3);
+  border-color: var(--td-line);
+  background: var(--td-panel-glow), var(--surface);
+  box-shadow: var(--shadow-card), var(--pill-hover-glow);
+  white-space: nowrap;
+}
+
+.page-training .face-prev-tip::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 0.6rem;
+  height: 0.6rem;
+  border: inherit;
+  border-width: var(--border-w) 0 0 var(--border-w);
+  background: var(--surface);
+  transform: translate(-50%, 50%) rotate(45deg);
+}
+
+.page-training .face-prev-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0_5);
+}
+
+.page-training .face-prev-col + .face-prev-col {
+  padding-inline-start: var(--space-3);
+  border-inline-start: var(--border-w) solid var(--hairline);
+}
+
+.page-training .face-prev-label {
+  margin-bottom: var(--space-0_5);
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  letter-spacing: var(--td-tracking-label);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Hero: content height, not a full screen, with the page rhythm below it. */
+@media (min-width: 900px) {
+  .page-training .scene-hero {
+    justify-content: flex-start;
+    min-height: 0;
+    padding-block: calc(var(--header-height) + var(--td-rhythm)) 0;
+  }
+
+  .page-training .hero-head {
+    margin-block: 0;
+  }
+}
+
+/* Wide hero: home's two columns (intro left, Page Pete right, pills under
+   both), plus one row for the stats band. */
+@media (min-width: 1200px) {
+  .page-training .scene-hero {
+    grid-template-areas:
+      "head page"
+      "meta meta"
+      "stats stats";
+  }
+
+  .page-training .td-stats {
+    grid-area: stats;
+    margin-top: var(--space-3);
+  }
+
+  /* Home offsets the pills to its "Previously at" list; here they centre on
+     the stats band below. */
+  .page-training .hero-meta {
+    justify-content: center;
+    padding-inline-start: 0;
+  }
+}
+
+/* ---- Stats band under the hero: six boxes, 2-up on phones, 3-up from 900px ---- */
+.page-training .td-stats {
+  width: min(100% - 2 * var(--grid-margin), var(--content-max));
+  margin: var(--space-3) auto 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  overflow: clip;
+  background: var(--td-panel-glow), var(--td-panel-fill);
+}
+
+.page-training .td-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-0_5);
+  padding: var(--space-2) var(--space-1_5);
+  text-align: center;
+}
+
+.page-training .td-stat:nth-child(odd) {
+  border-right: var(--border-w) solid var(--hairline);
+}
+
+.page-training .td-stat:nth-child(-n + 4) {
+  border-bottom: var(--border-w) solid var(--hairline);
+}
+
+.page-training .td-stat-value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  color: var(--text);
+}
+
+.page-training .td-stat-label {
+  max-width: 26ch;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  text-wrap: balance;
+  color: var(--text);
+}
+
+@media (min-width: 900px) {
+  .page-training .td-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .page-training .td-stat {
+    padding: var(--space-3) var(--space-2);
+  }
+
+  .page-training .td-stat:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .page-training .td-stat:nth-child(-n + 4) {
+    border-bottom: 0;
+  }
+
+  .page-training .td-stat:not(:nth-child(3n)) {
+    border-right: var(--border-w) solid var(--hairline);
+  }
+
+  .page-training .td-stat:nth-child(-n + 3) {
+    border-bottom: var(--border-w) solid var(--hairline);
+  }
+}
+
+/* ---- Cards: title on top, accent rule that lights on hover ---- */
+.page-training .proof-item {
+  overflow: clip;
+}
+
+.page-training .proof-item::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent 80%);
+  opacity: 0.35;
+  transition: opacity var(--dur-base) var(--ease-emphasis);
+}
+
+.page-training .proof-item:hover {
+  border-color: var(--td-line);
+  box-shadow: var(--pill-hover-glow);
+}
+
+.page-training .proof-item:hover::before {
+  opacity: 1;
+}
+
+.page-training .td-card-title {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1);
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  font-weight: var(--weight);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.page-training .td-card-num {
+  color: var(--text-muted);
+  letter-spacing: var(--tracking-meta);
+}
+
+.page-training .td-tags {
+  margin: auto 0 0;
+  padding-top: var(--space-1);
+}
+
+.page-training .td-tag {
+  padding: 0.2em 0.55em;
+  border: var(--border-w) solid var(--hairline-strong);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-meta);
+  font-size: var(--text-micro);
+  letter-spacing: var(--td-tracking-label);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Card copy: balanced lines, so side-by-side cards wrap alike and none ends
+   on a stub (tour/specs/copy-fit.spec.mjs, `make tour-copy`). */
+.page-training .proof-text,
+.page-training .td-feature-text {
+  text-wrap: balance;
+}
+
+/* Keyword row under a section lede: one centred line. */
+.page-training .td-tags--centre {
+  justify-content: center;
+  margin: 0 0 var(--space-2);
+  padding: 0;
+}
+
+/* ---- Feature panel (the contract): one framed panel split
+   into three columns by hairlines, numbered like the pipeline rail ---- */
+.page-training .td-features {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: clip;
+}
+
+.page-training .td-feature {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+}
+
+.page-training .td-feature + .td-feature {
+  border-top: var(--border-w) solid var(--hairline);
+}
+
+.page-training .td-feature-num {
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-meta);
+  color: var(--accent);
+}
+
+.page-training .td-feature-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--type-title);
+  font-weight: var(--weight);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  color: var(--text);
+}
+
+.page-training .td-feature-text {
+  margin: 0;
+  font-size: var(--type-text);
+  line-height: var(--leading-body);
+  color: var(--td-copy);
+}
+
+@media (min-width: 900px) {
+  .page-training .td-features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .page-training .td-feature + .td-feature {
+    border-top: 0;
+    border-left: var(--border-w) solid var(--hairline);
+  }
+}
+
+/* ---- Crawler and pipeline flows: numbered stations on one rail; --td-n
+   is the station count (td-flow--six for six) ---- */
+.page-training .td-flow {
+  --td-n: 7;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  margin: var(--space-1) 0 var(--space-2);
+  padding: 0 0 0 calc(var(--td-dot) + var(--space-2));
+  list-style: none;
+  counter-reset: td-step;
+}
+
+.page-training .td-flow--six {
+  --td-n: 6;
+}
+
+/* Vertical rail on phones. */
+.page-training .td-flow::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--td-dot) / 2);
+  bottom: calc(var(--td-dot) / 2);
+  left: calc(var(--td-dot) / 2 - var(--border-w) / 2);
+  width: var(--border-w);
+  background: linear-gradient(180deg, var(--accent), var(--td-line) 60%, var(--hairline-strong));
+}
+
+.page-training .td-step {
+  position: relative;
+  counter-increment: td-step;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0_5);
+}
+
+.page-training .td-step::before {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  left: calc(-1 * (var(--td-dot) + var(--space-2)));
+  width: var(--td-dot);
+  height: var(--td-dot);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  box-sizing: border-box;
+}
+
+.page-training .td-step:last-child::before {
+  background: var(--accent);
+  box-shadow: var(--race-lead-glow);
+}
+
+.page-training .td-step-name {
+  font-family: var(--font-display);
+  font-size: var(--type-title);
+  line-height: var(--leading-tight);
+  color: var(--text);
+}
+
+.page-training .td-step-name::before {
+  content: counter(td-step, decimal-leading-zero) " ";
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-meta);
+  color: var(--accent);
+  vertical-align: 0.2em;
+}
+
+/* Each station's tools as pills, wrapping under the name. */
+.page-training .td-step-tags {
+  margin: var(--space-0_5) 0 0;
+}
+
+/* Horizontal rail from tablets up: each station's number sits above the
+   line, its name below. --td-num-h is the number's line box. */
+@media (min-width: 768px) {
+  .page-training .td-flow {
+    --td-num-h: 1.25rem;
+    --td-above: calc(var(--td-num-h) + var(--space-1));
+    grid-template-columns: repeat(var(--td-n), minmax(0, 1fr));
+    gap: var(--space-1_5);
+    padding: calc(var(--td-above) + var(--td-dot) + var(--space-2)) 0 0;
+  }
+
+  .page-training .td-flow::before {
+    top: calc(var(--td-above) + var(--td-dot) / 2 - var(--border-w) / 2);
+    bottom: auto;
+    left: calc(100% / (2 * var(--td-n)));
+    right: calc(100% / (2 * var(--td-n)));
+    width: auto;
+    height: var(--border-w);
+    background: linear-gradient(90deg, var(--accent), var(--td-line) 60%, var(--accent));
+  }
+
+  .page-training .td-step {
+    align-items: center;
+    text-align: center;
+  }
+
+  /* One pill per line on the rail, so every station has the same shape. */
+  .page-training .td-step-tags {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .page-training .td-step::before {
+    top: calc(-1 * (var(--td-dot) + var(--space-2)));
+    left: calc(50% - var(--td-dot) / 2);
+  }
+
+  .page-training .td-step-name::before {
+    position: absolute;
+    top: calc(-1 * (var(--td-dot) + var(--space-2) + var(--td-above)));
+    inset-inline: 0;
+    line-height: var(--td-num-h);
+    vertical-align: 0;
+  }
+}
+
+/* ---- Sample record: what lands in your bucket ---- */
+/* Industry picker above the panel (shown once its data loads). */
+.page-training .td-sample-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-meta);
+  color: var(--text-muted);
+}
+
+.page-training .td-sample-pick[hidden] {
+  display: none;
+}
+
+.page-training .td-select {
+  position: relative;
+  display: inline-flex;
+  /* A select sizes to its longest option; at large text that outgrew phones. */
+  max-width: 100%;
+}
+
+/* Caret: a rotated corner, so the native arrow can go. */
+.page-training .td-select::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: var(--space-2);
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: var(--border-w) solid var(--accent);
+  border-bottom: var(--border-w) solid var(--accent);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.page-training .td-select select {
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  min-height: var(--tap-min);
+  padding: 0 calc(var(--space-2) * 2 + 0.4rem) 0 var(--space-2);
+  border: var(--border-w) solid var(--td-line);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--accent);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-emphasis);
+}
+
+.page-training .td-select select:hover {
+  border-color: var(--accent);
+}
+
+.page-training .td-select select:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Sized to the record, not the section: about 86 characters of code. */
+.page-training .td-sample {
+  max-width: 42rem;
+  margin: var(--space-2) auto 0;
+  border: var(--border-w) solid var(--hairline-strong);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  overflow: clip;
+}
+
+.page-training .td-sample-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-bottom: var(--border-w) solid var(--hairline);
+  font-family: var(--font-meta);
+  font-size: var(--text-micro);
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.page-training .td-sample-bar::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--status-ok);
+}
+
+.page-training .td-sample pre {
+  margin: 0;
+  padding: var(--space-2);
+  overflow-x: auto;
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  line-height: 1.7;
+  color: var(--text-muted);
+  tab-size: 2;
+}
+
+.page-training .td-sample pre:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: calc(-1 * var(--focus-offset));
+}
+
+.page-training .td-k { color: var(--text); }
+.page-training .td-s { color: var(--accent); }
+.page-training .td-n { color: var(--status-ok); }
+
+.page-training .td-sample figcaption {
+  padding: var(--space-1) var(--space-2) var(--space-1_5);
+  border-top: var(--border-w) solid var(--hairline);
+  font-size: var(--text-meta);
+  color: var(--text-muted);
+}
+
+/* Sample files: a row of download links along the bottom of the panel. */
+.page-training .td-downloads {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--border-w) solid var(--hairline);
+}
+
+.page-training .td-downloads[hidden] {
+  display: none;
+}
+
+.page-training .td-downloads li + li {
+  border-top: var(--border-w) solid var(--hairline);
+}
+
+@media (min-width: 720px) {
+  /* The dataset links carry the longest meta lines: give them the room
+     they need on one line and share the rest evenly. */
+  .page-training .td-downloads {
+    grid-template-columns: repeat(2, minmax(max-content, 1.3fr)) repeat(2, minmax(0, 1fr));
+  }
+
+  .page-training .td-downloads li + li {
+    border-top: 0;
+    border-left: var(--border-w) solid var(--hairline);
+  }
+}
+
+.page-training .td-downloads a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  min-height: 2.75rem;
+  padding: var(--space-1) var(--space-2);
+  color: var(--accent);
+  font-size: var(--text-meta);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) ease;
+}
+
+.page-training .td-downloads a:hover,
+.page-training .td-downloads a:focus-visible {
+  background: var(--accent-soft);
+}
+
+.page-training .td-dl-meta {
+  font-family: var(--font-meta);
+  font-size: var(--text-micro);
+  letter-spacing: var(--td-tracking-label);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ---- Closing call to action ---- */
+.page-training .td-cta {
+  position: relative;
+  isolation: isolate;
+  /* Narrower than the content column, so the card hugs its two lines. */
+  width: min(100% - 2 * var(--grid-margin), 46rem);
+  margin: var(--td-rhythm) auto;
+  padding: var(--space-5) var(--space-3);
+  border: var(--border-w) solid var(--td-line);
+  border-radius: var(--radius-l);
+  background:
+    radial-gradient(80% 120% at 50% 0%, var(--accent-soft), transparent 70%),
+    color-mix(in srgb, var(--surface) 70%, transparent);
+  box-shadow: var(--accent-glow);
+  text-align: center;
+}
+
+.page-training .td-cta-title {
+  margin: 0 0 var(--space-1_5);
+  font-family: var(--font-display);
+  font-size: var(--type-header);
+  font-weight: var(--weight);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.page-training .td-cta-text {
+  margin: 0 auto var(--space-3);
+  max-width: 34rem;
+  font-size: var(--type-lead);
+  line-height: var(--leading-body);
+  color: var(--text-muted);
+  /* One sentence: split it evenly rather than leave a short tail. */
+  text-wrap: balance;
+}
+
+.page-training .td-cta .services-cta {
+  margin: 0;
+}
+
+/* Two equal buttons, so the pair sits dead centre under the title. */
+.page-training .td-cta .services-cta .btn {
+  flex: 0 0 11rem;
+  justify-content: center;
+}
+
+/* ---- Motion: same reveal as the home track record ---- */
+@media not (prefers-reduced-motion: reduce) {
+  @supports (animation-timeline: view()) {
+    .page-training .td-step,
+    .page-training .td-stat,
+    .page-training .td-feature,
+    .page-training .td-sample,
+    .page-training .td-cta {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+/* ---- What I'm reading: one linked research card ---- */
+.page-training .td-paper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--space-3);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color var(--dur-fast) ease;
+}
+
+.page-training .td-paper:hover,
+.page-training .td-paper:focus-visible {
+  border-color: var(--accent);
+}
+
+.page-training .td-paper-meta,
+.page-training .td-paper-link {
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-meta);
+  color: var(--accent);
+}
+
+.page-training .td-paper-title {
+  font-family: var(--font-display);
+  font-size: var(--type-title);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  color: var(--text);
+}
+
+.page-training .td-paper-text {
+  font-size: var(--type-text);
+  line-height: var(--leading-body);
+  text-wrap: pretty;
+  color: var(--td-copy);
+}
+
+/* Wide hero: give the intro paragraph more line length so the left column
+   is about as tall as the Page Pete card, not a narrow tower. */
+@media (min-width: 1200px) {
+  .page-training .hero-lede {
+    max-width: 64ch;
+  }
+}
+
+/* ---- Contract panel: six roles, three-up on wide screens ---- */
+@media (min-width: 900px) {
+  .page-training .td-features--six > .td-feature:nth-child(3n + 1) {
+    border-left: 0;
+  }
+
+  .page-training .td-features--six > .td-feature:nth-child(n + 4) {
+    border-top: var(--border-w) solid var(--hairline);
+  }
+}

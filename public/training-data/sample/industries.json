@@ -1,0 +1,372 @@
+{
+	"note": "Real records per industry for /training-data/, each from our own pipeline (a sample file, a larger gzip, a data card and Croissant metadata under sample/<industry>/). The first is also baked into the page.",
+	"industries": [
+		{
+			"id": "software",
+			"label": "Software and developer docs",
+			"file": "sample/kubernetes-concepts-sample.jsonl",
+			"real": true,
+			"caption": "A real record from the sample below, shortened: Kubernetes documentation, collected under CC BY 4.0. It records which release the page describes, the upstream commit that last changed it and every feature gate's stage, so a model learns what is true for your version. Partner rows carry the partner, the licence and the batch instead.",
+			"record": {
+				"id": "doc_015a60122d03",
+				"title": "Leases",
+				"text": "Distributed systems often have a need for leases, which provide a…",
+				"origin": "crawl",
+				"source_url": "https://kubernetes.io/docs/concepts/architecture/leases/",
+				"license": "CC-BY-4.0",
+				"robots_txt": "allowed",
+				"ai_opt_out": "none found",
+				"collected_week": "2026-W50",
+				"docs_version": "v1.37",
+				"last_modified": "2026-03-31",
+				"upstream_commit": "kubernetes/website@70b8f1d1c4",
+				"outline": [
+					"Node heartbeats",
+					"Leader election",
+					"API server identity",
+					"Workloads"
+				],
+				"feature_states": [
+					{
+						"gate": "ControllerManagerReleaseLeaderElectionLockOnExit",
+						"stage": "alpha",
+						"since": "v1.36",
+						"default": "off"
+					},
+					{
+						"gate": "APIServerIdentity",
+						"stage": "beta",
+						"since": "v1.26",
+						"default": "on"
+					}
+				],
+				"api_objects": [
+					"Lease"
+				],
+				"api_versions": [
+					"coordination.k8s.io/v1"
+				],
+				"code_blocks": {
+					"shell": 2,
+					"plain": 1,
+					"yaml": 1
+				},
+				"word_count": 734,
+				"quality_score": 0.85,
+				"minhash_cluster": "c_0005",
+				"split": "train",
+				"pii_spans_masked": 0,
+				"pipeline_version": "sample-1.1"
+			},
+			"downloads": [
+				{
+					"href": "kubernetes-concepts-sample.jsonl",
+					"label": "Sample dataset",
+					"meta": "JSONL · 37 docs · 420 KB",
+					"download": true
+				},
+				{
+					"href": "DATACARD.md",
+					"label": "Data card",
+					"meta": "Markdown"
+				},
+				{
+					"href": "funnel-report.jsonl",
+					"label": "Funnel report",
+					"meta": "JSONL"
+				},
+				{
+					"href": "croissant.jsonld",
+					"label": "Croissant metadata",
+					"meta": "JSON-LD"
+				}
+			]
+		},
+		{
+			"id": "security",
+			"label": "Cybersecurity",
+			"file": "sample/cybersecurity/cybersecurity-sample.jsonl",
+			"caption": "A real record from the sample below, shortened: a GitHub-reviewed security advisory (CC BY 4.0) joined to CISA's Known Exploited Vulnerabilities list and FIRST's EPSS scores, so each row says how severe the flaw is, whether a fix exists and how likely it is to be exploited.",
+			"record": {
+				"id": "f14192a07ea6ade067e2ae3c0cc8548b285366f50247b0f96e2b92cd59281ccc",
+				"title": "Kubeflow Pipelines API server lacks authorization for shared pipeline uploads",
+				"text": "In multi-user mode, the Kubeflow Pipelines API server's HTTP…",
+				"origin": "feed",
+				"source_url": "https://github.com/advisories/GHSA-rjr3-43j3-4q8g",
+				"license": "CC-BY-4.0",
+				"ai_opt_out": "none found",
+				"collected": "2026-12-11",
+				"doc_type": "advisory",
+				"ghsa_id": "GHSA-rjr3-43j3-4q8g",
+				"cve_id": "CVE-2026-77596",
+				"severity": "critical",
+				"cvss_v3_score": 9.6,
+				"cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
+				"cwe_ids": [
+					"CWE-639",
+					"CWE-862"
+				],
+				"packages": [
+					"github.com/kubeflow/pipelines"
+				],
+				"ecosystems": [
+					"go"
+				],
+				"patched": true,
+				"known_exploited": false,
+				"epss": 0.00404,
+				"epss_percentile": 0.36753,
+				"epss_date": "2026-12-11",
+				"outline": [
+					"Overview",
+					"Affected packages",
+					"Weaknesses",
+					"Description",
+					"Exploitation"
+				],
+				"word_count": 1893,
+				"tokens": 3959,
+				"quality_score": 0.911,
+				"minhash_cluster": "c_5b69fb5420",
+				"split": "train"
+			},
+			"real": true,
+			"downloads": [
+				{
+					"href": "cybersecurity/cybersecurity-sample.jsonl",
+					"label": "Sample",
+					"meta": "JSONL · 20 docs · 356 KB",
+					"download": true
+				},
+				{
+					"href": "cybersecurity/cybersecurity-full.jsonl.gz",
+					"label": "Full set",
+					"meta": "JSONL.gz · 57 docs · 196 KB",
+					"download": true
+				},
+				{
+					"href": "cybersecurity/cybersecurity-DATACARD.md",
+					"label": "Data card",
+					"meta": "Markdown"
+				},
+				{
+					"href": "cybersecurity/cybersecurity-croissant.jsonld",
+					"label": "Croissant metadata",
+					"meta": "JSON-LD"
+				}
+			]
+		},
+		{
+			"id": "research",
+			"label": "Scientific research",
+			"file": "sample/research/research-sample.jsonl",
+			"caption": "A real record from the sample below, shortened: a PLOS research article, kept because its own XML grants CC BY 4.0, with journal, field of science, references, figures and data availability. Sources that opt out of AI training are dropped, not worked around.",
+			"record": {
+				"id": "3168d9c0be5dbb9a4623a443cf118f5baf78cf7d060a41e1336a21be16d87cc0",
+				"title": "Quantum-enhanced wafer failure prediction in semiconductor fabrication",
+				"text": "In recent years, rapid advancements in semiconductor manufacturing…",
+				"origin": "feed",
+				"source_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0361400",
+				"license": "CC-BY-4.0",
+				"ai_opt_out": "none found",
+				"collected": "2026-12-11",
+				"doc_type": "research-article",
+				"doi": "10.1371/journal.pone.0361400",
+				"journal": "PLOS One",
+				"published": "2026-11-10",
+				"field": "Computer and information sciences",
+				"authors": [
+					"Chenchu Sai Sashank Kapuluru",
+					"Srikumar Kukunuri",
+					"Sunil Chinnadurai",
+					"+4 more"
+				],
+				"subject_areas": [
+					"Computer and information sciences",
+					"Physical sciences",
+					"Research and analysis methods"
+				],
+				"references_count": 29,
+				"figures": 5,
+				"tables": 0,
+				"has_data_availability": false,
+				"license_url": "http://creativecommons.org/licenses/by/4.0/",
+				"outline": [
+					"Abstract",
+					"1. Introduction",
+					"2. Materials",
+					"3. Quantum machine learning models",
+					"4. Methodology"
+				],
+				"word_count": 5028,
+				"tokens": 6941,
+				"quality_score": 0.94,
+				"minhash_cluster": "c_6491bc3fab",
+				"split": "train"
+			},
+			"real": true,
+			"downloads": [
+				{
+					"href": "research/research-sample.jsonl",
+					"label": "Sample",
+					"meta": "JSONL · 20 docs · 897 KB",
+					"download": true
+				},
+				{
+					"href": "research/research-full.jsonl.gz",
+					"label": "Full set",
+					"meta": "JSONL.gz · 59 docs · 1.1 MB",
+					"download": true
+				},
+				{
+					"href": "research/research-DATACARD.md",
+					"label": "Data card",
+					"meta": "Markdown"
+				},
+				{
+					"href": "research/research-croissant.jsonld",
+					"label": "Croissant metadata",
+					"meta": "JSON-LD"
+				}
+			]
+		},
+		{
+			"id": "education",
+			"label": "Education",
+			"file": "sample/education/education-sample.jsonl",
+			"caption": "A real record from the sample below, shortened: a section of an OpenStax textbook (CC BY 4.0), pinned to the upstream commit it came from, with its chapter, exercises and worked examples, and equations kept as LaTeX.",
+			"record": {
+				"id": "f79fbda539cf4e35010c4f45a99fadfa3e663e691924b8c6674e37a9c8fda923",
+				"title": "Newton's First Law of Motion: Inertia",
+				"text": "1. A body at rest tends to remain at rest. 2. A body in motion…",
+				"origin": "feed",
+				"source_url": "https://github.com/openstax/osbooks-physics/blob/56e71824e73e371c0d20eb68a77611aa438b5f89/modules/m54138/index.cnxml",
+				"license": "CC-BY-4.0",
+				"ai_opt_out": "none found",
+				"collected": "2026-12-11",
+				"doc_type": "textbook-section",
+				"book": "Physics",
+				"chapter": "Forces and Newton’s Laws of Motion",
+				"section_number": 3,
+				"module_id": "m54138",
+				"upstream_commit": "openstax/osbooks-physics@56e71824e7",
+				"outline": [
+					"Section Key Terms",
+					"Newton’s First Law and Friction",
+					"Mass and Inertia",
+					"Section Summary",
+					"Key Equations"
+				],
+				"exercises": 21,
+				"worked_examples": 0,
+				"equations": 5,
+				"figures": 2,
+				"glossary_terms": 7,
+				"word_count": 3733,
+				"tokens": 4798,
+				"quality_score": 0.843,
+				"minhash_cluster": "c_888f5ed851",
+				"split": "train"
+			},
+			"real": true,
+			"downloads": [
+				{
+					"href": "education/education-sample.jsonl",
+					"label": "Sample",
+					"meta": "JSONL · 20 docs · 348 KB",
+					"download": true
+				},
+				{
+					"href": "education/education-full.jsonl.gz",
+					"label": "Full set",
+					"meta": "JSONL.gz · 60 docs · 389 KB",
+					"download": true
+				},
+				{
+					"href": "education/education-DATACARD.md",
+					"label": "Data card",
+					"meta": "Markdown"
+				},
+				{
+					"href": "education/education-croissant.jsonld",
+					"label": "Croissant metadata",
+					"meta": "JSON-LD"
+				}
+			]
+		},
+		{
+			"id": "public-sector",
+			"label": "Public sector",
+			"file": "sample/public-sector/public-sector-sample.jsonl",
+			"caption": "A real record from the sample below, shortened: a Federal Register document (a US government work) with the CFR parts it changes, its docket, RIN, effective date and whether it is a significant rule.",
+			"record": {
+				"id": "97031710134b4c065e3c3849f6487c6be761f902886b79651f37b3381e60ce93",
+				"title": "FLSA Claims and Compliance",
+				"text": "The Office of Personnel Management (OPM) confirms that the direct…",
+				"origin": "feed",
+				"source_url": "https://www.federalregister.gov/documents/2026/11/20/2026-23730/flsa-claims-and-compliance",
+				"license": "USGov",
+				"ai_opt_out": "none found",
+				"collected": "2026-12-11",
+				"doc_type": "final-rule",
+				"document_number": "2026-23730",
+				"fr_citation": "91 FR 75166",
+				"action": "Direct final rule; confirmation of effective date.",
+				"agencies": [
+					"Personnel Management Office"
+				],
+				"cfr_affected": [
+					"5 CFR 551"
+				],
+				"docket_ids": [
+					"Docket ID: OPM-2026-0467"
+				],
+				"rin": "3206-AO74",
+				"published": "2026-11-20",
+				"effective_date": "2026-09-29",
+				"significant_eo12866": true,
+				"topics": [
+					"Government employees",
+					"Wages"
+				],
+				"outline": [
+					"Agency",
+					"Action",
+					"Summary",
+					"Dates",
+					"Addresses"
+				],
+				"word_count": 4340,
+				"tokens": 6180,
+				"quality_score": 0.937,
+				"minhash_cluster": "c_ffa4d52727",
+				"split": "train"
+			},
+			"real": true,
+			"downloads": [
+				{
+					"href": "public-sector/public-sector-sample.jsonl",
+					"label": "Sample",
+					"meta": "JSONL · 20 docs · 380 KB",
+					"download": true
+				},
+				{
+					"href": "public-sector/public-sector-full.jsonl.gz",
+					"label": "Full set",
+					"meta": "JSONL.gz · 54 docs · 1.6 MB",
+					"download": true
+				},
+				{
+					"href": "public-sector/public-sector-DATACARD.md",
+					"label": "Data card",
+					"meta": "Markdown"
+				},
+				{
+					"href": "public-sector/public-sector-croissant.jsonld",
+					"label": "Croissant metadata",
+					"meta": "JSON-LD"
+				}
+			]
+		}
+	]
+}
