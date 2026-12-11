@@ -726,3 +726,16 @@
   text-wrap: pretty;
   color: var(--td-copy);
 }
+
+/* Hero: "Data delivery" label leading the delivery-target chips. */
+.page-training .td-delivery-chips {
+  margin-top: var(--space-1);
+}
+
+.page-training .td-chip-label {
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-muted);
+}

@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="/css/tokens.css?v=b015e492f61e">
   <link rel="stylesheet" href="/css/site.css?v=0c702d48731c">
   <link rel="stylesheet" href="/css/home.css?v=5c01b41e63cc">
-  <link rel="stylesheet" href="/css/training.css?v=5a37caa23e7f">
+  <link rel="stylesheet" href="/css/training.css?v=55eb80830c23">
 </head>
 <body class="page-home page-shell page-training">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -63,11 +63,20 @@
         <div class="hero-copy">
           <p class="hero-eyebrow"><span class="hero-eyebrow-name">Pager Pete</span><span class="hero-eyebrow-role">AI training data</span></p>
           <h1 id="hero-title" class="hero-title"><span class="hero-title-line">Training data</span> <span class="hero-title-line">you can trace</span></h1>
-          <p class="hero-lede">Clean, documented data for AI teams, with every row traced back to its source. I build and run compliant crawlers for you, or bring in the expert data you already buy from a partner, and deliver both to your cloud storage or through an API. You work directly with the engineer who runs it, and we review it together every week.</p>
+          <p class="hero-lede">Clean, documented data for AI teams, with every row traced back to its source. I build and run compliant crawlers for you, or bring in the expert data you already buy from a partner, and deliver both wherever your team trains: S3, GCS, Azure, Snowflake, Databricks or an API. You work directly with the engineer who runs it, and we review it together every week.</p>
           <ul class="hero-chips meta" aria-label="At a glance">
             <li class="hero-chip">Crawled data</li>
             <li class="hero-chip">Partner data</li>
             <li class="hero-chip">Sample before you sign</li>
+          </ul>
+          <ul class="hero-chips meta td-delivery-chips" aria-label="Data delivery">
+            <li class="td-chip-label" aria-hidden="true">Data delivery</li>
+            <li class="hero-chip">S3</li>
+            <li class="hero-chip">GCS</li>
+            <li class="hero-chip">Azure</li>
+            <li class="hero-chip">Snowflake</li>
+            <li class="hero-chip">Databricks</li>
+            <li class="hero-chip">API</li>
           </ul>
           <div class="hero-book-stack">
             <p class="hero-cta">
@@ -137,7 +146,7 @@
         <p class="visually-hidden" id="face-name-hero">Peter Gilham, DevOps Engineer · open to a full-time remote role · Mexico City, US Central hours · 24/7 on call · British English · Pay by ACH, wire or card in the US, SEPA or Wise in the EU, Deel, or crypto</p>
       </div>
       <ul class="td-stats" aria-label="Service levels">
-        <li class="td-stat"><span class="td-stat-value">99.9%</span><span class="td-stat-label">Delivery availability</span></li>
+        <li class="td-stat"><span class="td-stat-value">Own account</span><span class="td-stat-label">AWS, closed with proof</span></li>
         <li class="td-stat"><span class="td-stat-value">24/7</span><span class="td-stat-label">Monitoring and alerts</span></li>
         <li class="td-stat"><span class="td-stat-value">Weekly</span><span class="td-stat-label">Review with the engineer</span></li>
         <li class="td-stat"><span class="td-stat-value">Every row</span><span class="td-stat-label">Source, licence, opt-outs</span></li>
@@ -148,7 +157,7 @@
       <div class="services-wrap">
         <div class="services-chapter services-chapter--proof">
         <h2 id="crawled-title" class="services-subtitle">Crawled data</h2>
-        <p class="td-lede">Tell me the domains, languages and volumes your model needs. I build and run the crawlers, clean what they collect, and deliver training-ready data on a schedule. Your team never has to touch a scraper.</p>
+        <p class="td-lede">Tell me the domains, fields, languages and volumes your model needs. I build Scrapy crawlers customised to your sources, schema and delivery, run them, clean what they collect and deliver training-ready data on a schedule, so your team never has to touch a scraper.</p>
         <ul class="td-tags td-tags--centre" aria-label="Keywords"><li class="td-tag">Pretraining</li><li class="td-tag">Domain corpora</li><li class="td-tag">RAG</li><li class="td-tag">Evals</li></ul>
         <ul class="td-features">
           <li class="td-feature"><span class="td-feature-num" aria-hidden="true">01</span><h3 class="td-feature-title">Compliant by design</h3><p class="td-feature-text">Public pages only. robots.txt, site terms, rate limits and AI opt-outs are checked before every fetch and logged per URL, as evidence for your legal team.</p></li>
@@ -180,7 +189,7 @@
         <h2 id="pipeline-title" class="services-subtitle">Pipeline</h2>
         <p class="td-lede">A seven-stage pipeline built on industry best practice. Every release ships with a report of what each stage removed, so you see the quality instead of taking it on trust.</p>
         <ol class="td-flow" aria-label="Pipeline stages">
-          <li class="td-step"><span class="td-step-name">Source</span><ul class="td-step-tags"><li class="td-tag">Crawl</li><li class="td-tag">Partner</li></ul></li>
+          <li class="td-step"><span class="td-step-name">Source</span><ul class="td-step-tags"><li class="td-tag">Scrapy</li><li class="td-tag">Partner</li></ul></li>
           <li class="td-step"><span class="td-step-name">Extract</span><ul class="td-step-tags"><li class="td-tag">trafilatura</li><li class="td-tag">Language ID</li></ul></li>
           <li class="td-step"><span class="td-step-name">Filter</span><ul class="td-step-tags"><li class="td-tag">URL blocklist</li><li class="td-tag">Quality rules</li></ul></li>
           <li class="td-step"><span class="td-step-name">Deduplicate</span><ul class="td-step-tags"><li class="td-tag">Exact hash</li><li class="td-tag">MinHash LSH</li></ul></li>
@@ -203,9 +212,9 @@
         <h2 id="delivery-title" class="services-subtitle">Delivery</h2>
         <p class="td-lede">Delivered the way your training stack already reads it, with the paperwork your legal team needs.</p>
         <ul class="proof-list">
-          <li class="proof-item"><h3 class="td-card-title"><span>Versioned releases</span><span class="td-card-num">01</span></h3><p class="proof-text">Parquet or JSONL in your S3, GCS or Azure storage, each with a manifest, checksums, a data card and Croissant metadata, and re-runnable from its pinned config.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Parquet</li><li class="td-tag">Croissant</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Versioned releases</span><span class="td-card-num">01</span></h3><p class="proof-text">Parquet or JSONL in S3, GCS, Azure, Snowflake or Databricks, with a manifest, checksums, a data card and Croissant metadata, re-runnable from its pinned config.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Parquet</li><li class="td-tag">Croissant</li></ul></li>
           <li class="proof-item"><h3 class="td-card-title"><span>Updates and API</span><span class="td-card-num">02</span></h3><p class="proof-text">A full snapshot first, then daily or weekly delta updates for data that goes stale, such as RAG and agent corpora. Prefer to pull? Query the same releases through an API.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Delta updates</li><li class="td-tag">API</li></ul></li>
-          <li class="proof-item"><h3 class="td-card-title"><span>Run like production</span><span class="td-card-num">03</span></h3><p class="proof-text">Crawlers, pipeline and delivery run on AWS EKS with monitoring and 24/7 alerting, by the engineer who built them. The 99.9% target covers delivery of each release.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">AWS EKS</li><li class="td-tag">99.9% target</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Run like production</span><span class="td-card-num">03</span></h3><p class="proof-text">Runs in an AWS account of its own, on ECS Fargate to keep costs down or EKS for larger crawls, with monitoring and 24/7 alerting by the engineer who built it.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">ECS or EKS</li><li class="td-tag">Own AWS account</li></ul></li>
         </ul>
         <p class="td-sample-pick" hidden><label for="td-industry">Sample record for</label> <span class="td-select"><select id="td-industry"><option value="software">Software and developer docs</option><option value="healthcare">Healthcare and life sciences</option><option value="finance">Financial services</option><option value="legal">Legal</option><option value="support">Customer support</option><option value="ecommerce">E-commerce and retail</option><option value="research">Scientific research</option><option value="news">News and media</option><option value="security">Cybersecurity</option><option value="education">Education</option><option value="public-sector">Public sector</option><option value="manufacturing">Manufacturing and engineering</option></select></span></p>
         <figure class="td-sample">
@@ -278,7 +287,11 @@
           </details>
           <details class="faq-item">
             <summary class="faq-q">How is my data kept secure?</summary>
-            <p class="faq-a">Releases land in storage you own, through a cross-account role you can revoke at any time. All data is encrypted in transit and at rest, access is least-privilege and logged, and working copies are deleted when the engagement ends.</p>
+            <p class="faq-a">Releases land in storage you own, through a cross-account role you can revoke at any time. All data is encrypted in transit and at rest, and access is least-privilege and logged. Your pipeline runs in an AWS account used for nobody else; when the engagement ends, working copies are deleted and the account is closed, and you receive proof of both.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">Where does my pipeline run?</summary>
+            <p class="faq-a">On AWS, in an account of its own. You choose how it runs: ECS Fargate is the lower-cost default and suits most scheduled crawls, while EKS costs more but suits many crawlers running at once, or a team that already standardises on Kubernetes. The Scrapy code is identical on both, so you can switch later.</p>
           </details>
           <details class="faq-item">
             <summary class="faq-q">What happens in the weekly review?</summary>
