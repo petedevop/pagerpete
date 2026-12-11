@@ -9,7 +9,7 @@ const scalar = (v) => `<span class="${typeof v === "string" ? "td-s" : "td-n"}">
 const key = (k) => `<span class="td-k">"${escapeHtml(k)}"</span>`;
 
 /** Widest line a nested container may fill before it breaks onto rows. */
-const FLAT_MAX = 84;
+const FLAT_MAX = 86;
 
 /**
  * Highlighted JSON.stringify(v, null, 2), except a nested object or array

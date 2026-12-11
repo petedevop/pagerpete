@@ -3,7 +3,7 @@
 
 import { bindComposer } from "./pager-form.js?v=60d481af4282";
 import { bindPaymentsTip } from "./payments-tip.js?v=3283c156d872";
-import { bindIndustrySamples } from "./td-samples.js?v=b515b05f6042";
+import { bindIndustrySamples } from "./td-samples.js?v=471876ec93c3";
 
 function boot() {
 	bindComposer();
