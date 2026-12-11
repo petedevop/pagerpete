@@ -2,7 +2,7 @@
 
 BASE ?= main
 
-.PHONY: help install lint format format-check typecheck wrangler-types test test-web test-scripts coverage schema site dist dryrun check predeploy dev seed migrate-local verify-upstreams scan-history cv cv-pdf cv-widows-update cv-widows-record og favicon scan-docs size-report gates hooks test-hooks tour-prep tour tour-gate tour-gate-full tour-ui tour-ux tour-chaos tour-report tour-shots-update tour-clean tour-findings tour-copy tour-coverage tour-live lint-workflows live-posture stamp preview promote release d1-export leads lead-blocks leads-backup install-leads-backup traffic events testimonials
+.PHONY: help install lint format format-check typecheck wrangler-types test test-web test-scripts coverage schema site dist dryrun check predeploy dev seed migrate-local verify-upstreams scan-history cv cv-pdf cv-widows-update cv-widows-record og favicon scan-docs size-report gates hooks test-hooks tour-prep tour tour-gate tour-gate-full tour-ui tour-ux tour-chaos tour-report tour-shots-update tour-clean tour-findings tour-copy tour-coverage tour-live lint-workflows live-posture stamp preview promote release d1-export leads lead-blocks leads-backup install-leads-backup traffic events testimonials td-samples
 
 help:
 	@echo "pagerpete.com — common targets"
@@ -35,6 +35,7 @@ help:
 	@echo "  make stamp                content-hash ?v= on public JS/CSS/HTML"
 	@echo "  make dist                 minify public/ to dist/ (deploy asset tree)"
 	@echo "  make testimonials         bake config/testimonials.json into index.html (approved only)"
+	@echo "  make td-samples           bake industries.json (order + first record) into /training-data/"
 	@echo "  make cv / cv-pdf          bake CV into index.html + PDF (cv-pdf alone regenerates PDF)"
 	@echo "  make cv-widows-update     shrink CV widow baseline (remove fixed lines only)"
 	@echo "  make og                   regenerate public/og.png (Playwright; after brand/tagline changes)"
@@ -99,6 +100,10 @@ schema:
 
 testimonials:
 	node scripts/prerender-testimonials.mjs
+	node scripts/stamp-assets.mjs
+
+td-samples:
+	node scripts/prerender-td-samples.mjs
 	node scripts/stamp-assets.mjs
 
 site:

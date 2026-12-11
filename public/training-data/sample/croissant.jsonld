@@ -32,7 +32,7 @@
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "url": "https://pagerpete.com/training-data/",
   "citeAs": "Kubernetes Documentation, (c) The Kubernetes Authors, CC BY 4.0",
-  "version": "sample-1.0",
+  "version": "sample-1.1",
   "distribution": [
     {
       "@type": "cr:FileObject",
@@ -40,7 +40,7 @@
       "name": "kubernetes-concepts-sample.jsonl",
       "contentUrl": "https://pagerpete.com/training-data/sample/kubernetes-concepts-sample.jsonl",
       "encodingFormat": "application/jsonlines",
-      "sha256": "1aeaf32410c9e62eb2480c9657013af92eb2dd5164be19d252484ce4b6a0be9d"
+      "sha256": "4f9fe51f6246c4f57ed01b68e4a85e82603f4b7cdcc5ea6e74b13415175d4cb7"
     }
   ],
   "recordSet": [
@@ -141,6 +141,51 @@
         },
         {
           "@type": "cr:Field",
+          "@id": "documents/docs_version",
+          "name": "docs_version",
+          "description": "Kubernetes release the page documents.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "kubernetes-concepts-sample.jsonl"
+            },
+            "extract": {
+              "column": "docs_version"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/last_modified",
+          "name": "last_modified",
+          "description": "Date the source page last changed.",
+          "dataType": "sc:Date",
+          "source": {
+            "fileObject": {
+              "@id": "kubernetes-concepts-sample.jsonl"
+            },
+            "extract": {
+              "column": "last_modified"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/upstream_commit",
+          "name": "upstream_commit",
+          "description": "kubernetes/website commit that last changed the page.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "kubernetes-concepts-sample.jsonl"
+            },
+            "extract": {
+              "column": "upstream_commit"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
           "@id": "documents/minhash_cluster",
           "name": "minhash_cluster",
           "description": "Near-duplicate cluster after MinHash LSH.",
@@ -151,6 +196,21 @@
             },
             "extract": {
               "column": "minhash_cluster"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/split",
+          "name": "split",
+          "description": "train or held_out, assigned per near-duplicate cluster.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "kubernetes-concepts-sample.jsonl"
+            },
+            "extract": {
+              "column": "split"
             }
           }
         },

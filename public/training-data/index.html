@@ -216,31 +216,46 @@
           <li class="proof-item"><h3 class="td-card-title"><span>Updates and API</span><span class="td-card-num">02</span></h3><p class="proof-text">A full snapshot first, then daily or weekly delta updates for data that goes stale, such as RAG and agent corpora. Prefer to pull? Query the same releases through an API.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Delta updates</li><li class="td-tag">API</li></ul></li>
           <li class="proof-item"><h3 class="td-card-title"><span>Run like production</span><span class="td-card-num">03</span></h3><p class="proof-text">Runs in an AWS account of its own, on ECS Fargate to keep costs down or EKS for larger crawls, with monitoring and 24/7 alerting by the engineer who built it.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">ECS or EKS</li><li class="td-tag">Own AWS account</li></ul></li>
         </ul>
-        <p class="td-sample-pick" hidden><label for="td-industry">Sample record for</label> <span class="td-select"><select id="td-industry"><option value="software">Software and developer docs</option><option value="healthcare">Healthcare and life sciences</option><option value="finance">Financial services</option><option value="legal">Legal</option><option value="support">Customer support</option><option value="ecommerce">E-commerce and retail</option><option value="research">Scientific research</option><option value="news">News and media</option><option value="security">Cybersecurity</option><option value="education">Education</option><option value="public-sector">Public sector</option><option value="manufacturing">Manufacturing and engineering</option></select></span></p>
+        <p class="td-sample-pick" hidden><label for="td-industry">Sample record for</label> <span class="td-select"><select id="td-industry"><option value="support">Customer support and AI agents</option><option value="healthcare">Healthcare and life sciences</option><option value="software">Software and developer docs</option><option value="finance">Financial services</option><option value="security">Cybersecurity</option><option value="legal">Legal</option><option value="research">Scientific research</option><option value="ecommerce">E-commerce and retail</option><option value="news">News and media</option><option value="manufacturing">Manufacturing and engineering</option><option value="education">Education</option><option value="public-sector">Public sector</option></select></span></p>
         <figure class="td-sample">
-          <div class="td-sample-bar" id="td-sample-file" aria-hidden="true">sample/kubernetes-concepts-sample.jsonl</div>
+          <div class="td-sample-bar" id="td-sample-file" aria-hidden="true">example/support.jsonl</div>
           <pre tabindex="0" aria-label="Sample record"><code id="td-sample-code">{
-  <span class="td-k">"id"</span>: <span class="td-s">&quot;doc_22747335768b&quot;</span>,
-  <span class="td-k">"title"</span>: <span class="td-s">&quot;Leases&quot;</span>,
-  <span class="td-k">"text"</span>: <span class="td-s">&quot;Distributed systems often have a need for leases, which provide a…&quot;</span>,
-  <span class="td-k">"origin"</span>: <span class="td-s">&quot;crawl&quot;</span>,
-  <span class="td-k">"source_url"</span>: <span class="td-s">&quot;https://kubernetes.io/docs/concepts/architecture/leases/&quot;</span>,
-  <span class="td-k">"license"</span>: <span class="td-s">&quot;CC-BY-4.0&quot;</span>,
-  <span class="td-k">"robots_txt"</span>: <span class="td-s">&quot;allowed&quot;</span>,
-  <span class="td-k">"ai_opt_out"</span>: <span class="td-s">&quot;none found&quot;</span>,
-  <span class="td-k">"collected_week"</span>: <span class="td-s">&quot;2026-W50&quot;</span>,
+  <span class="td-k">"id"</span>: <span class="td-s">&quot;conv_41d9e07ab3c5&quot;</span>,
+  <span class="td-k">"origin"</span>: <span class="td-s">&quot;partner&quot;</span>,
+  <span class="td-k">"partner"</span>: <span class="td-s">&quot;your-data-partner&quot;</span>,
+  <span class="td-k">"license"</span>: <span class="td-s">&quot;partner agreement&quot;</span>,
+  <span class="td-k">"batch"</span>: <span class="td-s">&quot;2026-W49-03&quot;</span>,
+  <span class="td-k">"channel"</span>: <span class="td-s">&quot;chat&quot;</span>,
+  <span class="td-k">"turns"</span>: [
+    {<span class="td-k">"role"</span>: <span class="td-s">&quot;customer&quot;</span>, <span class="td-k">"t"</span>: <span class="td-n">0</span>, <span class="td-k">"text"</span>: <span class="td-s">&quot;I was charged twice, card [CARD_LAST4].&quot;</span>},
+    {<span class="td-k">"role"</span>: <span class="td-s">&quot;agent&quot;</span>, <span class="td-k">"t"</span>: <span class="td-n">41</span>, <span class="td-k">"text"</span>: <span class="td-s">&quot;Sorry, [NAME], I can see the duplicate and…&quot;</span>},
+    {<span class="td-k">"role"</span>: <span class="td-s">&quot;customer&quot;</span>, <span class="td-k">"t"</span>: <span class="td-n">95</span>, <span class="td-k">"text"</span>: <span class="td-s">&quot;OK, how long until it&#39;s back?&quot;</span>}
+  ],
+  <span class="td-k">"actions"</span>: [
+    {<span class="td-k">"tool"</span>: <span class="td-s">&quot;billing.lookup_invoice&quot;</span>, <span class="td-k">"status"</span>: <span class="td-s">&quot;ok&quot;</span>},
+    {<span class="td-k">"tool"</span>: <span class="td-s">&quot;billing.refund&quot;</span>, <span class="td-k">"amount"</span>: <span class="td-s">&quot;[AMOUNT]&quot;</span>, <span class="td-k">"status"</span>: <span class="td-s">&quot;ok&quot;</span>}
+  ],
+  <span class="td-k">"policy_check"</span>: <span class="td-s">&quot;refund within 30-day window&quot;</span>,
+  <span class="td-k">"verified_outcome"</span>: {<span class="td-k">"refund_posted"</span>: <span class="td-n">true</span>, <span class="td-k">"source"</span>: <span class="td-s">&quot;billing system&quot;</span>},
+  <span class="td-k">"trajectory_label"</span>: <span class="td-s">&quot;success&quot;</span>,
+  <span class="td-k">"intent"</span>: <span class="td-s">&quot;billing.duplicate_charge&quot;</span>,
+  <span class="td-k">"secondary_intents"</span>: [<span class="td-s">&quot;billing.refund_timeline&quot;</span>],
+  <span class="td-k">"kb_refs"</span>: [<span class="td-s">&quot;KB-1042&quot;</span>],
+  <span class="td-k">"resolution"</span>: <span class="td-s">&quot;refunded&quot;</span>,
+  <span class="td-k">"first_contact_resolution"</span>: <span class="td-n">true</span>,
+  <span class="td-k">"escalated"</span>: <span class="td-n">false</span>,
+  <span class="td-k">"handle_time_s"</span>: <span class="td-n">312</span>,
+  <span class="td-k">"csat"</span>: <span class="td-n">5</span>,
+  <span class="td-k">"qa_rubric"</span>: {<span class="td-k">"accuracy"</span>: <span class="td-n">5</span>, <span class="td-k">"empathy"</span>: <span class="td-n">4</span>, <span class="td-k">"policy"</span>: <span class="td-n">5</span>},
+  <span class="td-k">"sentiment"</span>: {<span class="td-k">"start"</span>: <span class="td-n">-0.6</span>, <span class="td-k">"end"</span>: <span class="td-n">0.4</span>},
+  <span class="td-k">"pii_masked"</span>: {<span class="td-k">"CARD_LAST4"</span>: <span class="td-n">1</span>, <span class="td-k">"NAME"</span>: <span class="td-n">1</span>, <span class="td-k">"EMAIL"</span>: <span class="td-n">1</span>},
+  <span class="td-k">"pii_method"</span>: <span class="td-s">&quot;presidio+rules&quot;</span>,
   <span class="td-k">"lang"</span>: <span class="td-s">&quot;en&quot;</span>,
-  <span class="td-k">"domain"</span>: <span class="td-s">&quot;software-docs/kubernetes/architecture&quot;</span>,
-  <span class="td-k">"word_count"</span>: <span class="td-n">734</span>,
-  <span class="td-k">"quality_score"</span>: <span class="td-n">0.85</span>,
-  <span class="td-k">"quality_method"</span>: <span class="td-s">&quot;heuristic-v1&quot;</span>,
-  <span class="td-k">"minhash_cluster"</span>: <span class="td-s">&quot;c_0005&quot;</span>,
-  <span class="td-k">"pii_spans_masked"</span>: <span class="td-n">0</span>,
-  <span class="td-k">"pipeline_version"</span>: <span class="td-s">&quot;sample-1.0&quot;</span>
+  <span class="td-k">"pipeline_version"</span>: <span class="td-s">&quot;sample-1.1&quot;</span>
 }</code></pre>
-          <figcaption id="td-sample-caption">A real record from the sample below: Kubernetes documentation, collected under CC BY 4.0. Every row says where it came from and whether we were allowed to take it; partner rows carry the partner, the licence and the batch instead.</figcaption>
+          <figcaption id="td-sample-caption">Example record: a partner&#39;s chat as timed turns with the agent&#39;s tool calls, checked against the billing system so the label is what happened, not what the agent said. That makes it training data for agents, not just chatbots. Intents, policy checks and QA scores travel with it, and personal data is swapped for typed placeholders. Values are illustrative; your real sample is built from your sources before you sign.</figcaption>
           <ul class="td-downloads">
-            <li><a href="/training-data/sample/kubernetes-concepts-sample.jsonl" download>Sample dataset<span class="td-dl-meta">JSONL · 37 docs · 400 KB</span></a></li>
+            <li><a href="/training-data/sample/kubernetes-concepts-sample.jsonl" download>Sample dataset<span class="td-dl-meta">JSONL · 37 docs · 420 KB</span></a></li>
             <li><a href="/training-data/sample/DATACARD.md">Data card<span class="td-dl-meta">Markdown</span></a></li>
             <li><a href="/training-data/sample/funnel-report.jsonl">Funnel report<span class="td-dl-meta">JSONL</span></a></li>
             <li><a href="/training-data/sample/croissant.jsonld">Croissant metadata<span class="td-dl-meta">JSON-LD</span></a></li>
@@ -325,6 +340,6 @@
   </footer>
   <script type="module" src="/js/tap.js?v=278bd7c9ef38"></script>
   <script type="module" src="/js/payments-tip.js?v=3283c156d872"></script>
-  <script type="module" src="/js/training.js?v=6bdb0ee7a349"></script>
+  <script type="module" src="/js/training.js?v=1a7b78d7e751"></script>
 </body>
 </html>

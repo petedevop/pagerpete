@@ -1,30 +1,81 @@
 {
-	"note": "Example records per industry for /training-data/. Only \"software\" is a real row (from kubernetes-concepts-sample.jsonl); the rest show the fields each industry usually asks for, with illustrative values.",
+	"note": "Example records per industry for /training-data/, strongest first; the first one is also baked into the page. Only \"software\" is a real row (from kubernetes-concepts-sample.jsonl); the rest show the fields each industry usually asks for, with illustrative values.",
 	"industries": [
 		{
-			"id": "software",
-			"label": "Software and developer docs",
-			"file": "sample/kubernetes-concepts-sample.jsonl",
-			"real": true,
-			"caption": "A real record from the sample below: Kubernetes documentation, collected under CC BY 4.0. Every row says where it came from and whether we were allowed to take it; partner rows carry the partner, the licence and the batch instead.",
+			"id": "support",
+			"label": "Customer support and AI agents",
+			"file": "example/support.jsonl",
+			"caption": "Example record: a partner's chat as timed turns with the agent's tool calls, checked against the billing system so the label is what happened, not what the agent said. That makes it training data for agents, not just chatbots. Intents, policy checks and QA scores travel with it, and personal data is swapped for typed placeholders. Values are illustrative; your real sample is built from your sources before you sign.",
 			"record": {
-				"id": "doc_22747335768b",
-				"title": "Leases",
-				"text": "Distributed systems often have a need for leases, which provide a…",
-				"origin": "crawl",
-				"source_url": "https://kubernetes.io/docs/concepts/architecture/leases/",
-				"license": "CC-BY-4.0",
-				"robots_txt": "allowed",
-				"ai_opt_out": "none found",
-				"collected_week": "2026-W50",
+				"id": "conv_41d9e07ab3c5",
+				"origin": "partner",
+				"partner": "your-data-partner",
+				"license": "partner agreement",
+				"batch": "2026-W49-03",
+				"channel": "chat",
+				"turns": [
+					{
+						"role": "customer",
+						"t": 0,
+						"text": "I was charged twice, card [CARD_LAST4]."
+					},
+					{
+						"role": "agent",
+						"t": 41,
+						"text": "Sorry, [NAME], I can see the duplicate and…"
+					},
+					{
+						"role": "customer",
+						"t": 95,
+						"text": "OK, how long until it's back?"
+					}
+				],
+				"actions": [
+					{
+						"tool": "billing.lookup_invoice",
+						"status": "ok"
+					},
+					{
+						"tool": "billing.refund",
+						"amount": "[AMOUNT]",
+						"status": "ok"
+					}
+				],
+				"policy_check": "refund within 30-day window",
+				"verified_outcome": {
+					"refund_posted": true,
+					"source": "billing system"
+				},
+				"trajectory_label": "success",
+				"intent": "billing.duplicate_charge",
+				"secondary_intents": [
+					"billing.refund_timeline"
+				],
+				"kb_refs": [
+					"KB-1042"
+				],
+				"resolution": "refunded",
+				"first_contact_resolution": true,
+				"escalated": false,
+				"handle_time_s": 312,
+				"csat": 5,
+				"qa_rubric": {
+					"accuracy": 5,
+					"empathy": 4,
+					"policy": 5
+				},
+				"sentiment": {
+					"start": -0.6,
+					"end": 0.4
+				},
+				"pii_masked": {
+					"CARD_LAST4": 1,
+					"NAME": 1,
+					"EMAIL": 1
+				},
+				"pii_method": "presidio+rules",
 				"lang": "en",
-				"domain": "software-docs/kubernetes/architecture",
-				"word_count": 734,
-				"quality_score": 0.85,
-				"quality_method": "heuristic-v1",
-				"minhash_cluster": "c_0005",
-				"pii_spans_masked": 0,
-				"pipeline_version": "sample-1.0"
+				"pipeline_version": "sample-1.1"
 			}
 		},
 		{
@@ -102,7 +153,65 @@
 				"pmc_oa_group": "oa_comm",
 				"lang": "en",
 				"quality_score": 0.91,
-				"pipeline_version": "sample-1.0"
+				"pipeline_version": "sample-1.1"
+			}
+		},
+		{
+			"id": "software",
+			"label": "Software and developer docs",
+			"file": "sample/kubernetes-concepts-sample.jsonl",
+			"real": true,
+			"caption": "A real record from the sample below, shortened: Kubernetes documentation, collected under CC BY 4.0. It records which release the page describes, the upstream commit that last changed it and every feature gate's stage, so a model learns what is true for your version. Partner rows carry the partner, the licence and the batch instead.",
+			"record": {
+				"id": "doc_015a60122d03",
+				"title": "Leases",
+				"text": "Distributed systems often have a need for leases, which provide a…",
+				"origin": "crawl",
+				"source_url": "https://kubernetes.io/docs/concepts/architecture/leases/",
+				"license": "CC-BY-4.0",
+				"robots_txt": "allowed",
+				"ai_opt_out": "none found",
+				"collected_week": "2026-W50",
+				"docs_version": "v1.37",
+				"last_modified": "2026-03-31",
+				"upstream_commit": "kubernetes/website@70b8f1d1c4",
+				"outline": [
+					"Node heartbeats",
+					"Leader election",
+					"API server identity",
+					"Workloads"
+				],
+				"feature_states": [
+					{
+						"gate": "ControllerManagerReleaseLeaderElectionLockOnExit",
+						"stage": "alpha",
+						"since": "v1.36",
+						"default": "off"
+					},
+					{
+						"gate": "APIServerIdentity",
+						"stage": "beta",
+						"since": "v1.26",
+						"default": "on"
+					}
+				],
+				"api_objects": [
+					"Lease"
+				],
+				"api_versions": [
+					"coordination.k8s.io/v1"
+				],
+				"code_blocks": {
+					"shell": 2,
+					"plain": 1,
+					"yaml": 1
+				},
+				"word_count": 734,
+				"quality_score": 0.85,
+				"minhash_cluster": "c_0005",
+				"split": "train",
+				"pii_spans_masked": 0,
+				"pipeline_version": "sample-1.1"
 			}
 		},
 		{
@@ -164,319 +273,7 @@
 				},
 				"lang": "en",
 				"quality_score": 0.88,
-				"pipeline_version": "sample-1.0"
-			}
-		},
-		{
-			"id": "legal",
-			"label": "Legal",
-			"file": "example/legal.jsonl",
-			"caption": "Example record: a published opinion with its governing law, posture, standard of review, dissent and later treatment, and every citation parsed. Proprietary headnotes are left out. Values are illustrative; your real sample is built from your sources before you sign.",
-			"record": {
-				"id": "doc_b2a7c40e9f16",
-				"citation": "… F.4th … (9th Cir. 2026)",
-				"court": "ca9",
-				"court_name": "US Court of Appeals, 9th Circuit",
-				"jurisdiction": "US-federal",
-				"jurisdiction_basis": "diversity",
-				"governing_law": "California",
-				"decision_date": "2026-06-18",
-				"precedential_status": "Published",
-				"opinion_type": "majority",
-				"panel_size": 3,
-				"practice_area": "contracts",
-				"procedural_posture": "appeal from summary judgment",
-				"standard_of_review": "de novo",
-				"disposition": "affirmed in part, reversed in part",
-				"separate_opinions": [
-					{
-						"type": "dissent",
-						"by": "1 of 3"
-					}
-				],
-				"text": "We review summary judgment de novo. The limitation clause…",
-				"cites": [
-					{
-						"cite": "… U.S. … (1986)",
-						"treatment": "followed"
-					},
-					{
-						"cite": "… F.3d … (9th Cir. 2009)",
-						"treatment": "distinguished"
-					}
-				],
-				"statutes": [
-					"Cal. Com. Code § 2719"
-				],
-				"segments": [
-					"background",
-					"standard of review",
-					"analysis",
-					"disposition"
-				],
-				"cited_by": 7,
-				"negative_treatment": "none found",
-				"citation_parser": "eyecite",
-				"headnotes": "excluded (proprietary)",
-				"origin": "crawl",
-				"source_url": "https://www.courtlistener.com/opinion/…/",
-				"license": "public domain",
-				"compliance": {
-					"robots_txt": "allowed",
-					"ai_opt_out": "none found"
-				},
-				"lang": "en",
-				"quality_score": 0.9,
-				"pipeline_version": "sample-1.0"
-			}
-		},
-		{
-			"id": "support",
-			"label": "Customer support",
-			"file": "example/support.jsonl",
-			"caption": "Example record: a partner's chat as timed turns with the agent's tool calls, so it can train agents and not just chatbots. Intents, policy checks, QA scores and outcome travel with it, with personal data swapped for typed placeholders. Values are illustrative; your real sample is built from your sources before you sign.",
-			"record": {
-				"id": "conv_41d9e07ab3c5",
-				"origin": "partner",
-				"partner": "your-data-partner",
-				"license": "partner agreement",
-				"batch": "2026-W49-03",
-				"channel": "chat",
-				"turns": [
-					{
-						"role": "customer",
-						"t": 0,
-						"text": "Charged twice this month, card [CARD_LAST4]."
-					},
-					{
-						"role": "agent",
-						"t": 41,
-						"text": "Sorry, [NAME], I can see the duplicate and…"
-					},
-					{
-						"role": "customer",
-						"t": 95,
-						"text": "OK, how long until it's back?"
-					}
-				],
-				"actions": [
-					{
-						"tool": "billing.lookup_invoice",
-						"status": "ok"
-					},
-					{
-						"tool": "billing.refund",
-						"amount": "[AMOUNT]",
-						"status": "ok"
-					}
-				],
-				"policy_check": "refund within 30-day window",
-				"intent": "billing.duplicate_charge",
-				"secondary_intents": [
-					"billing.refund_timeline"
-				],
-				"kb_refs": [
-					"KB-1042"
-				],
-				"resolution": "refunded",
-				"first_contact_resolution": true,
-				"escalated": false,
-				"handle_time_s": 312,
-				"csat": 5,
-				"qa_rubric": {
-					"accuracy": 5,
-					"empathy": 4,
-					"policy": 5
-				},
-				"sentiment": {
-					"start": -0.6,
-					"end": 0.4
-				},
-				"pii_masked": {
-					"CARD_LAST4": 1,
-					"NAME": 1,
-					"EMAIL": 1
-				},
-				"pii_method": "presidio+rules",
-				"lang": "en",
-				"pipeline_version": "sample-1.0"
-			}
-		},
-		{
-			"id": "ecommerce",
-			"label": "E-commerce and retail",
-			"file": "example/ecommerce.jsonl",
-			"caption": "Example record: a partner's catalogue normalised to one schema, with Google product category, typed attributes, search queries graded Exact, Substitute or Complement, and return reasons. Values are illustrative; your real sample is built from your sources before you sign.",
-			"record": {
-				"id": "prod_9a6f2c18e04b",
-				"origin": "partner",
-				"partner": "your-data-partner",
-				"license": "partner agreement",
-				"batch": "2026-W49-01",
-				"gtin_check": "valid check digit",
-				"google_product_category": {
-					"id": 663,
-					"path": "… > Cookware & Bakeware > Cookware > Stock Pots"
-				},
-				"title": "Tri-ply stainless steel stockpot, 5 L, with glass lid",
-				"title_raw": "STOCKPOT 5QT S/S W/LID **BEST SELLER**",
-				"description": "Aluminium core runs up the sides for even heat on gas and…",
-				"attributes": {
-					"material": "18/10 stainless steel",
-					"construction": "tri-ply",
-					"capacity_l": 4.7,
-					"induction": true,
-					"oven_safe_c": 260,
-					"dishwasher_safe": true
-				},
-				"units_normalised": {
-					"capacity": "5 qt → 4.7 L"
-				},
-				"price": {
-					"amount": 49.0,
-					"currency": "USD"
-				},
-				"queries": [
-					{
-						"q": "induction stock pot 5 qt",
-						"esci": "exact"
-					},
-					{
-						"q": "pasta pot with strainer",
-						"esci": "substitute"
-					},
-					{
-						"q": "stock pot ladle",
-						"esci": "complement"
-					}
-				],
-				"returns": {
-					"rate": 0.04,
-					"top_reason": "lid fit"
-				},
-				"reviews": {
-					"count": 1284,
-					"avg": 4.6
-				},
-				"attribute_fill_rate": 0.92,
-				"dedup_group": "g_7731",
-				"locale": "en-US",
-				"schema_check": "pass",
-				"pipeline_version": "sample-1.0"
-			}
-		},
-		{
-			"id": "research",
-			"label": "Scientific research",
-			"file": "example/research.jsonl",
-			"caption": "Example record: an arXiv paper kept only because its own licence allows reuse, linked to its published version, with LaTeX intact, results tables pulled out and test-set overlap flagged. Values are illustrative; your real sample is built from your sources before you sign.",
-			"record": {
-				"id": "doc_e7c2b9014fa8",
-				"arxiv_id": "2611.…",
-				"version": "v2",
-				"published_doi": "10.…",
-				"openalex_id": "W…",
-				"title": "Sparse attention for long-context retrieval",
-				"section": "3. Method",
-				"text": "We learn a sparse mask $M_{ij} \\in \\{0,1\\}$ that keeps…",
-				"math": "latex",
-				"source_format": "latex",
-				"categories": [
-					"cs.LG",
-					"cs.CL"
-				],
-				"references": {
-					"count": 42,
-					"resolved_doi": 38,
-					"resolver": "OpenAlex"
-				},
-				"results": [
-					{
-						"dataset": "…",
-						"metric": "recall@10",
-						"value": 0.912,
-						"table": "Table 2"
-					}
-				],
-				"code": {
-					"linked": true,
-					"license": "MIT"
-				},
-				"datasets_used": [
-					"…",
-					"…"
-				],
-				"retraction_check": "clear",
-				"benchmark_overlap": "flagged: 2 of its test sets",
-				"license": "CC-BY-4.0",
-				"compliance": {
-					"robots_txt": "allowed",
-					"ai_opt_out": "none found"
-				},
-				"license_rule": "keep CC BY, CC BY-SA, CC0; drop arXiv default",
-				"origin": "crawl",
-				"source_url": "https://arxiv.org/abs/2611.…",
-				"lang": "en",
-				"quality_score": 0.93,
-				"pipeline_version": "sample-1.0"
-			}
-		},
-		{
-			"id": "news",
-			"label": "News and media",
-			"file": "example/news.jsonl",
-			"caption": "Example record: licensed partner news with IPTC Media Topics, quotes tied to who said them, linked entities, wire copies grouped and C2PA content credentials checked. Training rights are kept separate from display rights. Values are illustrative; your real sample is built from your sources before you sign.",
-			"record": {
-				"id": "art_3b8e51d07c2f",
-				"origin": "partner",
-				"partner": "your-data-partner",
-				"license": "licensed for training",
-				"batch": "2026-W50-02",
-				"rights": {
-					"training": true,
-					"rag_display": false,
-					"expires": "2028-12-31"
-				},
-				"headline": "Port volumes recover as shipping rates ease",
-				"dateline": "ROTTERDAM",
-				"published_at": "2026-12-08T14:20:00Z",
-				"updated_at": "2026-12-08T17:05:00Z",
-				"text": "Container volumes at the region's largest ports rose for…",
-				"word_count": 742,
-				"quotes": [
-					{
-						"speaker": "port authority spokesperson",
-						"verb": "said",
-						"text": "Volumes are…"
-					}
-				],
-				"entities": [
-					{
-						"name": "Port of Rotterdam",
-						"type": "ORG",
-						"wikidata": "Q…"
-					}
-				],
-				"genre": "news",
-				"is_opinion": false,
-				"iptc_media_topics": [
-					{
-						"qcode": "medtop:04000000",
-						"label": "economy, business and finance"
-					},
-					{
-						"qcode": "medtop:20000343",
-						"label": "waterway and maritime transport"
-					}
-				],
-				"wire_cluster": "w_0419",
-				"is_wire_copy": false,
-				"corrections": 1,
-				"c2pa": "manifest verified",
-				"paywall": "metered",
-				"lang": "en",
-				"quality_score": 0.87,
-				"pipeline_version": "sample-1.0"
+				"pipeline_version": "sample-1.1"
 			}
 		},
 		{
@@ -535,106 +332,280 @@
 					"ai_opt_out": "none found"
 				},
 				"lang": "en",
-				"pipeline_version": "sample-1.0"
+				"pipeline_version": "sample-1.1"
 			}
 		},
 		{
-			"id": "education",
-			"label": "Education",
-			"file": "example/education.jsonl",
-			"caption": "Example record: a question built from an open textbook, with Bloom's level, distractors tied to misconceptions, item statistics from real test-takers and a benchmark contamination check. Values are illustrative; your real sample is built from your sources before you sign.",
+			"id": "legal",
+			"label": "Legal",
+			"file": "example/legal.jsonl",
+			"caption": "Example record: a published opinion with its governing law, posture, standard of review, dissent and later treatment, and every citation parsed. Proprietary headnotes are left out. Values are illustrative; your real sample is built from your sources before you sign.",
 			"record": {
-				"id": "qa_6f1c08b2d9e4",
-				"subject": "biology",
-				"level": "introductory college",
-				"book": "Biology 2e",
-				"chapter": "4. Cell Structure",
-				"item_type": "multiple_choice",
-				"blooms_level": "understand",
-				"question": "Why do most cells stay microscopic?",
-				"options": [
-					"A. Larger cells cannot divide",
-					"B. Volume grows faster than surface area",
-					"C. Membranes cannot stretch",
-					"D. DNA limits cell size"
-				],
-				"answer": "B",
-				"rationale": "Volume grows as r³ but surface only as r², so large cells…",
-				"distractor_misconceptions": {
-					"A": "size limits division",
-					"C": "membranes are rigid"
-				},
-				"answer_span": {
-					"start": 1312,
-					"end": 1490
-				},
-				"item_stats": {
-					"n": 412,
-					"p_value": 0.62,
-					"point_biserial": 0.38
-				},
-				"benchmark_overlap": "none (13-gram vs MMLU, ARC)",
-				"reading_level_fk": 10.8,
-				"authoring": "drafted from source, reviewed by subject expert",
-				"origin": "crawl",
-				"source_url": "https://openstax.org/books/biology-2e/pages/…",
-				"license": "CC-BY-4.0",
-				"compliance": {
-					"robots_txt": "allowed",
-					"ai_opt_out": "none found"
-				},
-				"attribution": "OpenStax, Biology 2e, CC BY 4.0",
-				"lang": "en",
-				"pipeline_version": "sample-1.0"
-			}
-		},
-		{
-			"id": "public-sector",
-			"label": "Public sector",
-			"file": "example/public-sector.jsonl",
-			"caption": "Example record: a Federal Register final rule linked to its proposal, docket, RIN, legal authority and CFR parts. Preamble and regulatory text are kept apart, and comment responses and cost-benefit figures are kept. Values are illustrative; your real sample is built from your sources before you sign.",
-			"record": {
-				"id": "doc_a95e3f20c7b8",
-				"fr_citation": "91 FR …",
-				"fr_doc_number": "2026-…",
-				"agency": "Environmental Protection Agency",
-				"action": "final rule",
-				"rin": "2060-A…",
-				"docket_id": "EPA-HQ-OAR-2026-…",
-				"cfr_affected": [
-					"40 CFR Part 98"
-				],
-				"authority": "42 U.S.C. 7401–7671q",
-				"related": [
+				"id": "doc_b2a7c40e9f16",
+				"citation": "… F.4th … (9th Cir. 2026)",
+				"court": "ca9",
+				"court_name": "US Court of Appeals, 9th Circuit",
+				"jurisdiction": "US-federal",
+				"jurisdiction_basis": "diversity",
+				"governing_law": "California",
+				"decision_date": "2026-06-18",
+				"precedential_status": "Published",
+				"opinion_type": "majority",
+				"panel_size": 3,
+				"practice_area": "contracts",
+				"procedural_posture": "appeal from summary judgment",
+				"standard_of_review": "de novo",
+				"disposition": "affirmed in part, reversed in part",
+				"separate_opinions": [
 					{
-						"type": "proposed rule",
-						"fr": "90 FR …"
+						"type": "dissent",
+						"by": "1 of 3"
 					}
 				],
-				"published": "2026-11-03",
-				"effective_date": "2027-01-02",
-				"significant_eo12866": true,
-				"cra_major_rule": true,
-				"section": "II. Summary of Final Amendments",
-				"doc_part": "preamble",
-				"text": "This rule updates reporting requirements for facilities that…",
-				"amendatory_instruction": "Amend § 98.3 by revising paragraph (c)(4)…",
-				"comments_received": 1146,
-				"comment_responses": 23,
-				"cost_benefit": {
-					"source": "regulatory impact analysis",
-					"annual_cost_usd": "…"
-				},
+				"text": "We review summary judgment de novo. The limitation clause…",
+				"cites": [
+					{
+						"cite": "… U.S. … (1986)",
+						"treatment": "followed"
+					},
+					{
+						"cite": "… F.3d … (9th Cir. 2009)",
+						"treatment": "distinguished"
+					}
+				],
+				"statutes": [
+					"Cal. Com. Code § 2719"
+				],
+				"segments": [
+					"background",
+					"standard of review",
+					"analysis",
+					"disposition"
+				],
+				"cited_by": 7,
+				"negative_treatment": "none found",
+				"citation_parser": "eyecite",
+				"pin_cites": "star paging kept (*1023)",
+				"headnotes": "excluded (proprietary)",
 				"origin": "crawl",
-				"source_url": "https://www.federalregister.gov/documents/…",
+				"source_url": "https://www.courtlistener.com/opinion/…/",
 				"license": "public domain",
 				"compliance": {
 					"robots_txt": "allowed",
 					"ai_opt_out": "none found"
 				},
 				"lang": "en",
-				"quality_score": 0.89,
-				"pipeline_version": "sample-1.0"
+				"quality_score": 0.9,
+				"pipeline_version": "sample-1.1"
+			}
+		},
+		{
+			"id": "research",
+			"label": "Scientific research",
+			"file": "example/research.jsonl",
+			"caption": "Example record: an arXiv paper kept only because its own licence allows reuse, linked to its published version, with LaTeX intact, results tables pulled out and test-set overlap flagged. Values are illustrative; your real sample is built from your sources before you sign.",
+			"record": {
+				"id": "doc_e7c2b9014fa8",
+				"arxiv_id": "2611.…",
+				"version": "v2",
+				"authors": {
+					"count": 5,
+					"orcid": 4
+				},
+				"affiliations_ror": [
+					"https://ror.org/…"
+				],
+				"funders": [
+					{
+						"name": "…",
+						"crossref_funder_id": "…"
+					}
+				],
+				"published_doi": "10.…",
+				"openalex_id": "W…",
+				"title": "Sparse attention for long-context retrieval",
+				"section": "3. Method",
+				"text": "We learn a sparse mask $M_{ij} \\in \\{0,1\\}$ that keeps…",
+				"math": "latex",
+				"source_format": "latex",
+				"latex_prep": "comments stripped, \\newcommand macros expanded",
+				"categories": [
+					"cs.LG",
+					"cs.CL"
+				],
+				"references": {
+					"count": 42,
+					"resolved_doi": 38,
+					"resolver": "OpenAlex"
+				},
+				"results": [
+					{
+						"dataset": "…",
+						"metric": "recall@10",
+						"value": 0.912,
+						"table": "Table 2"
+					}
+				],
+				"code": {
+					"linked": true,
+					"license": "MIT"
+				},
+				"datasets_used": [
+					"…",
+					"…"
+				],
+				"retraction_check": "clear",
+				"benchmark_overlap": "flagged: 2 of its test sets",
+				"license": "CC-BY-4.0",
+				"compliance": {
+					"robots_txt": "allowed",
+					"ai_opt_out": "none found"
+				},
+				"license_rule": "keep CC BY, CC BY-SA, CC0; drop arXiv default",
+				"origin": "crawl",
+				"source_url": "https://arxiv.org/abs/2611.…",
+				"lang": "en",
+				"quality_score": 0.93,
+				"pipeline_version": "sample-1.1"
+			}
+		},
+		{
+			"id": "ecommerce",
+			"label": "E-commerce and retail",
+			"file": "example/ecommerce.jsonl",
+			"caption": "Example record: a partner's catalogue normalised to one schema, with Google product category, typed attributes, search queries graded Exact, Substitute or Complement, and return reasons. Values are illustrative; your real sample is built from your sources before you sign.",
+			"record": {
+				"id": "prod_9a6f2c18e04b",
+				"origin": "partner",
+				"partner": "your-data-partner",
+				"license": "partner agreement",
+				"batch": "2026-W49-01",
+				"gtin_check": "valid check digit",
+				"google_product_category": {
+					"id": 663,
+					"path": "… > Cookware & Bakeware > Cookware > Stock Pots"
+				},
+				"title": "Tri-ply stainless steel stockpot, 5 L, with glass lid",
+				"title_raw": "STOCKPOT 5QT S/S W/LID **BEST SELLER**",
+				"description": "Aluminium core runs up the sides for even heat on gas and…",
+				"attributes": {
+					"material": "18/10 stainless steel",
+					"construction": "tri-ply",
+					"capacity_l": 4.7,
+					"induction": true,
+					"oven_safe_c": 260,
+					"dishwasher_safe": true
+				},
+				"images": {
+					"count": 6,
+					"alt_text": true,
+					"main_on_white": true
+				},
+				"units_normalised": {
+					"capacity": "5 qt → 4.7 L"
+				},
+				"price": {
+					"amount": 49.0,
+					"currency": "USD"
+				},
+				"queries": [
+					{
+						"q": "induction stock pot 5 qt",
+						"esci": "exact"
+					},
+					{
+						"q": "pasta pot with strainer",
+						"esci": "substitute"
+					},
+					{
+						"q": "stock pot ladle",
+						"esci": "complement"
+					}
+				],
+				"returns": {
+					"rate": 0.04,
+					"top_reason": "lid fit"
+				},
+				"reviews": {
+					"count": 1284,
+					"avg": 4.6
+				},
+				"attribute_fill_rate": 0.92,
+				"dedup_group": "g_7731",
+				"locale": "en-US",
+				"schema_check": "pass",
+				"pipeline_version": "sample-1.1"
+			}
+		},
+		{
+			"id": "news",
+			"label": "News and media",
+			"file": "example/news.jsonl",
+			"caption": "Example record: licensed partner news with IPTC Media Topics, quotes tied to who said them, linked entities and places, relative dates resolved, wire copies grouped and C2PA content credentials checked. Training rights are kept separate from display rights. Values are illustrative; your real sample is built from your sources before you sign.",
+			"record": {
+				"id": "art_3b8e51d07c2f",
+				"origin": "partner",
+				"partner": "your-data-partner",
+				"license": "licensed for training",
+				"batch": "2026-W50-02",
+				"rights": {
+					"training": true,
+					"rag_display": false,
+					"expires": "2028-12-31"
+				},
+				"headline": "Port volumes recover as shipping rates ease",
+				"dateline": "ROTTERDAM",
+				"published_at": "2026-12-08T14:20:00Z",
+				"updated_at": "2026-12-08T17:05:00Z",
+				"text": "Container volumes at the region's largest ports rose for…",
+				"word_count": 742,
+				"quotes": [
+					{
+						"speaker": "port authority spokesperson",
+						"verb": "said",
+						"text": "Volumes are…"
+					}
+				],
+				"entities": [
+					{
+						"name": "Port of Rotterdam",
+						"type": "ORG",
+						"wikidata": "Q…"
+					}
+				],
+				"places": [
+					{
+						"name": "Rotterdam",
+						"geonames": 2747891
+					}
+				],
+				"time_expressions": [
+					{
+						"text": "for a third month",
+						"timex3": "P3M",
+						"anchor": "2026-12-08"
+					}
+				],
+				"genre": "news",
+				"is_opinion": false,
+				"iptc_media_topics": [
+					{
+						"qcode": "medtop:04000000",
+						"label": "economy, business and finance"
+					},
+					{
+						"qcode": "medtop:20000343",
+						"label": "waterway and maritime transport"
+					}
+				],
+				"wire_cluster": "w_0419",
+				"is_wire_copy": false,
+				"corrections": 1,
+				"c2pa": "manifest verified",
+				"paywall": "metered",
+				"lang": "en",
+				"quality_score": 0.87,
+				"pipeline_version": "sample-1.1"
 			}
 		},
 		{
@@ -674,6 +645,9 @@
 					"safety glasses",
 					"nitrile gloves"
 				],
+				"regulations": [
+					"OSHA 29 CFR 1910.147"
+				],
 				"steps": [
 					{
 						"n": 1,
@@ -707,7 +681,119 @@
 				],
 				"safety_critical": true,
 				"units": "SI (converted from imperial)",
-				"pipeline_version": "sample-1.0"
+				"pipeline_version": "sample-1.1"
+			}
+		},
+		{
+			"id": "education",
+			"label": "Education",
+			"file": "example/education.jsonl",
+			"caption": "Example record: a question built from an open textbook, with Bloom's level, distractors tied to misconceptions, a hint ladder for tutoring, item statistics from real test-takers and a benchmark contamination check. Values are illustrative; your real sample is built from your sources before you sign.",
+			"record": {
+				"id": "qa_6f1c08b2d9e4",
+				"subject": "biology",
+				"level": "introductory college",
+				"book": "Biology 2e",
+				"chapter": "4. Cell Structure",
+				"item_type": "multiple_choice",
+				"blooms_level": "understand",
+				"question": "Why do most cells stay microscopic?",
+				"options": [
+					"A. Larger cells cannot divide",
+					"B. Volume grows faster than surface area",
+					"C. Membranes cannot stretch",
+					"D. DNA limits cell size"
+				],
+				"answer": "B",
+				"rationale": "Volume grows as r³ but surface only as r², so large cells…",
+				"distractor_misconceptions": {
+					"A": "size limits division",
+					"C": "membranes are rigid"
+				},
+				"prerequisites": [
+					"surface area of a sphere",
+					"diffusion"
+				],
+				"hints": [
+					"Compare how r² and r³ grow.",
+					"Double r: what happens to each?"
+				],
+				"answer_span": {
+					"start": 1312,
+					"end": 1490
+				},
+				"item_stats": {
+					"n": 412,
+					"p_value": 0.62,
+					"point_biserial": 0.38
+				},
+				"benchmark_overlap": "none (13-gram vs MMLU, ARC)",
+				"reading_level_fk": 10.8,
+				"authoring": "drafted from source, reviewed by subject expert",
+				"origin": "crawl",
+				"source_url": "https://openstax.org/books/biology-2e/pages/…",
+				"license": "CC-BY-4.0",
+				"compliance": {
+					"robots_txt": "allowed",
+					"ai_opt_out": "none found"
+				},
+				"attribution": "OpenStax, Biology 2e, CC BY 4.0",
+				"lang": "en",
+				"pipeline_version": "sample-1.1"
+			}
+		},
+		{
+			"id": "public-sector",
+			"label": "Public sector",
+			"file": "example/public-sector.jsonl",
+			"caption": "Example record: a Federal Register final rule linked to its proposal, docket, RIN, legal authority and CFR parts. Preamble and regulatory text are kept apart, and comment responses and cost-benefit figures are kept. Values are illustrative; your real sample is built from your sources before you sign.",
+			"record": {
+				"id": "doc_a95e3f20c7b8",
+				"fr_citation": "91 FR …",
+				"fr_doc_number": "2026-…",
+				"agency": "Environmental Protection Agency",
+				"action": "final rule",
+				"rin": "2060-A…",
+				"docket_id": "EPA-HQ-OAR-2026-…",
+				"cfr_affected": [
+					"40 CFR 98 subpart C",
+					"40 CFR 98 subpart D"
+				],
+				"naics_affected": [
+					"221112"
+				],
+				"authority": "42 U.S.C. 7401–7671q",
+				"related": [
+					{
+						"type": "proposed rule",
+						"fr": "90 FR …"
+					}
+				],
+				"published": "2026-11-03",
+				"effective_date": "2027-01-02",
+				"significant_eo12866": true,
+				"cra_major_rule": true,
+				"rfa": "§ 605(b) certified: no significant small-entity impact",
+				"section": "II. Summary of Final Amendments",
+				"doc_part": "preamble",
+				"text": "This rule updates reporting requirements for facilities that…",
+				"amendatory_instruction": "Amend § 98.3 by revising paragraph (c)(4)…",
+				"comments_received": 1146,
+				"comment_responses": 23,
+				"cost_benefit": {
+					"source": "regulatory impact analysis",
+					"annual_cost_usd": "…"
+				},
+				"origin": "crawl",
+				"source_url": "https://www.federalregister.gov/documents/…",
+				"license": "public domain",
+				"compliance": {
+					"robots_txt": "allowed",
+					"ai_opt_out": "none found"
+				},
+				"lang": "en",
+				"quality_score": 0.89,
+				"pipeline_version": "sample-1.1"
 			}
 		}
 	]

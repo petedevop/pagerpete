@@ -175,6 +175,22 @@ describe("training-data industry samples", async () => {
 		}
 	});
 
+	it("the page has the picker order and first record baked in (make td-samples)", async () => {
+		const { bake } = await import("../scripts/prerender-td-samples.mjs");
+		assert.equal(bake(html, items), html);
+	});
+
+	it("the real row shows the enrichment fields the data card documents", () => {
+		const real = items.find((i) => i.real).record;
+		for (const k of [
+			"docs_version",
+			"upstream_commit",
+			"feature_states",
+			"split",
+		])
+			assert.ok(real[k] !== undefined, k);
+	});
+
 	it("renders each record as highlighted JSON that parses back", () => {
 		for (const i of items) {
 			const out = recordHtml(i.record)

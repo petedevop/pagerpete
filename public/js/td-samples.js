@@ -8,12 +8,35 @@ const scalar = (v) => `<span class="${typeof v === "string" ? "td-s" : "td-n"}">
 /** @param {string} k */
 const key = (k) => `<span class="td-k">"${escapeHtml(k)}"</span>`;
 
-/** Widest line a nested container may fill before it breaks onto rows. */
+/** Widest line a nested value may fill before it breaks onto rows. */
 const FLAT_MAX = 86;
 
+/** @param {unknown} v @returns {[string | null, unknown][]} */
+const entriesOf = (v) => (Array.isArray(v) ? v.map((x) => [null, x]) : Object.entries(/** @type {object} */ (v)));
+
 /**
- * Highlighted JSON.stringify(v, null, 2), except a nested object or array
- * of plain values stays on one line when it fits, so records read compact.
+ * One-line form of a value at most two levels deep, as [plain text, html];
+ * null when it nests deeper.
+ * @param {unknown} v
+ * @param {number} [depth]
+ * @returns {[string, string] | null}
+ */
+function inline(v, depth = 2) {
+	if (v === null || typeof v !== "object") return [JSON.stringify(v), scalar(v)];
+	if (!depth) return null;
+	const parts = [];
+	for (const [k, x] of entriesOf(v)) {
+		const one = inline(x, depth - 1);
+		if (!one) return null;
+		parts.push(k === null ? one : [`${JSON.stringify(k)}: ${one[0]}`, `${key(k)}: ${one[1]}`]);
+	}
+	const [o, c] = Array.isArray(v) ? ["[", "]"] : ["{", "}"];
+	return [o + parts.map((x) => x[0]).join(", ") + c, o + parts.map((x) => x[1]).join(", ") + c];
+}
+
+/**
+ * Highlighted JSON.stringify(v, null, 2), except a nested value stays on one
+ * line when it fits (plus its trailing comma), so records read compact.
  * @param {unknown} v
  * @param {string} [pad]
  * @param {number} [lead] characters already on this line
@@ -22,14 +45,9 @@ const FLAT_MAX = 86;
 export function recordHtml(v, pad = "", lead = 0) {
 	if (v === null || typeof v !== "object") return scalar(v);
 	const p = `${pad}  `;
-	const entries = Array.isArray(v) ? v.map((x) => [null, x]) : Object.entries(v);
-	if (pad && entries.every(([, x]) => x === null || typeof x !== "object")) {
-		const flat = Array.isArray(v) ? JSON.stringify(v).length + v.length : JSON.stringify(v).length + 2 * entries.length;
-		if (lead + flat <= FLAT_MAX) {
-			const parts = entries.map(([k, x]) => (k === null ? scalar(x) : `${key(k)}: ${scalar(x)}`)).join(", ");
-			return Array.isArray(v) ? `[${parts}]` : `{${parts}}`;
-		}
-	}
+	const entries = entriesOf(v);
+	const one = pad ? inline(v) : null;
+	if (one && lead + one[0].length < FLAT_MAX) return one[1];
 	if (Array.isArray(v)) return `[\n${v.map((x) => p + recordHtml(x, p, p.length)).join(",\n")}\n${pad}]`;
 	const rows = entries.map(([k, x]) => `${p}${key(/** @type {string} */ (k))}: ${recordHtml(x, p, p.length + JSON.stringify(k).length + 2)}`);
 	return `{\n${rows.join(",\n")}\n${pad}}`;

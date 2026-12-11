@@ -8,7 +8,10 @@ A small, honest run of the pipeline the page describes, standard library only:
   filter     English check + Gopher-style heuristics (thresholds below)
   dedup      exact (sha256 of normalised text) + MinHash LSH (5-word shingles,
              112 permutations, 14 bands x 8 rows, about 0.75 Jaccard)
-  score      heuristic quality score (a stand-in for a trained classifier)
+  score      heuristic quality score (a stand-in for a trained classifier),
+             with the raw filter signals kept on every row
+  enrich     docs version, feature-gate stages, upstream commit, code languages,
+             API objects, glossary terms, outline; leakage-safe split by cluster
   protect    email, public IPv4, phone and secret masking
   deliver    JSONL + funnel report + data card + Croissant metadata
 
@@ -37,7 +40,7 @@ SECTION = "/docs/concepts/"
 UA = "Mozilla/5.0 (compatible; sample-docs-crawler/0.1)"
 AI_AGENTS = ["GPTBot", "ClaudeBot", "CCBot", "Google-Extended", "anthropic-ai"]
 DELAY_S = 2.0
-PIPELINE_VERSION = "sample-1.0"
+PIPELINE_VERSION = "sample-1.1"
 LICENSE = "CC-BY-4.0"
 ATTRIBUTION = "Kubernetes Documentation, (c) The Kubernetes Authors, CC BY 4.0"
 OUT = Path(__file__).resolve().parents[2] / "public" / "training-data" / "sample"
@@ -92,6 +95,8 @@ class DocsyText(HTMLParser):
         self.title = ""
         self.in_h1 = False
         self.out: list[str] = []
+        self.fence_at = -1
+        self.code_langs: list[str] = []
 
     def handle_starttag(self, tag, attrs):
         cls = dict(attrs).get("class") or ""
@@ -110,7 +115,15 @@ class DocsyText(HTMLParser):
             return
         if tag == "pre":
             self.pre += 1
+            self.fence_at = len(self.out)
             self.out.append("\n\n```\n")
+            self.code_langs.append("plain")
+        elif tag == "code" and self.pre and self.fence_at >= 0:
+            m = re.search(r"\blanguage-(\w+)", cls)
+            if m:
+                self.out[self.fence_at] = f"\n\n```{m.group(1)}\n"
+                self.code_langs[-1] = m.group(1)
+            self.fence_at = -1
         elif tag in {"h1", "h2", "h3", "h4"} and not self.pre:
             self.out.append("\n\n" + "#" * int(tag[1]) + " ")
             self.in_h1 = tag == "h1"
@@ -299,6 +312,65 @@ def mask(text: str) -> tuple[str, int]:
     return text, n
 
 
+# ---------------------------------------------------------------- enrich
+
+FEATURE = re.compile(
+    r"feature-state-notice[^>]*?>(?:(?!feature-state-notice).)*?feature-state-stage>(\w+)</span>"
+    r"\s*since Kubernetes (v[\d.]+)(?:;\s*(enabled|disabled) by default)?",
+    re.S,
+)
+GATE = re.compile(r'feature-state-notice[^>]*title="Feature Gate: (\w+)"')
+GLOSSARY = re.compile(r"class=\"?glossary-tooltip\"?[^>]*aria-label=(?:'([^']+)'|\"([^\"]+)\")")
+API_REF = re.compile(r"<a href=\"?/docs/reference/kubernetes-api/[^>\s\"]+\"?>([^<]+)</a>")
+KIND = re.compile(r"^apiVersion:\s*(\S+)\s*\nkind:\s*(\w+)", re.M)
+
+
+def enrich(html: str, text: str, langs: list[str]) -> dict:
+    """Signals a docs-model buyer filters on, all read from the page itself."""
+    features = []
+    for m in re.finditer(r"feature-state-notice", html):
+        seg = html[m.start() : m.start() + 1200]
+        f = FEATURE.match(seg)
+        if not f:
+            continue
+        g = GATE.match(seg)
+        features.append(
+            {
+                "gate": g.group(1) if g else None,
+                "stage": f.group(1).lower(),
+                "since": f.group(2),
+                **({"default": "on" if f.group(3) == "enabled" else "off"} if f.group(3) else {}),
+            }
+        )
+    version = re.search(r"dropdown-item href=\"?https://kubernetes\.io/?\"?>(v[\d.]+)<", html)
+    modified = re.search(r'article:modified_time" content="([^"]+)"', html)
+    commit = re.search(r"kubernetes/website/commit/([0-9a-f]{40})", html)
+    declared = KIND.findall(text)
+    api = sorted({k for _, k in declared} | {a.strip() for a in API_REF.findall(html)})
+    api_versions = sorted({g for g, _ in declared})
+    glossary = sorted({a or b for a, b in GLOSSARY.findall(html)})
+    counts: dict[str, int] = {}
+    for lang in langs:
+        counts[lang] = counts.get(lang, 0) + 1
+    return {
+        "docs_version": version.group(1) if version else None,
+        "content_type": "concept",
+        "last_modified": modified.group(1)[:10] if modified else None,
+        "upstream_commit": f"kubernetes/website@{commit.group(1)[:10]}" if commit else None,
+        "outline": re.findall(r"^## (.+)$", text, flags=re.M),
+        "feature_states": features,
+        "api_objects": api,
+        "api_versions": api_versions,
+        "glossary_terms": glossary,
+        "code_blocks": counts,
+    }
+
+
+def split_for(cluster: str) -> str:
+    """About 1 in 10 clusters held out; a cluster never straddles splits."""
+    return "held_out" if hashlib.sha256(cluster.encode()).digest()[0] < 26 else "train"
+
+
 # ---------------------------------------------------------------- main
 
 
@@ -339,7 +411,10 @@ def main() -> None:
             continue
         p = DocsyText()
         p.feed(html)
-        fetched.append({"url": url, "title": p.title.strip(), "text": p.text(), "opt": opt})
+        text = p.text()
+        fetched.append(
+            {"url": url, "title": p.title.strip(), "text": text, "opt": opt, "extra": enrich(html, text, p.code_langs)}
+        )
         time.sleep(DELAY_S)
     funnel["robots_and_opt_out_ok"] = len(fetched)
 
@@ -395,10 +470,13 @@ def main() -> None:
                 "collected_week": week,
                 "lang": "en",
                 "domain": f"software-docs/kubernetes/{topic}",
+                **d["extra"],
                 "word_count": len(text.split()),
                 "quality_score": quality(text, d["stats"]),
                 "quality_method": "heuristic-v1",
+                "quality_signals": {k: v for k, v in d["stats"].items() if k != "word_count"},
                 "minhash_cluster": d["cluster"],
+                "split": split_for(d["cluster"]),
                 "pii_spans_masked": n_masked,
                 "sha256": d["sha256"],
                 "pipeline_version": PIPELINE_VERSION,
@@ -474,6 +552,7 @@ normalisation and the masking listed below. Re-use must keep this attribution.
 | Extract | Main-content container only (no nav, sidebars, feedback widgets); headings, lists and code blocks kept as Markdown |
 | Filter | English stop-word share >= {MIN_EN_STOPWORD_FRAC}; {MIN_WORDS} to {MAX_WORDS:,} words; mean word length {MEAN_WORD_LEN[0]} to {MEAN_WORD_LEN[1]}; symbol ratio <= {MAX_SYMBOL_RATIO}; duplicate-line share <= {MAX_DUP_LINE_FRAC}; alphabetic-word share >= {MIN_ALPHA_WORD_FRAC} (Gopher-style rules, loosened for code-heavy docs) |
 | Deduplicate | Exact: SHA-256 of normalised text. Near: MinHash over 5-word shingles, 112 permutations, LSH with 14 bands of 8 rows (about 0.75 Jaccard) |
+| Enrich | Docs version, feature-gate stages, upstream commit, code languages, API objects, glossary terms and outline, read from the page itself |
 | Score | `quality_score` 0 to 1 from length, heading structure, prose share and sentence length (`quality_method: heuristic-v1`) |
 | Protect | Emails, public IPv4 addresses, phone numbers and common secret formats (AWS keys, GitHub tokens, private keys) replaced with `<EMAIL>`, `<IP_ADDRESS>`, `<PHONE>`, `<SECRET>`. Private, loopback and documentation ranges and software version numbers are left as they are |
 | Deliver | JSONL, this card, Croissant metadata, funnel report with file checksum |
@@ -508,6 +587,13 @@ Spans masked: {report['pii_spans_masked']}.
 | `source_url`, `license`, `attribution` | Where the row came from and the terms it was taken under |
 | `robots_txt`, `ai_opt_out` | Result of the checks above at collection time |
 | `collected_week`, `lang`, `domain` | ISO week, language, topic path |
+| `docs_version`, `content_type`, `last_modified`, `upstream_commit` | Kubernetes release the docs describe, page type, when the page last changed and the kubernetes/website commit that changed it |
+| `outline` | The page's second-level headings, in order, for heading-aware chunking |
+| `feature_states` | Every feature-state notice on the page: feature gate, stage (alpha, beta, stable, deprecated), the release it reached that stage and whether it is on by default |
+| `api_objects`, `api_versions`, `glossary_terms` | API kinds the page links to or declares in YAML, the `apiVersion`s its YAML uses, and the glossary terms it defines in place |
+| `code_blocks` | Code blocks by language; fences in `text` carry the same language tag |
+| `quality_signals` | The raw filter measurements behind the pass, so you can re-threshold without re-crawling |
+| `split` | `train` or `held_out`, assigned per near-duplicate cluster so no near-copy straddles the two |
 | `word_count`, `quality_score`, `quality_method` | Size and score, and how the score was made |
 | `minhash_cluster`, `pii_spans_masked`, `sha256` | Dedup cluster, masked span count, hash of the cleaned text |
 | `pipeline_version` | Pipeline release that produced the row |
@@ -540,7 +626,11 @@ def croissant(sha: str, n: int) -> str:
         ("source_url", "sc:URL", "Page the text was collected from."),
         ("license", "sc:Text", "SPDX licence identifier of the source."),
         ("quality_score", "sc:Float", "Heuristic quality score, 0 to 1."),
+        ("docs_version", "sc:Text", "Kubernetes release the page documents."),
+        ("last_modified", "sc:Date", "Date the source page last changed."),
+        ("upstream_commit", "sc:Text", "kubernetes/website commit that last changed the page."),
         ("minhash_cluster", "sc:Text", "Near-duplicate cluster after MinHash LSH."),
+        ("split", "sc:Text", "train or held_out, assigned per near-duplicate cluster."),
         ("pii_spans_masked", "sc:Integer", "Spans replaced by <EMAIL>, <IP_ADDRESS>, <PHONE> or <SECRET>."),
     ]
     doc = {
