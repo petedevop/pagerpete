@@ -661,7 +661,8 @@
   font-size: var(--type-lead);
   line-height: var(--leading-body);
   color: var(--text-muted);
-  text-wrap: pretty;
+  /* One sentence: split it evenly rather than leave a short tail. */
+  text-wrap: balance;
 }
 
 .page-training .td-cta .services-cta {
