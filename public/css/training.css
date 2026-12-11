@@ -727,15 +727,25 @@
   color: var(--td-copy);
 }
 
-/* Hero: "Data delivery" label leading the delivery-target chips. */
-.page-training .td-delivery-chips {
-  margin-top: var(--space-1);
+/* Hero: "Book a 20-minute call" stacked under Send, same pill button. */
+.page-training .compose-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
 }
 
-.page-training .td-chip-label {
-  font-size: 0.625rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--text-muted);
+.page-training .compose-actions .compose-send {
+  width: 100%;
+  max-width: 22rem;
+  margin-inline: 0;
+  text-align: center;
+}
+
+/* Wide hero: give the intro paragraph more line length so the left column
+   is about as tall as the Page Pete card, not a narrow tower. */
+@media (min-width: 1200px) {
+  .page-training .hero-lede {
+    max-width: 54ch;
+  }
 }
