@@ -49,7 +49,7 @@
 			}
 		},
 		"/training-data/": {
-			"title": "AI training data",
+			"title": "Fresh data for niche AI",
 			"required": [
 				"a[href='#main']",
 				"#hero-title",
