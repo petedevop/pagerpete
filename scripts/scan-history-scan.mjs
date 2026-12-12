@@ -170,7 +170,10 @@ for (let i = 0; i < lines.length; i++) {
 	if (phoneRe.test(phoneLine) && !skipPhoneRe.test(phoneLine)) {
 		pushHit("phone-like", lineNo, file);
 	}
+	// The public dataset sample quotes Federal Register notices, which carry
+	// government office addresses; those are public, not personal data.
 	if (
+		!file.startsWith(DATASET_SAMPLE_DIR) &&
 		postalRe.test(
 			line.startsWith("+") || line.startsWith("-") ? line : `+${body}`,
 		)

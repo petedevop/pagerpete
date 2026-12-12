@@ -81,6 +81,31 @@ describe("scan-history reporting", () => {
 		assert.match(`${r.stdout}\n${r.stderr}`, /scan-history: ok/);
 	});
 
+	it("allows street addresses only inside the public dataset sample", () => {
+		const addr = "FAA, 1600 Stewart Avenue, Suite 410, Westbury, NY\n";
+		const ok = mkdtempSync(path.join(os.tmpdir(), "scan-addr-ok-"));
+		seedMinimalRepo(ok);
+		const sample = path.join(ok, "public/training-data/sample/x");
+		mkdirSync(sample, { recursive: true });
+		writeFileSync(path.join(sample, "rows.jsonl"), addr);
+		git(ok, ["add", "."]);
+		git(ok, ["commit", "-m", "sample"]);
+		const r1 = runScanHistory(ok);
+		assert.equal(r1.status, 0, r1.stderr || r1.stdout);
+
+		const bad = mkdtempSync(path.join(os.tmpdir(), "scan-addr-bad-"));
+		seedMinimalRepo(bad);
+		writeFileSync(path.join(bad, "notes.txt"), addr);
+		git(bad, ["add", "notes.txt"]);
+		git(bad, ["commit", "-m", "notes"]);
+		const r2 = runScanHistory(bad);
+		assert.notEqual(r2.status, 0);
+		assert.match(
+			`${r2.stdout}\n${r2.stderr}`,
+			/FAIL: category=postal-marker commit=[0-9a-f]{40} file=notes\.txt/,
+		);
+	});
+
 	it("detects planted secret in commit message without printing it", () => {
 		const dir = mkdtempSync(path.join(os.tmpdir(), "scan-hist-"));
 		seedMinimalRepo(dir);
