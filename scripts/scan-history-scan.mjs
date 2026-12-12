@@ -84,8 +84,9 @@ const skipPhoneRe =
 const postalRe =
 	/^\+[^+].*\b(P\.?\s*O\.?\s*Box|Post\s*Office\s*Box|Suite\s+[0-9]+|Ste\.?\s+[0-9]+|[0-9]+\s+[A-Za-z]+\s+(Street|St\.|Road|Rd\.|Avenue|Ave\.|Boulevard|Blvd\.))\b/i;
 
-/** Third-party dataset sample served at /ai/sample/. */
-const DATASET_SAMPLE_DIR = "public/ai/sample/";
+/** Third-party dataset sample served at /ai/sample/ (formerly /training-data/sample/, still in history). */
+const DATASET_SAMPLE_DIRS = ["public/ai/sample/", "public/training-data/sample/"];
+const isDatasetSample = (f) => DATASET_SAMPLE_DIRS.some((d) => f.startsWith(d));
 
 const hits = [];
 const MAX = 20;
@@ -112,7 +113,7 @@ function scanText(_cat, lineNo, text, file) {
 	}
 	// The public dataset sample is Kubernetes docs text, whose examples carry
 	// made-up UUIDs. Secret patterns above still apply to it.
-	if (file.startsWith(DATASET_SAMPLE_DIR)) return;
+	if (isDatasetSample(file)) return;
 	const uuids = text.match(UUID_RE) ?? [];
 	if (uuids.some((u) => u.toLowerCase() !== committedD1Id)) {
 		pushHit("uuid-leak", lineNo, file);
@@ -174,7 +175,7 @@ for (let i = 0; i < lines.length; i++) {
 	// government office addresses; those are public, not personal data. The
 	// scanner's own test plants a fixture address, like its fixture token.
 	if (
-		!file.startsWith(DATASET_SAMPLE_DIR) &&
+		!isDatasetSample(file) &&
 		file !== "test-web/scan-history.test.mjs" &&
 		postalRe.test(
 			line.startsWith("+") || line.startsWith("-") ? line : `+${body}`,
