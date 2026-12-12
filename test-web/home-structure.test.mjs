@@ -64,7 +64,7 @@ describe("home structure", () => {
 	it("home title starts with Pager Pete and FAQ mirrored in FAQPage JSON-LD", () => {
 		assert.match(
 			indexHtml,
-			/<title>Peter Gilham: DevOps Engineer, 24\/7 On-call \| Pager Pete<\/title>/,
+			/<title>Peter Gilham: Senior DevOps Engineer, 24\/7 On-call \| Pager Pete<\/title>/,
 		);
 		const ld = JSON.parse(
 			indexHtml.match(
