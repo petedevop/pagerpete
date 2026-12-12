@@ -1694,6 +1694,163 @@ html:has(.page-home) {
 }
 
 /* ==================================================================
+   Incidents: expandable write-ups under the track record. Content is baked
+   from content/incidents/*.md (make incidents).
+   ================================================================== */
+
+.page-home .incidents-lede {
+  margin: 0;
+  text-align: center;
+  line-height: var(--leading-body);
+  text-wrap: pretty;
+  color: var(--text-muted);
+}
+
+.page-home .incident-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.page-home .incident {
+  min-width: 0;
+  border: 1px solid var(--hairline-strong);
+  border-left-width: 2px;
+  border-radius: var(--radius-m);
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+}
+
+.page-home .incident[open] {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--hairline-strong));
+}
+
+.page-home .incident-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  min-height: var(--tap-min);
+  padding: var(--space-3);
+  list-style: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.page-home .incident-summary::-webkit-details-marker {
+  display: none;
+}
+
+.page-home .incident-summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.page-home .incident-meta {
+  color: var(--text-muted);
+}
+
+.page-home .incident-title {
+  font-family: var(--font-display);
+  font-size: calc(var(--type-title) * 1.2);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+  color: var(--text);
+}
+
+.page-home .incident[open] .incident-title {
+  color: var(--accent);
+}
+
+.page-home .incident-blurb {
+  line-height: var(--leading-body);
+  text-wrap: pretty;
+  color: var(--text-muted);
+}
+
+.page-home .incident-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-0_5);
+}
+
+.page-home .incident-tag {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-m);
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  color: var(--text-muted);
+}
+
+.page-home .incident-cue {
+  color: var(--accent);
+}
+
+.page-home .incident-cue::before {
+  content: "Read the full write-up";
+}
+
+.page-home .incident[open] .incident-cue::before {
+  content: "Hide the write-up";
+}
+
+.page-home .incident-body {
+  padding: 0 var(--space-3) var(--space-3);
+  line-height: var(--leading-body);
+  overflow-wrap: anywhere;
+  color: var(--text-muted);
+}
+
+.page-home .incident-body > * {
+  margin: 0 0 var(--space-2);
+}
+
+.page-home .incident-body > :last-child {
+  margin-bottom: 0;
+}
+
+.page-home .incident-h {
+  margin-top: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--type-title);
+  font-weight: var(--weight);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  color: var(--text);
+}
+
+.page-home .incident-list {
+  padding-inline-start: var(--space-3);
+}
+
+.page-home .incident-list li + li {
+  margin-top: var(--space-1);
+}
+
+.page-home .incident-body code {
+  font-family: var(--font-meta);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+  color: var(--text);
+}
+
+.page-home .incident-code {
+  padding: var(--space-2);
+  overflow-x: auto;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-m);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  line-height: 1.5;
+}
+
+.page-home .incident-code code {
+  overflow-wrap: normal;
+  white-space: pre;
+}
+
+/* ==================================================================
    8. Ethereum Server Derby (race game)
    ================================================================== */
 

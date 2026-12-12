@@ -28,7 +28,7 @@
   <link rel="preload" href="/css/site.css?v=541f3a5b6e3f" as="style">
   <link rel="stylesheet" href="/css/tokens.css?v=b015e492f61e">
   <link rel="stylesheet" href="/css/site.css?v=541f3a5b6e3f">
-  <link rel="stylesheet" href="/css/home.css?v=5c01b41e63cc">
+  <link rel="stylesheet" href="/css/home.css?v=5394e31a2dfd">
   <link rel="stylesheet" href="/css/cv.css?v=f42e54033e14">
   <link rel="stylesheet" href="/css/race.css?v=e7bbc7952f20" media="print" data-lazy-css>
   <noscript><link rel="stylesheet" href="/css/race.css?v=e7bbc7952f20"></noscript>
@@ -156,6 +156,54 @@
         </ul>
         <!-- testimonials:start --><!-- testimonials:end -->
         <p class="proof-refs meta">Excellent references from Theo Powers (Blink), Flora Sun (Gnosis), AJ Milne (Algorand) and Greg Cross (Credit Suisse), available on request.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="incidents" class="scene scene-services" aria-labelledby="incidents-title">
+      <div class="services-wrap">
+        <div class="services-chapter services-chapter--proof">
+        <h2 id="incidents-title" class="services-subtitle">Incidents</h2>
+        <p class="incidents-lede">Real outages I've dealt with, written up plainly. Open one for the full story.</p>
+        <div class="incident-stack">
+<!-- incidents:start -->
+<details class="incident" id="incident-argo-cd-deleted-production">
+<summary class="incident-summary">
+<span class="incident-meta meta">Gnosis Builders · Sep 2022 to Jun 2024</span>
+<span class="incident-title">The day a Kubernetes upgrade made Argo CD delete production</span>
+<span class="incident-blurb">A Kubernetes 1.21 to 1.22 upgrade wiped the labels on Argo CD's cluster Secret, and Argo did what it's built to do: it deleted every workload on the cluster. Everything was Synced and Healthy again by 2pm.</span>
+<span class="incident-tags"><span class="incident-tag">Kubernetes</span><span class="incident-tag">Argo CD</span><span class="incident-tag">GitOps</span><span class="incident-tag">Helm</span></span>
+<span class="incident-cue meta" aria-hidden="true"></span>
+</summary>
+<div class="incident-body">
+<p>Cluster upgrades are risky and you can't skip them forever, so we test every one before production. This was the gap we hadn't found.</p>
+<h3 class="incident-h">What happened</h3>
+<p>I started a Kubernetes 1.21 to 1.22 upgrade on a production cluster at 10am. A few minutes later, services began disappearing. Nothing was crashing: pods were being terminated cleanly, on purpose, and nobody had merged anything to Git. We were down or degraded for most of the next four hours.</p>
+<h3 class="incident-h">How we deploy</h3>
+<p>Everything ran on Argo CD: Git says what should run, and Argo makes the cluster match. Instead of an Application per service, we used an ApplicationSet with a cluster generator, which picks clusters by the labels on Argo's cluster Secret:</p>
+<pre class="incident-code" tabindex="0" aria-label="Code example"><code>generators:
+  - clusters:
+      selector:
+        matchLabels:
+          env: production</code></pre>
+<p>Each Application carried the <code>resources-finalizer.argocd.argoproj.io</code> finalizer, so deleting it deletes everything it deployed. Sensible, and also a chain where one missing label can take out a cluster.</p>
+<h3 class="incident-h">What actually broke</h3>
+<p>It took us about 20 minutes to see it: the Helm-driven upgrade had wiped the labels on that cluster's Argo Secret. After that:</p>
+<ol class="incident-list"><li>The cluster generator matched zero clusters.</li><li>The ApplicationSet controller deleted the cluster's Applications.</li><li>The finalizers cascaded the deletes to every Deployment, Service, ConfigMap and Ingress.</li></ol>
+<p>Kubernetes was healthy, Argo was healthy and Git was correct. A few labels in between were wrong.</p>
+<h3 class="incident-h">Stopping it</h3>
+<p>Our first instinct was to roll back. Wrong call: the control plane was fine, a downgrade means restoring etcd, which is slow and risky, and Argo would just delete everything again if the labels weren't exactly right. So instead:</p>
+<ol class="incident-list"><li>We froze Argo: scaled the ApplicationSet controller to zero and turned off auto-sync.</li><li>We put the labels back, checked against Git and a healthy cluster.</li><li>We brought the controller back and checked it generated the expected Applications, and no more.</li><li>We synced in waves: core platform, then stateful services, then the rest.</li></ol>
+<h3 class="incident-h">The stampede</h3>
+<p>Recreating a whole cluster at once is a load test nobody plans. Hundreds of pods pulled images at the same moment, services that started before their dependencies crash-looped, and re-syncing secrets from Vault hit rate limits. The good news: the PVCs survived the cascade, so stateful services reattached cleanly. By 2pm every Application was Synced and Healthy.</p>
+<h3 class="incident-h">What we changed</h3>
+<ul class="incident-list"><li>ApplicationSets no longer delete on their own: <code>syncPolicy.preserveResourcesOnDeletion: true</code>, plus the <code>create-update</code> policy on the controller. Removing a cluster is now a deliberate human step.</li><li>The cluster Secret's labels live in Git, so no upgrade can rewrite them.</li><li>The upgrade runbook snapshots the Argo cluster Secrets and Applications before the upgrade and diffs them after each step. Anything missing stops it.</li><li>We alert when a cluster's Application count drops sharply.</li><li>We wrote the runbook we needed that day: freeze Argo, restore the labels, resync in order.</li></ul>
+<h3 class="incident-h">The lesson</h3>
+<p>GitOps is very good at making a cluster match what you declared. It doesn't check that the declaration makes sense. Upgrades mostly test Kubernetes, but the tools built on top of it can break too, and they need the same testing.</p>
+</div>
+</details>
+<!-- incidents:end -->
+        </div>
         </div>
       </div>
     </section>
@@ -380,7 +428,7 @@
     <button type="button" class="keys-close btn">Close</button>
   </div>
 
-  <script type="module" src="/js/main.js?v=1b76aab0249e"></script>
+  <script type="module" src="/js/main.js?v=0fe6fcbbe207"></script>
   <script type="module" src="/js/home-cv.js?v=2e9d1cc491b9"></script>
 </body>
 </html>

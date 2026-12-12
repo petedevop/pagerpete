@@ -119,6 +119,13 @@ function bindHomeBrandScroll() {
 	});
 }
 
+/** Open an incident write-up when linked as /#incident-<slug>. */
+function openIncident(hash) {
+	if (!hash.startsWith("#incident-")) return;
+	const d = document.getElementById(decodeURIComponent(hash.slice(1)));
+	if (d instanceof HTMLDetailsElement) d.open = true;
+}
+
 function bindHomeSceneFolds() {
 	if (!document.body.classList.contains("page-home")) return;
 	const onNav = (id) => {
@@ -128,11 +135,13 @@ function bindHomeSceneFolds() {
 	const syncHash = () => {
 		const h = location.hash;
 		if (h === "#board") openFold("board");
+		openIncident(h);
 	};
 	addEventListener("hashchange", syncHash);
 	syncHash();
 	addEventListener("beforeprint", () => {
 		openFold("board");
+		for (const d of document.querySelectorAll("details.incident")) d.setAttribute("open", "");
 	});
 }
 

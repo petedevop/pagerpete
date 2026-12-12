@@ -102,12 +102,17 @@ testimonials:
 	node scripts/prerender-testimonials.mjs
 	node scripts/stamp-assets.mjs
 
+incidents:
+	node scripts/prerender-incidents.mjs
+	node scripts/stamp-assets.mjs
+
 td-samples:
 	node scripts/prerender-td-samples.mjs
 	node scripts/stamp-assets.mjs
 
 site:
 	node scripts/prerender-testimonials.mjs --check
+	node scripts/prerender-incidents.mjs --check
 	node scripts/check-site.mjs
 
 dist:
