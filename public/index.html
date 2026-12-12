@@ -202,6 +202,33 @@
 <p>GitOps is very good at making a cluster match what you declared. It doesn't check that the declaration makes sense. Upgrades mostly test Kubernetes, but the tools built on top of it can break too, and they need the same testing.</p>
 </div>
 </details>
+<details class="incident" id="incident-pod-resize-out-of-sync">
+<summary class="incident-summary">
+<span class="incident-meta meta">Paradigm · Blink · Jun 2024 to Oct 2026</span>
+<span class="incident-title">The day resizing our pods knocked us out of sync</span>
+<span class="incident-blurb">At Blink I made our blockchain data pods bigger and cut the replica count in half, and the sessions they held didn't hand off properly. The reconnect flood backed up the gateways until they ran out of memory, and it took about 2.5 hours to get back in sync.</span>
+<span class="incident-tags"><span class="incident-tag">Kubernetes</span><span class="incident-tag">Reth</span><span class="incident-tag">Datadog</span></span>
+<span class="incident-cue meta" aria-hidden="true"></span>
+</summary>
+<div class="incident-body">
+<p>We'd just moved the pods that serve live blockchain data onto new Kubernetes infrastructure. Afterwards they ran hotter on CPU than we liked, and resizing them turned into about 2.5 hours out of sync, a big outage for us.</p>
+<h3 class="incident-h">What happened</h3>
+<p>I scaled the pods vertically, more CPU and memory each, and lowered the replica count at the same time. The idea was the same total resources, with more headroom per pod. Lowering the replica count terminated about half the pods.</p>
+<p>Those pods had live sessions connected, streaming blockchain data, and they were stopped ungracefully. Some data was missed.</p>
+<h3 class="incident-h">The setup</h3>
+<p>The pods sat in front of our blockchain nodes, Reth among them, serving live data over open sessions. We had a blue-green style handoff for resizing pods, so sessions should move to the new set without dropping. But a recent code change had a quirk that meant the sessions weren't handed off successfully.</p>
+<h3 class="incident-h">What broke</h3>
+<p>The sessions on the terminated pods dropped instead, and their clients reconnected all at once. The flood of requests and the backlog behind it went through our gateways to the blockchain nodes. Gateway memory spiked, and soon the gateways began to run out of memory. That set off a cascade: the backlog grew, more clients reconnected, and the data we served fell further out of sync.</p>
+<h3 class="incident-h">Recovery</h3>
+<p>We broke the traffic up instead of letting everything reconnect at once.</p>
+<ol class="incident-list"><li>We created new gateways and scaled them out in parallel, so there was room to take the backlog.</li><li>We replayed the backlogged data onto the nodes in controlled batches, a bit at a time.</li><li>We kept going until the data we served caught up with the chain.</li></ol>
+<p>We were back in sync within about 2.5 hours.</p>
+<h3 class="incident-h">What we changed</h3>
+<ul class="incident-list"><li>Resizing became a proper blue-green or rolling handoff. A replica cut on pods holding live sessions is no longer an option.</li><li>The session handoff path gets tested after code changes.</li><li>We added PodDisruptionBudgets, <code>preStop</code> hooks and graceful connection draining, so a pod hands over its sessions before it exits.</li><li>Gateways got memory limits and alerts, plus backpressure and rate limiting for reconnect storms.</li><li>Clients reconnect with jitter, so a mass disconnect doesn't come back as one wave.</li><li>We wrote a replay runbook: break up the traffic, stand up gateways in parallel, replay in batches.</li></ul>
+<h3 class="incident-h">The lesson</h3>
+<p>Vertical scaling looks like a capacity change, but for anything holding live sessions it's a migration. The danger isn't the new size, it's the connections on the pods you take away. If a handoff is what makes a change safe, it needs testing like any other part of the system.</p>
+</div>
+</details>
 <!-- incidents:end -->
         </div>
         </div>
