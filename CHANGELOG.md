@@ -2,6 +2,10 @@
 
 Notable public-facing changes for [pagerpete.com](https://pagerpete.com). Format inspired by Keep a Changelog.
 
+## 2026-12-11 — Booking copy
+
+- Booking buttons now say "Book a call" (dropped "20-minute"); the training-data process text still mentions the 20-minute call.
+
 ## 2026-12-02 — Status page retired, sound removed
 
 - `/status/` is gone: Derby, probes and uptime live on the home page only. `/status`, `/runbook`, and `/postmortems` 301 to `/`.

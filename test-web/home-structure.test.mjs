@@ -191,7 +191,7 @@ describe("home structure", () => {
 		);
 		assert.match(
 			header,
-			/href="https:\/\/cal\.com\/pagerpete\/chat"[^>]*data-book[^>]*aria-label="Book a call — 20 minutes with Pete"[^>]*>Book a call</,
+			/href="https:\/\/cal\.com\/pagerpete\/chat"[^>]*data-book[^>]*aria-label="Book a call with Pete"[^>]*>Book a call</,
 		);
 	});
 
@@ -212,7 +212,7 @@ describe("home structure", () => {
 		assert.match(indexHtml, /Ships with AI, reviewed by hand/);
 		assert.match(
 			indexHtml,
-			/id="hero-book"[^>]*href="https:\/\/cal\.com\/pagerpete\/chat"[^>]*data-book>Book a 20-minute call</,
+			/id="hero-book"[^>]*href="https:\/\/cal\.com\/pagerpete\/chat"[^>]*data-book>Book a call</,
 		);
 		assert.match(indexHtml, /class="hero-previously meta"/);
 		assert.match(indexHtml, /class="hero-previously-name">Paradigm<\/span> · /);
