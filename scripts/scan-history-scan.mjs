@@ -85,7 +85,10 @@ const postalRe =
 	/^\+[^+].*\b(P\.?\s*O\.?\s*Box|Post\s*Office\s*Box|Suite\s+[0-9]+|Ste\.?\s+[0-9]+|[0-9]+\s+[A-Za-z]+\s+(Street|St\.|Road|Rd\.|Avenue|Ave\.|Boulevard|Blvd\.))\b/i;
 
 /** Third-party dataset sample served at /ai/sample/ (formerly /training-data/sample/, still in history). */
-const DATASET_SAMPLE_DIRS = ["public/ai/sample/", "public/training-data/sample/"];
+const DATASET_SAMPLE_DIRS = [
+	"public/ai/sample/",
+	"public/training-data/sample/",
+];
 const isDatasetSample = (f) => DATASET_SAMPLE_DIRS.some((d) => f.startsWith(d));
 
 const hits = [];
