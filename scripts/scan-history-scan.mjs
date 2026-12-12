@@ -171,9 +171,11 @@ for (let i = 0; i < lines.length; i++) {
 		pushHit("phone-like", lineNo, file);
 	}
 	// The public dataset sample quotes Federal Register notices, which carry
-	// government office addresses; those are public, not personal data.
+	// government office addresses; those are public, not personal data. The
+	// scanner's own test plants a fixture address, like its fixture token.
 	if (
 		!file.startsWith(DATASET_SAMPLE_DIR) &&
+		file !== "test-web/scan-history.test.mjs" &&
 		postalRe.test(
 			line.startsWith("+") || line.startsWith("-") ? line : `+${body}`,
 		)
