@@ -29,6 +29,7 @@
 				"details details.faq-item": "disclosure.spec.mjs",
 				"details details#incident-argo-cd-deleted-production": "disclosure.spec.mjs",
 				"details details#incident-pod-resize-out-of-sync": "disclosure.spec.mjs",
+				"details details#incident-fast-path-quietly-wasnt": "disclosure.spec.mjs",
 				"details details.scene-fold": "disclosure.spec.mjs",
 				"dialog div#keys-help": "disclosure.spec.mjs",
 				"field input#compose-contact": "messages.spec.mjs",

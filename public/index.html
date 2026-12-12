@@ -229,6 +229,33 @@
 <p>Vertical scaling looks like a capacity change, but for anything holding live sessions it's a migration. The danger isn't the new size, it's the connections on the pods you take away. If a handoff is what makes a change safe, it needs testing like any other part of the system.</p>
 </div>
 </details>
+<details class="incident" id="incident-fast-path-quietly-wasnt">
+<summary class="incident-summary">
+<span class="incident-meta meta">Paradigm · Blink · Jun 2024 to Oct 2026</span>
+<span class="incident-title">The fast path that quietly wasn't</span>
+<span class="incident-blurb">Our arbitrage bot talked to the mempool over AWS EFA to skip the kernel network stack, but EFA quietly fell back to TCP and our P99 latency crept up with no error anywhere. It took custom Datadog checks on the EFA hardware counters, and some CPU tuning, to see what was really going on.</span>
+<span class="incident-tags"><span class="incident-tag">EFA</span><span class="incident-tag">Reth</span><span class="incident-tag">CockroachDB</span><span class="incident-tag">Datadog</span></span>
+<span class="incident-cue meta" aria-hidden="true"></span>
+</summary>
+<div class="incident-body">
+<p>This one wasn't a single outage. It was a latency problem that kept coming back, and every time it looked like the network.</p>
+<h3 class="incident-h">The setup</h3>
+<p>The arbitrage bot ran on the same bare-metal machine as our RPC node. The RPC node was a custom-modified Reth node on best-in-class hardware, tuned for an edge, and it talked to the outside world over TCP and TLS.</p>
+<p>Internally, the bot connected over AWS EFA to our mempool: a large CockroachDB cluster that managed transaction ordering and MEV. EFA bypasses the kernel TCP/IP stack, which is the point. The mempool was where the instant decisions came from that told the arbitrage bot to send orders, so every microsecond on that link mattered.</p>
+<h3 class="incident-h">What happened</h3>
+<p>Our P99 latency started creeping up. Nothing errored, nothing crashed, and no alert fired. It just got slower, a little at a time, and the obvious suspect was the network.</p>
+<h3 class="incident-h">What broke</h3>
+<p>EFA had silently fallen back to TCP. libfabric can drop from the EFA provider to the TCP or sockets provider without complaining, and that's what happened. The traffic still flowed, just through the kernel stack we'd built the setup to avoid. From the application's point of view nothing was wrong, so the only symptom was the tail latency.</p>
+<h3 class="incident-h">How we found it and fixed it</h3>
+<p>We had no visibility into the EFA path, so we built custom Datadog integrations to scrape the EFA hardware counters, such as RDMA read and write bytes, retransmits and timeouts. Once those were on a dashboard, the fallback was obvious: EFA traffic dropped and TCP traffic rose at the same moment the P99 moved.</p>
+<p>We also went further on CPU tuning for consistency: busy polling, pinned cores and huge pages. That helped, but it exposed the next problem. If a noisy process landed on the box, it caused latency jitter that looked exactly like network trouble.</p>
+<p>So we traced the processes, using perf and eBPF, and found the culprits. Some were running automatically generated queries, and others had inefficiencies of their own, all adding noise on the machine. We tamed them or moved them off the pinned cores.</p>
+<h3 class="incident-h">What we changed</h3>
+<ul class="incident-list"><li>EFA hardware counters are scraped into Datadog, so we can see whether the fast path is actually in use.</li><li>We alert when EFA traffic drops while TCP traffic rises, which is the signature of a silent fallback.</li><li>We pin the fast-path provider explicitly, so a fallback fails loudly instead of quietly.</li><li>Busy polling, pinned cores and huge pages are standard on these boxes.</li><li>Noisy processes are kept off the pinned cores, and new workloads are checked before they land on a latency-critical machine.</li><li>Tail latency alerts point at the hardware counters first, not just the application.</li></ul>
+<h3 class="incident-h">The lesson</h3>
+<p>On a low-latency path, &quot;the network is slow&quot; is often not the network. A fast path that silently falls back is worse than one that fails, because nothing tells you. Verify the fast path is actually in use, and measure the hardware, not just the app.</p>
+</div>
+</details>
 <!-- incidents:end -->
         </div>
         </div>
