@@ -198,7 +198,7 @@ describe("home structure", () => {
 	it("hero sell copy and Hire Pete contact card", () => {
 		assert.match(
 			indexHtml,
-			/id="hero-title"[^>]*class="hero-title"><span class="hero-title-line">On call 24\/7,<\/span> <span class="hero-title-line">at a terminal in 15<\/span><\/h1>\s*<p class="hero-lede">DevOps engineer with twenty years keeping production up\. I acknowledge an alert in 5 minutes, 24\/7\. Open to a full-time remote role, based in Mexico City, working US Central hours\. Prices on inquiry, with a clear number on the first call\.<\/p>/,
+			/id="hero-title"[^>]*class="hero-title"><span class="hero-title-line">On call 24\/7,<\/span> <span class="hero-title-line">at a terminal in 15<\/span><\/h1>\s*<p class="hero-lede">DevOps engineer with 20 years keeping production up\. I acknowledge an alert in 5 minutes, 24\/7\. Open to a full-time remote role, based in Mexico City, working US Central hours\. Prices on enquiry, with a clear number on the first call\.<\/p>/,
 		);
 		assert.match(indexHtml, /class="hero-chip">Full-time remote</);
 		assert.match(
@@ -448,7 +448,7 @@ describe("home structure", () => {
 		assert.match(indexHtml, /class="race-info-title">The measurement</);
 		assert.match(
 			indexHtml,
-			/class="proof-refs meta">Excellent references from Theo Powers \(Blink\), Flora Sun \(Gnosis\), AJ Milne \(Algorand\) and Greg Cross \(Credit Suisse\)/,
+			/class="proof-refs meta">References from Theo Powers \(Blink\), Flora Sun \(Gnosis\), AJ Milne \(Algorand\) and Greg Cross \(Credit Suisse\)/,
 		);
 		assert.match(indexHtml, /fast, reliable systems for trading desks/);
 	});

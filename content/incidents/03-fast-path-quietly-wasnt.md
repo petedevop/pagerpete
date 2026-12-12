@@ -9,7 +9,7 @@ This one wasn't a single outage. It was a latency problem that kept coming back,
 
 ## The setup
 
-The arbitrage bot ran on the same bare-metal machine as our RPC node. The RPC node was a custom-modified Reth node on best-in-class hardware, tuned for an edge, and it talked to the outside world over TCP and TLS.
+The arbitrage bot ran on the same bare-metal machine as our RPC node. The RPC node was a custom-modified Reth node on top-spec hardware, tuned for an edge, and it talked to the outside world over TCP and TLS.
 
 Internally, the bot connected over AWS EFA to our mempool: a large CockroachDB cluster that managed transaction ordering and MEV. EFA bypasses the kernel TCP/IP stack, which is the point. The mempool was where the instant decisions came from that told the arbitrage bot to send orders, so every microsecond on that link mattered.
 

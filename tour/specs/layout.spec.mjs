@@ -352,7 +352,7 @@ test("phone hero lede is fully visible and book CTA clears the fold @gate", asyn
 					`${vp.width}×${vp.height}: book CTA bottom ${Math.round(result.bookBottom)} below fold ${result.vh}`,
 				);
 			if (
-				!/^DevOps engineer with twenty years keeping production up\./.test(
+				!/^DevOps engineer with 20 years keeping production up\./.test(
 					result.ledeText ?? "",
 				)
 			)
