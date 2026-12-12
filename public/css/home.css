@@ -1850,6 +1850,110 @@ html:has(.page-home) {
   white-space: pre;
 }
 
+
+/* Three incidents as one joined row, like the stats band on the training-data page.
+   Each open write-up drops out as one panel under the whole row. */
+.page-home .incident-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  overflow: clip;
+  align-items: start;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-m);
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+}
+
+.page-home .incident-row .incident {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.page-home .incident-row .incident + .incident {
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.page-home .incident-row .incident-summary {
+  flex: 1 1 auto;
+  gap: var(--space-1);
+  padding: var(--space-3);
+}
+
+.page-home .incident-row .incident[open] .incident-summary {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.page-home .incident-row .incident-title {
+  font-size: calc(var(--type-title) * 1.05);
+}
+
+.page-home .incident-full-title {
+  font-family: var(--font-display);
+  font-size: calc(var(--type-title) * 1.2);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+  color: var(--text);
+}
+
+.incident-fragment .incident-full-title {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .page-home .incident-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .page-home .incident-row .incident + .incident {
+    border-top: 0;
+    border-left: 1px solid var(--hairline-strong);
+  }
+
+  .page-home .incident-row .incident-body {
+    width: 300%;
+    padding: var(--space-3);
+    border-top: 1px solid var(--hairline-strong);
+  }
+
+  .page-home .incident-row .incident:nth-of-type(2) .incident-body {
+    margin-left: -100%;
+  }
+
+  .page-home .incident-row .incident:nth-of-type(3) .incident-body {
+    margin-left: -200%;
+  }
+}
+
+@media print {
+  .page-home .incident-row {
+    display: block;
+    overflow: visible;
+  }
+
+  .page-home .incident-row .incident + .incident {
+    border-left: 0;
+    border-top: 1px solid var(--hairline-strong);
+  }
+
+  .page-home .incident-row .incident-body,
+  .page-home .incident-row .incident:nth-of-type(2) .incident-body,
+  .page-home .incident-row .incident:nth-of-type(3) .incident-body {
+    display: block !important;
+    width: auto;
+    margin-left: 0;
+  }
+
+  .page-home .incident-row .incident-body > * {
+    display: revert;
+  }
+}
+
 /* ==================================================================
    8. Ethereum Server Derby (race game)
    ================================================================== */

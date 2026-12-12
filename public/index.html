@@ -28,7 +28,7 @@
   <link rel="preload" href="/css/site.css?v=541f3a5b6e3f" as="style">
   <link rel="stylesheet" href="/css/tokens.css?v=b015e492f61e">
   <link rel="stylesheet" href="/css/site.css?v=541f3a5b6e3f">
-  <link rel="stylesheet" href="/css/home.css?v=9387ea9259f8">
+  <link rel="stylesheet" href="/css/home.css?v=a5130fc0ff6a">
   <link rel="stylesheet" href="/css/cv.css?v=f42e54033e14">
   <link rel="stylesheet" href="/css/race.css?v=e7bbc7952f20" media="print" data-lazy-css>
   <noscript><link rel="stylesheet" href="/css/race.css?v=e7bbc7952f20"></noscript>
@@ -165,14 +165,13 @@
         <div class="services-chapter services-chapter--proof">
         <h2 id="incidents-title" class="services-subtitle">Incidents</h2>
         <p class="incidents-lede">Real outages I've dealt with, written up plainly. Open one for the full story.</p>
-        <div class="incident-stack">
+        <div class="incident-stack incident-row">
 <!-- incidents:start -->
 <details class="incident" id="incident-argo-cd-deleted-production">
 <summary class="incident-summary">
-<span class="incident-meta meta">Gnosis Builders · Sep 2022 to Jun 2024</span>
-<span class="incident-title">The day a Kubernetes upgrade made Argo CD delete production</span>
-<span class="incident-blurb">A Kubernetes 1.21 to 1.22 upgrade wiped the labels on Argo CD's cluster Secret, and Argo did what it's built to do: it deleted every workload on the cluster. Everything was Synced and Healthy again by 2pm.</span>
-<span class="incident-tags"><span class="incident-tag">Kubernetes</span><span class="incident-tag">Argo CD</span><span class="incident-tag">GitOps</span><span class="incident-tag">Helm</span></span>
+<span class="incident-meta meta">Gnosis Builders</span>
+<span class="incident-title">Argo CD deleted production</span>
+<span class="incident-blurb">A Kubernetes upgrade wiped Argo CD's cluster labels, and it deleted every workload. Back by 2pm.</span>
 <span class="incident-cue meta" aria-hidden="true"></span>
 </summary>
 <div class="incident-body" data-incident-src="/incidents/argo-cd-deleted-production.html">
@@ -181,10 +180,9 @@
 </details>
 <details class="incident" id="incident-pod-resize-out-of-sync">
 <summary class="incident-summary">
-<span class="incident-meta meta">Paradigm · Blink · Jun 2024 to Oct 2026</span>
-<span class="incident-title">The day resizing our pods knocked us out of sync</span>
-<span class="incident-blurb">At Blink I made our blockchain data pods bigger and cut the replica count in half, and the sessions they held didn't hand off properly. The reconnect flood backed up the gateways until they ran out of memory, and it took about 2.5 hours to get back in sync.</span>
-<span class="incident-tags"><span class="incident-tag">Kubernetes</span><span class="incident-tag">Reth</span><span class="incident-tag">Datadog</span></span>
+<span class="incident-meta meta">Paradigm · Blink</span>
+<span class="incident-title">Resizing pods broke sync</span>
+<span class="incident-blurb">Bigger pods and half the replicas left sessions stranded, and it took about 2.5 hours to get back in sync.</span>
 <span class="incident-cue meta" aria-hidden="true"></span>
 </summary>
 <div class="incident-body" data-incident-src="/incidents/pod-resize-out-of-sync.html">
@@ -193,10 +191,9 @@
 </details>
 <details class="incident" id="incident-fast-path-quietly-wasnt">
 <summary class="incident-summary">
-<span class="incident-meta meta">Paradigm · Blink · Jun 2024 to Oct 2026</span>
-<span class="incident-title">The fast path that quietly wasn't</span>
-<span class="incident-blurb">Our arbitrage bot talked to the mempool over AWS EFA to skip the kernel network stack, but EFA quietly fell back to TCP and our P99 latency crept up with no error anywhere. It took custom Datadog checks on the EFA hardware counters, and some CPU tuning, to see what was really going on.</span>
-<span class="incident-tags"><span class="incident-tag">EFA</span><span class="incident-tag">Reth</span><span class="incident-tag">CockroachDB</span><span class="incident-tag">Datadog</span></span>
+<span class="incident-meta meta">Paradigm · Blink</span>
+<span class="incident-title">The fast path that wasn't</span>
+<span class="incident-blurb">EFA quietly fell back to TCP, and P99 latency crept up with no error anywhere.</span>
 <span class="incident-cue meta" aria-hidden="true"></span>
 </summary>
 <div class="incident-body" data-incident-src="/incidents/fast-path-quietly-wasnt.html">
@@ -429,7 +426,7 @@
     <button type="button" class="keys-close btn">Close</button>
   </div>
 
-  <script type="module" src="/js/main.js?v=eae358a1d0ad"></script>
+  <script type="module" src="/js/main.js?v=c8b50ebe63fc"></script>
   <script type="module" src="/js/home-cv.js?v=2e9d1cc491b9"></script>
 </body>
 </html>

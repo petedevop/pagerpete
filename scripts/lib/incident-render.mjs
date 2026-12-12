@@ -88,6 +88,7 @@ export function parseIncident(src, slug) {
 	return {
 		slug,
 		title: meta.title,
+		shortTitle: meta.short_title || meta.title,
 		employer: meta.employer,
 		period: meta.period,
 		tags: (meta.tags || "")
@@ -100,23 +101,32 @@ export function parseIncident(src, slug) {
 }
 
 /** @param {ReturnType<typeof parseIncident>} inc */
+/** @param {ReturnType<typeof parseIncident>} inc */
 export function incidentHtml(inc) {
-	const tags = inc.tags
-		.map((t) => `<span class="incident-tag">${esc(t)}</span>`)
-		.join("");
 	return [
 		`<details class="incident" id="incident-${inc.slug}">`,
 		`<summary class="incident-summary">`,
-		`<span class="incident-meta meta">${esc(inc.employer)} · ${esc(inc.period)}</span>`,
-		`<span class="incident-title">${esc(inc.title)}</span>`,
+		`<span class="incident-meta meta">${esc(inc.employer)}</span>`,
+		`<span class="incident-title">${esc(inc.shortTitle)}</span>`,
 		`<span class="incident-blurb">${inline(inc.summary)}</span>`,
-		tags ? `<span class="incident-tags">${tags}</span>` : "",
 		`<span class="incident-cue meta" aria-hidden="true"></span>`,
 		`</summary>`,
 		`<div class="incident-body" data-incident-src="/incidents/${inc.slug}.html">`,
 		`<noscript><p><a href="/incidents/${inc.slug}.html">Read the full write-up</a></p></noscript>`,
 		`</div>`,
 		`</details>`,
+	].join("\n");
+}
+
+/** Heading and tags shown at the top of the full write-up. @param {ReturnType<typeof parseIncident>} inc */
+export function incidentHead(inc) {
+	const tags = inc.tags
+		.map((t) => `<span class="incident-tag">${esc(t)}</span>`)
+		.join("");
+	return [
+		`<p class="incident-full-title">${esc(inc.title)}</p>`,
+		`<p class="incident-meta meta">${esc(inc.employer)} · ${esc(inc.period)}</p>`,
+		tags ? `<p class="incident-tags">${tags}</p>` : "",
 	]
 		.filter(Boolean)
 		.join("\n");

@@ -1,9 +1,10 @@
 ---
 title: The day a Kubernetes upgrade made Argo CD delete production
+short_title: Argo CD deleted production
 employer: Gnosis Builders
 period: Sep 2022 to Jun 2024
 tags: Kubernetes, Argo CD, GitOps, Helm
-summary: A Kubernetes 1.21 to 1.22 upgrade wiped the labels on Argo CD's cluster Secret, and Argo did what it's built to do: it deleted every workload on the cluster. Everything was Synced and Healthy again by 2pm.
+summary: A Kubernetes upgrade wiped Argo CD's cluster labels, and it deleted every workload. Back by 2pm.
 ---
 Cluster upgrades are risky and you can't skip them forever, so we test every one before production. This was the gap we hadn't found.
 

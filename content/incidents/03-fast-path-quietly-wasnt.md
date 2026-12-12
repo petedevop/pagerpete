@@ -1,9 +1,10 @@
 ---
 title: The fast path that quietly wasn't
+short_title: The fast path that wasn't
 employer: Paradigm · Blink
 period: Jun 2024 to Oct 2026
 tags: EFA, Reth, CockroachDB, Datadog
-summary: Our arbitrage bot talked to the mempool over AWS EFA to skip the kernel network stack, but EFA quietly fell back to TCP and our P99 latency crept up with no error anywhere. It took custom Datadog checks on the EFA hardware counters, and some CPU tuning, to see what was really going on.
+summary: EFA quietly fell back to TCP, and P99 latency crept up with no error anywhere.
 ---
 This one wasn't a single outage. It was a latency problem that kept coming back, and every time it looked like the network.
 

@@ -18,6 +18,7 @@ import {
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+	incidentHead,
 	incidentHtml,
 	parseIncident,
 	renderBody,
@@ -74,6 +75,7 @@ export function withPrerenderedIncidents(html, dir = DIR) {
 <p><a href="/#incident-${slug}">Back to the incidents</a></p>
 <h1>${title}</h1>
 <div class="incident-body">
+${incidentHead(inc)}
 ${renderBody(inc.body)}
 </div>
 </main>

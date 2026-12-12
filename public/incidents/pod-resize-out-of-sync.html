@@ -18,6 +18,9 @@
 <p><a href="/#incident-pod-resize-out-of-sync">Back to the incidents</a></p>
 <h1>The day resizing our pods knocked us out of sync</h1>
 <div class="incident-body">
+<p class="incident-full-title">The day resizing our pods knocked us out of sync</p>
+<p class="incident-meta meta">Paradigm · Blink · Jun 2024 to Oct 2026</p>
+<p class="incident-tags"><span class="incident-tag">Kubernetes</span><span class="incident-tag">Reth</span><span class="incident-tag">Datadog</span></p>
 <p>We'd just moved the pods that serve live blockchain data onto new Kubernetes infrastructure. Afterwards they ran hotter on CPU than we liked, and resizing them turned into about 2.5 hours out of sync, a big outage for us.</p>
 <h3 class="incident-h">What happened</h3>
 <p>I scaled the pods vertically, more CPU and memory each, and lowered the replica count at the same time. The idea was the same total resources, with more headroom per pod. Lowering the replica count terminated about half the pods.</p>

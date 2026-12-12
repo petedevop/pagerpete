@@ -38,11 +38,22 @@ export function loadIncident(d) {
 	return job;
 }
 
+/** True while printing, when every write-up is open at once. */
+let printing = false;
+
+export function setIncidentsPrinting(on) {
+	printing = on;
+}
+
 export function bindIncidents() {
-	for (const d of document.querySelectorAll("details.incident")) {
-		if (!(d instanceof HTMLDetailsElement)) continue;
+	const all = [...document.querySelectorAll("details.incident")].filter((d) => d instanceof HTMLDetailsElement);
+	for (const d of all) {
 		d.addEventListener("toggle", () => {
-			if (d.open) void loadIncident(d);
+			if (!d.open) return;
+			void loadIncident(d);
+			// One write-up at a time: opening one closes the others.
+			if (printing) return;
+			for (const o of all) if (o !== d && o.open) o.open = false;
 		});
 		if (d.open) void loadIncident(d);
 	}

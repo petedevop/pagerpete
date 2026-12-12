@@ -18,6 +18,9 @@
 <p><a href="/#incident-argo-cd-deleted-production">Back to the incidents</a></p>
 <h1>The day a Kubernetes upgrade made Argo CD delete production</h1>
 <div class="incident-body">
+<p class="incident-full-title">The day a Kubernetes upgrade made Argo CD delete production</p>
+<p class="incident-meta meta">Gnosis Builders · Sep 2022 to Jun 2024</p>
+<p class="incident-tags"><span class="incident-tag">Kubernetes</span><span class="incident-tag">Argo CD</span><span class="incident-tag">GitOps</span><span class="incident-tag">Helm</span></p>
 <p>Cluster upgrades are risky and you can't skip them forever, so we test every one before production. This was the gap we hadn't found.</p>
 <h3 class="incident-h">What happened</h3>
 <p>I started a Kubernetes 1.21 to 1.22 upgrade on a production cluster at 10am. A few minutes later, services began disappearing. Nothing was crashing: pods were being terminated cleanly, on purpose, and nobody had merged anything to Git. We were down or degraded for most of the next four hours.</p>

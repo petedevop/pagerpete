@@ -1,9 +1,10 @@
 ---
 title: The day resizing our pods knocked us out of sync
+short_title: Resizing pods broke sync
 employer: Paradigm · Blink
 period: Jun 2024 to Oct 2026
 tags: Kubernetes, Reth, Datadog
-summary: At Blink I made our blockchain data pods bigger and cut the replica count in half, and the sessions they held didn't hand off properly. The reconnect flood backed up the gateways until they ran out of memory, and it took about 2.5 hours to get back in sync.
+summary: Bigger pods and half the replicas left sessions stranded, and it took about 2.5 hours to get back in sync.
 ---
 We'd just moved the pods that serve live blockchain data onto new Kubernetes infrastructure. Afterwards they ran hotter on CPU than we liked, and resizing them turned into about 2.5 hours out of sync, a big outage for us.
 

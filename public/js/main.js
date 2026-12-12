@@ -1,7 +1,7 @@
 // @ts-check
 import { onLive, shouldShowFixtureBanner, shouldShowQuota, shouldShowStale, startPolling } from "./api.js?v=8cd448347fb8";
 import { bindContactChrome, CV_PATH, EMAIL, LINKEDIN, showToast } from "./contact.js?v=3871595ad7aa";
-import { bindIncidents, loadAllIncidents } from "./incidents.js?v=df04264ee652";
+import { bindIncidents, loadAllIncidents, setIncidentsPrinting } from "./incidents.js?v=c04647f2cd58";
 import { bindKeys, initHelpOverlay } from "./keys.js?v=6145fff58403";
 import { bindComposer, openComposer } from "./pager-form.js?v=60d481af4282";
 import { summaryBanner } from "./render.js?v=954da3a373fc";
@@ -140,8 +140,10 @@ function bindHomeSceneFolds() {
 	};
 	addEventListener("hashchange", syncHash);
 	syncHash();
+	addEventListener("afterprint", () => setIncidentsPrinting(false));
 	addEventListener("beforeprint", () => {
 		openFold("board");
+		setIncidentsPrinting(true);
 		void loadAllIncidents();
 		for (const d of document.querySelectorAll("details.incident")) d.setAttribute("open", "");
 	});
