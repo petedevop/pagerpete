@@ -55,8 +55,8 @@ export function recordHtml(v, pad = "", lead = 0) {
 
 /** @typedef {{ href: string, label: string, meta: string, download?: boolean }} Download */
 
-/** The panel's download links, paths relative to /training-data/sample/. @param {Download[]} list */
-export const downloadsHtml = (list) => list.map((d) => `<li><a href="/training-data/sample/${escapeHtml(d.href)}"${d.download ? " download" : ""}>${escapeHtml(d.label)}<span class="td-dl-meta">${escapeHtml(d.meta)}</span></a></li>`).join("");
+/** The panel's download links, paths relative to /ai/sample/. @param {Download[]} list */
+export const downloadsHtml = (list) => list.map((d) => `<li><a href="/ai/sample/${escapeHtml(d.href)}"${d.download ? " download" : ""}>${escapeHtml(d.label)}<span class="td-dl-meta">${escapeHtml(d.meta)}</span></a></li>`).join("");
 
 /**
  * Picker options, in file order.
@@ -73,7 +73,7 @@ export async function bindIndustrySamples(doc) {
 	/** @type {{ id: string, file: string, caption: string, record: object, downloads?: Download[] }[]} */
 	let items;
 	try {
-		items = (await (await fetch("/training-data/sample/industries.json")).json()).industries;
+		items = (await (await fetch("/ai/sample/industries.json")).json()).industries;
 	} catch {
 		return;
 	}

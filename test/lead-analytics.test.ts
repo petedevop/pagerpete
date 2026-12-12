@@ -176,7 +176,7 @@ describe("POST /api/lead", () => {
 		]);
 	});
 
-	it("tags leads from /training-data/ as AI training data", async () => {
+	it("tags leads from /ai/ as AI training data", async () => {
 		expect(
 			(
 				await postLead({

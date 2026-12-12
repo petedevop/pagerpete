@@ -2,7 +2,7 @@
 /** Shared site facts and small helpers for tour specs. */
 
 /** Pages a visitor can reach (404 is tested separately). */
-export const ROUTES = ["/", "/security/", "/training-data/"];
+export const ROUTES = ["/", "/security/", "/ai/"];
 
 export const LIVE = process.env.TOUR_LIVE === "1";
 

@@ -98,12 +98,10 @@ test.describe("@local message form → local D1", () => {
 		});
 	}
 
-	test("sends from /training-data/ tagged as AI training data @gate", async ({
-		page,
-	}) => {
+	test("sends from /ai/ tagged as AI training data @gate", async ({ page }) => {
 		const tag = nonce("training");
 		mine.push(tag);
-		await openForm(page, "/training-data/");
+		await openForm(page, "/ai/");
 		await fill(
 			page,
 			`Need 10B legal tokens ${tag}`,
@@ -134,10 +132,10 @@ test.describe("@local message form → local D1", () => {
 	});
 });
 
-test("/training-data/: empty message is refused in place, nothing is posted @gate", async ({
+test("/ai/: empty message is refused in place, nothing is posted @gate", async ({
 	page,
 }) => {
-	await openForm(page, "/training-data/");
+	await openForm(page, "/ai/");
 	const posts = countPosts(page);
 	await page.locator("#compose-contact").fill("tour.visitor@example.com");
 	await page.locator("#compose-send").click();

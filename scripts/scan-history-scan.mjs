@@ -84,8 +84,8 @@ const skipPhoneRe =
 const postalRe =
 	/^\+[^+].*\b(P\.?\s*O\.?\s*Box|Post\s*Office\s*Box|Suite\s+[0-9]+|Ste\.?\s+[0-9]+|[0-9]+\s+[A-Za-z]+\s+(Street|St\.|Road|Rd\.|Avenue|Ave\.|Boulevard|Blvd\.))\b/i;
 
-/** Third-party dataset sample served at /training-data/sample/. */
-const DATASET_SAMPLE_DIR = "public/training-data/sample/";
+/** Third-party dataset sample served at /ai/sample/. */
+const DATASET_SAMPLE_DIR = "public/ai/sample/";
 
 const hits = [];
 const MAX = 20;

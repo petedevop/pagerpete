@@ -41,10 +41,10 @@
   Content-Type: text/plain; charset=utf-8
   Expires: 2027-05-01T00:00:00Z
 
-/training-data/sample/*.jsonl
+/ai/sample/*.jsonl
   Content-Type: application/jsonl; charset=utf-8
   Cache-Control: public, max-age=3600
 
-/training-data/sample/*.jsonl.gz
+/ai/sample/*.jsonl.gz
   Content-Type: application/gzip
   Cache-Control: public, max-age=3600

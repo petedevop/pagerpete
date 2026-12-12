@@ -1,9 +1,9 @@
 // @ts-check
-// /training-data/: composer (service=training), Previously-at tip, sample picker.
+// /ai/: composer (service=training), Previously-at tip, sample picker.
 
-import { bindComposer } from "./pager-form.js?v=60d481af4282";
+import { bindComposer } from "./pager-form.js?v=0594cb76520b";
 import { bindPaymentsTip } from "./payments-tip.js?v=3283c156d872";
-import { bindIndustrySamples } from "./td-samples.js?v=64fb95cf6844";
+import { bindIndustrySamples } from "./td-samples.js?v=8661242e15b6";
 
 function boot() {
 	bindComposer();

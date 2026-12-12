@@ -70,7 +70,7 @@ function htmlEntrypoints() {
 		"404.html",
 		"security/index.html",
 		"recruiters/index.html",
-		"training-data/index.html",
+		"ai/index.html",
 	];
 	const found = new Set();
 	for (const rel of htmlFiles) {

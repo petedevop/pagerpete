@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * /training-data/ sample panel: the industry picker swaps the record, the
+ * /ai/ sample panel: the industry picker swaps the record, the
  * file name, the caption and the downloads. Every industry is real; the first
  * in industries.json is the default, baked into the page.
  */
@@ -8,7 +8,7 @@ import { expect, test } from "../lib/fixtures.mjs";
 import { jumpTo } from "../lib/site.mjs";
 
 test("industry picker swaps the sample record @gate", async ({ page }) => {
-	await page.goto("/training-data/");
+	await page.goto("/ai/");
 	const select = page.locator("#td-industry");
 	await expect(page.locator(".td-sample-pick")).toBeVisible();
 	await jumpTo(page, "#td-industry");
@@ -28,9 +28,7 @@ test("industry picker swaps the sample record @gate", async ({ page }) => {
 	await expect(caption).toContainText("A real record");
 	await expect(downloads).toBeVisible();
 	await expect(
-		downloads.locator(
-			'a[href="/training-data/sample/education/education-sample.jsonl"]',
-		),
+		downloads.locator('a[href="/ai/sample/education/education-sample.jsonl"]'),
 	).toBeVisible();
 
 	await select.selectOption("software");

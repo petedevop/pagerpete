@@ -123,7 +123,7 @@ Headless desktop **Chromium** only (muted, no new beeps). Expands every CV role 
 
 ### Training-data copy fit (`tour/specs/copy-fit.spec.mjs`)
 
-Desktop **Chromium** only. Opens every FAQ answer, then sweeps `/training-data/` at **390, 768, 1024, 1280, 1440, 1920** px and at **1440 px with 125% browser text** (the page column is in `rem`, so a raised default font wraps like 100%). Every prose block (hero and section ledes, card copy, FAQ answers, closing CTA) fails when its **last line** has fewer than **three words** or fills under **a third** of the width. Every three-card row that sits side by side must wrap to the **same line count**. No baseline: fix the copy. To try wording without pushing, run `make tour-gate ARGS="-g 'every text block'"`.
+Desktop **Chromium** only. Opens every FAQ answer, then sweeps `/ai/` at **390, 768, 1024, 1280, 1440, 1920** px and at **1440 px with 125% browser text** (the page column is in `rem`, so a raised default font wraps like 100%). Every prose block (hero and section ledes, card copy, FAQ answers, closing CTA) fails when its **last line** has fewer than **three words** or fills under **a third** of the width. Every three-card row that sits side by side must wrap to the **same line count**. No baseline: fix the copy. To try wording without pushing, run `make tour-gate ARGS="-g 'every text block'"`.
 
 ```sh
 make tour-gate

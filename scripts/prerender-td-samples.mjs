@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Bake public/training-data/sample/industries.json into /training-data/:
+ * Bake public/ai/sample/industries.json into /ai/:
  * the picker's options in file order, and the first industry's record, file
  * name and caption as the panel's no-JS content (so nothing swaps on load).
  * Usage: node scripts/prerender-td-samples.mjs [--check]
@@ -16,8 +16,8 @@ import {
 } from "../public/js/td-samples.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PAGE = path.join(ROOT, "public/training-data/index.html");
-const DATA = path.join(ROOT, "public/training-data/sample/industries.json");
+const PAGE = path.join(ROOT, "public/ai/index.html");
+const DATA = path.join(ROOT, "public/ai/sample/industries.json");
 
 /** @param {string} html @param {{ id: string, label: string, file: string, caption: string, record: object, real?: boolean, downloads?: import("../public/js/td-samples.js").Download[] }[]} items */
 export function bake(html, items) {
@@ -58,7 +58,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	if (process.argv.includes("--check")) {
 		if (out !== html) {
 			console.error(
-				"prerender-td-samples: /training-data/ is out of date; run make td-samples",
+				"prerender-td-samples: /ai/ is out of date; run make td-samples",
 			);
 			process.exit(1);
 		}

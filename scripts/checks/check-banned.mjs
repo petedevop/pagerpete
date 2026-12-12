@@ -31,7 +31,7 @@ export async function checkPhoneNumbers(ctx) {
 		if (/\.codepoints\.json$/i.test(rel)) continue;
 		// The public dataset sample is third-party text (byte counts, Unix times);
 		// its build masks phone numbers itself (ops/training-sample/build_sample.py).
-		if (rel.startsWith("training-data/sample/")) continue;
+		if (rel.startsWith("ai/sample/")) continue;
 		if (!/\.(html|txt|js|json|css|svg)$/i.test(f)) continue;
 		const content = await readFile(f, "utf8");
 		const DATES = /\d{4}-\d{2}-\d{2}(T[\d:.]+Z)?/g;

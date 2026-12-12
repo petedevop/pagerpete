@@ -6,10 +6,7 @@ import { fileURLToPath } from "node:url";
 import { computeStamps } from "../scripts/stamp-assets.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const html = readFileSync(
-	path.join(ROOT, "public/training-data/index.html"),
-	"utf8",
-);
+const html = readFileSync(path.join(ROOT, "public/ai/index.html"), "utf8");
 const sitemap = readFileSync(path.join(ROOT, "public/sitemap.xml"), "utf8");
 
 describe("training-data page", () => {
@@ -56,10 +53,10 @@ describe("training-data page", () => {
 	it("is indexable, canonical and in sitemap.xml", () => {
 		assert.match(
 			html,
-			/<link rel="canonical" href="https:\/\/pagerpete\.com\/training-data\/">/,
+			/<link rel="canonical" href="https:\/\/pagerpete\.com\/ai\/">/,
 		);
 		assert.doesNotMatch(html, /name="robots" content="noindex/);
-		assert.match(sitemap, /https:\/\/pagerpete\.com\/training-data\//);
+		assert.match(sitemap, /https:\/\/pagerpete\.com\/ai\//);
 	});
 
 	it("has no inline styles and publishes no prices", () => {
@@ -69,7 +66,7 @@ describe("training-data page", () => {
 });
 
 describe("training-data sample dataset", () => {
-	const dir = path.join(ROOT, "public/training-data/sample");
+	const dir = path.join(ROOT, "public/ai/sample");
 	const file = "kubernetes-concepts-sample.jsonl";
 	const raw = readFileSync(path.join(dir, file), "utf8");
 	const rows = raw
@@ -127,17 +124,14 @@ describe("training-data sample dataset", () => {
 			"funnel-report.jsonl",
 			"croissant.jsonld",
 		])
-			assert.ok(html.includes(`href="/training-data/sample/${f}"`), f);
+			assert.ok(html.includes(`href="/ai/sample/${f}"`), f);
 	});
 });
 
 describe("training-data industry samples", async () => {
 	const { recordHtml } = await import("../public/js/td-samples.js");
 	const data = JSON.parse(
-		readFileSync(
-			path.join(ROOT, "public/training-data/sample/industries.json"),
-			"utf8",
-		),
+		readFileSync(path.join(ROOT, "public/ai/sample/industries.json"), "utf8"),
 	);
 	const items = data.industries;
 
@@ -163,10 +157,7 @@ describe("training-data industry samples", async () => {
 		);
 		assert.ok(items[0].real, "the baked first record is real");
 		for (const i of real) {
-			const jsonl = readFileSync(
-				path.join(ROOT, "public/training-data", i.file),
-				"utf8",
-			);
+			const jsonl = readFileSync(path.join(ROOT, "public/ai", i.file), "utf8");
 			assert.ok(
 				jsonl.includes(`"id": "${i.record.id}"`) ||
 					jsonl.includes(`"id":"${i.record.id}"`),
@@ -175,7 +166,7 @@ describe("training-data industry samples", async () => {
 			assert.ok(i.downloads.length >= 4, i.id);
 			for (const d of i.downloads)
 				assert.ok(
-					existsSync(path.join(ROOT, "public/training-data/sample", d.href)),
+					existsSync(path.join(ROOT, "public/ai/sample", d.href)),
 					d.href,
 				);
 			assert.doesNotMatch(i.caption, /illustrative/, i.id);
@@ -185,7 +176,7 @@ describe("training-data industry samples", async () => {
 	it("each real sample ships a gzip of the full set and a manifest that counts it", async () => {
 		const { gunzipSync } = await import("node:zlib");
 		for (const i of items.filter((x) => x.real && x.id !== "software")) {
-			const dir = path.dirname(path.join(ROOT, "public/training-data", i.file));
+			const dir = path.dirname(path.join(ROOT, "public/ai", i.file));
 			const ind = path.basename(dir);
 			const full = gunzipSync(
 				readFileSync(path.join(dir, `${ind}-full.jsonl.gz`)),

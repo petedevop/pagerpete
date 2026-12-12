@@ -35,7 +35,7 @@ help:
 	@echo "  make stamp                content-hash ?v= on public JS/CSS/HTML"
 	@echo "  make dist                 minify public/ to dist/ (deploy asset tree)"
 	@echo "  make testimonials         bake config/testimonials.json into index.html (approved only)"
-	@echo "  make td-samples           bake industries.json (order + first record) into /training-data/"
+	@echo "  make td-samples           bake industries.json (order + first record) into /ai/"
 	@echo "  make cv / cv-pdf          bake CV into index.html + PDF (cv-pdf alone regenerates PDF)"
 	@echo "  make cv-widows-update     shrink CV widow baseline (remove fixed lines only)"
 	@echo "  make og                   regenerate public/og.png (Playwright; after brand/tagline changes)"

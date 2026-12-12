@@ -52,7 +52,7 @@
 				"button button[data-copy-email]": "gestures.spec.mjs"
 			}
 		},
-		"/training-data/": {
+		"/ai/": {
 			"title": "Fresh data for AI",
 			"required": [
 				"a[href='#main']",
@@ -63,7 +63,7 @@
 				"#faq",
 				"#compose-form",
 				"#compose-service",
-				"a[href='/training-data/sample/kubernetes-concepts-sample.jsonl']"
+				"a[href='/ai/sample/kubernetes-concepts-sample.jsonl']"
 			],
 			"inventory": {
 				"button button#compose-send": "messages.spec.mjs",

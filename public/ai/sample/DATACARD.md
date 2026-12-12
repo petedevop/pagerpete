@@ -101,4 +101,4 @@ differs from a client release in ways a buyer should know:
   are left as published, because they are documentation, not anyone's data.
 
 Built by `ops/training-sample/build_sample.py` in the pagerpete.com repository.
-Questions or a sample on your own sources: https://pagerpete.com/training-data/
+Questions or a sample on your own sources: https://pagerpete.com/ai/

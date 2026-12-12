@@ -1,5 +1,5 @@
 {
-	"note": "Real records per industry for /training-data/, each from our own pipeline (a sample file, a larger gzip, a data card and Croissant metadata under sample/<industry>/). The first is also baked into the page.",
+	"note": "Real records per industry for /ai/, each from our own pipeline (a sample file, a larger gzip, a data card and Croissant metadata under sample/<industry>/). The first is also baked into the page.",
 	"industries": [
 		{
 			"id": "software",

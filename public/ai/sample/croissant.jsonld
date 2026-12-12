@@ -30,7 +30,7 @@
   "name": "kubernetes-concepts-sample",
   "description": "37 Kubernetes concept pages, crawled with robots.txt and AI opt-out checks, extracted, filtered, deduplicated and PII-masked. A public sample of the Pager Pete training-data pipeline.",
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "url": "https://pagerpete.com/training-data/",
+  "url": "https://pagerpete.com/ai/",
   "citeAs": "Kubernetes Documentation, (c) The Kubernetes Authors, CC BY 4.0",
   "version": "sample-1.1",
   "distribution": [
@@ -38,7 +38,7 @@
       "@type": "cr:FileObject",
       "@id": "kubernetes-concepts-sample.jsonl",
       "name": "kubernetes-concepts-sample.jsonl",
-      "contentUrl": "https://pagerpete.com/training-data/sample/kubernetes-concepts-sample.jsonl",
+      "contentUrl": "https://pagerpete.com/ai/sample/kubernetes-concepts-sample.jsonl",
       "encodingFormat": "application/jsonlines",
       "sha256": "4f9fe51f6246c4f57ed01b68e4a85e82603f4b7cdcc5ea6e74b13415175d4cb7"
     }

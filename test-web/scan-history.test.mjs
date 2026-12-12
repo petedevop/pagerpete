@@ -85,7 +85,7 @@ describe("scan-history reporting", () => {
 		const addr = "FAA, 1600 Stewart Avenue, Suite 410, Westbury, NY\n";
 		const ok = mkdtempSync(path.join(os.tmpdir(), "scan-addr-ok-"));
 		seedMinimalRepo(ok);
-		const sample = path.join(ok, "public/training-data/sample/x");
+		const sample = path.join(ok, "public/ai/sample/x");
 		mkdirSync(sample, { recursive: true });
 		writeFileSync(path.join(sample, "rows.jsonl"), addr);
 		git(ok, ["add", "."]);

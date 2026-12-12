@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the public /training-data/ sample: Kubernetes concept docs (CC BY 4.0).
+"""Build the public /ai/ sample: Kubernetes concept docs (CC BY 4.0).
 
 A small, honest run of the pipeline the page describes, standard library only:
 
@@ -16,7 +16,7 @@ A small, honest run of the pipeline the page describes, standard library only:
   deliver    JSONL + funnel report + data card + Croissant metadata
 
 Usage: python3 ops/training-sample/build_sample.py [--limit 40]
-Writes to public/training-data/sample/. Polite: one request every 2 seconds.
+Writes to public/ai/sample/. Polite: one request every 2 seconds.
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ DELAY_S = 2.0
 PIPELINE_VERSION = "sample-1.1"
 LICENSE = "CC-BY-4.0"
 ATTRIBUTION = "Kubernetes Documentation, (c) The Kubernetes Authors, CC BY 4.0"
-OUT = Path(__file__).resolve().parents[2] / "public" / "training-data" / "sample"
+OUT = Path(__file__).resolve().parents[2] / "public" / "ai" / "sample"
 FILE = "kubernetes-concepts-sample.jsonl"
 
 # Gopher-style heuristic thresholds (Rae et al. 2021, adapted for technical docs).
@@ -614,7 +614,7 @@ differs from a client release in ways a buyer should know:
   are left as published, because they are documentation, not anyone's data.
 
 Built by `ops/training-sample/build_sample.py` in the pagerpete.com repository.
-Questions or a sample on your own sources: https://pagerpete.com/training-data/
+Questions or a sample on your own sources: https://pagerpete.com/ai/
 """
 
 
@@ -663,7 +663,7 @@ def croissant(sha: str, n: int) -> str:
             "Pager Pete training-data pipeline."
         ),
         "license": "https://creativecommons.org/licenses/by/4.0/",
-        "url": "https://pagerpete.com/training-data/",
+        "url": "https://pagerpete.com/ai/",
         "citeAs": ATTRIBUTION,
         "version": PIPELINE_VERSION,
         "distribution": [
@@ -671,7 +671,7 @@ def croissant(sha: str, n: int) -> str:
                 "@type": "cr:FileObject",
                 "@id": FILE,
                 "name": FILE,
-                "contentUrl": f"https://pagerpete.com/training-data/sample/{FILE}",
+                "contentUrl": f"https://pagerpete.com/ai/sample/{FILE}",
                 "encodingFormat": "application/jsonlines",
                 "sha256": sha,
             }

@@ -22,7 +22,7 @@ async function insideViewport(loc, page) {
 	return bad.join(", ");
 }
 
-for (const route of ["/", "/training-data/"]) {
+for (const route of ["/", "/ai/"]) {
 	test.describe(`pay tip on ${route}`, () => {
 		test.beforeEach(async ({ page }) => {
 			await page.goto(route);
@@ -79,9 +79,9 @@ for (const route of ["/", "/training-data/"]) {
 	});
 }
 
-test.describe("previously-at tip on /training-data/", () => {
+test.describe("previously-at tip on /ai/", () => {
 	test.beforeEach(async ({ page }) => {
-		await page.goto("/training-data/");
+		await page.goto("/ai/");
 		await jumpTo(page, "#prev-tip-btn");
 	});
 

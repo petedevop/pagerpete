@@ -20,10 +20,7 @@ export const PAGE_GZIP_BUDGET = 45 * 1024;
 /** Owner-approved extra headroom on home-layout pages (portrait, home.css, CV). */
 export const HOME_PAGE_GZIP_BUDGET = 82 * 1024;
 /** Pages built on the home layout (portrait + home.css). */
-export const HOME_LAYOUT_PAGES = new Set([
-	"index.html",
-	"training-data/index.html",
-]);
+export const HOME_LAYOUT_PAGES = new Set(["index.html", "ai/index.html"]);
 
 /** @param {string} pageRel */
 export function pageGzipBudget(pageRel) {

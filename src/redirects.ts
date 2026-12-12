@@ -24,5 +24,12 @@ export function lookupLegacyRedirect(
 	if (p.length > 1 && p.endsWith("/")) {
 		p = p.slice(0, -1);
 	}
-	return LEGACY_REDIRECTS[p] ?? null;
+	const legacy = LEGACY_REDIRECTS[p];
+	if (legacy) return legacy;
+	// The Data for AI page moved from /training-data/ to /ai/.
+	if (p === "/training-data") return "/ai/";
+	if (pathname.startsWith("/training-data/")) {
+		return `/ai/${pathname.slice("/training-data/".length)}`;
+	}
+	return null;
 }

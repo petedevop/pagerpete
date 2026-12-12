@@ -71,7 +71,7 @@ if [[ "$LOCAL" -eq 1 ]]; then
 fi
 
 # Each public page answers 200 and renders its heading.
-for page in / /training-data/ /security/; do
+for page in / /ai/ /security/; do
 	code="$(curl -sS -o /tmp/smoke-page.$$ -w '%{http_code}' "${BASE}${page}")"
 	[[ "$code" == "200" ]] || { echo "FAIL: ${page} HTTP $code" >&2; rm -f /tmp/smoke-page.$$; exit 1; }
 	if ! grep -qF "$HERO_MARK" /tmp/smoke-page.$$; then

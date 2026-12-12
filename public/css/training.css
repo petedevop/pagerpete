@@ -1,4 +1,4 @@
-/* /training-data/: extra components on top of home.css. Tokens only. */
+/* /ai/: extra components on top of home.css. Tokens only. */
 
 .page-training {
   --td-line: color-mix(in srgb, var(--accent) 35%, var(--hairline-strong));

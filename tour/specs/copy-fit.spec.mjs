@@ -9,7 +9,7 @@
  *
  * The static stand-in (character counts) lives in scripts/checks/check-service-cards.mjs
  * and runs in `make check`. This spec is the real rule: `make tour-copy`.
- * /training-data/ is gated (@gate): one sweep of every text block across
+ * /ai/ is gated (@gate): one sweep of every text block across
  * TRAINING_MATRIX, so copy edits fail the push, not the reader's screen.
  */
 import { expect, test } from "../lib/fixtures.mjs";
@@ -28,7 +28,7 @@ const GROUPS = [
 	{ label: "race info", sel: ".race-info-card p" },
 ];
 
-/** /training-data/: every three-up row of cards. */
+/** /ai/: every three-up row of cards. */
 const TRAINING_GROUPS = [
 	{ label: "contract", sel: "#contract .td-feature-text", rows: 3 },
 	{ label: "crawler", sel: "#crawler .proof-text", rows: 3 },
@@ -36,7 +36,7 @@ const TRAINING_GROUPS = [
 ];
 
 /**
- * /training-data/ gate: every prose block, at phone to wide desktop, and at a
+ * /ai/ gate: every prose block, at phone to wide desktop, and at a
  * 125% browser text size (readers who raise the default font; the page's
  * column is in rem so lines break as at 100%). [viewport width, text size %]
  */
@@ -251,13 +251,13 @@ test.describe("copy fit /", () => {
 	});
 });
 
-test.describe("copy fit /training-data/", () => {
+test.describe("copy fit /ai/", () => {
 	test.beforeEach(async ({ page }) => {
 		// Line breaks depend on the OS text stack: the stub rules and baselines
 		// are tuned on macOS Chromium. CI runs these in the macOS `line-breaks`
 		// job; Linux wraps a few words differently, so it skips them.
 		test.skip(process.platform !== "darwin", "line-break checks run on macOS");
-		await page.goto("/training-data/");
+		await page.goto("/ai/");
 		await page.waitForLoadState("networkidle");
 		await page.evaluate(() => document.fonts.ready);
 	});
