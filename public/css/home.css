@@ -2145,3 +2145,9 @@ html:has(.page-home) {
     transform: none;
   }
 }
+
+/* Standalone incident write-up (public/incidents/<slug>.html), also the no-JS fallback. */
+.incident-fragment {
+  width: min(100% - 2 * var(--grid-margin), 48rem);
+  margin: var(--space-5) auto;
+}

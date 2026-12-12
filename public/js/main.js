@@ -1,6 +1,7 @@
 // @ts-check
 import { onLive, shouldShowFixtureBanner, shouldShowQuota, shouldShowStale, startPolling } from "./api.js?v=8cd448347fb8";
 import { bindContactChrome, CV_PATH, EMAIL, LINKEDIN, showToast } from "./contact.js?v=3871595ad7aa";
+import { bindIncidents, loadAllIncidents } from "./incidents.js?v=df04264ee652";
 import { bindKeys, initHelpOverlay } from "./keys.js?v=6145fff58403";
 import { bindComposer, openComposer } from "./pager-form.js?v=60d481af4282";
 import { summaryBanner } from "./render.js?v=954da3a373fc";
@@ -141,11 +142,13 @@ function bindHomeSceneFolds() {
 	syncHash();
 	addEventListener("beforeprint", () => {
 		openFold("board");
+		void loadAllIncidents();
 		for (const d of document.querySelectorAll("details.incident")) d.setAttribute("open", "");
 	});
 }
 
 function init() {
+	bindIncidents();
 	document.addEventListener("touchstart", () => {}, { passive: true });
 	initUtmEvents();
 	wireStaticLinks();

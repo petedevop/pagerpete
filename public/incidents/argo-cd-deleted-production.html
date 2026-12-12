@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="The day a Kubernetes upgrade made Argo CD delete production: incident write-up by Peter Gilham.">
+<link rel="canonical" href="https://pagerpete.com/#incident-argo-cd-deleted-production">
+<meta property="og:title" content="The day a Kubernetes upgrade made Argo CD delete production">
+<meta property="og:image" content="https://pagerpete.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>The day a Kubernetes upgrade made Argo CD delete production</title>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/home.css">
+</head>
+<body class="page-home page-shell">
+<main class="incident-fragment">
+<p><a href="/#incident-argo-cd-deleted-production">Back to the incidents</a></p>
+<h1>The day a Kubernetes upgrade made Argo CD delete production</h1>
+<div class="incident-body">
+<p>Cluster upgrades are risky and you can't skip them forever, so we test every one before production. This was the gap we hadn't found.</p>
+<h3 class="incident-h">What happened</h3>
+<p>I started a Kubernetes 1.21 to 1.22 upgrade on a production cluster at 10am. A few minutes later, services began disappearing. Nothing was crashing: pods were being terminated cleanly, on purpose, and nobody had merged anything to Git. We were down or degraded for most of the next four hours.</p>
+<h3 class="incident-h">How we deploy</h3>
+<p>Everything ran on Argo CD: Git says what should run, and Argo makes the cluster match. Instead of an Application per service, we used an ApplicationSet with a cluster generator, which picks clusters by the labels on Argo's cluster Secret:</p>
+<pre class="incident-code" tabindex="0" aria-label="Code example"><code>generators:
+  - clusters:
+      selector:
+        matchLabels:
+          env: production</code></pre>
+<p>Each Application carried the <code>resources-finalizer.argocd.argoproj.io</code> finalizer, so deleting it deletes everything it deployed. Sensible, and also a chain where one missing label can take out a cluster.</p>
+<h3 class="incident-h">What actually broke</h3>
+<p>It took us about 20 minutes to see it: the Helm-driven upgrade had wiped the labels on that cluster's Argo Secret. After that:</p>
+<ol class="incident-list"><li>The cluster generator matched zero clusters.</li><li>The ApplicationSet controller deleted the cluster's Applications.</li><li>The finalizers cascaded the deletes to every Deployment, Service, ConfigMap and Ingress.</li></ol>
+<p>Kubernetes was healthy, Argo was healthy and Git was correct. A few labels in between were wrong.</p>
+<h3 class="incident-h">Stopping it</h3>
+<p>Our first instinct was to roll back. Wrong call: the control plane was fine, a downgrade means restoring etcd, which is slow and risky, and Argo would just delete everything again if the labels weren't exactly right. So instead:</p>
+<ol class="incident-list"><li>We froze Argo: scaled the ApplicationSet controller to zero and turned off auto-sync.</li><li>We put the labels back, checked against Git and a healthy cluster.</li><li>We brought the controller back and checked it generated the expected Applications, and no more.</li><li>We synced in waves: core platform, then stateful services, then the rest.</li></ol>
+<h3 class="incident-h">The stampede</h3>
+<p>Recreating a whole cluster at once is a load test nobody plans. Hundreds of pods pulled images at the same moment, services that started before their dependencies crash-looped, and re-syncing secrets from Vault hit rate limits. The good news: the PVCs survived the cascade, so stateful services reattached cleanly. By 2pm every Application was Synced and Healthy.</p>
+<h3 class="incident-h">What we changed</h3>
+<ul class="incident-list"><li>ApplicationSets no longer delete on their own: <code>syncPolicy.preserveResourcesOnDeletion: true</code>, plus the <code>create-update</code> policy on the controller. Removing a cluster is now a deliberate human step.</li><li>The cluster Secret's labels live in Git, so no upgrade can rewrite them.</li><li>The upgrade runbook snapshots the Argo cluster Secrets and Applications before the upgrade and diffs them after each step. Anything missing stops it.</li><li>We alert when a cluster's Application count drops sharply.</li><li>We wrote the runbook we needed that day: freeze Argo, restore the labels, resync in order.</li></ul>
+<h3 class="incident-h">The lesson</h3>
+<p>GitOps is very good at making a cluster match what you declared. It doesn't check that the declaration makes sense. Upgrades mostly test Kubernetes, but the tools built on top of it can break too, and they need the same testing.</p>
+</div>
+</main>
+</body>
+</html>

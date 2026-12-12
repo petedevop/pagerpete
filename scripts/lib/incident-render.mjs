@@ -113,8 +113,8 @@ export function incidentHtml(inc) {
 		tags ? `<span class="incident-tags">${tags}</span>` : "",
 		`<span class="incident-cue meta" aria-hidden="true"></span>`,
 		`</summary>`,
-		`<div class="incident-body">`,
-		renderBody(inc.body),
+		`<div class="incident-body" data-incident-src="/incidents/${inc.slug}.html">`,
+		`<noscript><p><a href="/incidents/${inc.slug}.html">Read the full write-up</a></p></noscript>`,
 		`</div>`,
 		`</details>`,
 	]
