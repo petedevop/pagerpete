@@ -7,7 +7,7 @@
 	<key>ProgramArguments</key>
 	<array>
 		<string>/bin/bash</string>
-		<string>/Volumes/Ext/pagerpete.com/scripts/backup-leads.sh</string>
+		<string>__HOME__/.local/share/pagerpete-leads-backup/backup-leads.sh</string>
 	</array>
 	<key>StartCalendarInterval</key>
 	<dict>
@@ -19,8 +19,8 @@
 		<integer>0</integer>
 	</dict>
 	<key>StandardOutPath</key>
-	<string>~/Library/Logs/pagerpete-leads-backup.log</string>
+	<string>__HOME__/Library/Logs/pagerpete-leads-backup.log</string>
 	<key>StandardErrorPath</key>
-	<string>~/Library/Logs/pagerpete-leads-backup.log</string>
+	<string>__HOME__/Library/Logs/pagerpete-leads-backup.log</string>
 </dict>
 </plist>

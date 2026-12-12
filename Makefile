@@ -220,9 +220,17 @@ d1-export:
 leads-backup:
 	bash scripts/backup-leads.sh
 
+# launchd may not read /Volumes/Ext (macOS privacy), so the job runs a copy on the
+# internal disk: script + wrangler.jsonc + the repo's wrangler version. Re-run after
+# changing either file or bumping wrangler.
+LEADS_BACKUP_HOME = $(HOME)/.local/share/pagerpete-leads-backup
 install-leads-backup:
-	@mkdir -p "$$HOME/Library/LaunchAgents"
-	@sed "s|~/Library/Logs|$$HOME/Library/Logs|g" ops/launchd/com.pagerpete.leads-backup.plist > "$$HOME/Library/LaunchAgents/com.pagerpete.leads-backup.plist"
+	@mkdir -p "$(LEADS_BACKUP_HOME)" "$$HOME/Library/LaunchAgents" && chmod 700 "$(LEADS_BACKUP_HOME)"
+	@install -m 700 scripts/backup-leads.sh "$(LEADS_BACKUP_HOME)/backup-leads.sh"
+	@install -m 600 wrangler.jsonc "$(LEADS_BACKUP_HOME)/wrangler.jsonc"
+	@[ -f "$(LEADS_BACKUP_HOME)/package.json" ] || echo '{"private":true}' > "$(LEADS_BACKUP_HOME)/package.json"
+	@npm install --prefix "$(LEADS_BACKUP_HOME)" --no-audit --no-fund --silent "wrangler@$$(node -p 'require("./node_modules/wrangler/package.json").version')"
+	@sed "s|__HOME__|$$HOME|g" ops/launchd/com.pagerpete.leads-backup.plist > "$$HOME/Library/LaunchAgents/com.pagerpete.leads-backup.plist"
 	@launchctl bootout "gui/$$(id -u)/com.pagerpete.leads-backup" 2>/dev/null || true
 	@launchctl bootstrap "gui/$$(id -u)" "$$HOME/Library/LaunchAgents/com.pagerpete.leads-backup.plist"
 	@echo "installed com.pagerpete.leads-backup (Monday 09:00 local)"

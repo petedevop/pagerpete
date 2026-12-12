@@ -55,11 +55,14 @@ Official reference: [Cloudflare D1 Time Travel](https://developers.cloudflare.co
 
 A launchd job on the Mac runs `scripts/backup-leads.sh` every Monday at 09:00 local time. It exports the live `leads` table with `wrangler d1 export --remote` (using the repo's `wrangler.jsonc`), gzip-compresses the SQL under `~/Backups/pagerpete-leads/` (mode 700 on the folder, 600 on files), keeps ~26 weeks, and optionally pings a HetrixTools heartbeat URL from `~/.config/pagerpete/backup.env`.
 
-Install once (owner Mac):
+macOS privacy controls stop launchd jobs from reading external volumes like `/Volumes/Ext`, so the job never touches the repo. `make install-leads-backup` copies the script, `wrangler.jsonc` and the repo's wrangler version to `~/.local/share/pagerpete-leads-backup/` on the internal disk. The LaunchAgent runs that copy, so no Full Disk Access grant is needed. Re-run the install after you change the script or `wrangler.jsonc`, or bump wrangler.
+
+Install or refresh (owner Mac):
 
 ```sh
 export PATH=/opt/homebrew/bin:$HOME/.local/bin:$PATH
-cd /Volumes/Ext/pagerpete.com && make install-leads-backup && make leads-backup
+cd /Volumes/Ext/pagerpete-public && make install-leads-backup
+launchctl kickstart -k gui/$(id -u)/com.pagerpete.leads-backup
 tail -n 3 ~/Library/Logs/pagerpete-leads-backup.log
 ```
 
