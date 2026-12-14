@@ -74,10 +74,15 @@ describe("training-data page", () => {
 			"utf8",
 		);
 		// Home's .scene-hero uses overflow:clip; tall /ai/ tips must escape it
-		// and stack above the stats band so they are not cut at the border.
+		// downwards and stack above the stats band so they are not cut at the
+		// border, while the page itself never scrolls sideways.
 		assert.match(
 			css,
-			/\.page-training\s+\.scene-hero\s*\{[^}]*overflow:\s*visible/,
+			/\.page-training\s+\.scene-hero\s*\{[^}]*overflow-y:\s*visible/,
+		);
+		assert.match(
+			css,
+			/\.page-training\s+\.scene-hero\s*\{[^}]*overflow-x:\s*clip/,
 		);
 		assert.match(
 			css,

@@ -132,7 +132,10 @@
   z-index: 1;
   min-height: calc(100svh - 3.5rem);
   justify-content: center;
-  overflow: visible;
+  /* Tips may paint down past the hairline, but the backdrop must not widen
+     the page: clip sideways only (clip, unlike hidden, keeps y visible). */
+  overflow-x: clip;
+  overflow-y: visible;
   border-bottom: var(--border-w) solid var(--hairline-strong);
 }
 
