@@ -85,6 +85,14 @@ describe("training-data page", () => {
 		);
 	});
 
+	it("keeps Your SRE on the monitored-around-the-clock line without paging me", () => {
+		assert.match(
+			html,
+			/Your SRE<\/h3><p class="td-feature-text">Crawlers and pipelines run on hardened infrastructure, so your data keeps arriving\. They&#39;re monitored around the clock by me\.<\/p>/,
+		);
+		assert.doesNotMatch(html, /failed run pages me/);
+	});
+
 	it("keeps the six value-box subtexts to one line each", () => {
 		const labels = [...html.matchAll(/class="td-stat-label">([^<]+)</g)].map(
 			(m) => m[1],
