@@ -97,7 +97,7 @@ describe("training-data page", () => {
 		assert.match(html, /id="feeds-title"[^>]*>Feeds I Build</);
 		assert.match(
 			html,
-			/aria-label="Sample data categories"[\s\S]*?>Financial<[\s\S]*?>Geospatial<[\s\S]*?>AI Training<[\s\S]*?>Logistics</,
+			/aria-label="Data categories"[\s\S]*?>Financial<[\s\S]*?>Company<[\s\S]*?>Healthcare<[\s\S]*?>Web</,
 		);
 		const cards = [
 			...html.matchAll(
@@ -108,26 +108,29 @@ describe("training-data page", () => {
 			.map((m) => [m[1], m[3]]);
 		// First six numbered proof cards on the page are the Feeds examples.
 		assert.deepEqual(cards.slice(0, 6), [
-			["Job Postings", "Who is hiring, for which roles, and since when."],
 			[
-				"Commerce Prices",
-				"Seller prices and stock, taken from their own pages.",
+				"Markets and Finance",
+				"Prices, filings and alternative signals, dated so you can backtest.",
 			],
 			[
-				"Public Filings",
-				"Licences and filings, each row linked to its source.",
+				"Companies",
+				"Who&#39;s hiring, who&#39;s raised and who&#39;s new, for every company you track.",
 			],
 			[
-				"Company Signals",
-				"Incorporations, funding rounds and company news in one feed.",
+				"Commerce",
+				"Prices, stock and product details from sellers&#39; own pages.",
 			],
 			[
-				"Property Listings",
-				"Sale and rental listings with price history by place.",
+				"Property and Places",
+				"Listings, rents and places, with price history by area.",
 			],
 			[
-				"Field Documents",
-				"Domain papers and docs, kept current for search or RAG.",
+				"Legal and Public Records",
+				"Court records, licences and regulations, each linked to its source.",
+			],
+			[
+				"Documents for AI",
+				"Papers, docs and pages in your field, kept current for search or RAG.",
 			],
 		]);
 		assert.doesNotMatch(html, /Hiring and Job Ads/);
