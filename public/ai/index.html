@@ -212,7 +212,7 @@
           <li class="td-step"><span class="td-step-name">Deliver</span><ul class="td-step-tags"><li class="td-tag">CSV or Parquet</li><li class="td-tag">API or MCP</li></ul></li>
         </ol>
         <ul class="proof-list">
-          <li class="proof-item"><h3 class="td-card-title"><span>Checked, not guessed</span><span class="td-card-num">01</span></h3><p class="proof-text">Every page or batch is read into the fields of your schema, and every field is checked. Anything I can&#39;t verify is flagged rather than guessed, and personal data is masked.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Your schema</li><li class="td-tag">Field checks</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Checked, not guessed</span><span class="td-card-num">01</span></h3><p class="proof-text">Every page or batch is read into the fields of your schema, and every field is checked. Anything I can&#39;t verify is flagged rather than guessed. No personal data.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Your schema</li><li class="td-tag">Field checks</li></ul></li>
           <li class="proof-item"><h3 class="td-card-title"><span>Matched and dated</span><span class="td-card-num">02</span></h3><p class="proof-text">The same company or product is matched across sources and joined with public records where useful. History is dated, and each week you see only what has changed.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Matched sources</li><li class="td-tag">Dated history</li></ul></li>
           <li class="proof-item"><h3 class="td-card-title"><span>Delivered your way</span><span class="td-card-num">03</span></h3><p class="proof-text">CSV or Parquet to S3, Snowflake, BigQuery or your vector database, or served to you over an API or MCP. It lands every week, ready for your product to use.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Weekly delivery</li><li class="td-tag">API or MCP</li></ul></li>
         </ul>
@@ -279,7 +279,7 @@
           </details>
           <details class="faq-item">
             <summary class="faq-q">Can I see the data and its quality before I commit?</summary>
-            <p class="faq-a">Yes. The paid pilot runs on your own sources and comes with a data card and quality report. We agree the numbers first: quality thresholds, duplicate and personal-data rates, and coverage by source and topic. Every release after that ships with the same report, so you can see what was removed&nbsp;and&nbsp;why.</p>
+            <p class="faq-a">Yes. The paid pilot runs on your own sources and comes with a data card and quality report. We agree the numbers first: quality thresholds, duplicate rates and coverage by source and topic. Every release after that ships with the same report, so you can see what was removed&nbsp;and&nbsp;why.</p>
           </details>
           <details class="faq-item">
             <summary class="faq-q">Who will I be working with?</summary>
@@ -287,11 +287,11 @@
           </details>
           <details class="faq-item">
             <summary class="faq-q">Is it compliant and secure?</summary>
-            <p class="faq-a">Yes. Your compliance team sets how strict it is, from openly licensed content only to every source they approve, and every row records its source and licence. Your data is encrypted in transit and at rest, access to your storage goes through a role you can revoke at any time, and when we stop, I delete every working copy and confirm&nbsp;it&nbsp;in&nbsp;writing.</p>
+            <p class="faq-a">Yes. The feeds carry no personal data. Your compliance team sets how strict it is, from openly licensed content only to every source they approve, and every row records its source and licence. Your data is encrypted in transit and at rest, access to your storage goes through a role you can revoke at any time, and when we stop, I delete every working copy and confirm&nbsp;it&nbsp;in&nbsp;writing.</p>
           </details>
           <details class="faq-item">
             <summary class="faq-q">Can you use private data?</summary>
-            <p class="faq-a">Yes, if it&#39;s yours or a partner&#39;s and you have the right to use it. I land it in the same pipeline, kept apart from everything&nbsp;else.</p>
+            <p class="faq-a">Yes, if it&#39;s yours or a partner&#39;s and you have the right to use it. I land it in the same pipeline, kept apart from everything else, with personal fields left&nbsp;out.</p>
           </details>
           <details class="faq-item">
             <summary class="faq-q">Can you do more, or start smaller?</summary>
