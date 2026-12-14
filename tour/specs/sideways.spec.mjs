@@ -27,6 +27,14 @@ test("no sideways scroll from phone to wide desktop @gate", async ({
 					await new Promise((r) => setTimeout(r, 30));
 				}
 				scrollTo({ top: 0, behavior: "instant" });
+				// Jump slow loops (the 60s hero drift) to their far end: a drift
+				// that only widens the page after a minute still fails here.
+				for (const a of document.getAnimations()) {
+					if (a.timeline !== document.timeline) continue;
+					a.pause();
+					a.currentTime = 59_000;
+				}
+				await new Promise((r) => requestAnimationFrame(() => r(null)));
 			});
 			const over = await horizontalOverflow(page);
 			// Phones have no wheel; the width check covers them.
