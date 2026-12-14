@@ -47,9 +47,9 @@
 
 /* ==================================================================
    2. Clock
-   A minute clock: the gold wedge is the time left before the next race and
-   the hand sweeps clockwise down to 12. At zero the race starts and any chips
-   on the lanes ride it (no Place bet button). Green while racing.
+   A minute clock: hand + gold wedge sweep clockwise from 12 as the minute
+   elapses toward the next race (normal clock direction). At a full turn the
+   race starts and any chips on the lanes ride it. Green while racing.
    ================================================================== */
 
 .race-clock {

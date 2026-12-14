@@ -1,5 +1,5 @@
 // @ts-check
-import { mountRaceGame } from "./race-game.js?v=425f9229ea1f";
+import { mountRaceGame } from "./race-game.js?v=1c07243ad185";
 
 function boot() {
 	const root = document.getElementById("race-game");

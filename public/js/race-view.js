@@ -402,7 +402,7 @@ function syncTrack(track, runners, stage, pickEnabled, canUnstakePending) {
 }
 
 /**
- * Minute clock: wedge + hand show the time left before the next race starts.
+ * Minute clock: wedge + hand sweep clockwise from 12 as the minute elapses.
  * @param {HTMLElement} root
  * @param {Pick<RaceViewModel, "clockMs" | "clockLabel" | "stage" | "trackClosed" | "hasOpenBet">} m
  */
@@ -411,15 +411,15 @@ function paintRaceClock(root, m) {
 	if (!(clock instanceof HTMLElement)) return;
 	const racing = m.stage === "RUNNING";
 	const secs = racing || m.trackClosed ? 0 : Math.max(0, Math.min(60, (m.clockMs || 0) / 1000));
-	// Elapsed angle so the hand sweeps clockwise toward 12 as time runs out.
+	// Normal-clock sweep: as the minute elapses, hand and gold advance clockwise from 12.
 	const elapsed = 60 - secs;
 	const hand = clock.querySelector(".race-clock-hand");
 	if (hand instanceof SVGElement) hand.style.transform = `rotate(${(elapsed / 60) * 360}deg)`;
 	const left = clock.querySelector(".race-clock-left");
 	if (left instanceof SVGElement) {
-		// Remaining gold from the hand clockwise back to 12 (path starts at 12).
-		left.setAttribute("stroke-dasharray", `${secs.toFixed(2)} 60`);
-		left.setAttribute("stroke-dashoffset", `${(-elapsed).toFixed(2)}`);
+		// Gold = elapsed wedge from 12 clockwise to the hand (not remaining-behind-hand).
+		left.setAttribute("stroke-dasharray", `${elapsed.toFixed(2)} 60`);
+		left.removeAttribute("stroke-dashoffset");
 	}
 	clock.classList.toggle("is-racing", racing);
 	clock.classList.toggle("is-closed", Boolean(m.trackClosed));
