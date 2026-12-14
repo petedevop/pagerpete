@@ -1,5 +1,5 @@
 // @ts-check
-// /ai/: composer (service=training), Previously-at and Delivered-Your-Way tips, sample picker.
+// /ai/: composer (service=training), Previously-at, Any-Data and Delivered-Your-Way tips, sample picker.
 
 import { bindComposer } from "./pager-form.js?v=0594cb76520b";
 import { bindPaymentsTip } from "./payments-tip.js?v=3283c156d872";
@@ -7,7 +7,7 @@ import { bindIndustrySamples } from "./td-samples.js?v=87ea621b4a42";
 
 function boot() {
 	bindComposer();
-	for (const id of ["prev-tip-btn", "delivery-tip-btn"]) {
+	for (const id of ["prev-tip-btn", "any-data-tip-btn", "delivery-tip-btn"]) {
 		const btn = /** @type {HTMLButtonElement | null} */ (document.getElementById(id));
 		const root = /** @type {HTMLElement | undefined} */ (btn?.closest(".face-pay"));
 		if (btn && root) bindPaymentsTip(document, { root, btn });

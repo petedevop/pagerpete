@@ -114,6 +114,44 @@ test.describe("previously-at tip on /ai/", () => {
 	});
 });
 
+test.describe("any-data tip on /ai/", () => {
+	test.beforeEach(async ({ page }) => {
+		await page.goto("/ai/");
+		await jumpTo(page, "#any-data-tip-btn");
+	});
+
+	test("focus shows the scope beats, Escape hides them; click toggles @gate", async ({
+		page,
+		isMobile,
+	}) => {
+		test.skip(isMobile, "any-data lives in desktop/tablet hero meta pills");
+		const btn = page.locator("#any-data-tip-btn");
+		const tip = page.locator("#any-data-tip");
+		await expect(tip).toBeHidden();
+		await btn.focus();
+		await expect(tip).toBeVisible();
+		for (const t of [
+			"Any country",
+			"Any provider",
+			"Any attributes",
+			"Any use case",
+			"Any category",
+		]) {
+			await expect(tip).toContainText(t);
+		}
+		await page.keyboard.press("Escape");
+		await expect(tip).toBeHidden();
+		await expect(btn).toBeFocused();
+		await btn.blur();
+		await btn.click();
+		await expect(btn).toHaveAttribute("aria-expanded", "true");
+		await expect(tip).toBeVisible();
+		expect(await insideViewport(tip, page)).toBe("");
+		await page.locator("#hero-title").click();
+		await expect(tip).toBeHidden();
+	});
+});
+
 test.describe("delivered-your-way tip on /ai/", () => {
 	test.beforeEach(async ({ page }) => {
 		await page.goto("/ai/");

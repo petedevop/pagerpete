@@ -44,6 +44,14 @@ describe("training-data page", () => {
 		);
 		assert.match(
 			html,
+			/id="any-data-tip-btn"[^>]*aria-describedby="any-data-tip"[^>]*>Any Data</,
+		);
+		assert.match(
+			html,
+			/id="any-data-tip"[^>]*>[\s\S]*Any country[\s\S]*Any category/,
+		);
+		assert.match(
+			html,
 			/id="delivery-tip-btn"[^>]*aria-describedby="delivery-tip"[^>]*>Delivered Your Way</,
 		);
 		assert.match(
@@ -51,6 +59,7 @@ describe("training-data page", () => {
 			/id="delivery-tip"[^>]*>[\s\S]*S3[\s\S]*MCP[\s\S]*Snowflake Share/,
 		);
 		assert.doesNotMatch(html, /Monitored 24\/7/);
+		assert.match(html, /any-data-tip-btn[\s\S]*delivery-tip-btn/);
 	});
 
 	it("uses the home page layout", () => {
