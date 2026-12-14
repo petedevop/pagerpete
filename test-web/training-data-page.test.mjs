@@ -42,6 +42,15 @@ describe("training-data page", () => {
 			html,
 			/id="prev-tip"[^>]*>[\s\S]*Paradigm[\s\S]*Barclays Capital/,
 		);
+		assert.match(
+			html,
+			/id="delivery-tip-btn"[^>]*aria-describedby="delivery-tip"[^>]*>Delivered Your Way</,
+		);
+		assert.match(
+			html,
+			/id="delivery-tip"[^>]*>[\s\S]*S3[\s\S]*MCP[\s\S]*Snowflake Share/,
+		);
+		assert.doesNotMatch(html, /Monitored 24\/7/);
 	});
 
 	it("uses the home page layout", () => {

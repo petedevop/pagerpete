@@ -114,6 +114,49 @@ test.describe("previously-at tip on /ai/", () => {
 	});
 });
 
+test.describe("delivered-your-way tip on /ai/", () => {
+	test.beforeEach(async ({ page }) => {
+		await page.goto("/ai/");
+		await jumpTo(page, "#delivery-tip-btn");
+	});
+
+	test("focus shows the targets, Escape hides them; click toggles @gate", async ({
+		page,
+		isMobile,
+	}) => {
+		test.skip(
+			isMobile,
+			"delivered-your-way lives in desktop/tablet hero meta pills",
+		);
+		const btn = page.locator("#delivery-tip-btn");
+		const tip = page.locator("#delivery-tip");
+		await expect(tip).toBeHidden();
+		await btn.focus();
+		await expect(tip).toBeVisible();
+		for (const t of [
+			"S3",
+			"GCS",
+			"Azure Blob",
+			"REST",
+			"MCP",
+			"Snowflake Share",
+			"BigQuery",
+		]) {
+			await expect(tip).toContainText(t);
+		}
+		await page.keyboard.press("Escape");
+		await expect(tip).toBeHidden();
+		await expect(btn).toBeFocused();
+		await btn.blur();
+		await btn.click();
+		await expect(btn).toHaveAttribute("aria-expanded", "true");
+		await expect(tip).toBeVisible();
+		expect(await insideViewport(tip, page)).toBe("");
+		await page.locator("#hero-title").click();
+		await expect(tip).toBeHidden();
+	});
+});
+
 test("pay pill never glows (hover, focus, tap)", async ({ page, isMobile }) => {
 	test.skip(isMobile, "pay tip glow check is pointer/hover desktop");
 	await page.goto("/");
