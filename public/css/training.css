@@ -314,7 +314,7 @@
   padding: 0;
 }
 
-/* ---- Feeds I Build: five cards, the last two centred under the first three ---- */
+/* ---- Feeds I Build: example cards in a centred 3-up wrap (six = two rows) ---- */
 @media (min-width: 900px) {
   .page-training .td-feeds {
     display: flex;

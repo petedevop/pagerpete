@@ -93,6 +93,46 @@ describe("training-data page", () => {
 		assert.doesNotMatch(html, /failed run pages me/);
 	});
 
+	it("sells Feeds I Build with category range and six example cards", () => {
+		assert.match(html, /id="feeds-title"[^>]*>Feeds I Build</);
+		assert.match(
+			html,
+			/aria-label="Sample data categories"[\s\S]*?>Financial<[\s\S]*?>Geospatial<[\s\S]*?>AI Training<[\s\S]*?>Logistics</,
+		);
+		const cards = [
+			...html.matchAll(
+				/<span>([^<]+)<\/span><span class="td-card-num">0([1-6])<\/span><\/h3><p class="proof-text">([^<]+)<\/p>/g,
+			),
+		]
+			.filter((m) => Number(m[2]) >= 1 && Number(m[2]) <= 6)
+			.map((m) => [m[1], m[3]]);
+		// First six numbered proof cards on the page are the Feeds examples.
+		assert.deepEqual(cards.slice(0, 6), [
+			["Job Postings", "Who is hiring, for which roles, and since when."],
+			[
+				"Commerce Prices",
+				"Seller prices and stock, taken from their own pages.",
+			],
+			[
+				"Public Filings",
+				"Licences and filings, each row linked to its source.",
+			],
+			[
+				"Company Signals",
+				"Incorporations, funding rounds and company news in one feed.",
+			],
+			[
+				"Property Listings",
+				"Sale and rental listings with price history by place.",
+			],
+			[
+				"Field Documents",
+				"Domain papers and docs, kept current for search or RAG.",
+			],
+		]);
+		assert.doesNotMatch(html, /Hiring and Job Ads/);
+	});
+
 	it("keeps the six value-box subtexts to one line each", () => {
 		const labels = [...html.matchAll(/class="td-stat-label">([^<]+)</g)].map(
 			(m) => m[1],
