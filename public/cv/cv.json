@@ -86,7 +86,7 @@
         "Kandji MDM"
       ],
       "highlights": [
-        "Did the AWS build-out of Gnosis's on-chain applications in Pulumi and Terraform, deployed with Argo CD, from faucets and websites through to trading apps, bridges and staking tools.",
+        "Did the AWS build-out of Gnosis's on-chain applications in Pulumi and Terraform, deployed with Argo CD, from faucets and websites through to trading apps, bridges\u00a0and\u00a0staking\u00a0tools.",
         "Built and ran AWS EKS and ECS: mission-critical apps on EKS, and the simpler auxiliary and utility apps and sites on ECS. Monitored and tuned it all, and handled the P1 and P2 incidents it raised.",
         "Went deep on Kustomize: shared bases with per-environment overlays, patches, components and hashed ConfigMap and Secret generators, plus cluster add-ons for observability, performance and cost: kube-prometheus-stack with Alertmanager, Grafana dashboards (Node Exporter Full and per-app golden signals), Karpenter for nodes and HPA for pods.",
         "Ran VIP support and the tech side of community calls: fixed big operators' nodes when 10 or 20 were down, kept them up through upgrades, and taught people to run Gnosis nodes.",
