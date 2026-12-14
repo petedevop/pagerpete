@@ -4,6 +4,14 @@
   box-sizing: border-box;
 }
 
+/* No sideways scroll anywhere. Without an overflow on html, body's clip moves
+   up to the viewport, and Safari still lets that scroll sideways. hidden here
+   holds the viewport; body below keeps its own clip, so wide decor is trimmed
+   before it can widen the page. */
+html {
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
   font-family: var(--font-body);
