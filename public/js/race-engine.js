@@ -603,10 +603,11 @@ export function buildFormCardText(s, _rankIndex, live, _winOdds, displayName) {
 	const spread = latencySpread(s);
 	const jitterTail = spread?.jitterMs != null ? ` · ±${spread.jitterMs} ms` : "";
 	// One always-same "Jitter" row so cards compare like for like (was Mood/Swing swapping in and out).
+	// Values stay numeric (%, ms) — mood words stretched the form card.
 	if (dual) {
 		rows.push(cardRow("Jitter", `🎲 Unpredictable${jitterTail}`, "Pings flip between quick and sluggish. The ±ms figure is the typical swing.", "warn"));
 	} else if (swing != null) {
-		rows.push(cardRow("Jitter", `${swing >= 25 ? "🎢 Streaky" : "🧘 Steady"} · ±${swing}%${jitterTail}`, "How much its recent pings vary from its median: the percentage as a share of the median, the ±ms figure in milliseconds. Streaky = 25% or more.", swing >= 25 ? "warn" : "ok"));
+		rows.push(cardRow("Jitter", `±${swing}%${jitterTail}`, "How much its recent pings vary from its median: the percentage as a share of the median, the ±ms figure in milliseconds. Warn tone at 25% or more.", swing >= 25 ? "warn" : "ok"));
 	} else if (jitterTail) {
 		rows.push(cardRow("Jitter", jitterTail.replace(/^ · /, ""), "The typical swing of its recent pings, in milliseconds.", "warn"));
 	}

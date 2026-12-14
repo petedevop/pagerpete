@@ -48,8 +48,8 @@
 /* ==================================================================
    2. Clock
    A minute clock: the gold wedge is the time left before the next race and
-   the hand sweeps down to 12. At zero the race starts and any chips on the
-   lanes ride it (no Place bet button). Green while racing.
+   the hand sweeps clockwise down to 12. At zero the race starts and any chips
+   on the lanes ride it (no Place bet button). Green while racing.
    ================================================================== */
 
 .race-clock {
@@ -393,7 +393,8 @@
 @media (min-width: 700px) {
   .race-layout {
     grid-template-areas: "track form";
-    grid-template-columns: minmax(0, 1fr) minmax(11.5rem, 16.75rem);
+    /* Tighter after Jitter dropped Streaky/Steady mood words. */
+    grid-template-columns: minmax(0, 1fr) minmax(11rem, 14.5rem);
     align-items: start;
   }
 
@@ -1233,8 +1234,9 @@
 }
 
 .race-card-header .race-clock-face {
-  width: 1.75rem;
-  height: 1.75rem;
+  /* Dial only — label size stays put so the countdown reads as the hero. */
+  width: 3.5rem;
+  height: 3.5rem;
 }
 
 .race-card-header .race-clock-label {
@@ -1279,7 +1281,11 @@
   font-weight: 600;
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-display);
-  overflow-wrap: anywhere;
+  /* Live names top out ~17 chars; ellipsis keeps the card width honest. */
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--heat, var(--accent));
 }
 
@@ -1297,7 +1303,11 @@
   font-size: var(--text-micro);
   line-height: 1.35;
   letter-spacing: 0.01em;
-  overflow-wrap: anywhere;
+  /* Hosts reach ~30 chars (blastapi); one-line ellipsis, full string in title. */
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--text-muted);
 }
 

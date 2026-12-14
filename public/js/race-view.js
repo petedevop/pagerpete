@@ -2,7 +2,7 @@
 import { escapeHtml } from "./escape.js?v=83de26f862d2";
 import { prefersReducedMotion } from "./motion.js?v=439279e0bba4";
 
-export { oddsLabel as formatOdds } from "./race-engine.js?v=14d38f746bf9";
+export { oddsLabel as formatOdds } from "./race-engine.js?v=ddd087f72553";
 
 /** @param {number} ms */
 export function formatCountdown(ms) {
@@ -411,10 +411,16 @@ function paintRaceClock(root, m) {
 	if (!(clock instanceof HTMLElement)) return;
 	const racing = m.stage === "RUNNING";
 	const secs = racing || m.trackClosed ? 0 : Math.max(0, Math.min(60, (m.clockMs || 0) / 1000));
+	// Elapsed angle so the hand sweeps clockwise toward 12 as time runs out.
+	const elapsed = 60 - secs;
 	const hand = clock.querySelector(".race-clock-hand");
-	if (hand instanceof SVGElement) hand.style.transform = `rotate(${(secs / 60) * 360}deg)`;
+	if (hand instanceof SVGElement) hand.style.transform = `rotate(${(elapsed / 60) * 360}deg)`;
 	const left = clock.querySelector(".race-clock-left");
-	if (left instanceof SVGElement) left.setAttribute("stroke-dasharray", `${secs.toFixed(2)} 60`);
+	if (left instanceof SVGElement) {
+		// Remaining gold from the hand clockwise back to 12 (path starts at 12).
+		left.setAttribute("stroke-dasharray", `${secs.toFixed(2)} 60`);
+		left.setAttribute("stroke-dashoffset", `${(-elapsed).toFixed(2)}`);
+	}
 	clock.classList.toggle("is-racing", racing);
 	clock.classList.toggle("is-closed", Boolean(m.trackClosed));
 	clock.classList.toggle("is-final", !racing && !m.trackClosed && secs > 0 && secs <= 10);
@@ -570,6 +576,10 @@ export function fillFormCard(tip, text) {
 				p.className = "race-card-note";
 			}
 			p.textContent = line;
+			// Ellipsis on title/host: keep the full string on hover.
+			if (p.classList.contains("race-card-title") || p.classList.contains("race-card-host")) {
+				p.title = line;
+			}
 			host.append(p);
 			return;
 		}

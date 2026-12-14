@@ -683,7 +683,8 @@ describe("runner form card", () => {
 			null,
 			"8/1",
 		);
-		assert.match(text, /Jitter\t🧘 Steady · ±10%( · ±\d+ ms)?/);
+		assert.match(text, /Jitter\t±10%( · ±\d+ ms)?/);
+		assert.doesNotMatch(text, /Streaky|Steady/);
 		assert.doesNotMatch(text, /\b(Mood|Swing)\t/);
 		assert.doesNotMatch(text, /Payout|Favourite|Contender|Outsider|8\/1/);
 	});
