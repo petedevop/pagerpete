@@ -1556,6 +1556,32 @@ html:has(.page-home) {
   touch-action: manipulation;
 }
 
+/* Own arrow as a flex item, so a question that wraps keeps its second line
+   under the words, not under the arrow. Turns a quarter on open. */
+.page-home .faq-q {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  list-style: none;
+}
+
+.page-home .faq-q::-webkit-details-marker {
+  display: none;
+}
+
+.page-home .faq-q::before {
+  content: "\25B6";
+  flex: none;
+  font-family: var(--font-body);
+  font-size: 0.6em;
+  transform: translateY(-0.15em);
+  transition: transform 0.2s var(--ease-emphasis);
+}
+
+.page-home .faq-item[open] .faq-q::before {
+  transform: translateY(-0.15em) rotate(90deg);
+}
+
 .page-home .faq-q:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;

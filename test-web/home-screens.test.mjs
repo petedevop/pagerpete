@@ -82,7 +82,8 @@ describe("home section screens (desktop)", () => {
 		);
 		assert.ok(m);
 		assert.match(m[1], /min-height:\s*36px/);
-		assert.match(m[1], /padding-block:\s*5px/);
+		// 5px band, but never under a notch or in-app browser bar.
+		assert.match(m[1], /padding-block:\s*max\(5px, var\(--safe-top\)\) 5px/);
 	});
 
 	it("services CTAs use the body font", () => {

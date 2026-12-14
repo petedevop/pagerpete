@@ -280,7 +280,7 @@ textarea:focus-visible,
   flex-wrap: nowrap;
   justify-content: space-between;
   min-height: 36px;
-  padding-block: 5px;
+  padding-block: max(5px, var(--safe-top)) 5px;
   background: color-mix(in srgb, var(--bg) 62%, transparent);
   backdrop-filter: blur(var(--blur-header)) saturate(1.4);
   border-bottom-color: transparent;
@@ -389,6 +389,28 @@ textarea:focus-visible,
   margin-top: auto;
   padding: var(--space-3) max(var(--grid-margin), var(--safe-right)) calc(var(--space-3) + var(--safe-bottom)) max(var(--grid-margin), var(--safe-left));
   border-top: var(--border-w) solid var(--hairline);
+}
+
+/* Links wrap as whole items, centred. Dots sit between them on wide screens;
+   phones drop the dots, so no line starts or ends on a stray separator. */
+.site-footer .meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: var(--space-1);
+  row-gap: var(--space-1);
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  .site-footer .meta {
+    column-gap: var(--space-3);
+  }
+
+  .site-footer .footer-sep {
+    display: none;
+  }
 }
 
 .site-footer .meta a {
