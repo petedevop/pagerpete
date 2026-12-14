@@ -343,4 +343,13 @@ test("native title tips elsewhere are present and meaningful", async ({
 	expect(titles.length).toBeGreaterThan(0);
 	const bad = titles.filter((t) => t.title.trim().length < 3);
 	expect(bad, JSON.stringify(bad.slice(0, 5))).toEqual([]);
+	// The form card's title and host lines can be cut off with an ellipsis;
+	// their native title keeps the full string on hover.
+	for (const cls of [".race-card-title", ".race-card-host"]) {
+		const line = page.locator(`.race-runner-form ${cls}`).first();
+		await expect(line, cls).toBeAttached();
+		expect(await line.getAttribute("title"), cls).toBe(
+			((await line.textContent()) ?? "").trim(),
+		);
+	}
 });

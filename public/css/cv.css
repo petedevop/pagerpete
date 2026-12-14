@@ -335,9 +335,8 @@
   border: var(--border-w) solid color-mix(in srgb, var(--hairline) 70%, transparent);
   border-radius: var(--radius-m);
   background: var(--surface-a55);
-  transition:
-    border-color var(--dur-fast) var(--ease-emphasis),
-    background var(--dur-fast) var(--ease-emphasis);
+  /* No colour transition: opening a tile must only move transform/opacity
+     (tour/specs/motion.spec.mjs). The open tile jumps to a full row anyway. */
 }
 
 .page-home .cv-skill-tile[open] {
@@ -470,12 +469,13 @@
   overflow-wrap: anywhere;
   color: var(--text-muted);
   text-decoration: none;
+}
+
+/* Colour fades in on hover only, so opening a tile restyles chips at once. */
+.page-home .cv-skill-chip:hover {
   transition:
     border-color var(--dur-fast) var(--ease-emphasis),
     color var(--dur-fast) var(--ease-emphasis);
-}
-
-.page-home .cv-skill-chip:hover {
   border-color: color-mix(in srgb, var(--accent) 50%, transparent);
   color: var(--accent);
 }
