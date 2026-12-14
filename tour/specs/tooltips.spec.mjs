@@ -139,6 +139,33 @@ test.describe("any-data tip on /ai/", () => {
 		]) {
 			await expect(tip).toContainText(t);
 		}
+		// Last beat sits below the hero hairline; must still paint (not clipped).
+		const paint = await page.evaluate(() => {
+			const tipEl = document.getElementById("any-data-tip");
+			const hero = document.querySelector(".page-training .scene-hero");
+			if (!(tipEl instanceof HTMLElement) || !(hero instanceof HTMLElement)) {
+				return { ok: false, why: "missing tip or hero" };
+			}
+			const last = tipEl.querySelector(".face-prev-col > span:last-child");
+			if (!(last instanceof HTMLElement)) {
+				return { ok: false, why: "missing last beat" };
+			}
+			const r = last.getBoundingClientRect();
+			const hit = document.elementFromPoint(
+				r.left + r.width / 2,
+				r.top + r.height / 2,
+			);
+			return {
+				ok: tipEl.contains(hit),
+				why: tipEl.contains(hit)
+					? ""
+					: `hit ${hit?.tagName ?? "null"} instead of tip`,
+				overflow: getComputedStyle(hero).overflow,
+			};
+		});
+		expect(paint, paint.why || "tip clipped at hero hairline").toMatchObject({
+			ok: true,
+		});
 		await page.keyboard.press("Escape");
 		await expect(tip).toBeHidden();
 		await expect(btn).toBeFocused();

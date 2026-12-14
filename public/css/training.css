@@ -124,10 +124,15 @@
 
 /* Hero: one full screen on every device, content centred, a hairline
    closing it off above the stats band. The sticky nav renders ~3.5rem tall
-   (taller than --header-height, which is its inner bar). */
+   (taller than --header-height, which is its inner bar).
+   Home clips the hero; tall face-pay tip ledgers here must paint past that
+   hairline and stack above the stats band (overflow alone still loses to
+   later siblings while isolation:isolate keeps z-index:auto). */
 .page-training .scene-hero {
+  z-index: 1;
   min-height: calc(100svh - 3.5rem);
   justify-content: center;
+  overflow: visible;
   border-bottom: var(--border-w) solid var(--hairline-strong);
 }
 

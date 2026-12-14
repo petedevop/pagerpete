@@ -68,6 +68,41 @@ describe("training-data page", () => {
 		assert.match(html, /class="faq-item"/);
 	});
 
+	it("lets face-pay tip ledgers paint past the hero hairline", () => {
+		const css = readFileSync(
+			path.join(ROOT, "public/css/training.css"),
+			"utf8",
+		);
+		// Home's .scene-hero uses overflow:clip; tall /ai/ tips must escape it
+		// and stack above the stats band so they are not cut at the border.
+		assert.match(
+			css,
+			/\.page-training\s+\.scene-hero\s*\{[^}]*overflow:\s*visible/,
+		);
+		assert.match(
+			css,
+			/\.page-training\s+\.scene-hero\s*\{[^}]*z-index:\s*[1-9]/,
+		);
+	});
+
+	it("keeps the six value-box subtexts to one line each", () => {
+		const labels = [...html.matchAll(/class="td-stat-label">([^<]+)</g)].map(
+			(m) => m[1],
+		);
+		assert.deepEqual(labels, [
+			"No data team to recruit or manage",
+			"Crawlers built and kept running",
+			"Custom to Your Infrastructure",
+			"Tell me what to change. I build it in.",
+			"Weekly Deltas, All Dated",
+			"Source and date on every row",
+		]);
+		// Desktop 3-up cells wrap past ~39 glyphs; keep the two that were
+		// wrapping at or under the longest one-line neighbour (38).
+		assert.ok(labels[2].length <= 38);
+		assert.ok(labels[4].length <= 38);
+	});
+
 	it("is indexable, canonical and in sitemap.xml", () => {
 		assert.match(
 			html,
