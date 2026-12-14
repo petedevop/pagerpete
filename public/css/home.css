@@ -1611,6 +1611,15 @@ html:has(.page-home) {
    from content/incidents/*.md (make incidents).
    ================================================================== */
 
+.page-home .feeds-lede {
+  max-width: 38rem;
+  margin: 0 auto;
+  text-align: center;
+  line-height: var(--leading-body);
+  text-wrap: balance;
+  color: var(--text-muted);
+}
+
 .page-home .incidents-lede {
   margin: 0;
   text-align: center;

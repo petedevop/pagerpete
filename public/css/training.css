@@ -309,6 +309,19 @@
   padding: 0;
 }
 
+/* ---- Feeds I Build: five cards, the last two centred under the first three ---- */
+@media (min-width: 900px) {
+  .page-training .td-feeds {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .page-training .td-feeds > li {
+    flex: 0 0 calc((100% - 2 * var(--section-gap)) / 3);
+  }
+}
+
 /* ---- Feature panel (the contract): one framed panel split
    into three columns by hairlines, numbered like the pipeline rail ---- */
 .page-training .td-features {

@@ -58,6 +58,7 @@
 				"a[href='#main']",
 				"#hero-title",
 				"#contract",
+				"#feeds",
 				"#crawler",
 				"#pipeline",
 				"#faq",

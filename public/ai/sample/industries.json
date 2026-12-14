@@ -6,7 +6,7 @@
 			"label": "Software & Dev",
 			"file": "sample/kubernetes-concepts-sample.jsonl",
 			"real": true,
-			"caption": "A real record from the sample below, shortened: Kubernetes documentation, collected under CC BY 4.0. It records which release the page describes, the upstream commit that last changed it and every feature gate's stage, so a model learns what is true for your version. Partner rows carry the partner, the licence and the batch instead.",
+			"caption": "A real record from a documents feed, shortened: Kubernetes documentation, collected under CC BY 4.0. It records which release the page describes, the upstream commit that last changed it and every feature gate's stage, so your search answers for the version you run. Partner rows carry the partner, the licence and the batch instead.",
 			"record": {
 				"id": "doc_015a60122d03",
 				"title": "Leases",

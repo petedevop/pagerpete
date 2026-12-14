@@ -2,6 +2,11 @@
 
 Notable public-facing changes for [pagerpete.com](https://pagerpete.com). Format inspired by Keep a Changelog.
 
+## 2026-12-13 — Custom data feeds
+
+- Data for AI page reframed from LLM training data to custom data feeds: new "Feeds I Build" section, structured-feed pipeline stages, paid pilot and a private-data question.
+- Home page: short "Custom Data Feeds" section after the track record, linking to `/ai/`.
+
 ## 2026-12-13 — AI CTA + Title Case labels
 
 - Data for AI closing CTA title: "What Data Is Your Model Missing?" (was "What's your model still guessing?").
