@@ -113,7 +113,7 @@ export function buildPrintHtml(data) {
   · <a href="${escapeHtml(data.contacts.telegram)}">${escapeHtml(data.contacts.telegram)}</a>
   · <a href="${escapeHtml(data.contacts.github)}">${escapeHtml(data.contacts.github)}</a>${
 		data.contacts.website
-			? `\n  · <a href="${escapeHtml(data.contacts.website)}">${escapeHtml(data.contacts.website.replace(/^https:\/\//, ""))}</a>`
+			? `\n  · <a href="${escapeHtml(data.contacts.website)}">${escapeHtml(data.contacts.website.replace(/^https:\/\//, "").replace(/\/$/, ""))}</a>`
 			: ""
 	}
 </p>`;

@@ -40,7 +40,7 @@ describe("gen-cv-pdf.mjs", () => {
 			html,
 			/<a href="https:\/\/pagerpete\.com\/sre\/#incident-argo-cd-deleted-production">/,
 		);
-		assert.match(html, />pagerpete\.com<\/a>/);
+		assert.match(html, />pagerpete\.com\/sre<\/a>/);
 	});
 
 	it("normalizePdfText collapses whitespace and normalizes dashes", () => {
