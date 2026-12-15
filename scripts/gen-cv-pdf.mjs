@@ -100,7 +100,7 @@ function escapeHtml(s) {
  *   pdf_summary_extra?: string;
  *   pdf_summary_lead?: string;
  *   skills: {
- *     technology_groups?: { label: string; items: string[] }[];
+ *     technology_groups?: { label: string; items: string[]; pdf_extra?: string[] }[];
  *     technologies?: string[];
  *     builds: string;
  *     pdf_hide_groups?: string[];
@@ -226,7 +226,7 @@ export function buildPrintHtml(data) {
 				.filter((g) => !(data.skills.pdf_hide_groups ?? []).includes(g.label))
 				.map(
 					(g) =>
-						`<p class="cv-skill-label">${escapeHtml(g.label)}</p><p class="cv-skill-items">${escapeHtml(g.items.join(", "))}</p>`,
+						`<p class="cv-skill-label">${escapeHtml(g.label)}</p><p class="cv-skill-items">${escapeHtml([...g.items, ...(g.pdf_extra ?? [])].join(", "))}</p>`,
 				)
 		: data.skills.technologies?.length
 			? [

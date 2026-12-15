@@ -30,7 +30,7 @@
       "title": "The fast path that wasn't",
       "employer": "Paradigm · Blink",
       "url": "https://pagerpete.com/sre/#incident-fast-path-quietly-wasnt",
-      "summary": "P99 crept up with no error and no alert: AWS EFA had silently fallen back to TCP. I built Datadog integrations for the EFA hardware counters to prove it, pinned the fast-path provider so a fallback now fails loudly, and used perf and eBPF to move noisy processes off the pinned cores."
+      "summary": "P99 crept up with no error and no alert: AWS EFA had silently fallen back to TCP. I built Datadog integrations for the EFA hardware counters to prove it, pinned the fast-path provider so a fallback now fails loudly, and used perf and eBPF to move noisy processes off the pinned cores, with busy polling and huge pages now standard."
     }
   ],
   "roles": [
@@ -330,6 +330,10 @@
           "MCP & agents",
           "AI guardrails & security",
           "Cursor / Claude / Grok Bot"
+        ],
+        "pdf_extra": [
+          "AI support agents for P3 / P4 incidents",
+          "Agent governance & audit logs"
         ]
       },
       {
@@ -341,6 +345,13 @@
           "PagerDuty",
           "SLOs & error budgets",
           "Anomaly detection & forecasting"
+        ],
+        "pdf_extra": [
+          "Alertmanager",
+          "Sentry",
+          "Elastic",
+          "eBPF & perf",
+          "Custom Datadog integrations"
         ]
       },
       {
