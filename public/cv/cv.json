@@ -289,7 +289,7 @@
           "url": "https://www.skygroup.sky/about/our-company"
         }
       ],
-      "pdf_summary": "Brought in continuous integration years ahead of most of the industry: Mac Pro build servers running TeamCity, with build boards on big TVs so every broken build was fixed fast. Ran the Linux and VMware estate behind the build, Java and Oracle services.",
+      "pdf_summary": "Brought in continuous integration years ahead of most of the industry: Mac Pro build servers running TeamCity, with build boards on big TVs so every broken build was fixed fast. Ran the Linux and VMware estate behind the build, Java and Oracle services, working through the hard problems with vendors.",
       "pdf_compact": true
     },
     {
