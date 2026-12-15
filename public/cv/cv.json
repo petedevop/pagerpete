@@ -91,10 +91,10 @@
         "MCP"
       ],
       "highlights": [
-        "Ran a ~300-node blockchain fleet for Blink at 99.9% uptime, behind its cross-chain arbitrage, MEV protection and block building, automated in layers: Pulumi to create the servers, then their configuration and the node built on top.",
-        "Ran our arbitrage edge on one Reth node co-located with our CockroachDB cluster: new blocks went straight from the node into CockroachDB, bypassing the NIC, at 50 ms p99, feeding a geolocated engine that traded arbitrage automatically.",
+        "Ran a ~300-node blockchain fleet for Blink at 99.9% uptime, behind cross-chain arbitrage, MEV protection and block building, automated in separate stages: creating servers in Pulumi, then configuring them, then building each node on top, so every node was a repeatable build.",
+        "Ran our arbitrage edge on one Reth node co-located with our CockroachDB cluster, where every millisecond is money: new blocks went straight from the node into CockroachDB past the NIC at 50 ms p99, feeding a geolocated engine that traded arbitrage automatically.",
         "Moved part of the fleet off AWS onto OVH and Hetzner bare-metal servers, saving roughly $250K a year, provisioning the servers with Pulumi, Terraform and Jenkins.",
-        "Tuned Reth, the new Rust Ethereum (EVM) node, for market advantage, working directly with the lead developer and the team building it inside Paradigm: kernel parameters and internal parameters in both Reth and Rust, holding p50, p95 and p99 tight and consistent so trading data and arbitrage opportunities reached us before anyone else.",
+        "Tuned Reth, the new Rust Ethereum (EVM) node, with its lead developer and team inside Paradigm: kernel parameters and internal Reth and Rust parameters, holding p50, p95 and p99 tight so trading data and arbitrage opportunities reached us before anyone else.",
         "Won 75%+ of contested opportunities against Banana Gun, then the best arbitrage team around, whenever both of our systems went after the same arbitrage opportunity.",
         "Beat surprise chain upgrades to the punch: I built a Slack feed of release news from every chain we ran and got myself into the validators' Discords, so most forks rolled out in sync and the surprises were caught and fixed before they cost us.",
         "Built the AI support system: I put every service repo into one meta-repo with an MCP server, so agents could see it all at once, fix P3 and P4 incidents behind dry runs and human approval, and post what they did to Slack for a check, while P1 and P2 incidents still paged me directly.",
