@@ -351,7 +351,7 @@ describe("home structure", () => {
 		assert.match(indexHtml, /id="pay-tip-btn"[^>]*aria-describedby="pay-tip"/);
 		assert.match(
 			indexHtml,
-			/id="pay-tip"[^>]*>[\s\S]*US: ACH, wire or card · EU: SEPA or Wise<br>Deel, crypto, or whatever suits your finance team/,
+			/id="pay-tip"[^>]*class="face-pay-tip face-prev-tip"[\s\S]*face-prev-label">US<\/span>[\s\S]*ACH[\s\S]*face-prev-label">EU<\/span>[\s\S]*SEPA[\s\S]*deel\.com/,
 		);
 	});
 

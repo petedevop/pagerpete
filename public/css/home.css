@@ -1283,6 +1283,49 @@ html:has(.page-home) {
   display: inline-flex;
 }
 
+/* Column ledger tips (How to Pay, Previously at, Delivered Your Way, …).
+   Training page adds glow/caret in training.css; this is the shared layout. */
+.page-home .face-prev-tip {
+  gap: var(--space-3);
+  width: max-content;
+  max-width: calc(100vw - var(--space-4));
+  padding: var(--space-2) var(--space-3);
+  white-space: nowrap;
+}
+
+.page-home .face-prev-tip::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 0.6rem;
+  height: 0.6rem;
+  border: inherit;
+  border-width: var(--border-w) 0 0 var(--border-w);
+  background: var(--surface);
+  transform: translate(-50%, 50%) rotate(45deg);
+}
+
+.page-home .face-prev-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0_5);
+}
+
+.page-home .face-prev-col + .face-prev-col {
+  padding-inline-start: var(--space-3);
+  border-inline-start: var(--border-w) solid var(--hairline);
+}
+
+.page-home .face-prev-label {
+  margin-bottom: var(--space-0_5);
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
 /* ==================================================================
    6. Services
    ================================================================== */

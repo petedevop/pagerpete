@@ -131,11 +131,10 @@ test.describe("any-data tip on /", () => {
 		await btn.focus();
 		await expect(tip).toBeVisible();
 		for (const t of [
-			"Any country",
-			"Any provider",
-			"Any attributes",
-			"Any use case",
-			"Any category",
+			"On the web",
+			"From partners you buy",
+			"One contract",
+			"I deliver the feed",
 		]) {
 			await expect(tip).toContainText(t);
 		}

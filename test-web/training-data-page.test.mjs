@@ -44,11 +44,11 @@ describe("training-data page", () => {
 		);
 		assert.match(
 			html,
-			/id="any-data-tip-btn"[^>]*aria-describedby="any-data-tip"[^>]*>Any Data</,
+			/id="any-data-tip-btn"[^>]*aria-describedby="any-data-tip"[^>]*>Data Detective</,
 		);
 		assert.match(
 			html,
-			/id="any-data-tip"[^>]*>[\s\S]*Any country[\s\S]*Any category/,
+			/id="any-data-tip"[^>]*>[\s\S]*On the web[\s\S]*One contract/,
 		);
 		assert.match(
 			html,
