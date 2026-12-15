@@ -50,7 +50,7 @@ describe("gen-cv-pdf.mjs", () => {
 	it("buildPrintHtml renders the stats strip and bolds key figures", () => {
 		const html = buildPrintHtml(loadCv());
 		assert.match(html, /<ul class="cv-stats">/);
-		assert.match(html, /<strong>25 ms p99<\/strong>/);
+		assert.match(html, /<strong>50 ms p99<\/strong>/);
 	});
 
 	it("buildPrintHtml escapes emphasis terms", () => {
