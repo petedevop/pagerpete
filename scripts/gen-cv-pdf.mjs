@@ -97,12 +97,14 @@ function escapeHtml(s) {
  *   }>;
  *   pdf_incidents?: Array<{ title: string; employer: string; url: string; summary: string }>;
  *   pdf_references?: string;
+ *   pdf_summary_extra?: string;
  *   skills: {
  *     technology_groups?: { label: string; items: string[] }[];
  *     technologies?: string[];
  *     builds: string;
  *     pdf_hide_groups?: string[];
  *     pdf_hide_builds?: boolean;
+ *     pdf_builds?: string;
  *   };
  *   education: Array<{
  *     institution: string;
@@ -161,8 +163,10 @@ export function buildPrintHtml(data) {
 
 	const roles = data.roles
 		.map((role) => {
-			const heading =
-				role.display_heading || `${role.title} · ${role.employer}`;
+			// PDF reads one separator style: " - " in the site's labels becomes " · ".
+			const heading = (
+				role.display_heading || `${role.title} · ${role.employer}`
+			).replaceAll(" - ", " · ");
 			// PDF-only paragraph condensing every highlight; the site keeps the bullets.
 			const pdfHidden = new Set(role.pdf_hide_highlights ?? []);
 			const body = role.pdf_summary?.trim()
@@ -171,7 +175,9 @@ export function buildPrintHtml(data) {
 						.filter((_, i) => !pdfHidden.has(i))
 						.map((h) => `<li>${escapeHtml(h)}</li>`)
 						.join("")}</ul>`;
-			const loc = role.location ? escapeHtml(role.location) : "";
+			const loc = role.location
+				? escapeHtml(role.location.replaceAll(" - ", " · "))
+				: "";
 			const tech =
 				role.technologies?.length && !role.pdf_compact
 					? `<p class="cv-role-tech">${escapeHtml(role.technologies.join(" · "))}</p>`
@@ -226,7 +232,10 @@ export function buildPrintHtml(data) {
 					`<p class="cv-skill-line"><strong>Technologies:</strong> ${escapeHtml(data.skills.technologies.join(", "))}</p>`,
 				]
 			: [];
-	const skills = `<div class="cv-skills">${groupLines.join("\n")}</div>\n${buildsLine}`;
+	const pdfBuilds = data.skills.pdf_builds?.trim()
+		? `<p class="cv-skill-label">Code</p><p class="cv-skill-items">${escapeHtml(data.skills.pdf_builds.trim())}</p>`
+		: "";
+	const skills = `<div class="cv-skills">${groupLines.join("\n")}${pdfBuilds}</div>\n${buildsLine}`;
 
 	return `<!DOCTYPE html>
 <html lang="en">
@@ -246,6 +255,7 @@ ${printCss}</style>
     ${contacts}
   </header>
   ${data.summary?.trim() ? `<p class="cv-summary">${escapeHtml(data.summary.trim())}</p>` : ""}
+  ${data.pdf_summary_extra?.trim() ? `<p class="cv-summary cv-summary-extra">${escapeHtml(data.pdf_summary_extra.trim())}</p>` : ""}
   <section class="cv-section">
     <h2>EXPERIENCE</h2>
     ${roles}
