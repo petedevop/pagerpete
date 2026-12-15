@@ -366,6 +366,11 @@
           "Hetzner / OVH",
           "Cloudflare",
           "Reth / EVM nodes"
+        ],
+        "pdf_extra": [
+          "Argo CD & Kustomize",
+          "Karpenter & HPA",
+          "ECS"
         ]
       },
       {
@@ -380,6 +385,11 @@
           "SQL tuning",
           "MEV & block building",
           "Cross-chain arbitrage infra"
+        ],
+        "pdf_extra": [
+          "AWS EFA",
+          "CPU pinning & huge pages",
+          "Spark"
         ]
       },
       {
