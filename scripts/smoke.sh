@@ -71,7 +71,7 @@ if [[ "$LOCAL" -eq 1 ]]; then
 fi
 
 # Each public page answers 200 and renders its heading.
-for page in / /ai/ /security/; do
+for page in / /sre/ /security/; do
 	code="$(curl -sS -o /tmp/smoke-page.$$ -w '%{http_code}' "${BASE}${page}")"
 	[[ "$code" == "200" ]] || { echo "FAIL: ${page} HTTP $code" >&2; rm -f /tmp/smoke-page.$$; exit 1; }
 	if ! grep -qF "$HERO_MARK" /tmp/smoke-page.$$; then
@@ -83,28 +83,49 @@ for page in / /ai/ /security/; do
 	echo "ok: ${page} 200 h1"
 done
 
+# Data for AI used to live at /ai/; marketing page is now /.
+ai_code="$(curl -sS -o /dev/null -w '%{http_code}' -I "${BASE}/ai/")"
+ai_loc="$(curl -sS -I "${BASE}/ai/" | tr -d '\r' | grep -i '^location:' | head -1 || true)"
+if [[ "$ai_code" != "301" ]]; then
+	echo "FAIL: /ai/ expected 301 got $ai_code" >&2
+	exit 1
+fi
+if ! grep -qi 'location:.*pagerpete\.com/$' <<<"$ai_loc"; then
+	echo "FAIL: /ai/ location not /: $ai_loc" >&2
+	exit 1
+fi
+echo "ok: /ai/ 301 → /"
+
+# Sample assets stay under /ai/sample/ (not redirected).
+sample_code="$(curl -sS -o /dev/null -w '%{http_code}' "${BASE}/ai/sample/kubernetes-concepts-sample.jsonl")"
+if [[ "$sample_code" != "200" ]]; then
+	echo "FAIL: /ai/sample/… expected 200 got $sample_code" >&2
+	exit 1
+fi
+echo "ok: /ai/sample/… 200"
+
 status_code="$(curl -sS -o /dev/null -w '%{http_code}' -I "${BASE}/status/")"
 status_loc="$(curl -sS -I "${BASE}/status/" | tr -d '\r' | grep -i '^location:' | head -1 || true)"
 if [[ "$status_code" != "301" ]]; then
 	echo "FAIL: /status/ expected 301 got $status_code" >&2
 	exit 1
 fi
-if ! grep -qi 'location:.*pagerpete\.com/$' <<<"$status_loc"; then
-	echo "FAIL: /status/ location not home: $status_loc" >&2
+if ! grep -qi 'location:.*pagerpete\.com/sre/$' <<<"$status_loc"; then
+	echo "FAIL: /status/ location not /sre/: $status_loc" >&2
 	exit 1
 fi
-echo "ok: /status/ 301 → /"
+echo "ok: /status/ 301 → /sre/"
 cv_code="$(curl -sS -o /dev/null -w '%{http_code}' -I "${BASE}/cv/")"
 if [[ "$cv_code" != "301" && "$cv_code" != "308" ]]; then
 	echo "FAIL: /cv/ expected 301 got $cv_code" >&2
 	exit 1
 fi
 cv_loc="$(curl -sS -I "${BASE}/cv/" | tr -d '\r' | grep -i '^location:' | head -1 || true)"
-if ! grep -qi '#cv' <<<"$cv_loc"; then
-	echo "FAIL: /cv/ Location must point to #cv ($cv_loc)" >&2
+if ! grep -qi '/sre/#cv' <<<"$cv_loc"; then
+	echo "FAIL: /cv/ Location must point to /sre/#cv ($cv_loc)" >&2
 	exit 1
 fi
-echo "ok: /cv/ 301 → #cv"
+echo "ok: /cv/ 301 → /sre/#cv"
 
 curl_ok "/oncall.txt" 200
 curl_ok "/.well-known/security.txt" 200
