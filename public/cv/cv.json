@@ -3,7 +3,8 @@
   "job_title": "DevOps Engineer",
   "headline": "20 years in production · contractor since 2014",
   "summary": "DevOps engineer. I fix outages so they stay fixed. 20 years keeping production up, from trading floors and global banks to crypto. Based in Mexico City, working US Central hours.",
-  "pdf_summary_extra": "On call 24/7, at a terminal in 15 minutes, with no sick day in over a decade. I use AI every day to cut toil, wiring agents into ops under policy, access control and audit logs.",
+  "pdf_summary_lead": "DevOps engineer. I fix outages so they stay fixed. 20 years keeping production up, from trading floors and global banks to crypto, where downtime costs money. Based in Mexico City, working US Central hours.",
+  "pdf_summary_extra": "On call 24/7, at a terminal in 15 minutes, with no sick day in over a decade. I use AI every day to cut toil, wiring agents into ops under policy, access control and audit logs, with every change still reviewed and owned by me.",
   "location": "Mexico City · US Central hours",
   "contacts": {
     "email": "pete@pagerpete.com",
@@ -161,7 +162,7 @@
           "url": "https://algorand.co/"
         }
       ],
-      "pdf_summary": "Built the Datadog monitoring and brought on-call back from alert fatigue by automating the fixes behind the noisiest alerts. Ran a gold-backed stablecoin, wrapped-token minting and a DEX with no hacks and 99.9% uptime, and led the on-chain hotfix that recovered a failed mint. Cut delivery from 4 months to 1 per project by templating Pulumi, Terraform and Kubernetes. Modernised an inherited GCP estate with Flux GitOps, reviewed Terraform plans, Vault and regular pen tests."
+      "pdf_summary": "Built the Datadog monitoring and brought on-call back from alert fatigue by automating the fixes behind the noisiest alerts. Ran a gold-backed stablecoin, wrapped-token minting and a DEX with no hacks and 99.9% uptime, and led the on-chain hotfix that recovered a failed mint. Cut delivery from 4 months to 1 per project by templating Pulumi, Terraform and Kubernetes. Modernised an inherited GCP estate with Flux GitOps, reviewed Terraform plans, Vault for secrets and regular network pen tests, and built repeatable PostgreSQL and Redis provisioning."
     },
     {
       "employer": "Royal Bank of Scotland",
@@ -193,7 +194,7 @@
           "url": "https://www.natwestgroup.com/who-we-are.html"
         }
       ],
-      "pdf_summary": "Go-to engineer for ~40 teams across 3 London offices: gathered needs, built by hand, then automated once they were happy. Ran ~80 dev and UAT stacks fed by Kafka test streams and ETL I tuned, with a self-service Jenkins portal to refresh databases and whole servers."
+      "pdf_summary": "Go-to engineer for ~40 teams across 3 London offices: gathered needs, built by hand, then automated once they were happy. Ran ~80 dev and UAT stacks on VMs and bare metal, fed by Kafka test streams and ETL I tuned, with a self-service Jenkins portal so dev and UAT teams could refresh a database or a whole server themselves."
     },
     {
       "employer": "Credit Suisse",
@@ -225,7 +226,7 @@
           "url": "https://en.wikipedia.org/wiki/Credit_Suisse"
         }
       ],
-      "pdf_summary": "Brought a failed Oracle cluster back after a 55-hour, round-the-clock recovery with 8 engineers and Oracle's own technicians, while standby databases kept users working read-only. Took the worst P1 and P2 tickets on a permanent on-call rota across 3 London towers, helping hold 99.9% uptime for a 30,000-employee bank. Also ran SOC 2 audits, weekend migrations and SQL tuning."
+      "pdf_summary": "Brought a failed Oracle cluster back after a 55-hour, round-the-clock recovery with 8 engineers and Oracle's own technicians, while standby databases kept users working read-only. Took the worst P1 and P2 tickets on a permanent on-call rota across 3 London towers, helping hold 99.9% uptime for a 30,000-employee bank. Also ran the technical side of SOC 2 audits with compliance, weekend migrations and the tuning of the worst SQL."
     },
     {
       "employer": "Barclays Capital",

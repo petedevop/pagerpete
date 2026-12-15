@@ -98,6 +98,7 @@ function escapeHtml(s) {
  *   pdf_incidents?: Array<{ title: string; employer: string; url: string; summary: string }>;
  *   pdf_references?: string;
  *   pdf_summary_extra?: string;
+ *   pdf_summary_lead?: string;
  *   skills: {
  *     technology_groups?: { label: string; items: string[] }[];
  *     technologies?: string[];
@@ -254,7 +255,7 @@ ${printCss}</style>
     </div>
     ${contacts}
   </header>
-  ${data.summary?.trim() ? `<p class="cv-summary">${escapeHtml(data.summary.trim())}</p>` : ""}
+  ${(data.pdf_summary_lead ?? data.summary)?.trim() ? `<p class="cv-summary">${escapeHtml((data.pdf_summary_lead ?? data.summary ?? "").trim())}</p>` : ""}
   ${data.pdf_summary_extra?.trim() ? `<p class="cv-summary cv-summary-extra">${escapeHtml(data.pdf_summary_extra.trim())}</p>` : ""}
   <section class="cv-section">
     <h2>EXPERIENCE</h2>
