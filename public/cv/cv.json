@@ -91,8 +91,8 @@
         "MCP"
       ],
       "highlights": [
-        "Ran a ~300-node blockchain fleet for Blink at 99.9% uptime, behind its cross-chain arbitrage, MEV protection and block building, automated in layers: Pulumi to create the servers, then their configuration, then the node built on top as its own step.",
-        "Ran our arbitrage edge on a single Reth node co-located with our CockroachDB cluster, on a dedicated server beside it: new blocks went from the node straight into CockroachDB, bypassing the NIC, at 50 ms p99, feeding a geolocated engine that traded arbitrage opportunities automatically, where every millisecond is money.",
+        "Ran a ~300-node blockchain fleet for Blink at 99.9% uptime, behind its cross-chain arbitrage, MEV protection and block building, automated in layers: Pulumi to create the servers, then their configuration and the node built on top.",
+        "Ran our arbitrage edge on one Reth node co-located with our CockroachDB cluster: new blocks went straight from the node into CockroachDB, bypassing the NIC, at 50 ms p99, feeding a geolocated engine that traded arbitrage automatically.",
         "Moved part of the fleet off AWS onto OVH and Hetzner bare-metal servers, saving roughly $250K a year, provisioning the servers with Pulumi, Terraform and Jenkins.",
         "Tuned Reth, the new Rust Ethereum (EVM) node, for market advantage, working directly with the lead developer and the team building it inside Paradigm: kernel parameters and internal parameters in both Reth and Rust, holding p50, p95 and p99 tight and consistent so trading data and arbitrage opportunities reached us before anyone else.",
         "Won 75%+ of contested opportunities against Banana Gun, then the best arbitrage team around, whenever both of our systems went after the same arbitrage opportunity.",
