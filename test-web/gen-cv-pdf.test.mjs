@@ -5,6 +5,7 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
 	buildPrintHtml,
+	displayUrl,
 	normalizePdfText,
 	REQUIRED_SNIPPETS,
 	validatePdfText,
@@ -25,7 +26,10 @@ describe("gen-cv-pdf.mjs", () => {
 		assert.doesNotMatch(html, /<link[^>]+cv-print\.css/i);
 		assert.match(html, /<h2>EXPERIENCE<\/h2>/);
 		assert.doesNotMatch(html, /<strong>Roles:<\/strong>/);
-		assert.match(html, /<strong>Observability &amp; AIOps:<\/strong>/);
+		assert.match(
+			html,
+			/<p class="cv-skill-label">Observability &amp; AIOps<\/p>/,
+		);
 		assert.match(html, /<p class="cv-job-title">DevOps Engineer<\/p>/);
 		assert.doesNotMatch(html, /<p class="cv-headline">/);
 	});
@@ -41,6 +45,14 @@ describe("gen-cv-pdf.mjs", () => {
 			/<a href="https:\/\/pagerpete\.com\/sre\/#incident-argo-cd-deleted-production">/,
 		);
 		assert.match(html, />pagerpete\.com\/sre<\/a>/);
+	});
+
+	it("displayUrl drops scheme, www and trailing slash", () => {
+		assert.equal(
+			displayUrl("https://www.linkedin.com/in/peter-gilham/"),
+			"linkedin.com/in/peter-gilham",
+		);
+		assert.equal(displayUrl("https://pagerpete.com/sre/"), "pagerpete.com/sre");
 	});
 
 	it("normalizePdfText collapses whitespace and normalizes dashes", () => {
