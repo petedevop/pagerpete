@@ -225,7 +225,8 @@
           "url": "https://en.wikipedia.org/wiki/Credit_Suisse"
         }
       ],
-      "pdf_summary": "Brought a failed Oracle cluster back after a 55-hour, round-the-clock recovery with 8 engineers and Oracle's own technicians, while standby databases kept users working read-only. Took the worst P1 and P2 tickets on a permanent on-call rota across 3 London towers, helping hold 99.9% uptime for a 30,000-employee bank."
+      "pdf_summary": "Brought a failed Oracle cluster back after a 55-hour, round-the-clock recovery with 8 engineers and Oracle's own technicians, while standby databases kept users working read-only. Took the worst P1 and P2 tickets on a permanent on-call rota across 3 London towers, helping hold 99.9% uptime for a 30,000-employee bank.",
+      "pdf_compact": true
     },
     {
       "employer": "Barclays Capital",
@@ -393,9 +394,7 @@
       }
     ],
     "builds": "A coder at work and at home: Python for utilities, Rust when performance counts. I've reviewed code throughout my career, and hacked plenty of it when a service needed a performance or resource-use fix. In my spare time I'm a keen dungeon master, building [a large D&D game](https://dnd.pagerpete.com/wiki/) and mobile app with AI.",
-    "pdf_hide_groups": [
-      "Security"
-    ],
+    "pdf_hide_groups": [],
     "pdf_hide_builds": true
   },
   "education": [
@@ -408,5 +407,5 @@
     }
   ],
   "pdf": "/cv/Peter-Gilham-CV.pdf",
-  "pdf_references": "References from Theo Powers (Blink), Flora Sun (Gnosis), AJ Milne (Algorand) and Greg Cross (Credit Suisse), available on request."
+  "pdf_references": "References from Theo Powers (Blink), Flora Sun (Gnosis),\nAJ Milne (Algorand) and Greg Cross (Credit Suisse), available on request."
 }

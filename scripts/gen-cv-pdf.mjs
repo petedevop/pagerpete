@@ -109,8 +109,8 @@ export function buildPrintHtml(data) {
 	const printCss = readFileSync(PRINT_CSS, "utf8");
 	const contacts = `<p class="cv-contacts">
   <a href="mailto:${escapeHtml(data.contacts.email)}">${escapeHtml(data.contacts.email)}</a>
-  · <a href="${escapeHtml(data.contacts.linkedin)}">${escapeHtml(data.contacts.linkedin)}</a>
-  · <a href="${escapeHtml(data.contacts.telegram)}">${escapeHtml(data.contacts.telegram)}</a>
+  · <a href="${escapeHtml(data.contacts.linkedin)}">${escapeHtml(data.contacts.linkedin)}</a><br>
+  <a href="${escapeHtml(data.contacts.telegram)}">${escapeHtml(data.contacts.telegram)}</a>
   · <a href="${escapeHtml(data.contacts.github)}">${escapeHtml(data.contacts.github)}</a>${
 		data.contacts.website
 			? `\n  · <a href="${escapeHtml(data.contacts.website)}">${escapeHtml(data.contacts.website.replace(/^https:\/\//, "").replace(/\/$/, ""))}</a>`
@@ -215,11 +215,11 @@ export function buildPrintHtml(data) {
   <p class="cv-location">${escapeHtml(data.location)}</p>
   ${contacts}
   ${data.summary?.trim() ? `<p class="cv-summary">${escapeHtml(data.summary.trim())}</p>` : ""}
-  ${incidents}
   <section class="cv-section">
     <h2>EXPERIENCE</h2>
     ${roles}
   </section>
+  ${incidents}
   <section class="cv-section">
     <h2>SKILLS</h2>
     ${skills}
@@ -227,7 +227,15 @@ export function buildPrintHtml(data) {
   <section class="cv-section">
     <h2>EDUCATION</h2>
     ${edu}
-    ${data.pdf_references?.trim() ? `<p class="cv-skill-line">${escapeHtml(data.pdf_references.trim())}</p>` : ""}
+    ${
+			data.pdf_references?.trim()
+				? `<p class="cv-skill-line">${data.pdf_references
+						.trim()
+						.split("\n")
+						.map((line) => escapeHtml(line.trim()))
+						.join("<br>")}</p>`
+				: ""
+		}
   </section>
 </body>
 </html>`;

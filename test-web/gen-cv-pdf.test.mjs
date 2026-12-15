@@ -30,11 +30,11 @@ describe("gen-cv-pdf.mjs", () => {
 		assert.doesNotMatch(html, /<p class="cv-headline">/);
 	});
 
-	it("buildPrintHtml lists incidents before experience, with links to the site", () => {
+	it("buildPrintHtml lists incidents after experience, with links to the site", () => {
 		const html = buildPrintHtml(loadCv());
 		assert.match(
 			html,
-			/<h2>SELECTED INCIDENTS<\/h2>[\s\S]*<h2>EXPERIENCE<\/h2>/,
+			/<h2>EXPERIENCE<\/h2>[\s\S]*<h2>SELECTED INCIDENTS<\/h2>/,
 		);
 		assert.match(
 			html,
