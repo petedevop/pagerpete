@@ -58,7 +58,7 @@ test.describe("home contract", () => {
 					font: getComputedStyle(el).fontFamily,
 				})),
 		);
-		// Location, on call, English, How to Pay, Ships with AI, CV, LinkedIn, GitHub.
+		// Location, on call, English, How to Pay, Previously at, CV, LinkedIn, GitHub.
 		expect(stats).toHaveLength(8);
 		for (const s of stats) {
 			expect(s.overflow, `${s.text} overflows`).toBe(false);

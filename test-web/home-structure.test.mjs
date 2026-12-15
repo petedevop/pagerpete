@@ -93,7 +93,7 @@ describe("home structure", () => {
 		const pageStart = indexHtml.indexOf('<section id="page"');
 		const pageEnd = indexHtml.indexOf("</section>", pageStart);
 		const pageChunk = indexHtml.slice(pageStart, pageEnd);
-		assert.match(pageChunk, /id="compose-need"[^>]*rows="5"/);
+		assert.match(pageChunk, /id="compose-need"[^>]*rows="3"/);
 		assert.match(pageChunk, /id="compose-contact"/);
 		assert.match(pageChunk, /id="compose-send"/);
 	});
@@ -212,7 +212,9 @@ describe("home structure", () => {
 		assert.doesNotMatch(indexHtml, /fractional/i);
 		assert.doesNotMatch(indexHtml, /class="hero-proof meta"/);
 		assert.match(indexHtml, /<span class="hero-stat">24\/7 on call<\/span>/);
-		assert.match(indexHtml, /Ships with AI, reviewed by hand/);
+		assert.doesNotMatch(indexHtml, /Ships with AI, reviewed by hand/);
+		assert.doesNotMatch(indexHtml, /Custom Data Feeds/);
+		assert.doesNotMatch(indexHtml, /See Data for AI/);
 		assert.match(
 			indexHtml,
 			/id="hero-book"[^>]*href="https:\/\/cal\.com\/pagerpete\/chat"[^>]*data-book>Book a Call</,
@@ -226,17 +228,16 @@ describe("home structure", () => {
 			indexHtml,
 			/full-time|Immediate start|no notice period/i,
 		);
-		assert.match(indexHtml, /class="hero-previously meta"/);
-		assert.match(indexHtml, /class="hero-previously-name">Paradigm<\/span> · /);
-		assert.doesNotMatch(indexHtml, /hero-previously-name">Paradigm \(Blink\)/);
+		assert.doesNotMatch(indexHtml, /class="hero-previously meta"/);
 		assert.match(
 			indexHtml,
-			/class="hero-previously-name">Credit Suisse<\/span> · <span class="hero-previously-name">Barclays Capital<\/span><\/p>/,
+			/id="prev-tip-btn"[^>]*aria-describedby="prev-tip"[^>]*>Previously at</,
 		);
-		assert.doesNotMatch(
+		assert.match(
 			indexHtml,
-			/hero-previously[\s\S]*hero-previously-name">(?:Sky|BAE)</,
+			/id="prev-tip"[^>]*>[\s\S]*Paradigm[\s\S]*NatWest Group/,
 		);
+		assert.doesNotMatch(indexHtml, /Paradigm \(Blink\)/);
 		assert.doesNotMatch(indexHtml, /compose-pills-previously/);
 		// Booking links: nav, hero, FAQ, footer.
 		assert.equal((indexHtml.match(/data-book\b/g) || []).length, 4);
@@ -245,10 +246,6 @@ describe("home structure", () => {
 			/class="hero-eyebrow-name">Peter Gilham<\/span><span class="hero-eyebrow-role">DevOps Engineer<\/span>/,
 		);
 		assert.match(homeCss, /\.hero-chips\s*\{[^}]*display:\s*flex/s);
-		assert.match(
-			homeCss,
-			/\.hero-previously-name\s*\{[^}]*white-space:\s*nowrap/s,
-		);
 		const desc =
 			indexHtml.match(/<meta name="description" content="([^"]+)">/)?.[1] ?? "";
 		assert.match(
@@ -416,10 +413,11 @@ describe("home structure", () => {
 		const footStart = heroChunk.indexOf("compose-pills-foot");
 		const footEnd = heroChunk.indexOf("</ul>", footStart);
 		const footChunk = heroChunk.slice(footStart, footEnd);
-		assert.match(footChunk, /Ships with AI, reviewed by hand/);
+		assert.match(footChunk, /id="prev-tip-btn"/);
 		assert.match(footChunk, /id="face-linkedin"/);
 		assert.match(footChunk, /id="face-github"/);
 		assert.doesNotMatch(footChunk, /id="pay-tip-btn"/);
+		assert.doesNotMatch(footChunk, /Ships with AI/);
 	});
 
 	it("race game shell ids preserved", () => {

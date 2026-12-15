@@ -461,7 +461,7 @@ test("phone header brand does not collide with nav @gate", async ({
 	expect(bad, bad.join("\n")).toEqual([]);
 });
 
-test("hero pills: top row a whisker right of “Credit Suisse”, second row centred under it", async ({
+test("hero pills: foot row centred under meta row", async ({
 	page,
 	browserName,
 	isMobile,
@@ -495,19 +495,10 @@ test("hero pills: top row a whisker right of “Credit Suisse”, second row cen
 				...document.querySelectorAll(".compose-pills-foot li .hero-stat"),
 			]);
 			return {
-				cs:
-					document.querySelector(".hero-previously")?.getBoundingClientRect()
-						.left ?? Number.NaN,
-				topL: top.l,
 				topC: (top.l + top.r) / 2,
 				botC: (bottom.l + bottom.r) / 2,
 			};
 		});
-		const nudge = x.topL - x.cs;
-		if (!(nudge >= 8 && nudge <= 16))
-			bad.push(
-				`${vp.width}×${vp.height}: top row ${Math.round(nudge)}px right of Credit Suisse (want 8–16)`,
-			);
 		if (!(Math.abs(x.botC - x.topC) <= 2))
 			bad.push(
 				`${vp.width}×${vp.height}: second row centre ${Math.round(x.botC)} vs top ${Math.round(x.topC)}`,

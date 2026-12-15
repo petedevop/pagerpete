@@ -146,5 +146,10 @@ export function bindPaymentsTip(doc, pick) {
 }
 
 if (typeof document !== "undefined") {
-	bindPaymentsTip(document);
+	for (const root of document.querySelectorAll(".face-pay")) {
+		const btn = root.querySelector(".face-pay-btn");
+		if (btn instanceof HTMLButtonElement) {
+			bindPaymentsTip(document, { root, btn });
+		}
+	}
 }

@@ -44,6 +44,14 @@ describe("training-data page", () => {
 		);
 		assert.match(
 			html,
+			/id="face-sre-career"[^>]*href="\/sre\/"[^>]*>SRE track record</,
+		);
+		assert.match(
+			html,
+			/id="face-cv" href="\/cv\/Peter-Gilham-CV\.pdf" data-cv/,
+		);
+		assert.match(
+			html,
 			/id="any-data-tip-btn"[^>]*aria-describedby="any-data-tip"[^>]*>Data Detective</,
 		);
 		assert.match(

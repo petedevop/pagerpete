@@ -62,6 +62,7 @@
 			"inventory": {
 				"button button#compose-send": "messages.spec.mjs",
 				"button button#pay-tip-btn": "tooltips.spec.mjs",
+				"button button#prev-tip-btn": "tooltips.spec.mjs",
 				"button button#race-info-toggle": "disclosure.spec.mjs",
 				"button button.keys-close": "disclosure.spec.mjs",
 				"button button.race-cancel-bet": "race.spec.mjs",
@@ -81,8 +82,10 @@
 				"field textarea#compose-need": "messages.spec.mjs",
 				"form form#compose-form": "messages.spec.mjs",
 				"tooltip button#pay-tip-btn": "tooltips.spec.mjs",
+				"tooltip button#prev-tip-btn": "tooltips.spec.mjs",
 				"tooltip div#race-form-row-tip": "tooltips.spec.mjs",
 				"tooltip span#pay-tip": "tooltips.spec.mjs",
+				"tooltip span#prev-tip": "tooltips.spec.mjs",
 				"tooltip span.hero-stat": "tooltips.spec.mjs",
 				"tooltip span.race-card-host": "tooltips.spec.mjs",
 				"tooltip span.race-card-k": "tooltips.spec.mjs",

@@ -79,40 +79,42 @@ for (const route of ["/", "/sre/"]) {
 	});
 }
 
-test.describe("previously-at tip on /", () => {
-	test.beforeEach(async ({ page }) => {
-		await page.goto("/");
-		await jumpTo(page, "#prev-tip-btn");
-	});
+for (const route of ["/", "/sre/"]) {
+	test.describe(`previously-at tip on ${route}`, () => {
+		test.beforeEach(async ({ page }) => {
+			await page.goto(route);
+			await jumpTo(page, "#prev-tip-btn");
+		});
 
-	test("focus shows the firms, Escape hides them; click toggles @gate", async ({
-		page,
-		isMobile,
-	}) => {
-		// Hero meta pills are display:none under 600px, as on home.
-		test.skip(
+		test("focus shows the firms, Escape hides them; click toggles @gate", async ({
+			page,
 			isMobile,
-			"previously-at lives in desktop/tablet hero meta pills",
-		);
-		const btn = page.locator("#prev-tip-btn");
-		const tip = page.locator("#prev-tip");
-		await expect(tip).toBeHidden();
-		await btn.focus();
-		await expect(tip).toBeVisible();
-		await expect(tip).toContainText("Paradigm");
-		await expect(tip).toContainText("Barclays Capital");
-		await page.keyboard.press("Escape");
-		await expect(tip).toBeHidden();
-		await expect(btn).toBeFocused();
-		await btn.blur();
-		await btn.click();
-		await expect(btn).toHaveAttribute("aria-expanded", "true");
-		await expect(tip).toBeVisible();
-		expect(await insideViewport(tip, page)).toBe("");
-		await page.locator("#hero-title").click();
-		await expect(tip).toBeHidden();
+		}) => {
+			// Hero meta pills are display:none under 600px, as on home.
+			test.skip(
+				isMobile,
+				"previously-at lives in desktop/tablet hero meta pills",
+			);
+			const btn = page.locator("#prev-tip-btn");
+			const tip = page.locator("#prev-tip");
+			await expect(tip).toBeHidden();
+			await btn.focus();
+			await expect(tip).toBeVisible();
+			await expect(tip).toContainText("Paradigm");
+			await expect(tip).toContainText("Barclays Capital");
+			await page.keyboard.press("Escape");
+			await expect(tip).toBeHidden();
+			await expect(btn).toBeFocused();
+			await btn.blur();
+			await btn.click();
+			await expect(btn).toHaveAttribute("aria-expanded", "true");
+			await expect(tip).toBeVisible();
+			expect(await insideViewport(tip, page)).toBe("");
+			await page.locator("#hero-title").click();
+			await expect(tip).toBeHidden();
+		});
 	});
-});
+}
 
 test.describe("any-data tip on /", () => {
 	test.beforeEach(async ({ page }) => {
