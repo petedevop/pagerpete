@@ -3,8 +3,8 @@
   "job_title": "DevOps Engineer",
   "headline": "20 years in production · contractor since 2014",
   "summary": "DevOps engineer. I fix outages so they stay fixed. 20 years keeping production up, from trading floors and global banks to crypto. Based in Mexico City, working US Central hours.",
-  "pdf_summary_lead": "DevOps engineer. I fix outages so they stay fixed. 20 years keeping production up, from trading floors and global banks to crypto, where downtime costs money. Based in Mexico City, working US Central hours.",
-  "pdf_summary_extra": "On call 24/7, at a terminal in 15 minutes, with no sick day in over a decade. I use AI every day to cut toil, wiring agents into ops under policy, access control and audit logs, with every change still reviewed and owned by me.",
+  "pdf_summary_lead": "DevOps engineer. I fix outages so they stay fixed: I find out why it happened and make sure it can't happen twice. 20 years keeping production up, from trading floors and global banks to crypto, where downtime costs money. Based in Mexico City, working US Central hours, overlapping US East and West.",
+  "pdf_summary_extra": "On call 24/7, at a terminal in 15 minutes, with no sick day in over a decade. I can run more than one incident at once, and everything I build is versioned and documented, so nothing stays locked in my head. I use AI every day to cut toil, wiring agents into ops under policy, access control and audit logs, and I review and own every change.",
   "pdf_stats": [
     {
       "value": "20 yrs",
