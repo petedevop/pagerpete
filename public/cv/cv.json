@@ -1,7 +1,7 @@
 {
   "name": "Peter Gilham",
   "job_title": "DevOps Engineer",
-  "headline": "20 years in production · contractor since 2015",
+  "headline": "20 years in production · contractor since 2014",
   "summary": "DevOps engineer. I fix outages so they stay fixed. 20 years keeping production up, from trading floors and global banks to crypto. Based in Mexico City, working US Central hours.",
   "location": "Mexico City · US Central hours",
   "contacts": {
@@ -37,7 +37,7 @@
       "title": "SRE & DevOps",
       "display_heading": "SRE & DevOps · Paradigm · Blink",
       "shelf_label": "PARADIGM · BLINK",
-      "start": "Jun 2024",
+      "start": "Jun 2023",
       "end": "Oct 2026",
       "location": "Remote - Contractor · Blink and Reth",
       "technologies": [
@@ -85,8 +85,8 @@
       "title": "DevOps Engineer · Gnosis Builders · Gnosis Chain",
       "display_heading": "DevOps Engineer - Gnosis Builders - Gnosis Chain",
       "shelf_label": "GNOSIS",
-      "start": "Sep 2022",
-      "end": "Jun 2024",
+      "start": "Sep 2021",
+      "end": "Jun 2023",
       "location": "Remote - Contractor",
       "technologies": [
         "AWS",
@@ -126,8 +126,8 @@
       "title": "DevOps Engineer",
       "display_heading": "DevOps Engineer - Algorand Chain",
       "shelf_label": "ALGORAND",
-      "start": "Jan 2020",
-      "end": "Sep 2022",
+      "start": "Jan 2019",
+      "end": "Sep 2021",
       "location": "Remote - Contractor",
       "technologies": [
         "GCP",
@@ -167,8 +167,8 @@
       "title": "Development Infrastructure Engineer",
       "display_heading": "Development Infrastructure Engineer - Royal Bank of Scotland",
       "shelf_label": "Royal Bank of Scotland",
-      "start": "Jan 2018",
-      "end": "Jan 2020",
+      "start": "Jan 2017",
+      "end": "Jan 2019",
       "location": "London - Contractor",
       "technologies": [
         "Jenkins",
@@ -200,8 +200,8 @@
       "title": "Production Infrastructure Engineer",
       "display_heading": "Production Infrastructure Engineer - Credit Suisse",
       "shelf_label": "CREDIT SUISSE",
-      "start": "Jan 2015",
-      "end": "Dec 2017",
+      "start": "Jan 2014",
+      "end": "Dec 2016",
       "location": "London - Contractor",
       "technologies": [
         "Oracle RAC",
@@ -233,8 +233,8 @@
       "title": "Data Engineer → VP of Technology",
       "display_heading": "Data Engineer → VP of Technology - Barclays Capital",
       "shelf_label": "Barclays Capital",
-      "start": "Jun 2011",
-      "end": "Dec 2014",
+      "start": "Jun 2010",
+      "end": "Dec 2013",
       "location": "London - Employee",
       "technologies": [
         "Oracle RAC",
@@ -267,8 +267,8 @@
       "title": "Infrastructure Engineer",
       "display_heading": "Infrastructure Engineer - BSkyB",
       "shelf_label": "BSkyB",
-      "start": "Jan 2008",
-      "end": "Jun 2011",
+      "start": "Jan 2007",
+      "end": "Jun 2010",
       "location": "London - Employee",
       "technologies": [
         "TeamCity",
@@ -297,8 +297,8 @@
       "title": "Consultant",
       "display_heading": "Consultant - BAE Systems",
       "shelf_label": "BAE SYSTEMS",
-      "start": "Jun 2006",
-      "end": "Dec 2007",
+      "start": "Jun 2005",
+      "end": "Dec 2006",
       "location": "London - Contractor",
       "technologies": [
         "Java",

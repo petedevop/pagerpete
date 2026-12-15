@@ -27,7 +27,7 @@ export const REQUIRED_SNIPPETS = [
 	"DevOps Engineer",
 	"I fix outages so they stay fixed",
 	"SRE & DevOps · Paradigm · Blink",
-	"Jun 2024 – Oct 2026",
+	"Jun 2023 – Oct 2026",
 	"EXPERIENCE",
 	"SELECTED INCIDENTS",
 	"pagerpete.com",

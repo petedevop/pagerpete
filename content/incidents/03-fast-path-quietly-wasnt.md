@@ -2,7 +2,7 @@
 title: The fast path that quietly wasn't
 short_title: The fast path that wasn't
 employer: Paradigm · Blink
-period: Jun 2024 to Oct 2026
+period: Jun 2023 to Oct 2026
 tags: EFA, Reth, CockroachDB, Datadog
 summary: EFA quietly fell back to TCP and P99 crept up with no error. Datadog on EFA caught the silent fallback.
 ---
