@@ -11,7 +11,10 @@ import {
 } from "../scripts/checks/check-service-cards.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const indexHtml = readFileSync(path.join(ROOT, "public/index.html"), "utf8");
+const indexHtml = readFileSync(
+	path.join(ROOT, "public/sre/index.html"),
+	"utf8",
+);
 
 describe("other home card groups (make site, warn-only)", () => {
 	it("finds every group with the expected box count", () => {

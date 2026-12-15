@@ -9,7 +9,7 @@ import { horizontalOverflow, jumpTo } from "../lib/site.mjs";
 
 for (const fixture of ["ok", "degraded", "burn", "stale"]) {
 	test(`@local home board, fixture=${fixture}`, async ({ page }) => {
-		await page.goto(`/?fixtures=${fixture}`);
+		await page.goto(`/sre/?fixtures=${fixture}`);
 		await page.waitForLoadState("networkidle");
 		await jumpTo(page, "#board");
 		await page
@@ -32,7 +32,7 @@ test("@local reduced motion: the race never sits in RUNNING", async ({
 	page,
 }) => {
 	await page.emulateMedia({ reducedMotion: "reduce" });
-	for (const route of ["/?fixtures=ok"]) {
+	for (const route of ["/sre/?fixtures=ok"]) {
 		await page.goto(route);
 		await page.waitForLoadState("networkidle");
 		await expect(page.locator("#race-game[data-stage='RUNNING']")).toHaveCount(

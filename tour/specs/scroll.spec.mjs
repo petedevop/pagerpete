@@ -92,7 +92,7 @@ for (const route of ROUTES) {
 			covered,
 			`content painted over the sticky header at ${covered.join(", ")}`,
 		).toEqual([]);
-		if (route === "/")
+		if (route === "/sre/")
 			await expect(page.locator("#race-game .race-track")).toBeAttached({
 				timeout: 15_000,
 			});

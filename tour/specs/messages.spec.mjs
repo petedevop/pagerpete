@@ -24,7 +24,7 @@ const nonce = (tag) =>
 	`tour-${tag}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
 /** @param {import('@playwright/test').Page} page */
-async function openForm(page, route = "/") {
+async function openForm(page, route = "/sre/") {
 	await page.goto(route);
 	await jumpTo(page, "#compose-form");
 }
@@ -98,10 +98,10 @@ test.describe("@local message form → local D1", () => {
 		});
 	}
 
-	test("sends from /ai/ tagged as AI training data @gate", async ({ page }) => {
+	test("sends from / tagged as AI training data @gate", async ({ page }) => {
 		const tag = nonce("training");
 		mine.push(tag);
-		await openForm(page, "/ai/");
+		await openForm(page, "/");
 		await fill(
 			page,
 			`Need 10B legal tokens ${tag}`,
@@ -132,10 +132,10 @@ test.describe("@local message form → local D1", () => {
 	});
 });
 
-test("/ai/: empty message is refused in place, nothing is posted @gate", async ({
+test("/: empty message is refused in place, nothing is posted @gate", async ({
 	page,
 }) => {
-	await openForm(page, "/ai/");
+	await openForm(page, "/");
 	const posts = countPosts(page);
 	await page.locator("#compose-contact").fill("tour.visitor@example.com");
 	await page.locator("#compose-send").click();

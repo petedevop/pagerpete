@@ -22,7 +22,7 @@ async function insideViewport(loc, page) {
 	return bad.join(", ");
 }
 
-for (const route of ["/", "/ai/"]) {
+for (const route of ["/", "/sre/"]) {
 	test.describe(`pay tip on ${route}`, () => {
 		test.beforeEach(async ({ page }) => {
 			await page.goto(route);
@@ -79,9 +79,9 @@ for (const route of ["/", "/ai/"]) {
 	});
 }
 
-test.describe("previously-at tip on /ai/", () => {
+test.describe("previously-at tip on /", () => {
 	test.beforeEach(async ({ page }) => {
-		await page.goto("/ai/");
+		await page.goto("/");
 		await jumpTo(page, "#prev-tip-btn");
 	});
 
@@ -114,9 +114,9 @@ test.describe("previously-at tip on /ai/", () => {
 	});
 });
 
-test.describe("any-data tip on /ai/", () => {
+test.describe("any-data tip on /", () => {
 	test.beforeEach(async ({ page }) => {
-		await page.goto("/ai/");
+		await page.goto("/");
 		await jumpTo(page, "#any-data-tip-btn");
 	});
 
@@ -179,9 +179,9 @@ test.describe("any-data tip on /ai/", () => {
 	});
 });
 
-test.describe("delivered-your-way tip on /ai/", () => {
+test.describe("delivered-your-way tip on /", () => {
 	test.beforeEach(async ({ page }) => {
-		await page.goto("/ai/");
+		await page.goto("/");
 		await jumpTo(page, "#delivery-tip-btn");
 	});
 
@@ -262,7 +262,7 @@ test("pay pill never glows (hover, focus, tap)", async ({ page, isMobile }) => {
 
 test.describe("race form card", () => {
 	test.beforeEach(async ({ page }) => {
-		await page.goto("/?fixtures=ok");
+		await page.goto("/sre/?fixtures=ok");
 		await page
 			.locator("#race-game .race-track .race-lane")
 			.first()
@@ -296,7 +296,7 @@ test("form card row tips use the fixed tooltip, not native title", async ({
 	page,
 	isMobile,
 }) => {
-	await page.goto("/?fixtures=ok");
+	await page.goto("/sre/?fixtures=ok");
 	await page.waitForLoadState("networkidle");
 	await page
 		.locator(".race-runner-form")
@@ -326,7 +326,7 @@ test("form card row tips use the fixed tooltip, not native title", async ({
 test("native title tips elsewhere are present and meaningful", async ({
 	page,
 }) => {
-	await page.goto("/?fixtures=ok");
+	await page.goto("/sre/?fixtures=ok");
 	await page.waitForLoadState("networkidle");
 	await page
 		.locator(".race-runner-form")

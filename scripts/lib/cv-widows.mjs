@@ -209,8 +209,8 @@ export function ratchetCvWidows(viewport, measures, baseline) {
  */
 export async function prepareCvForWidowMeasure(page, origin) {
 	const url = origin
-		? `${origin.replace(/\/$/, "")}/?fixtures=ok`
-		: "/?fixtures=ok";
+		? `${origin.replace(/\/$/, "")}/sre/?fixtures=ok`
+		: "/sre/?fixtures=ok";
 	await page.goto(url);
 	await page.waitForLoadState("networkidle");
 	await page.evaluate(() => document.fonts.ready);

@@ -176,7 +176,7 @@ describe("HTTP route characterization", () => {
 			}
 		});
 
-		it("retired runbook, postmortems, and /status redirect home", async () => {
+		it("retired runbook, postmortems, and /status redirect to /sre/", async () => {
 			for (const path of [
 				"/runbook/",
 				"/postmortems/",
@@ -185,7 +185,9 @@ describe("HTTP route characterization", () => {
 			]) {
 				const res = await fetchSite(path, { redirect: "manual" });
 				expect(res.status).toBe(301);
-				expect(new URL(res.headers.get("location") ?? "").pathname).toBe("/");
+				expect(new URL(res.headers.get("location") ?? "").pathname).toBe(
+					"/sre/",
+				);
 			}
 		});
 

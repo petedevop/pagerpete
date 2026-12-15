@@ -91,7 +91,7 @@ test.describe("keyboard", () => {
 
 	test("skip link moves focus into main", async ({ page, browserName }) => {
 		const TAB = tabKey(browserName);
-		await page.goto("/");
+		await page.goto("/sre/");
 		await page.keyboard.press(TAB);
 		await page.keyboard.press("Enter");
 		await expect(page).toHaveURL(/#main$/);
@@ -111,14 +111,14 @@ test.describe("axe in interactive states", () => {
 		});
 
 		test(`${scheme}: shortcut dialog open`, async ({ page }) => {
-			await page.goto("/");
+			await page.goto("/sre/");
 			await page.locator("body").press("?");
 			await expect(page.locator("#keys-help")).toHaveClass(/\bopen\b/);
 			expect(await axeViolations(page, "keys dialog")).toEqual([]);
 		});
 
 		test(`${scheme}: pay tip open`, async ({ page }) => {
-			await page.goto("/");
+			await page.goto("/sre/");
 			await jumpTo(page, "#pay-tip-btn");
 			await page.locator("#pay-tip-btn").click();
 			await expect(page.locator("#pay-tip")).toBeVisible();
@@ -126,7 +126,7 @@ test.describe("axe in interactive states", () => {
 		});
 
 		test(`${scheme}: message form error shown`, async ({ page }) => {
-			await page.goto("/");
+			await page.goto("/sre/");
 			await jumpTo(page, "#compose-send");
 			await page.locator("#compose-send").click();
 			await expect(page.locator("#compose-live")).toBeVisible();
@@ -134,7 +134,7 @@ test.describe("axe in interactive states", () => {
 		});
 
 		test(`${scheme}: race result and every fold open`, async ({ page }) => {
-			await page.goto("/?fixtures=ok");
+			await page.goto("/sre/?fixtures=ok");
 			await page.waitForSelector("#race-game[data-stage='OPEN']", {
 				timeout: 20_000,
 			});
@@ -175,7 +175,11 @@ for (const scheme of /** @type {const} */ (["dark", "light"])) {
 		await page.emulateMedia({ colorScheme: scheme });
 		/** @type {string[]} */
 		const bad = [];
-		for (const route of ["/?fixtures=ok", "/security/", "/tour-no-such-page"]) {
+		for (const route of [
+			"/sre/?fixtures=ok",
+			"/security/",
+			"/tour-no-such-page",
+		]) {
 			await page.goto(route, { waitUntil: "networkidle" });
 			bad.push(...(await axeViolations(page, `${scheme} ${route}`)));
 		}

@@ -1,7 +1,7 @@
 // @ts-check
 /**
  * Build-time CV renderer: cv.json -> HTML. Used by scripts/prerender-cv.mjs to
- * bake the CV into public/index.html, so it does not ship to browsers.
+ * bake the CV into public/sre/index.html, so it does not ship to browsers.
  */
 import { escapeHtml } from "../../public/js/escape.js";
 

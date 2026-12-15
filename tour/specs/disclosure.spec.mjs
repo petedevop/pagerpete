@@ -87,7 +87,7 @@ for (const route of ROUTES) {
 test.describe("keyboard shortcuts", () => {
 	test.skip(({ isMobile }) => isMobile, "no hardware keyboard on mobile");
 
-	for (const route of ["/"]) {
+	for (const route of ["/sre/"]) {
 		test(`? opens and Close / ? closes the shortcut dialog on ${route} @gate`, async ({
 			page,
 		}) => {
@@ -121,14 +121,14 @@ test.describe("keyboard shortcuts", () => {
 	}
 
 	test("home: p jumps to the message box and focuses it", async ({ page }) => {
-		await page.goto("/");
+		await page.goto("/sre/");
 		await page.locator("body").press("p");
 		await expect(page).toHaveURL(/#page$/);
 		await expect(page.locator("#compose-need")).toBeFocused();
 	});
 
 	test("typing ? or p in the message box is just text", async ({ page }) => {
-		await page.goto("/");
+		await page.goto("/sre/");
 		await jumpTo(page, "#compose-need");
 		await page.locator("#compose-need").fill("");
 		await page.locator("#compose-need").pressSequentially("?p");
@@ -137,19 +137,19 @@ test.describe("keyboard shortcuts", () => {
 	});
 
 	test("g then s goes to the derby board", async ({ page }) => {
-		await page.goto("/");
+		await page.goto("/sre/");
 		await page.locator("body").press("g");
 		await page.locator("body").press("s");
 		await expect(page).toHaveURL(/#board$/);
 	});
 });
 
-for (const route of ["/"]) {
+for (const route of ["/sre/"]) {
 	test(`race info arrow opens and closes the explainer on ${route}`, async ({
 		page,
 	}) => {
 		await page.goto(`${route}?fixtures=ok`);
-		if (route === "/") {
+		if (route === "/sre/") {
 			await jumpTo(page, "#board");
 			await page.evaluate(() => {
 				const d = document.querySelector("#board details.scene-fold");

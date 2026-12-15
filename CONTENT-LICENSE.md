@@ -6,6 +6,6 @@ The MIT License in [LICENSE](LICENSE) covers **source code** in this repository 
 
 - **Site copy** — prose in `public/*.html` (including `public/404.html`) and user-facing strings in `public/js/` (for example `screens.js`).
 - **Branding** — the Pager Pete / PagerPete name, logo (`public/favicon.svg`), and visual design of the site.
-- **CV** — everything under `public/cv/`, the baked CV section in `public/index.html`, and generated PDFs.
+- **CV** — everything under `public/cv/`, the baked CV section in `public/sre/index.html`, and generated PDFs.
 
 Forks and contributions that change copy or branding need explicit approval from the site owner.

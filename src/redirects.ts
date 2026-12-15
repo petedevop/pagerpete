@@ -1,10 +1,14 @@
 /** Permanent redirects for retired pages (GET/HEAD only). */
 const LEGACY_REDIRECTS: Readonly<Record<string, string>> = {
-	"/cv": "/#cv",
-	"/status": "/",
+	"/cv": "/sre/#cv",
+	"/status": "/sre/",
 	// Incident-era pages, retired 2026-11-30.
-	"/runbook": "/",
-	"/postmortems": "/",
+	"/runbook": "/sre/",
+	"/postmortems": "/sre/",
+	// Data for AI marketing page moved from /ai/ to /.
+	"/ai": "/",
+	// Optional caps path people type by hand.
+	"/SRE": "/sre/",
 };
 
 /**
@@ -26,8 +30,11 @@ export function lookupLegacyRedirect(
 	}
 	const legacy = LEGACY_REDIRECTS[p];
 	if (legacy) return legacy;
-	// The Data for AI page moved from /training-data/ to /ai/.
-	if (p === "/training-data") return "/ai/";
+	// Bare /sre only (not /sre/ or /sre/index.html — those are the live page).
+	if (pathname === "/sre") return "/sre/";
+	// Older Data for AI path was /training-data/; page is now at /.
+	if (p === "/training-data") return "/";
+	// Sample (and other) assets under /training-data/… still live under /ai/….
 	if (pathname.startsWith("/training-data/")) {
 		return `/ai/${pathname.slice("/training-data/".length)}`;
 	}

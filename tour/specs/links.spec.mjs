@@ -235,15 +235,20 @@ test.describe("links", () => {
 test("primary nav lands each section below the sticky header", async ({
 	page,
 }) => {
-	await page.goto("/");
+	await page.goto("/sre/");
 	const nav = page.locator(".site-header nav a");
 	const n = await nav.count();
 	expect(n).toBeGreaterThan(3);
 	for (let i = 0; i < n; i++) {
 		const a = nav.nth(i);
 		const hash = (await a.getAttribute("href")) ?? "";
-		if (!hash.startsWith("#") && !hash.startsWith("/#")) continue;
-		const id = hash.replace(/^\/?#/, "");
+		if (
+			!hash.startsWith("#") &&
+			!hash.startsWith("/sre/#") &&
+			!hash.startsWith("/#")
+		)
+			continue;
+		const id = hash.replace(/^(\/sre)?\/?#/, "");
 		if (!(await a.isVisible())) continue;
 		await a.click();
 		await expect(page).toHaveURL(new RegExp(`#${id}$`));
@@ -276,7 +281,7 @@ test("deep links open the right fold", async ({ page }) => {
 		["#cv-role-2", "#cv-role-2 .cv-role-details"],
 		["#board", "#board details.scene-fold"],
 	]) {
-		await page.goto(`/${hash}`);
+		await page.goto(`/sre/${hash}`);
 		await expect(page.locator(fold).first()).toHaveAttribute("open", "");
 		await settleScroll(page);
 		await expect(page.locator(hash)).toBeInViewport();

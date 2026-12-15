@@ -4,7 +4,7 @@ import { PUBLIC } from "./common.mjs";
 
 /** @param {ReturnType<import("./common.mjs").createCheckContext>} ctx */
 export async function checkServiceCards(ctx) {
-	const html = await readFile(path.join(PUBLIC, "index.html"), "utf8");
+	const html = await readFile(path.join(PUBLIC, "sre", "index.html"), "utf8");
 
 	const drift = raceInfoDrift(html);
 	if (drift) ctx.fail(`race info: ${drift}`);

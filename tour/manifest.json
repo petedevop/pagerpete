@@ -1,6 +1,50 @@
 {
 	"routes": {
 		"/": {
+			"title": "Data Your AI Can Trust",
+			"required": [
+				"a[href='#main']",
+				"#hero-title",
+				"#contract",
+				"#feeds",
+				"#crawler",
+				"#pipeline",
+				"#faq",
+				"#compose-form",
+				"#compose-service",
+				"a[href='/ai/sample/kubernetes-concepts-sample.jsonl']"
+			],
+			"inventory": {
+				"button button#compose-send": "messages.spec.mjs",
+				"button button#any-data-tip-btn": "tooltips.spec.mjs",
+				"button button#delivery-tip-btn": "tooltips.spec.mjs",
+				"button button#pay-tip-btn": "tooltips.spec.mjs",
+				"button button#prev-tip-btn": "tooltips.spec.mjs",
+				"button button[data-copy-email]": "gestures.spec.mjs",
+				"details details.faq-item": "disclosure.spec.mjs",
+				"field input#compose-contact": "messages.spec.mjs",
+				"field input#compose-website": "messages.spec.mjs",
+				"field select#td-industry": "samples.spec.mjs",
+				"field textarea#compose-need": "messages.spec.mjs",
+				"form form#compose-form": "messages.spec.mjs",
+				"tooltip button#any-data-tip-btn": "tooltips.spec.mjs",
+				"tooltip button#delivery-tip-btn": "tooltips.spec.mjs",
+				"tooltip button#pay-tip-btn": "tooltips.spec.mjs",
+				"tooltip button#prev-tip-btn": "tooltips.spec.mjs",
+				"tooltip span#any-data-tip": "tooltips.spec.mjs",
+				"tooltip span#delivery-tip": "tooltips.spec.mjs",
+				"tooltip span#pay-tip": "tooltips.spec.mjs",
+				"tooltip span#prev-tip": "tooltips.spec.mjs"
+			}
+		},
+		"/security/": {
+			"title": "Security",
+			"required": ["[data-copy-email]", "a[href='/.well-known/security.txt']"],
+			"inventory": {
+				"button button[data-copy-email]": "gestures.spec.mjs"
+			}
+		},
+		"/sre/": {
 			"title": "Pager Pete",
 			"required": [
 				"a[href='#main']",
@@ -45,50 +89,6 @@
 				"tooltip span.race-card-title": "tooltips.spec.mjs",
 				"tooltip span.race-card-v": "tooltips.spec.mjs",
 				"tooltip span.race-lane-form-tip": "tooltips.spec.mjs"
-			}
-		},
-		"/security/": {
-			"title": "Security",
-			"required": ["[data-copy-email]", "a[href='/.well-known/security.txt']"],
-			"inventory": {
-				"button button[data-copy-email]": "gestures.spec.mjs"
-			}
-		},
-		"/ai/": {
-			"title": "Data Your AI Can Trust",
-			"required": [
-				"a[href='#main']",
-				"#hero-title",
-				"#contract",
-				"#feeds",
-				"#crawler",
-				"#pipeline",
-				"#faq",
-				"#compose-form",
-				"#compose-service",
-				"a[href='/ai/sample/kubernetes-concepts-sample.jsonl']"
-			],
-			"inventory": {
-				"button button#compose-send": "messages.spec.mjs",
-				"button button#any-data-tip-btn": "tooltips.spec.mjs",
-				"button button#delivery-tip-btn": "tooltips.spec.mjs",
-				"button button#pay-tip-btn": "tooltips.spec.mjs",
-				"button button#prev-tip-btn": "tooltips.spec.mjs",
-				"button button[data-copy-email]": "gestures.spec.mjs",
-				"details details.faq-item": "disclosure.spec.mjs",
-				"field input#compose-contact": "messages.spec.mjs",
-				"field input#compose-website": "messages.spec.mjs",
-				"field select#td-industry": "samples.spec.mjs",
-				"field textarea#compose-need": "messages.spec.mjs",
-				"form form#compose-form": "messages.spec.mjs",
-				"tooltip button#any-data-tip-btn": "tooltips.spec.mjs",
-				"tooltip button#delivery-tip-btn": "tooltips.spec.mjs",
-				"tooltip button#pay-tip-btn": "tooltips.spec.mjs",
-				"tooltip button#prev-tip-btn": "tooltips.spec.mjs",
-				"tooltip span#any-data-tip": "tooltips.spec.mjs",
-				"tooltip span#delivery-tip": "tooltips.spec.mjs",
-				"tooltip span#pay-tip": "tooltips.spec.mjs",
-				"tooltip span#prev-tip": "tooltips.spec.mjs"
 			}
 		}
 	}

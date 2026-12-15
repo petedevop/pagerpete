@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Bake content/incidents/*.md into public/index.html between
+ * Bake content/incidents/*.md into public/sre/index.html between
  * <!-- incidents:start --> / <!-- incidents:end -->.
  * One markdown file per incident, shown in filename order (prefix 01-, 02-, ...).
- * The home page only gets each incident's summary card; the full write-up is
+ * The SRE page only gets each incident's summary card; the full write-up is
  * written to public/incidents/<slug>.html and fetched when the card is opened.
  * Renderer: scripts/lib/incident-render.mjs (build-time only; not shipped).
  * Usage: node scripts/prerender-incidents.mjs [--check]
@@ -25,7 +25,7 @@ import {
 } from "./lib/incident-render.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const INDEX = path.join(ROOT, "public/index.html");
+const INDEX = path.join(ROOT, "public/sre/index.html");
 const DIR = path.join(ROOT, "content/incidents");
 const FRAG_DIR = path.join(ROOT, "public/incidents");
 const MARKERS = /(<!-- incidents:start -->)[\s\S]*?(<!-- incidents:end -->)/;
@@ -62,7 +62,7 @@ export function withPrerenderedIncidents(html, dir = DIR) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="description" content="${title}: incident write-up by Peter Gilham.">
-<link rel="canonical" href="https://pagerpete.com/#incident-${slug}">
+<link rel="canonical" href="https://pagerpete.com/sre/#incident-${slug}">
 <meta property="og:title" content="${title}">
 <meta property="og:image" content="https://pagerpete.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -72,7 +72,7 @@ export function withPrerenderedIncidents(html, dir = DIR) {
 </head>
 <body class="page-home page-shell">
 <main class="incident-fragment">
-<p><a href="/#incident-${slug}">Back to the incidents</a></p>
+<p><a href="/sre/#incident-${slug}">Back to the incidents</a></p>
 <h1>${title}</h1>
 <div class="incident-body">
 ${incidentHead(inc)}
@@ -129,7 +129,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 		}
 		if (next !== html) {
 			console.error(
-				"prerender-incidents: index.html is stale, run make incidents",
+				"prerender-incidents: sre/index.html is stale, run make incidents",
 			);
 			process.exit(1);
 		}
@@ -138,7 +138,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 		syncFragments(false);
 		if (next !== html) {
 			writeFileSync(INDEX, next);
-			console.log("prerender-incidents: updated public/index.html");
+			console.log("prerender-incidents: updated public/sre/index.html");
 		} else console.log("prerender-incidents: unchanged");
 	}
 }

@@ -21,7 +21,7 @@ describe("nav labels", () => {
 			assert.match(nav, />Derby</);
 			assert.doesNotMatch(nav, />Board</);
 			assert.doesNotMatch(nav, />Live board</);
-			assert.match(nav, /href="\/#board"/);
+			assert.match(nav, /href="\/sre\/#board"/);
 		});
 	}
 });

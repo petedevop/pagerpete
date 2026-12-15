@@ -2,6 +2,11 @@
 
 Notable public-facing changes for [pagerpete.com](https://pagerpete.com). Format inspired by Keep a Changelog.
 
+## 2026-12-14 — Homepage swap
+
+- Data for AI is now the site homepage at `/`. The previous SRE/DevOps home (latency board, CV, on-call) moves to `/sre/`.
+- `/ai` and `/ai/` 301 to `/`; sample downloads stay under `/ai/sample/…`. `/cv`, `/status`, `/runbook`, `/postmortems` and `/SRE` point at `/sre/` (or `/sre/#cv`).
+
 ## 2026-12-13 — Custom data feeds
 
 - Data for AI page reframed from LLM training data to custom data feeds: new "Feeds I Build" section, structured-feed pipeline stages, paid pilot and a private-data question.

@@ -9,7 +9,7 @@ import { ROUTES } from "../lib/site.mjs";
 
 test.describe("home contract", () => {
 	test.beforeEach(async ({ page }) => {
-		await page.goto("/?fixtures=ok");
+		await page.goto("/sre/?fixtures=ok");
 		await page.waitForLoadState("networkidle");
 	});
 

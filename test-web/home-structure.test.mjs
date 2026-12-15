@@ -17,7 +17,10 @@ function publicHtmlFiles(dir) {
 	}
 	return out;
 }
-const indexHtml = readFileSync(path.join(ROOT, "public/index.html"), "utf8");
+const indexHtml = readFileSync(
+	path.join(ROOT, "public/sre/index.html"),
+	"utf8",
+);
 
 function heroSectionChunk(html) {
 	const heroStart = html.indexOf('<section class="scene scene-hero"');
@@ -216,7 +219,7 @@ describe("home structure", () => {
 		);
 		assert.match(
 			indexHtml,
-			/id="hero-book"[\s\S]*?<a class="btn" href="\/ai\/">Data for AI<\/a>/,
+			/id="hero-book"[\s\S]*?<a class="btn" href="\/">Data for AI<\/a>/,
 		);
 		assert.doesNotMatch(indexHtml, /recruiters/);
 		assert.doesNotMatch(
@@ -439,7 +442,7 @@ describe("home structure", () => {
 		assert.doesNotMatch(indexHtml, /race-step-n/);
 		assert.match(
 			indexHtml,
-			/class="site-brand"[^>]*aria-label="Pager Pete — back to top"/,
+			/class="site-brand"[^>]*aria-label="Pager Pete, home"/,
 		);
 		// “About the race” toggle is injected under the track in race-view.js.
 		const viewSrc = _raceViewJs;

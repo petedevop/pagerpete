@@ -3,7 +3,7 @@ import { onLive, shouldShowFixtureBanner, shouldShowQuota, shouldShowStale, star
 import { bindContactChrome, CV_PATH, EMAIL, LINKEDIN, showToast } from "./contact.js?v=3871595ad7aa";
 import { bindIncidents, loadAllIncidents, setIncidentsPrinting } from "./incidents.js?v=c04647f2cd58";
 import { bindKeys, initHelpOverlay } from "./keys.js?v=6145fff58403";
-import { bindComposer, openComposer } from "./pager-form.js?v=0594cb76520b";
+import { bindComposer, openComposer } from "./pager-form.js?v=71cdad516f4f";
 import { summaryBanner } from "./render.js?v=0317925d9968";
 import { initUtmEvents } from "./utm-events.js?v=d375544a46ad";
 
@@ -120,7 +120,7 @@ function bindHomeBrandScroll() {
 	});
 }
 
-/** Open an incident write-up when linked as /#incident-<slug>. */
+/** Open an incident write-up when linked as /sre/#incident-<slug> (or #incident- on /sre/). */
 function openIncident(hash) {
 	if (!hash.startsWith("#incident-")) return;
 	const d = document.getElementById(decodeURIComponent(hash.slice(1)));
@@ -130,7 +130,7 @@ function openIncident(hash) {
 function bindHomeSceneFolds() {
 	if (!document.body.classList.contains("page-home")) return;
 	const onNav = (id) => {
-		document.querySelectorAll(`.site-header nav a[href="#${id}"],.site-header nav a[href="/#${id}"]`).forEach((a) => a.addEventListener("click", () => openFold(id)));
+		document.querySelectorAll(`.site-header nav a[href="#${id}"],.site-header nav a[href="/sre/#${id}"]`).forEach((a) => a.addEventListener("click", () => openFold(id)));
 	};
 	onNav("board");
 	const syncHash = () => {

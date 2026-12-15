@@ -101,4 +101,4 @@ differs from a client release in ways a buyer should know:
   are left as published, because they are documentation, not anyone's data.
 
 Built with the [petedevop/training-data](https://github.com/petedevop/training-data) pipeline (`python -m training_data.sample`).
-Questions or a sample on your own sources: https://pagerpete.com/ai/
+Questions or a sample on your own sources: https://pagerpete.com/

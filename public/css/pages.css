@@ -344,7 +344,7 @@
 }
 
 /* Recruiters page: header shell shared with home in site.css. */
-.page-recruiters .site-header nav a[href="/#page"] {
+.page-recruiters .site-header nav a[href="/sre/#page"] {
   order: 3;
   margin-inline-start: var(--space-1);
   padding: 5px 14px;
@@ -360,29 +360,29 @@
     transform var(--dur-fast) var(--ease-emphasis);
 }
 
-.page-recruiters .site-header nav a[href="/#page"]:hover,
-.page-recruiters .site-header nav a[href="/#page"]:focus-visible {
+.page-recruiters .site-header nav a[href="/sre/#page"]:hover,
+.page-recruiters .site-header nav a[href="/sre/#page"]:focus-visible {
   color: var(--on-accent);
   box-shadow: var(--accent-glow);
   transform: translateY(-1px);
 }
 
 @media (max-width: 359px) {
-  .page-recruiters .site-header nav a[href="/#page"] {
+  .page-recruiters .site-header nav a[href="/sre/#page"] {
     margin-inline-start: 2px;
     padding-inline: 12px;
   }
 }
 
 @media (max-width: 479px) {
-  .page-recruiters .site-header nav a[href="/#page"] {
+  .page-recruiters .site-header nav a[href="/sre/#page"] {
     position: sticky;
     right: 0;
   }
 }
 
 @media (min-width: 480px) and (max-width: 599px) {
-  .page-recruiters .site-header nav a[href="/#page"] {
+  .page-recruiters .site-header nav a[href="/sre/#page"] {
     margin-inline-start: 6px;
     padding-inline: 14px;
   }

@@ -270,7 +270,7 @@ textarea:focus-visible,
   }
 
   /* Derby link on doc pages. */
-  .site-header nav a[href="/#board"] {
+  .site-header nav a[href="/sre/#board"] {
     display: none;
   }
 }

@@ -1,7 +1,7 @@
 // @ts-check
-// /ai/: composer (service=training), Previously-at, Any-Data and Delivered-Your-Way tips, sample picker.
+// / (AI home): composer (service=training), Previously-at, Any-Data and Delivered-Your-Way tips, sample picker.
 
-import { bindComposer } from "./pager-form.js?v=0594cb76520b";
+import { bindComposer } from "./pager-form.js?v=71cdad516f4f";
 import { bindPaymentsTip } from "./payments-tip.js?v=3283c156d872";
 import { bindIndustrySamples } from "./td-samples.js?v=87ea621b4a42";
 

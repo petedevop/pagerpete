@@ -142,7 +142,7 @@ async function formStillSends(page, hygiene) {
 	hygiene.allow({ status: /\/api\/lead/ });
 	ensureLeadHeadroom(2);
 	const tag = `tour-chaos-form-${Date.now().toString(36)}`;
-	await page.goto("/?fixtures=ok");
+	await page.goto("/sre/?fixtures=ok");
 	await jumpTo(page, "#compose-form");
 	await page.locator("#compose-need").fill(`Still works ${tag}`);
 	await page.locator("#compose-contact").fill("chaos.form@example.com");
@@ -159,7 +159,7 @@ async function formStillSends(page, hygiene) {
 /** Wallet maths survive a reload. @param {import('@playwright/test').Page} page */
 async function walletSurvivesReload(page) {
 	if (!(await page.locator("#race-game").count())) {
-		await page.goto("/?fixtures=ok");
+		await page.goto("/sre/?fixtures=ok");
 		await page
 			.locator("#race-game .race-lane")
 			.first()
@@ -186,7 +186,7 @@ async function walletSurvivesReload(page) {
 	expect(sumAfter).toBe(sumBefore);
 }
 
-for (const route of ["/"]) {
+for (const route of ["/sre/"]) {
 	test(`@gate chaos ${GATE_MS / 1000}s on ${route}`, async ({
 		page,
 		hygiene,
@@ -204,7 +204,7 @@ for (const route of ["/"]) {
 		await monkey(page, rand, GATE_MS, home);
 		await invariants(page);
 		// High: after chaos the form still sends and wallet maths survive a reload.
-		if (route === "/") await formStillSends(page, hygiene);
+		if (route === "/sre/") await formStillSends(page, hygiene);
 		await walletSurvivesReload(page);
 	});
 }
@@ -228,7 +228,7 @@ test("@chaos long monkey on every page", async ({ page }, info) => {
 });
 
 test("@chaos spam PICK and Start Race @local", async ({ page }) => {
-	await page.goto("/?fixtures=ok");
+	await page.goto("/sre/?fixtures=ok");
 	await page.waitForLoadState("networkidle");
 	await page
 		.locator("#race-game .race-lane")
@@ -253,7 +253,7 @@ test("@chaos Send spam and Escape/? held", async ({ page, hygiene }) => {
 	hygiene.allow({ status: /\/api\/lead/ });
 	const tag = `tour-sendspam-${Date.now().toString(36)}`;
 	try {
-		await page.goto("/?fixtures=ok");
+		await page.goto("/sre/?fixtures=ok");
 		await page.locator("#compose-need").fill(`chaos send spam ${tag}`);
 		await page.locator("#compose-contact").fill("chaos@example.com");
 		const send = page.locator("#compose-send");
@@ -279,7 +279,7 @@ test("@chaos input fuzz on the message form @local", async ({
 	test.skip(info.project.name !== "desktop-chromium", "fuzz once on Chromium");
 	test.skip(DEV_VARS_PRESENT, ".dev.vars may hold Telegram secrets");
 	hygiene.allow({ status: /\/api\/lead/ });
-	await page.goto("/?fixtures=ok");
+	await page.goto("/sre/?fixtures=ok");
 	const tag = `tour-fuzz-${Date.now().toString(36)}`;
 	const payloads = [
 		{ need: "a".repeat(10_000), expectStore: false }, // over needMax → refused
@@ -364,7 +364,7 @@ test("@chaos input fuzz on the message form @local", async ({
 });
 
 test("@chaos offline flap, full and broken localStorage", async ({ page }) => {
-	await page.goto("/?fixtures=ok");
+	await page.goto("/sre/?fixtures=ok");
 	await page.context().setOffline(true);
 	await page.waitForTimeout(400);
 	await page.context().setOffline(false);
@@ -377,7 +377,7 @@ test("@chaos offline flap, full and broken localStorage", async ({ page }) => {
 			/* quota */
 		}
 	});
-	await page.goto("/?fixtures=ok");
+	await page.goto("/sre/?fixtures=ok");
 	await page.waitForLoadState("domcontentloaded");
 	await expect(page.locator(".site-header")).toBeVisible();
 	await page.evaluate(() => {
@@ -401,7 +401,7 @@ test("@chaos offline flap, full and broken localStorage", async ({ page }) => {
 			value: broken,
 		});
 	});
-	await page.goto("/?fixtures=ok");
+	await page.goto("/sre/?fixtures=ok");
 	await page.waitForLoadState("domcontentloaded");
 	await expect(page.locator(".site-header")).toBeVisible();
 });
@@ -416,7 +416,7 @@ test("@chaos resize and orientation flips", async ({ page }, info) => {
 		{ width: 320, height: 568 },
 	]) {
 		await page.setViewportSize(vp);
-		await page.goto("/?fixtures=ok");
+		await page.goto("/sre/?fixtures=ok");
 		await page.waitForLoadState("domcontentloaded");
 		await expect(page.locator(".site-header")).toBeVisible();
 		expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
@@ -425,14 +425,14 @@ test("@chaos resize and orientation flips", async ({ page }, info) => {
 
 test("@chaos back/forward history spam", async ({ page }, info) => {
 	test.skip(info.project.name !== "desktop-chromium", "history once");
-	await page.goto("/?fixtures=ok");
-	await page.goto("/?fixtures=ok");
+	await page.goto("/sre/?fixtures=ok");
+	await page.goto("/sre/?fixtures=ok");
 	await page.goto("/security/");
 	for (let i = 0; i < 30; i++) {
 		await page.goBack().catch(() => {});
 		await page.goForward().catch(() => {});
 	}
-	await page.goto("/?fixtures=ok");
+	await page.goto("/sre/?fixtures=ok");
 	await invariants(page);
 });
 
@@ -441,14 +441,14 @@ test("@chaos two tabs share the wallet @local", async ({
 	context,
 }, info) => {
 	test.skip(info.project.name !== "desktop-chromium", "two-tab once");
-	await page.goto("/?fixtures=ok");
+	await page.goto("/sre/?fixtures=ok");
 	await page
 		.locator("#race-game .race-lane")
 		.first()
 		.waitFor({ timeout: 15_000 });
 	await stakeOn(page, RUNNERS[0], 5);
 	const tab = await context.newPage();
-	await tab.goto("/?fixtures=ok");
+	await tab.goto("/sre/?fixtures=ok");
 	await tab
 		.locator("#race-game .race-lane")
 		.first()
@@ -473,7 +473,7 @@ test("@chaos two tabs share the wallet @local", async ({
 test("@chaos tab hidden mid-race settles @local", async ({ page }, info) => {
 	test.skip(info.project.name !== "desktop-chromium", "visibility once");
 	await page.clock.install({ time: new Date(T0) });
-	await page.goto("/?fixtures=ok");
+	await page.goto("/sre/?fixtures=ok");
 	await page.waitForSelector("#race-game[data-stage='OPEN']", {
 		timeout: 20_000,
 	});
@@ -496,7 +496,7 @@ test("@chaos clock jump ±1 hour with open pot @local", async ({
 }, info) => {
 	test.skip(info.project.name !== "desktop-chromium", "clock once");
 	await page.clock.install({ time: new Date(T0) });
-	await page.goto("/?fixtures=ok");
+	await page.goto("/sre/?fixtures=ok");
 	await page.waitForSelector("#race-game[data-stage='OPEN']", {
 		timeout: 20_000,
 	});
@@ -518,7 +518,7 @@ test("@chaos slow 3G still usable", async ({ page, context }, info) => {
 		downloadThroughput: (500 * 1024) / 8,
 		uploadThroughput: (500 * 1024) / 8,
 	});
-	await page.goto("/?fixtures=ok");
+	await page.goto("/sre/?fixtures=ok");
 	await page.waitForLoadState("domcontentloaded");
 	await expect(page.locator(".site-header")).toBeVisible({ timeout: 30_000 });
 	await cdp.send("Network.emulateNetworkConditions", {

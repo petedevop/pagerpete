@@ -347,6 +347,9 @@ describe("page-view analytics", () => {
 
 	it("counts only known pages", () => {
 		expect(countedPath("/")).toBe("/");
+		expect(countedPath("/sre")).toBe("/sre/");
+		expect(countedPath("/sre/")).toBe("/sre/");
+		expect(countedPath("/ai/")).toBeNull();
 		expect(countedPath("/status")).toBeNull();
 		expect(countedPath("/recruiters")).toBe("/recruiters/");
 		expect(countedPath("/css/home.css")).toBeNull();

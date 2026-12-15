@@ -9,7 +9,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 describe("prerendered CV", () => {
 	it("index.html CV matches cv.json (run make cv after editing cv.json)", () => {
-		const html = readFileSync(path.join(ROOT, "public/index.html"), "utf8");
+		const html = readFileSync(path.join(ROOT, "public/sre/index.html"), "utf8");
 		const cv = JSON.parse(
 			readFileSync(path.join(ROOT, "public/cv/cv.json"), "utf8"),
 		);

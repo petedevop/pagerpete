@@ -31,7 +31,7 @@ async function stubClipboard(context) {
 const copies = (page) =>
 	page.evaluate(() => /** @type {any} */ (window).__copied);
 
-for (const route of ["/", "/security/", "/ai/"]) {
+for (const route of ["/", "/security/", "/sre/"]) {
 	test.describe(`copy email on ${route}`, () => {
 		test.beforeEach(async ({ page, context }) => {
 			await stubClipboard(context);
@@ -154,7 +154,7 @@ test("real clipboard gets the address (Chromium)", async ({
 
 test.describe("race PICK pill", () => {
 	test.beforeEach(async ({ page }) => {
-		await page.goto("/?fixtures=ok");
+		await page.goto("/sre/?fixtures=ok");
 		await page.waitForSelector("#race-game[data-stage='OPEN']", {
 			timeout: 20_000,
 		});

@@ -12,7 +12,7 @@ function readCompose() {
 		contact: val("compose-contact").slice(0, 200),
 		tz: val("compose-tz"),
 		website: val("compose-website"),
-		// Set on /ai/ (hidden input) so leads say where they came from.
+		// Set on AI home (hidden input) so leads say where they came from.
 		service: val("compose-service"),
 	};
 }

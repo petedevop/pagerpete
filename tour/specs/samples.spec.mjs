@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * /ai/ sample panel: the industry picker swaps the record, the
+ * AI home (/) sample panel: the industry picker swaps the record, the
  * caption and the downloads. Every industry is real; the first
  * in industries.json is the default, baked into the page.
  */
@@ -8,7 +8,7 @@ import { expect, test } from "../lib/fixtures.mjs";
 import { jumpTo } from "../lib/site.mjs";
 
 test("industry picker swaps the sample record @gate", async ({ page }) => {
-	await page.goto("/ai/");
+	await page.goto("/");
 	const select = page.locator("#td-industry");
 	await expect(page.locator(".td-sample-pick")).toBeVisible();
 	await expect(page.locator("#td-sample-heading")).toHaveText("Sample Data");

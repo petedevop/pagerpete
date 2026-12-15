@@ -64,7 +64,7 @@ for (const mode of ["reduced motion", "forced colours"]) {
 				? { reducedMotion: "reduce" }
 				: { forcedColors: "active" },
 		);
-		await page.goto("/");
+		await page.goto("/sre/");
 		await page.waitForLoadState("networkidle");
 		expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
 		expect(await offendingAnimations(page)).toEqual([]);

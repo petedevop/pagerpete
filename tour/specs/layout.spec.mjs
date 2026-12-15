@@ -205,7 +205,7 @@ for (const route of ROUTES) {
 test("race lanes: names, odds and markers centred; names never run into odds", async ({
 	page,
 }) => {
-	await load(page, "/?fixtures=ok");
+	await load(page, "/sre/?fixtures=ok");
 	const bad = await page.evaluate(() => {
 		const out = [];
 		for (const lane of document.querySelectorAll("#race-game .race-lane")) {
@@ -266,7 +266,7 @@ test("home chapters each fit one screen on desktop sizes", async ({
 		{ width: 3360, height: 1890 },
 	]) {
 		await page.setViewportSize(vp);
-		await page.goto("/?fixtures=ok");
+		await page.goto("/sre/?fixtures=ok");
 		await page.waitForLoadState("networkidle");
 		for (const sel of chapters) {
 			const err = await page.evaluate((selector) => {
@@ -326,7 +326,7 @@ test("phone hero lede is fully visible and book CTA clears the fold @gate", asyn
 		{ width: 360, height: 740 },
 	]) {
 		await page.setViewportSize(vp);
-		await page.goto("/?fixtures=ok");
+		await page.goto("/sre/?fixtures=ok");
 		await page.waitForLoadState("networkidle");
 		const result = await page.evaluate(() => {
 			const lede = document.querySelector(".page-home .hero-lede");
@@ -378,7 +378,7 @@ test("hero title keeps the full last line @gate", async ({
 		{ width: 1440, height: 900 },
 	]) {
 		await page.setViewportSize(vp);
-		await page.goto("/?fixtures=ok");
+		await page.goto("/sre/?fixtures=ok");
 		await page.waitForLoadState("networkidle");
 		const result = await page.evaluate(() => {
 			const title = document.querySelector("#hero-title");
@@ -425,7 +425,7 @@ test("phone header brand does not collide with nav @gate", async ({
 	const bad = [];
 	for (const width of [320, 360, 390, 414]) {
 		await page.setViewportSize({ width, height: 844 });
-		await page.goto("/?fixtures=ok");
+		await page.goto("/sre/?fixtures=ok");
 		await page.waitForLoadState("networkidle");
 		const result = await page.evaluate(() => {
 			const brand = document.querySelector(".page-home .site-brand");
@@ -477,7 +477,7 @@ test("hero pills: top row a whisker right of “Credit Suisse”, second row cen
 		{ width: 2560, height: 1440 },
 	]) {
 		await page.setViewportSize(vp);
-		await page.goto("/?fixtures=ok");
+		await page.goto("/sre/?fixtures=ok");
 		await page.evaluate(() => document.fonts.ready);
 		const x = await page.evaluate(() => {
 			/** @param {Element[]} els */
