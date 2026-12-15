@@ -61,7 +61,7 @@ Install or refresh (owner Mac):
 
 ```sh
 export PATH=/opt/homebrew/bin:$HOME/.local/bin:$PATH
-cd /Volumes/Ext/pagerpete-public && make install-leads-backup
+cd /Volumes/Ext/pagerpete && make install-leads-backup
 launchctl kickstart -k gui/$(id -u)/com.pagerpete.leads-backup
 tail -n 3 ~/Library/Logs/pagerpete-leads-backup.log
 ```
