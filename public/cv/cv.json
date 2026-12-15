@@ -5,6 +5,38 @@
   "summary": "DevOps engineer. I fix outages so they stay fixed. 20 years keeping production up, from trading floors and global banks to crypto. Based in Mexico City, working US Central hours.",
   "pdf_summary_lead": "DevOps engineer. I fix outages so they stay fixed. 20 years keeping production up, from trading floors and global banks to crypto, where downtime costs money. Based in Mexico City, working US Central hours.",
   "pdf_summary_extra": "On call 24/7, at a terminal in 15 minutes, with no sick day in over a decade. I use AI every day to cut toil, wiring agents into ops under policy, access control and audit logs, with every change still reviewed and owned by me.",
+  "pdf_stats": [
+    {
+      "value": "20 yrs",
+      "label": "in production"
+    },
+    {
+      "value": "25 ms",
+      "label": "p99 across 300 nodes"
+    },
+    {
+      "value": "$250K",
+      "label": "saved a year"
+    },
+    {
+      "value": "75%+",
+      "label": "contested arbitrage won"
+    },
+    {
+      "value": "99.9%",
+      "label": "uptime, banks to crypto"
+    }
+  ],
+  "pdf_emphasis": [
+    "25 ms p99",
+    "99.9% uptime",
+    "75%+",
+    "$250K a year",
+    "4 months to 1",
+    "55-hour",
+    "30,000-employee bank",
+    "no hacks"
+  ],
   "location": "Mexico City · US Central hours",
   "contacts": {
     "email": "pete@pagerpete.com",

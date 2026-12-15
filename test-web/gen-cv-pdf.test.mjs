@@ -47,6 +47,23 @@ describe("gen-cv-pdf.mjs", () => {
 		assert.match(html, />pagerpete\.com\/sre<\/a>/);
 	});
 
+	it("buildPrintHtml renders the stats strip and bolds key figures", () => {
+		const html = buildPrintHtml(loadCv());
+		assert.match(html, /<ul class="cv-stats">/);
+		assert.match(html, /<strong>25 ms p99<\/strong>/);
+	});
+
+	it("buildPrintHtml escapes emphasis terms", () => {
+		const cv = loadCv();
+		const html = buildPrintHtml({
+			...cv,
+			pdf_emphasis: ["<b>"],
+			roles: [{ ...cv.roles[0], pdf_summary: "x <b> y" }],
+		});
+		assert.match(html, /<strong>&lt;b&gt;<\/strong>/);
+		assert.doesNotMatch(html, /x <b> y/);
+	});
+
 	it("displayUrl drops scheme, www and trailing slash", () => {
 		assert.equal(
 			displayUrl("https://www.linkedin.com/in/peter-gilham/"),

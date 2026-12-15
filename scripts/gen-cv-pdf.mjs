@@ -99,6 +99,8 @@ function escapeHtml(s) {
  *   pdf_references?: string;
  *   pdf_summary_extra?: string;
  *   pdf_summary_lead?: string;
+ *   pdf_stats?: Array<{ value: string; label: string }>;
+ *   pdf_emphasis?: string[];
  *   skills: {
  *     technology_groups?: { label: string; items: string[]; pdf_extra?: string[] }[];
  *     technologies?: string[];
@@ -122,6 +124,21 @@ function escapeHtml(s) {
  */
 export function buildPrintHtml(data) {
 	const printCss = readFileSync(PRINT_CSS, "utf8");
+	const emphasis = (data.pdf_emphasis ?? []).map(escapeHtml);
+	/** Escape, then bold the key figures listed in pdf_emphasis. @param {string} text */
+	const richText = (text) =>
+		emphasis.reduce(
+			(html, term) => html.split(term).join(`<strong>${term}</strong>`),
+			escapeHtml(text),
+		);
+	const stats = (data.pdf_stats ?? []).length
+		? `<ul class="cv-stats">${(data.pdf_stats ?? [])
+				.map(
+					(st) =>
+						`<li><span class="cv-stat-value">${escapeHtml(st.value)}</span><span class="cv-stat-label">${escapeHtml(st.label)}</span></li>`,
+				)
+				.join("")}</ul>`
+		: "";
 	/** @param {string} url */
 	const contactLink = (url) =>
 		`<a href="${escapeHtml(url)}">${escapeHtml(displayUrl(url))}</a>`;
@@ -150,7 +167,7 @@ export function buildPrintHtml(data) {
     <p class="cv-role-title"><a href="${escapeHtml(i.url)}">${escapeHtml(i.title)}</a></p>
     <p class="cv-role-dates">${escapeHtml(i.employer)}</p>
   </div>
-  <p class="cv-role-summary">${escapeHtml(i.summary)}</p>
+  <p class="cv-role-summary">${richText(i.summary)}</p>
 </article>`,
 		)
 		.join("");
@@ -171,7 +188,7 @@ export function buildPrintHtml(data) {
 			// PDF-only paragraph condensing every highlight; the site keeps the bullets.
 			const pdfHidden = new Set(role.pdf_hide_highlights ?? []);
 			const body = role.pdf_summary?.trim()
-				? `<p class="cv-role-summary">${escapeHtml(role.pdf_summary.trim())}</p>`
+				? `<p class="cv-role-summary">${richText(role.pdf_summary.trim())}</p>`
 				: `<ul class="cv-highlights">${role.highlights
 						.filter((_, i) => !pdfHidden.has(i))
 						.map((h) => `<li>${escapeHtml(h)}</li>`)
@@ -257,6 +274,7 @@ ${printCss}</style>
   </header>
   ${(data.pdf_summary_lead ?? data.summary)?.trim() ? `<p class="cv-summary">${escapeHtml((data.pdf_summary_lead ?? data.summary ?? "").trim())}</p>` : ""}
   ${data.pdf_summary_extra?.trim() ? `<p class="cv-summary cv-summary-extra">${escapeHtml(data.pdf_summary_extra.trim())}</p>` : ""}
+  ${stats}
   <section class="cv-section">
     <h2>EXPERIENCE</h2>
     ${roles}
