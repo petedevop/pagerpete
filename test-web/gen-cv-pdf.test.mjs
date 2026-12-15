@@ -30,6 +30,19 @@ describe("gen-cv-pdf.mjs", () => {
 		assert.doesNotMatch(html, /<p class="cv-headline">/);
 	});
 
+	it("buildPrintHtml lists incidents before experience, with links to the site", () => {
+		const html = buildPrintHtml(loadCv());
+		assert.match(
+			html,
+			/<h2>SELECTED INCIDENTS<\/h2>[\s\S]*<h2>EXPERIENCE<\/h2>/,
+		);
+		assert.match(
+			html,
+			/<a href="https:\/\/pagerpete\.com\/sre\/#incident-argo-cd-deleted-production">/,
+		);
+		assert.match(html, />pagerpete\.com<\/a>/);
+	});
+
 	it("normalizePdfText collapses whitespace and normalizes dashes", () => {
 		const norm = normalizePdfText("Jun 2024 \u2013 Oct 2026\n\nRemote");
 		assert.equal(norm, "Jun 2024 - Oct 2026 Remote");

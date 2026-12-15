@@ -11,6 +11,26 @@
     "linkedin": "https://www.linkedin.com/in/peter-gilham/",
     "github": "https://github.com/petedevop"
   },
+  "pdf_incidents": [
+    {
+      "title": "Argo CD deleted production",
+      "employer": "Gnosis Builders",
+      "url": "https://pagerpete.com/sre/#incident-argo-cd-deleted-production",
+      "summary": "A Kubernetes upgrade wiped the labels on Argo CD's cluster Secret, so its ApplicationSet matched nothing and the finalizers deleted every workload. Rather than roll back, I froze Argo, restored the labels and resynced in waves, fully healthy four hours later. The labels now live in Git and ApplicationSets can't delete on their own."
+    },
+    {
+      "title": "Resizing pods broke sync",
+      "employer": "Paradigm · Blink",
+      "url": "https://pagerpete.com/sre/#incident-pod-resize-out-of-sync",
+      "summary": "Bigger pods with half the replicas dropped live data sessions, and the reconnect storm ran the gateways out of memory. We stood up gateways in parallel and replayed the backlog in batches, back in sync in about 2.5 hours, then added graceful draining, PodDisruptionBudgets, gateway backpressure and jittered reconnects."
+    },
+    {
+      "title": "The fast path that wasn't",
+      "employer": "Paradigm · Blink",
+      "url": "https://pagerpete.com/sre/#incident-fast-path-quietly-wasnt",
+      "summary": "P99 crept up with no error and no alert: AWS EFA had silently fallen back to TCP. I built Datadog integrations for the EFA hardware counters to prove it, pinned the fast-path provider so a fallback now fails loudly, and used perf and eBPF to move noisy processes off the pinned cores."
+    }
+  ],
   "roles": [
     {
       "employer": "Paradigm · Blink",
@@ -58,7 +78,7 @@
           "url": "https://reth.rs/"
         }
       ],
-      "pdf_summary": "Ran a ~300-node blockchain fleet for Blink at 25 ms p99 and 99.9% uptime, behind the cross-chain arbitrage, MEV protection and block building where every millisecond is money. Tuned Reth, the Rust Ethereum (EVM) node, with its lead developer and the team building it inside Paradigm: kernel, NIC and internal Reth and Rust parameters, holding p50 to p99 tight so we won 75%+ of contested opportunities against Banana Gun, then the best arbitrage team around. Moved part of the fleet off AWS onto OVH and Hetzner bare metal with Pulumi, Terraform and Jenkins, saving roughly $250K a year. Built an AI support system on an MCP meta-repo, so agents fixed P3 and P4 incidents behind dry runs and human approval while P1 and P2 paged me. Caught surprise chain upgrades through a Slack release feed and validators' Discords, standardised telemetry on OpenTelemetry and moved a costly AWS database cluster onto CockroachDB."
+      "pdf_summary": "Ran a ~300-node blockchain fleet for Blink at 25 ms p99 and 99.9% uptime, behind the cross-chain arbitrage, MEV protection and block building where every millisecond is money. Tuned Reth, the Rust Ethereum (EVM) node, with its lead developer inside Paradigm, down to kernel and NIC parameters, so we won 75%+ of contested opportunities against Banana Gun, then the best arbitrage team around. Moved part of the fleet off AWS onto OVH and Hetzner bare metal, saving roughly $250K a year. Built an AI support system on an MCP meta-repo, so agents fixed P3 and P4 incidents behind dry runs and human approval while P1 and P2 paged me. Moved a costly AWS database cluster onto CockroachDB."
     },
     {
       "employer": "Gnosis Builders - Gnosis Chain",
@@ -86,7 +106,7 @@
         "Kandji MDM"
       ],
       "highlights": [
-        "Did the AWS build-out of Gnosis's on-chain applications in Pulumi and Terraform, deployed with Argo CD, from faucets and websites through to trading apps, bridges\u00a0and\u00a0staking\u00a0tools.",
+        "Did the AWS build-out of Gnosis's on-chain applications in Pulumi and Terraform, deployed with Argo CD, from faucets and websites through to trading apps, bridges and staking tools.",
         "Built and ran AWS EKS and ECS: mission-critical apps on EKS, and the simpler auxiliary and utility apps and sites on ECS. Monitored and tuned it all, and handled the P1 and P2 incidents it raised.",
         "Went deep on Kustomize: shared bases with per-environment overlays, patches, components and hashed ConfigMap and Secret generators, plus cluster add-ons for observability, performance and cost: kube-prometheus-stack with Alertmanager, Grafana dashboards (Node Exporter Full and per-app golden signals), Karpenter for nodes and HPA for pods.",
         "Ran VIP support and the tech side of community calls: fixed big operators' nodes when 10 or 20 were down, kept them up through upgrades, and taught people to run Gnosis nodes.",
@@ -99,7 +119,7 @@
           "url": "https://www.gnosis.io/chain"
         }
       ],
-      "pdf_summary": "Did the AWS build-out of Gnosis's on-chain applications in Pulumi and Terraform, deployed with Argo CD, from faucets and websites to trading apps, bridges and staking tools. Ran mission-critical apps on EKS and the simpler utility apps on ECS, monitoring and tuning it all and handling the P1 and P2 incidents. Went deep on Kustomize bases, overlays and generators, with kube-prometheus-stack, Grafana golden-signal dashboards, Karpenter and HPA. Tuned PostgreSQL and Redis behind Cloudflare's DDoS protection, ran VIP support that kept big operators' nodes up through upgrades and outages, and locked down ~40 MacBooks in Kandji MDM."
+      "pdf_summary": "Did the AWS build-out of Gnosis's on-chain applications in Pulumi and Terraform, deployed with Argo CD, from faucets to trading apps, bridges and staking tools. Ran mission-critical apps on EKS and utility apps on ECS, handling the P1 and P2 incidents, with Kustomize, kube-prometheus-stack, Karpenter and HPA. Ran VIP support that kept big operators' nodes up through upgrades and outages."
     },
     {
       "employer": "Algorand",
@@ -140,7 +160,7 @@
           "url": "https://algorand.co/"
         }
       ],
-      "pdf_summary": "Hands-on SRE in a small team: built the Datadog monitoring, fixed production when it broke and brought on-call back from alert fatigue. Ran a gold-backed stablecoin, wrapped-token minting and a DEX with no hacks and 99.9% uptime, and led the on-chain hotfix that recovered a failed mint. Cut delivery from 4 months to 1 per project by templating Pulumi, Terraform and Kubernetes. Modernised an inherited GCP estate with Flux, reviewed Terraform plans, Vault and regular pen tests, and built repeatable PostgreSQL and Redis provisioning."
+      "pdf_summary": "Built the Datadog monitoring and brought on-call back from alert fatigue. Ran a gold-backed stablecoin, wrapped-token minting and a DEX with no hacks and 99.9% uptime, and led the on-chain hotfix that recovered a failed mint. Cut delivery from 4 months to 1 per project by templating Pulumi, Terraform and Kubernetes."
     },
     {
       "employer": "Royal Bank of Scotland",
@@ -172,7 +192,8 @@
           "url": "https://www.natwestgroup.com/who-we-are.html"
         }
       ],
-      "pdf_summary": "Go-to engineer for ~40 teams across 3 London offices, running ~80 dev and UAT stacks on VMs and bare metal, fed by Kafka test streams and large ETL transforms I tuned to keep data flowing. Built a self-service Jenkins portal so teams could refresh a database or a whole server themselves."
+      "pdf_summary": "Go-to engineer for ~40 teams across 3 London offices, running ~80 dev and UAT stacks fed by Kafka test streams and ETL, with a self-service Jenkins portal to refresh databases and servers.",
+      "pdf_compact": true
     },
     {
       "employer": "Credit Suisse",
@@ -204,7 +225,7 @@
           "url": "https://en.wikipedia.org/wiki/Credit_Suisse"
         }
       ],
-      "pdf_summary": "Brought a failed Oracle cluster back after a 55-hour, round-the-clock recovery with 8 engineers and Oracle's own technicians, while standby databases kept users working read-only. Took the worst P1 and P2 tickets on a permanent on-call rota across 3 London towers, helping hold 99.9% uptime for a 30,000-employee bank, and ran SOC 2 audits, weekend migrations and SQL tuning."
+      "pdf_summary": "Brought a failed Oracle cluster back after a 55-hour, round-the-clock recovery with 8 engineers and Oracle's own technicians, while standby databases kept users working read-only. Took the worst P1 and P2 tickets on a permanent on-call rota across 3 London towers, helping hold 99.9% uptime for a 30,000-employee bank."
     },
     {
       "employer": "Barclays Capital",
@@ -237,7 +258,8 @@
           "url": "https://www.ib.barclays/"
         }
       ],
-      "pdf_summary": "Kept front-office trade capture live for London traders on clustered servers, Kafka feeds and an Oracle RAC cluster, with zero downtime tolerated in market hours: tuned the ETL, kernel and NICs, and rewrote ORM-generated SQL by hand. Promoted to VP of Technology, mentoring three new joiners while staying hands-on."
+      "pdf_summary": "Kept front-office trade capture live for London traders on Kafka feeds and Oracle RAC, with zero downtime in market hours. Promoted to VP of Technology, mentoring three new joiners.",
+      "pdf_compact": true
     },
     {
       "employer": "BSkyB",
@@ -266,7 +288,8 @@
           "url": "https://www.skygroup.sky/about/our-company"
         }
       ],
-      "pdf_summary": "Brought in continuous integration years ahead of most of the industry: Mac Pro build servers running TeamCity, with build boards on big TVs. Ran the Linux and VMware estate behind the build, Java and Oracle services."
+      "pdf_summary": "Brought in continuous integration years ahead of most of the industry, with TeamCity build servers and build boards on big TVs, and ran the Linux and VMware estate behind it.",
+      "pdf_compact": true
     },
     {
       "employer": "BAE Systems",
@@ -293,7 +316,8 @@
           "url": "https://www.baesystems.com/en-uk/uk-businesses/digital-intelligence/our-story"
         }
       ],
-      "pdf_summary": "Built lawful-intercept and geolocation tools on site under high clearance, straight after a Master's in Physics at the University of Nottingham."
+      "pdf_summary": "Built lawful-intercept and geolocation tools on site under high clearance, straight after a Master's in Physics.",
+      "pdf_compact": true
     }
   ],
   "skills": {
@@ -370,8 +394,7 @@
     ],
     "builds": "A coder at work and at home: Python for utilities, Rust when performance counts. I've reviewed code throughout my career, and hacked plenty of it when a service needed a performance or resource-use fix. In my spare time I'm a keen dungeon master, building [a large D&D game](https://dnd.pagerpete.com/wiki/) and mobile app with AI.",
     "pdf_hide_groups": [
-      "Security",
-      "Code & delivery"
+      "Security"
     ],
     "pdf_hide_builds": true
   },
@@ -384,5 +407,6 @@
       "end": "Oct 2005"
     }
   ],
-  "pdf": "/cv/Peter-Gilham-CV.pdf"
+  "pdf": "/cv/Peter-Gilham-CV.pdf",
+  "pdf_references": "References from Theo Powers (Blink), Flora Sun (Gnosis), AJ Milne (Algorand) and Greg Cross (Credit Suisse), available on request."
 }

@@ -29,6 +29,8 @@ export const REQUIRED_SNIPPETS = [
 	"SRE & DevOps · Paradigm · Blink",
 	"Jun 2024 – Oct 2026",
 	"EXPERIENCE",
+	"SELECTED INCIDENTS",
+	"pagerpete.com",
 	"MEV protection",
 	"pete@pagerpete.com",
 	"https://www.linkedin.com/in/peter-gilham/",
@@ -79,7 +81,10 @@ function escapeHtml(s) {
  *     highlights: string[];
  *     pdf_summary?: string;
  *     pdf_hide_highlights?: number[];
+ *     pdf_compact?: boolean;
  *   }>;
+ *   pdf_incidents?: Array<{ title: string; employer: string; url: string; summary: string }>;
+ *   pdf_references?: string;
  *   skills: {
  *     technology_groups?: { label: string; items: string[] }[];
  *     technologies?: string[];
@@ -106,8 +111,30 @@ export function buildPrintHtml(data) {
   <a href="mailto:${escapeHtml(data.contacts.email)}">${escapeHtml(data.contacts.email)}</a>
   · <a href="${escapeHtml(data.contacts.linkedin)}">${escapeHtml(data.contacts.linkedin)}</a>
   · <a href="${escapeHtml(data.contacts.telegram)}">${escapeHtml(data.contacts.telegram)}</a>
-  · <a href="${escapeHtml(data.contacts.github)}">${escapeHtml(data.contacts.github)}</a>
+  · <a href="${escapeHtml(data.contacts.github)}">${escapeHtml(data.contacts.github)}</a>${
+		data.contacts.website
+			? `\n  · <a href="${escapeHtml(data.contacts.website)}">${escapeHtml(data.contacts.website.replace(/^https:\/\//, ""))}</a>`
+			: ""
+	}
 </p>`;
+
+	// PDF-only: short incident write-ups, each linking to the full story on the site.
+	const incidentItems = (data.pdf_incidents ?? [])
+		.filter((i) => /^https:\/\//.test(i.url))
+		.map(
+			(i) => `<article class="cv-incident">
+  <p class="cv-role-title"><a href="${escapeHtml(i.url)}">${escapeHtml(i.title)}</a> <span class="cv-incident-employer">· ${escapeHtml(i.employer)}</span></p>
+  <p class="cv-role-summary">${escapeHtml(i.summary)}</p>
+</article>`,
+		)
+		.join("");
+	const incidents = incidentItems
+		? `<section class="cv-section">
+    <h2>SELECTED INCIDENTS</h2>
+    ${incidentItems}
+    <p class="cv-role-meta">Full write-ups at <a href="https://pagerpete.com/sre/">pagerpete.com/sre</a></p>
+  </section>`
+		: "";
 
 	const roles = data.roles
 		.map((role) => {
@@ -124,14 +151,18 @@ export function buildPrintHtml(data) {
 			const loc = role.location
 				? `<p class="cv-role-meta">${escapeHtml(role.location)}</p>`
 				: "";
-			const tech = role.technologies?.length
-				? `<p class="cv-role-meta">${escapeHtml(role.technologies.join(", "))}</p>`
-				: "";
+			const tech =
+				role.technologies?.length && !role.pdf_compact
+					? `<p class="cv-role-meta">${escapeHtml(role.technologies.join(", "))}</p>`
+					: "";
 			const links = (role.links ?? [])
 				.filter((l) => /^https:\/\//.test(l.url))
 				.map((l) => `<a href="${escapeHtml(l.url)}">${escapeHtml(l.label)}</a>`)
 				.join(" · ");
-			const linkLine = links ? `<p class="cv-role-meta">${links}</p>` : "";
+			const linkLine =
+				links && !role.pdf_compact
+					? `<p class="cv-role-meta">${links}</p>`
+					: "";
 			return `<article class="cv-role">
   <p class="cv-role-title">${escapeHtml(heading)}</p>
   <p class="cv-role-dates">${escapeHtml(role.start)} – ${escapeHtml(role.end)}</p>
@@ -146,8 +177,7 @@ export function buildPrintHtml(data) {
 			const degreeLine = escapeHtml(`${e.degree} · ${e.grade}`);
 			return `<div class="cv-edu-row">
   <p class="cv-edu-degree">${degreeLine}</p>
-  <p class="cv-role-meta">${escapeHtml(e.institution)}</p>
-  <p class="cv-role-dates">${escapeHtml(e.start)} – ${escapeHtml(e.end)}</p>
+  <p class="cv-role-meta">${escapeHtml(e.institution)} · ${escapeHtml(e.start)} – ${escapeHtml(e.end)}</p>
 </div>`;
 		})
 		.join("");
@@ -185,6 +215,7 @@ export function buildPrintHtml(data) {
   <p class="cv-location">${escapeHtml(data.location)}</p>
   ${contacts}
   ${data.summary?.trim() ? `<p class="cv-summary">${escapeHtml(data.summary.trim())}</p>` : ""}
+  ${incidents}
   <section class="cv-section">
     <h2>EXPERIENCE</h2>
     ${roles}
@@ -196,6 +227,7 @@ export function buildPrintHtml(data) {
   <section class="cv-section">
     <h2>EDUCATION</h2>
     ${edu}
+    ${data.pdf_references?.trim() ? `<p class="cv-skill-line">${escapeHtml(data.pdf_references.trim())}</p>` : ""}
   </section>
 </body>
 </html>`;
@@ -261,7 +293,7 @@ if (!hasBrowser && process.env.PP_CV_PDF_INSTALL_CHROMIUM === "1") {
   console.error("FAIL: Chromium not found for Playwright — set PP_CV_PDF_INSTALL_CHROMIUM=1 to install");
   process.exit(1);
 }
-const browser = await chromium.launch({ args: ["--mute-audio"] });
+const browser = await chromium.launch({ args: ["--mute-audio"], ...(process.env.PP_CV_PDF_CHROMIUM ? { executablePath: process.env.PP_CV_PDF_CHROMIUM } : {}) });
 const page = await browser.newPage();
 await page.setContent(html, { waitUntil: "load" });
 await page.pdf({ path: out, format: "A4", printBackground: true, margin: { top: "11mm", right: "14mm", bottom: "11mm", left: "16mm" } });

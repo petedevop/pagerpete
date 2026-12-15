@@ -140,3 +140,20 @@ h2 {
 	font-size: 0.9rem;
 	line-height: 1.45;
 }
+
+.cv-incident {
+	margin: 0 0 0.45rem;
+	break-inside: avoid;
+}
+
+.cv-incident a {
+	color: var(--ink);
+	text-decoration: underline;
+	text-decoration-thickness: 0.5pt;
+	text-underline-offset: 1.5pt;
+}
+
+.cv-incident-employer {
+	font-weight: 400;
+	color: var(--muted);
+}
