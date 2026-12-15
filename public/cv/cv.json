@@ -332,7 +332,6 @@
           "Cursor / Claude / Grok Bot"
         ],
         "pdf_extra": [
-          "AI support agents for P3 / P4 incidents",
           "Agent governance & audit logs"
         ]
       },
@@ -348,10 +347,7 @@
         ],
         "pdf_extra": [
           "Alertmanager",
-          "Sentry",
-          "Elastic",
-          "eBPF & perf",
-          "Custom Datadog integrations"
+          "eBPF & perf"
         ]
       },
       {
@@ -368,9 +364,7 @@
           "Reth / EVM nodes"
         ],
         "pdf_extra": [
-          "Argo CD & Kustomize",
-          "Karpenter & HPA",
-          "ECS"
+          "Argo CD"
         ]
       },
       {
@@ -387,9 +381,7 @@
           "Cross-chain arbitrage infra"
         ],
         "pdf_extra": [
-          "AWS EFA",
-          "CPU pinning & huge pages",
-          "Spark"
+          "AWS EFA"
         ]
       },
       {
