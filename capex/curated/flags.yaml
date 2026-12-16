@@ -1,0 +1,49 @@
+by_site:
+  us-nm-dona-ana-jupiter:
+    - date: "2026-09-24"
+      kind: force_majeure
+      text: Oracle sent a force majeure notice on Project Jupiter (payment timing if slip past 2028).
+      url: https://www.reuters.com/business/oracle-cites-force-majeure-shield-itself-controversial-data-center-bloomberg-2026-09-24/
+      confidence: press
+    - date: "2026-09-24"
+      kind: other
+      text: Oracle told CNBC Project Jupiter remains on its planned schedule.
+      url: https://www.cnbc.com/2026/09/24/oracle-data-center-force-majeure.html
+      confidence: press
+
+events:
+  - date: "2025-12-10"
+    kind: pause
+    state: null
+    tickers: []
+    text: Musk commented on tighter debt access after Nscale pause headlines (unverified social).
+    url: https://x.com/KobeissiLetter/status/2131009276743188762
+    confidence: social
+  - date: "2025-11-25"
+    kind: financing
+    state: null
+    tickers: []
+    text: Headline that banks were selling AI data-centre loan exposure (unverified social).
+    url: https://x.com/DeItaone/status/2125562424111596003
+    confidence: social
+  - date: "2025-10-22"
+    kind: financing
+    state: null
+    tickers: []
+    text: Discussion of neocloud debt versus equity funding (unverified social).
+    url: https://x.com/SergeyCYW/status/2112169649936945490
+    confidence: social
+  - date: "2026-09-24"
+    kind: force_majeure
+    state: NM
+    tickers: [ORCL]
+    text: Trade press coverage of Oracle force majeure notice on New Mexico campus.
+    url: https://techcrunch.com/2026/09/24/oracle-sends-force-majeure-notice-on-its-new-mexico-stargate-data-center/
+    confidence: press
+  - date: "2026-09-24"
+    kind: other
+    state: NM
+    tickers: [ORCL, OWL]
+    text: Reuters summary of Bloomberg reporting on Oracle–Blue Owl Project Jupiter notice.
+    url: https://www.reuters.com/business/oracle-cites-force-majeure-shield-itself-controversial-data-center-bloomberg-2026-09-24/
+    confidence: press

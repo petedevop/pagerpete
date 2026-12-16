@@ -1,0 +1,125 @@
+from __future__ import annotations
+
+import re
+from collections.abc import Iterable
+
+from capex.geo import haversine_km
+
+
+def _norm_name(name: str) -> str:
+    s = name.lower()
+    s = re.sub(r"[^a-z0-9]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _operator(site: dict) -> str:
+    return _norm_name(str(site.get("operator") or ""))
+
+
+def merge_sites(
+    epoch_sites: list[dict],
+    curated_sites: list[dict],
+    *,
+    radius_km: float = 25.0,
+) -> tuple[list[dict], list[str]]:
+    """Curated wins on conflict; match by normalised name or proximity + operator."""
+    log: list[str] = []
+    by_id: dict[str, dict] = {}
+    for site in epoch_sites:
+        by_id[site["id"]] = site
+
+    curated_only: list[dict] = []
+    for cur in curated_sites:
+        cur_id = cur["id"]
+        match_id: str | None = None
+        for sid, ep in by_id.items():
+            if _norm_name(ep.get("name", "")) == _norm_name(cur.get("name", "")):
+                match_id = sid
+                break
+        if match_id is None:
+            for sid, ep in by_id.items():
+                if _operator(ep) != _operator(cur) or not _operator(cur):
+                    continue
+                d = haversine_km(
+                    float(ep["lat"]),
+                    float(ep["lon"]),
+                    float(cur["lat"]),
+                    float(cur["lon"]),
+                )
+                if d <= radius_km:
+                    match_id = sid
+                    break
+
+        if match_id:
+            merged = dict(by_id[match_id])
+            for key, val in cur.items():
+                if key == "sources":
+                    continue
+                if val is None:
+                    continue
+                if isinstance(val, list) and not val:
+                    continue
+                merged[key] = val
+            if cur.get("sources"):
+                merged_sources = list(dict.fromkeys([*merged.get("sources", []), *cur["sources"]]))
+                merged["sources"] = merged_sources
+            log.append(f"merge: {match_id} <- curated {cur_id} ({cur.get('name')})")
+            if match_id != cur_id:
+                del by_id[match_id]
+                merged["id"] = cur_id
+            by_id[merged["id"]] = merged
+        else:
+            curated_only.append(cur)
+            by_id[cur_id] = cur
+            log.append(f"add curated: {cur_id} ({cur.get('name')})")
+
+    return list(by_id.values()), log
+
+
+def apply_flags(sites: list[dict], flags_by_site: dict[str, list[dict]]) -> None:
+    for site in sites:
+        extra = flags_by_site.get(site["id"], [])
+        if not extra:
+            continue
+        existing = list(site.get("flags") or [])
+        seen = {(f.get("date"), f.get("kind"), f.get("text")) for f in existing}
+        for f in extra:
+            key = (f.get("date"), f.get("kind"), f.get("text"))
+            if key not in seen:
+                existing.append(f)
+                seen.add(key)
+        site["flags"] = existing
+
+
+def tickers_for_site(site: dict, ticker_map: dict) -> list[str]:
+    tickers: list[str] = []
+    op = str(site.get("operator") or "")
+    for name, meta in ticker_map.items():
+        if name.lower() in op.lower() and meta.get("ticker"):
+            tickers.append(meta["ticker"])
+    for tenant in site.get("tenants") or []:
+        for name, meta in ticker_map.items():
+            if name.lower() in str(tenant).lower() and meta.get("ticker"):
+                tickers.append(meta["ticker"])
+    return sorted(set(tickers))
+
+
+def iter_changes(
+    old_sites: dict[str, dict],
+    new_sites: dict[str, dict],
+) -> Iterable[dict]:
+    old_ids = set(old_sites)
+    new_ids = set(new_sites)
+    for sid in sorted(new_ids - old_ids):
+        yield {"site": sid, "field": "site", "from": None, "to": "added"}
+    for sid in sorted(old_ids - new_ids):
+        yield {"site": sid, "field": "site", "from": "present", "to": "removed"}
+    for sid in sorted(old_ids & new_ids):
+        o, n = old_sites[sid], new_sites[sid]
+        for field in ("status", "mw_planned", "mw_operating", "capex_usd_bn"):
+            if o.get(field) != n.get(field):
+                yield {"site": sid, "field": field, "from": o.get(field), "to": n.get(field)}
+        old_flags = {(f.get("date"), f.get("kind")) for f in o.get("flags") or []}
+        new_flags = {(f.get("date"), f.get("kind")) for f in n.get("flags") or []}
+        if new_flags - old_flags:
+            yield {"site": sid, "field": "flags", "from": len(old_flags), "to": len(new_flags)}

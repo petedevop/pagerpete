@@ -1,0 +1,108 @@
+# secured / contracted / live MW as stated by each issuer (null if not extracted in v1 build).
+- ticker: CRWV
+  role: neocloud
+  secured_mw: null
+  contracted_mw: null
+  live_mw: null
+  as_of: "2025-09-30"
+  url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001769628&type=10-Q
+  confidence: primary
+
+- ticker: NBIS
+  role: neocloud
+  secured_mw: null
+  contracted_mw: null
+  live_mw: null
+  as_of: "2025-09-30"
+  url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001995807&type=20-F
+  confidence: primary
+
+- ticker: IREN
+  role: miner_host
+  secured_mw: null
+  contracted_mw: null
+  live_mw: null
+  as_of: "2025-09-30"
+  url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001878848&type=6-K
+  confidence: primary
+
+- ticker: APLD
+  role: miner_host
+  secured_mw: 250
+  contracted_mw: 250
+  live_mw: null
+  as_of: "2025-06-17"
+  url: https://ir.applieddigital.com/news-events/press-releases/detail/123/applied-digital-announces-250mw-ai-data-center-lease-with
+  confidence: primary
+
+- ticker: WULF
+  role: miner_host
+  secured_mw: null
+  contracted_mw: null
+  live_mw: null
+  as_of: "2025-12-31"
+  url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001083301&type=10-K
+  confidence: primary
+
+- ticker: HUT
+  role: miner_host
+  secured_mw: null
+  contracted_mw: null
+  live_mw: null
+  as_of: "2025-09-30"
+  url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001964789&type=10-Q
+  confidence: primary
+
+- ticker: CORZ
+  role: miner_host
+  secured_mw: null
+  contracted_mw: null
+  live_mw: null
+  as_of: "2025-09-30"
+  url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001839341&type=10-Q
+  confidence: primary
+
+- ticker: CIFR
+  role: miner_host
+  secured_mw: null
+  contracted_mw: null
+  live_mw: null
+  as_of: "2025-09-30"
+  url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001819989&type=10-Q
+  confidence: primary
+
+- ticker: GLXY
+  role: miner_host
+  secured_mw: null
+  contracted_mw: null
+  live_mw: null
+  as_of: "2025-09-30"
+  url: https://investor.galaxy.com/financial-information/sec-filings
+  confidence: primary
+
+- ticker: RIOT
+  role: miner_host
+  secured_mw: null
+  contracted_mw: null
+  live_mw: null
+  as_of: "2025-09-30"
+  url: https://www.riotplatforms.com/investors/sec-filings
+  confidence: primary
+
+- ticker: CLSK
+  role: miner_host
+  secured_mw: null
+  contracted_mw: null
+  live_mw: null
+  as_of: "2025-09-30"
+  url: https://investors.cleanspark.com/financial-information/sec-filings
+  confidence: primary
+
+- ticker: MARA
+  role: miner_host
+  secured_mw: null
+  contracted_mw: null
+  live_mw: null
+  as_of: "2025-09-30"
+  url: https://ir.mara.com/financial-information/sec-filings
+  confidence: primary

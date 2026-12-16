@@ -1,0 +1,154 @@
+# Curated US mega campuses — merges with Epoch by name or within 25 km.
+# Coordinates are town/campus centroids (WGS84, ~2 dp), not exact addresses.
+- id: us-tx-abilene-stargate
+  name: OpenAI Stargate Abilene
+  state: TX
+  lat: 32.45
+  lon: -99.73
+  operator: Oracle
+  tenants: [OpenAI]
+  status: construction
+  mw_planned: 824
+  mw_basis: it
+  capex_usd_bn: 40
+  power: [grid, gas_onsite]
+  financing: [project_debt, lease]
+  sources:
+    - epoch
+    - https://epoch.ai/data/data-centers
+
+- id: us-nm-dona-ana-jupiter
+  name: Project Jupiter
+  state: NM
+  lat: 32.35
+  lon: -106.76
+  operator: Oracle
+  tenants: [OpenAI]
+  tickers: [ORCL, BE]
+  status: construction
+  mw_planned: 2450
+  mw_basis: facility
+  capex_usd_bn: 18
+  power: [fuel_cell, gas_onsite]
+  financing: [project_debt, private_credit]
+  sources:
+    - https://www.reuters.com/business/oracle-cites-force-majeure-shield-itself-controversial-data-center-bloomberg-2026-09-24/
+
+- id: us-la-richland-meta-hyperion
+  name: Meta Hyperion
+  state: LA
+  lat: 32.45
+  lon: -91.55
+  operator: Meta
+  tenants: [Meta]
+  status: construction
+  mw_planned: 2200
+  mw_basis: facility
+  power: [grid, solar_storage]
+  financing: [balance_sheet]
+  sources:
+    - epoch
+    - https://epoch.ai/data/data-centers
+
+- id: us-oh-new-albany-prometheus
+  name: Meta Prometheus
+  state: OH
+  lat: 40.08
+  lon: -82.81
+  operator: Meta
+  status: construction
+  mw_planned: 833
+  mw_basis: it
+  capex_usd_bn: 12.6
+  power: [grid]
+  financing: [balance_sheet]
+  sources:
+    - epoch
+
+- id: us-tn-memphis-colossus-2
+  name: Colossus 2
+  state: TN
+  lat: 35.12
+  lon: -89.97
+  operator: SpaceXAI
+  status: construction
+  mw_planned: 1246
+  mw_basis: it
+  capex_usd_bn: 47.2
+  power: [grid, gas_onsite]
+  financing: [balance_sheet, vendor]
+  sources:
+    - https://www.wsj.com/tech/elon-musk-xai-memphis-tennessee-power-dec4c70d
+
+- id: us-in-new-carlisle-rainier
+  name: Anthropic-Amazon New Carlisle
+  state: IN
+  lat: 41.70
+  lon: -86.51
+  operator: Amazon
+  tenants: [Anthropic]
+  status: construction
+  mw_planned: 1037
+  mw_basis: it
+  power: [grid]
+  financing: [balance_sheet]
+  sources:
+    - epoch
+
+- id: us-wi-mount-pleasant-fairwater
+  name: Microsoft Fairwater
+  state: WI
+  lat: 42.70
+  lon: -87.86
+  operator: Microsoft
+  tenants: [OpenAI]
+  status: announced
+  mw_planned: 1200
+  mw_basis: facility
+  power: [grid, nuclear_ppa]
+  financing: [balance_sheet]
+  sources:
+    - https://blogs.microsoft.com/on-the-issues/2025/07/01/fairwater-ai-datacenter-wisconsin/
+
+- id: us-nd-ellendale-coreweave
+  name: CoreWeave Ellendale ND
+  state: ND
+  lat: 46.36
+  lon: -98.53
+  operator: CoreWeave
+  status: construction
+  mw_planned: 250
+  mw_basis: facility
+  power: [grid]
+  financing: [lease]
+  sources:
+    - https://ir.applieddigital.com/news-events/press-releases/detail/123/applied-digital-announces-250mw-ai-data-center-lease-with
+
+- id: us-ny-lake-mariner-terawulf
+  name: Anthropic Lake Mariner
+  state: NY
+  lat: 42.63
+  lon: -79.04
+  operator: TeraWulf
+  tenants: [Anthropic]
+  status: construction
+  mw_planned: 210
+  mw_basis: it
+  power: [grid, nuclear_ppa]
+  financing: [lease]
+  sources:
+    - https://investors.terawulf.com/news-events/press-releases/detail/132/terawulf-reports-fourth-quarter-and-full-year-2025-results
+
+- id: us-tx-helios-galaxy
+  name: Coreweave Helios
+  state: TX
+  lat: 29.55
+  lon: -95.45
+  operator: CoreWeave
+  status: construction
+  mw_planned: 132
+  mw_basis: it
+  power: [grid]
+  financing: [project_debt]
+  sources:
+    - https://investor.galaxy.com/news/news-details/2025/Galaxy-Announces-Third-Quarter-2025-Financial-Results/default.aspx

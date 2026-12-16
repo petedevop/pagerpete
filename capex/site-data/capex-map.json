@@ -1,0 +1,3743 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-16T19:17:31Z",
+  "as_of": "2026-12-16",
+  "sources": [
+    {
+      "id": "epoch",
+      "name": "Epoch AI Frontier Data Centers",
+      "url": "https://epoch.ai/data/data-centers",
+      "licence": "CC-BY 4.0",
+      "retrieved": "2026-12-16"
+    },
+    {
+      "id": "eia860m",
+      "name": "EIA-860M Preliminary Monthly Electric Generator Inventory",
+      "url": "https://www.eia.gov/electricity/data/eia860m/",
+      "licence": "public domain",
+      "retrieved": "2026-12-16"
+    },
+    {
+      "id": "census_c30",
+      "name": "Census C30 Private Construction Spending (privsatime.xlsx)",
+      "url": "https://www.census.gov/construction/c30/xlsx/privsatime.xlsx",
+      "licence": "public domain",
+      "retrieved": "2026-12-16"
+    }
+  ],
+  "sites": [
+    {
+      "id": "us-az-goodyear-microsoft-goodyear",
+      "name": "Microsoft Goodyear",
+      "state": "AZ",
+      "lat": 33.41,
+      "lon": -112.36,
+      "operator": "Microsoft",
+      "tenants": [
+        "OpenAI",
+        "Microsoft"
+      ],
+      "tickers": [
+        "MSFT"
+      ],
+      "status": "construction",
+      "mw_planned": 202,
+      "mw_operating": null,
+      "mw_basis": "it",
+      "capex_usd_bn": 7.65,
+      "first_power": "2023-04",
+      "announced": "2021-06",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://gis.maricopa.gov/aqd/recordsviewer/#",
+        "https://edms.maricopa.gov/aq/api/Document/AQizTh7Ek3Odb1UYnAFQc%C3%81Z0k59aCsu4%C3%890gw6xcPqnhTfYtG7scD%C3%89BewWyX4qdzXFk%C3%81xL9%C3%89VthN71ODAxZuKKeU%3D/",
+        "https://newsletter.semianalysis.com/p/microsofts-ai-strategy-deconstructed"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-ga-atlanta-xai-qts-atlanta",
+      "name": "xAI QTS Atlanta",
+      "state": "GA",
+      "lat": 33.78,
+      "lon": -84.42,
+      "operator": "SpaceXAI",
+      "tenants": [
+        "SpaceXAI"
+      ],
+      "tickers": [],
+      "status": "construction",
+      "mw_planned": 17,
+      "mw_operating": null,
+      "mw_basis": "it",
+      "capex_usd_bn": 0.66,
+      "first_power": "2025-02",
+      "announced": "2024-01",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://www.developfultoncounty.com/meetings-and-minutes_239_547601452.pdf",
+        "https://www.businessinsider.com/xai-elon-musk-x-new-atlanta-data-center-2025-2",
+        "https://fortune.com/2025/01/24/elon-musk-xai-sharing-x-equipment-gpus-datacenter-georgia-tax-breaks-documents/"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-ga-fayetteville-microsoft-fairwater-atlanta",
+      "name": "Microsoft Fairwater Atlanta",
+      "state": "GA",
+      "lat": 33.45,
+      "lon": -84.53,
+      "operator": "Microsoft",
+      "tenants": [
+        "OpenAI",
+        "Microsoft"
+      ],
+      "tickers": [
+        "MSFT"
+      ],
+      "status": "operating",
+      "mw_planned": 636,
+      "mw_operating": 636,
+      "mw_basis": "it",
+      "capex_usd_bn": 24.09,
+      "first_power": "2025-10",
+      "announced": "2023-04",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://drive.google.com/file/d/1p7aY9syz319IcEuyukgIIvzmhTNKRS6p/view?usp=sharing",
+        "https://www.youtube.com/watch?v=44eWesI-174",
+        "https://openai.com/index/mrc-supercomputer-networking/",
+        "https://www.bloomberg.com/news/features/2024-12-08/georgia-s-blackstone-backed-qts-data-center-hits-resistance-over-ai-power-needs"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-ia-council-bluffs-google-council-bluffs-east",
+      "name": "Google Council Bluffs (East)",
+      "state": "IA",
+      "lat": 41.17,
+      "lon": -95.8,
+      "operator": "Google",
+      "tenants": [
+        "Google DeepMind"
+      ],
+      "tickers": [
+        "GOOGL"
+      ],
+      "status": "paused",
+      "mw_planned": 237,
+      "mw_operating": null,
+      "mw_basis": "it",
+      "capex_usd_bn": 8.98,
+      "first_power": "2024-11",
+      "announced": "2022-09",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://programs.iowadnr.gov/easyair/Public/EnSuite/Shared/Pages/Util/ServerRptViewer.aspx?sr=/IDNR/Reports/EASY/RPT_Construction_Application_A_GEN&SUBMISSION_RID=67330&SUB_FORM_RID=148293",
+        "https://programs.iowadnr.gov/easyair/Public/EnSuite/Shared/Pages/Util/ServerRptViewer.aspx?sr=/IDNR/Reports/EASY/RPT_Construction_Application_E_EU&SUBMISSION_RID=67330&SUB_FORM_RID=148297"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-ia-fairfax-qts-cedar-rapids",
+      "name": "QTS Cedar Rapids",
+      "state": "IA",
+      "lat": 41.91,
+      "lon": -91.75,
+      "operator": "Meta",
+      "tenants": [
+        "Meta"
+      ],
+      "tickers": [
+        "META"
+      ],
+      "status": "construction",
+      "mw_planned": null,
+      "mw_operating": null,
+      "mw_basis": "it",
+      "capex_usd_bn": null,
+      "first_power": "2026-12",
+      "announced": "2024-12",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf",
+        "https://www.thegazette.com/business/fast-start-to-cedar-rapids-data-center-projects/",
+        "https://corridorbusiness.com/scope-of-qts-data-project-in-cedar-rapids-continuing-to-grow/",
+        "https://www.gldcommercial.com/google-and-qts-data/",
+        "https://newsletter.semianalysis.com/p/meta-compute-everyone-wants-to-be"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-ia-ia-google-cedar-rapids",
+      "name": "Google Cedar Rapids",
+      "state": "IA",
+      "lat": 41.92,
+      "lon": -91.72,
+      "operator": "Google",
+      "tenants": [
+        "Google DeepMind"
+      ],
+      "tickers": [
+        "GOOGL"
+      ],
+      "status": "construction",
+      "mw_planned": null,
+      "mw_operating": null,
+      "mw_basis": "it",
+      "capex_usd_bn": null,
+      "first_power": "2026-12",
+      "announced": "2024-05",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf",
+        "https://www.govonlinesaas.com/LCPH/EasyAir/Public/EnSuite/Shared/Pages/util/StreamDoc.ashx?id=260&type=attachment"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-in-fort-wayne-google-fort-wayne",
+      "name": "Google Fort Wayne",
+      "state": "IN",
+      "lat": 41.03,
+      "lon": -85.05,
+      "operator": "Google",
+      "tenants": [
+        "Google DeepMind"
+      ],
+      "tickers": [
+        "GOOGL"
+      ],
+      "status": "operating",
+      "mw_planned": 173,
+      "mw_operating": 173,
+      "mw_basis": "it",
+      "capex_usd_bn": 6.55,
+      "first_power": "2026-12",
+      "announced": "2024-03",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://www.thelocalfw.com/what-to-know-about-googles-plans-for-wetlands-in-fort-wayne/",
+        "https://www.thelocalfw.com/data-center-diesel-generators/",
+        "https://www.thelocalfw.com/data-centers-secrecy-and-tax-abatements/",
+        "https://citycouncildocuments.acfw.net/documents/download/2023-12-19/R-23-12-02.pdf"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-in-new-carlisle-rainier",
+      "name": "Anthropic-Amazon New Carlisle",
+      "state": "IN",
+      "lat": 41.7,
+      "lon": -86.51,
+      "operator": "Amazon",
+      "tenants": [
+        "Anthropic"
+      ],
+      "status": "construction",
+      "mw_planned": 1037,
+      "mw_basis": "it",
+      "power": [
+        "grid"
+      ],
+      "financing": [
+        "balance_sheet"
+      ],
+      "sources": [
+        "epoch"
+      ],
+      "tickers": [
+        "AMZN"
+      ],
+      "flags": [],
+      "water_stress": null,
+      "mw_operating": null,
+      "capex_usd_bn": null,
+      "first_power": null,
+      "announced": null,
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-la-richland-meta-hyperion",
+      "name": "Meta Hyperion",
+      "state": "LA",
+      "lat": 32.45,
+      "lon": -91.55,
+      "operator": "Meta",
+      "tenants": [
+        "Meta"
+      ],
+      "tickers": [
+        "META"
+      ],
+      "status": "construction",
+      "mw_planned": 2200,
+      "mw_operating": null,
+      "mw_basis": "facility",
+      "capex_usd_bn": null,
+      "first_power": "2028-12",
+      "announced": "2024-12",
+      "power": [
+        "grid",
+        "solar_storage"
+      ],
+      "water_stress": null,
+      "financing": [
+        "balance_sheet"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://datacenters.atmeta.com/richland-parish-data-center/",
+        "https://drive.google.com/file/d/1FLY13apaHy4hI8RNVk9n_nlJpwFHtBrB/view?usp=sharing",
+        "https://drive.google.com/file/d/1D4eUHwEuirNi0g3IU_xGOti3PcC8fcXi/view?usp=sharing",
+        "https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101653176",
+        "https://epoch.ai/data/data-centers"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-nc-marble-coreweave-marble-nc",
+      "name": "CoreWeave Marble NC",
+      "state": "NC",
+      "lat": 35.18,
+      "lon": -83.91,
+      "operator": "CoreWeave",
+      "tenants": [
+        "OpenAI"
+      ],
+      "tickers": [
+        "CRWV"
+      ],
+      "status": "operating",
+      "mw_planned": 65,
+      "mw_operating": 65,
+      "mw_basis": "it",
+      "capex_usd_bn": 2.46,
+      "first_power": "2026-03",
+      "announced": "2024-06",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001628280-26-031246/q1fy26earningsdeck.htm",
+        "https://corescientific.com/high-density-data-centers/marble-nc/",
+        "https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001628280-25-023161/exhibit992-q12025earning.htm",
+        "https://www.sec.gov/Archives/edgar/data/1839341/000162828024027821/corescientificinvestorda.htm"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-nd-ellendale-coreweave",
+      "name": "CoreWeave Ellendale ND",
+      "state": "ND",
+      "lat": 46.36,
+      "lon": -98.53,
+      "operator": "CoreWeave",
+      "tenants": [
+        "OpenAI"
+      ],
+      "tickers": [
+        "CRWV"
+      ],
+      "status": "construction",
+      "mw_planned": 250,
+      "mw_operating": 68,
+      "mw_basis": "facility",
+      "capex_usd_bn": 2.58,
+      "first_power": "2025-10",
+      "announced": "2023-10",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "lease"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://ir.applieddigital.com/news-events/press-releases/detail/123/applied-digital-announces-250mw-ai-data-center-lease-with",
+        "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001641172-25-013199/form8-k.htm",
+        "https://ir.applieddigital.com/news-events/press-releases/detail/157/applied-digital-delivers-second-building-at-polaris-forge-1"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-ne-lincoln-google-lincoln",
+      "name": "Google Lincoln",
+      "state": "NE",
+      "lat": 40.91,
+      "lon": -96.65,
+      "operator": "Google",
+      "tenants": [],
+      "tickers": [
+        "GOOGL"
+      ],
+      "status": "operating",
+      "mw_planned": 141,
+      "mw_operating": 141,
+      "mw_basis": "it",
+      "capex_usd_bn": 5.34,
+      "first_power": "2026-05",
+      "announced": "2023-06",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://upload.wikimedia.org/wikipedia/commons/2/25/Application_no-_NWO-2019-00110-WEH_-_USACE-p16021coll15-1525.pdf",
+        "https://www.datacenterdynamics.com/en/news/work-on-data-center-in-lincoln-nebraska-finally-starting/",
+        "https://lnklan.granicus.com/DocumentViewer.php?file=lnklan_bfe1e3023d49404348f26355e113cb22.pdf&view=1"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-ne-omaha-google-omaha",
+      "name": "Google Omaha",
+      "state": "NE",
+      "lat": 41.34,
+      "lon": -96.05,
+      "operator": "Google",
+      "tenants": [
+        "Google DeepMind"
+      ],
+      "tickers": [
+        "GOOGL"
+      ],
+      "status": "paused",
+      "mw_planned": 237,
+      "mw_operating": null,
+      "mw_basis": "it",
+      "capex_usd_bn": 8.98,
+      "first_power": "2024-04",
+      "announced": "2021-11",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://drive.google.com/file/d/1KN7o-wQOyt1UEud8wpM8PymXJF479r0n/view?usp=sharing",
+        "https://sustainability.google/reports/google-2025-environmental-report/"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-nm-dona-ana-jupiter",
+      "name": "Project Jupiter",
+      "state": "NM",
+      "lat": 32.35,
+      "lon": -106.76,
+      "operator": "Oracle",
+      "tenants": [
+        "OpenAI"
+      ],
+      "tickers": [
+        "ORCL"
+      ],
+      "status": "construction",
+      "mw_planned": 2450,
+      "mw_basis": "facility",
+      "capex_usd_bn": 18,
+      "power": [
+        "fuel_cell",
+        "gas_onsite"
+      ],
+      "financing": [
+        "project_debt",
+        "private_credit"
+      ],
+      "sources": [
+        "https://www.reuters.com/business/oracle-cites-force-majeure-shield-itself-controversial-data-center-bloomberg-2026-09-24/"
+      ],
+      "flags": [
+        {
+          "date": "2026-09-24",
+          "kind": "force_majeure",
+          "text": "Oracle sent a force majeure notice on Project Jupiter (payment timing if slip past 2028).",
+          "url": "https://www.reuters.com/business/oracle-cites-force-majeure-shield-itself-controversial-data-center-bloomberg-2026-09-24/",
+          "confidence": "press"
+        },
+        {
+          "date": "2026-09-24",
+          "kind": "other",
+          "text": "Oracle told CNBC Project Jupiter remains on its planned schedule.",
+          "url": "https://www.cnbc.com/2026/09/24/oracle-data-center-force-majeure.html",
+          "confidence": "press"
+        }
+      ],
+      "water_stress": null,
+      "mw_operating": null,
+      "first_power": null,
+      "announced": null,
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-nm-los-lunas-meta-los-lunas",
+      "name": "Meta Los Lunas",
+      "state": "NM",
+      "lat": 34.83,
+      "lon": -106.78,
+      "operator": "Meta",
+      "tenants": [
+        "Meta"
+      ],
+      "tickers": [
+        "META"
+      ],
+      "status": "operating",
+      "mw_planned": 118,
+      "mw_operating": 118,
+      "mw_basis": "it",
+      "capex_usd_bn": 4.47,
+      "first_power": "2026-03",
+      "announced": "2024-07",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://datacenters.atmeta.com/wp-content/uploads/2025/02/Meta_s-Los-Lunas-Data-Center.pdf",
+        "https://drive.google.com/file/d/1TxuazhSkiaHCd5FGKh_Syc_RsrzfV7Wd/view?usp=drive_link",
+        "https://fortisconstruction.com/project/meta-los-lunas-campus/"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-ny-barker-core42-lake-mariner",
+      "name": "Core42 Lake Mariner",
+      "state": "NY",
+      "lat": 43.36,
+      "lon": -78.6,
+      "operator": "Core42",
+      "tenants": [
+        "G42"
+      ],
+      "tickers": [],
+      "status": "operating",
+      "mw_planned": 58,
+      "mw_operating": 58,
+      "mw_basis": "it",
+      "capex_usd_bn": 2.2,
+      "first_power": "2025-10",
+      "announced": "2024-10",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://investors.terawulf.com/news-events/press-releases/detail/99/terawulf-to-deliver-over-70-mw-of-data-center",
+        "https://investors.terawulf.com/news-events/press-releases/detail/132/terawulf-reports-fourth-quarter-and-full-year-2025-results",
+        "https://www.datacenterdynamics.com/en/news/google-offers-its-tpus-to-ai-cloud-providers-report/",
+        "https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-ny-lake-mariner-terawulf",
+      "name": "Anthropic Lake Mariner",
+      "state": "NY",
+      "lat": 42.63,
+      "lon": -79.04,
+      "operator": "TeraWulf",
+      "tenants": [
+        "Anthropic"
+      ],
+      "tickers": [
+        "WULF"
+      ],
+      "status": "construction",
+      "mw_planned": 210,
+      "mw_operating": null,
+      "mw_basis": "it",
+      "capex_usd_bn": 7.96,
+      "first_power": "2026-05",
+      "announced": "2025-06",
+      "power": [
+        "grid",
+        "nuclear_ppa"
+      ],
+      "water_stress": null,
+      "financing": [
+        "lease"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://investors.terawulf.com/news-events/press-releases/detail/132/terawulf-reports-fourth-quarter-and-full-year-2025-results",
+        "https://www.datacenterdynamics.com/en/news/google-offers-its-tpus-to-ai-cloud-providers-report/",
+        "https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-oh-columbus-google-columbus",
+      "name": "Google Columbus",
+      "state": "OH",
+      "lat": 39.86,
+      "lon": -83.0,
+      "operator": "Google",
+      "tenants": [
+        "Google DeepMind"
+      ],
+      "tickers": [
+        "GOOGL"
+      ],
+      "status": "operating",
+      "mw_planned": 303,
+      "mw_operating": 303,
+      "mw_basis": "it",
+      "capex_usd_bn": 11.48,
+      "first_power": "2024-04",
+      "announced": "2021-10",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://www.datacenterdynamics.com/en/news/google-breaks-ground-on-columbus-ohio-data-center/",
+        "https://www.aeptransmission.com/ohio/docs/Hartman%20Farms%20Extension%20No.%202%20138%20kV%20Transmission%20Line%20Project%20Construction%20Notice.pdf"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-oh-lancaster-google-lancaster",
+      "name": "Google Lancaster",
+      "state": "OH",
+      "lat": 39.73,
+      "lon": -82.68,
+      "operator": "Google",
+      "tenants": [],
+      "tickers": [
+        "GOOGL"
+      ],
+      "status": "operating",
+      "mw_planned": 137,
+      "mw_operating": 137,
+      "mw_basis": "it",
+      "capex_usd_bn": 5.19,
+      "first_power": "2024-01",
+      "announced": "2021-10",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://www.datacenterdynamics.com/en/news/google-to-build-two-more-data-centers-in-columbus-ohio/"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-oh-new-albany-google-new-albany",
+      "name": "Google New Albany",
+      "state": "OH",
+      "lat": 40.07,
+      "lon": -82.75,
+      "operator": "Google",
+      "tenants": [
+        "Google DeepMind"
+      ],
+      "tickers": [
+        "GOOGL"
+      ],
+      "status": "paused",
+      "mw_planned": 333,
+      "mw_operating": null,
+      "mw_basis": "it",
+      "capex_usd_bn": 12.61,
+      "first_power": "2024-04",
+      "announced": "2021-03",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://drive.google.com/file/d/1KN7o-wQOyt1UEud8wpM8PymXJF479r0n/view?usp=sharing",
+        "https://sustainability.google/reports/google-2025-environmental-report/"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-oh-new-albany-prometheus",
+      "name": "Meta Prometheus",
+      "state": "OH",
+      "lat": 40.08,
+      "lon": -82.81,
+      "operator": "Meta",
+      "status": "construction",
+      "mw_planned": 833,
+      "mw_basis": "it",
+      "capex_usd_bn": 12.6,
+      "power": [
+        "grid"
+      ],
+      "financing": [
+        "balance_sheet"
+      ],
+      "sources": [
+        "epoch"
+      ],
+      "tenants": [],
+      "tickers": [
+        "META"
+      ],
+      "flags": [],
+      "water_stress": null,
+      "mw_operating": null,
+      "first_power": null,
+      "announced": null,
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-ok-pryor-google-pryor-north",
+      "name": "Google Pryor (North)",
+      "state": "OK",
+      "lat": 36.24,
+      "lon": -95.33,
+      "operator": "Google",
+      "tenants": [
+        "Google DeepMind"
+      ],
+      "tickers": [
+        "GOOGL"
+      ],
+      "status": "operating",
+      "mw_planned": 368,
+      "mw_operating": 368,
+      "mw_basis": "it",
+      "capex_usd_bn": 13.94,
+      "first_power": "2024-07",
+      "announced": "2019-08",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://blog.google/inside-google/company-announcements/google-american-innovation-oklahoma/",
+        "https://sustainability.google/reports/google-2025-environmental-report/",
+        "https://techcrunch.com/2022/05/11/google-launches-a-9-exaflop-cluster-of-cloud-tpu-v4-pods-into-public-preview/"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-or-hillsboro-meta-qts-hillsboro-2",
+      "name": "Meta-QTS Hillsboro 2",
+      "state": "OR",
+      "lat": 45.56,
+      "lon": -122.93,
+      "operator": "Meta",
+      "tenants": [
+        "Meta"
+      ],
+      "tickers": [
+        "META"
+      ],
+      "status": "operating",
+      "mw_planned": 180,
+      "mw_operating": 180,
+      "mw_basis": "it",
+      "capex_usd_bn": 6.82,
+      "first_power": "2023-08",
+      "announced": "2021-04",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://q.com/data-centers/hillsboro-2/",
+        "https://q.com/news/avangrid-and-portland-general-electric-collaborate-with-qts-and-meta-to-build-120-mwac-solar-project-in-oregon/"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-or-the-dalles-google-the-dalles",
+      "name": "Google The Dalles",
+      "state": "OR",
+      "lat": 45.63,
+      "lon": -121.2,
+      "operator": "Google",
+      "tenants": [],
+      "tickers": [
+        "GOOGL"
+      ],
+      "status": "paused",
+      "mw_planned": 154,
+      "mw_operating": null,
+      "mw_basis": "it",
+      "capex_usd_bn": 5.83,
+      "first_power": "2025-03",
+      "announced": "2023-03",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://static1.squarespace.com/static/5e9a1686f716835e61268f2a/t/63659cb153e00407c9cd0bc9/1667603634454/SPR%2B512-22%2C%2BNOD%2C%2B10-31-22%2B%281%29.pdf",
+        "https://datacenters.google/efficiency/"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-pa-berwick-aws-berwick",
+      "name": "AWS Berwick",
+      "state": "PA",
+      "lat": 41.08,
+      "lon": -76.14,
+      "operator": "Amazon",
+      "tenants": [
+        "Anthropic"
+      ],
+      "tickers": [
+        "AMZN"
+      ],
+      "status": "operating",
+      "mw_planned": 108,
+      "mw_operating": 108,
+      "mw_basis": "it",
+      "capex_usd_bn": 4.09,
+      "first_power": "2025-09",
+      "announced": "2021-07",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://www.nytimes.com/2025/06/24/technology/amazon-ai-data-centers.html",
+        "https://www.sec.gov/Archives/edgar/data/1622536/000162828024036935/tln-20240630.htm",
+        "https://www.puc.pa.gov/pcdocs/1861638.pdf",
+        "https://www.srbc.gov/about/news/docs/2025-159-final-public-comment-responses-20260128.pdf"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-pa-lancaster-coreweave-lancaster-greenfield-site",
+      "name": "CoreWeave Lancaster Greenfield site",
+      "state": "PA",
+      "lat": 40.05,
+      "lon": -76.26,
+      "operator": "CoreWeave",
+      "tenants": [
+        "OpenAI"
+      ],
+      "tickers": [
+        "CRWV"
+      ],
+      "status": "construction",
+      "mw_planned": null,
+      "mw_operating": null,
+      "mw_basis": "it",
+      "capex_usd_bn": null,
+      "first_power": "2027-06",
+      "announced": "2025-07",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Multi-Billion-Dollar-Commitment-to-AI-Infrastructure-in-Pennsylvania/default.aspx",
+        "https://www.datacenterdynamics.com/en/news/machine-investment-acquires-two-printing-press-sites-in-pennsylvania-plans-data-center-redevelopment/?utm_source=datacentermap.com"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-tn-memphis-colossus-1",
+      "name": "Colossus 1",
+      "state": "TN",
+      "lat": 35.07,
+      "lon": -90.09,
+      "operator": "SpaceXAI",
+      "tenants": [
+        "Anthropic"
+      ],
+      "tickers": [],
+      "status": "operating",
+      "mw_planned": 340,
+      "mw_operating": 340,
+      "mw_basis": "it",
+      "capex_usd_bn": 12.88,
+      "first_power": "2024-08",
+      "announced": "2024-04",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://drive.google.com/file/d/17WAFThn95X85ebzA_e19R1zYycwFzAl2/view?usp=sharing",
+        "https://www.scribd.com/document/883601734/01156-01PC-070225-Permit",
+        "https://cdn.arstechnica.net/wp-content/uploads/2025/07/NAACP-and-YGGs-xAI-Air-Permit-Appeal-7-15-2025.pdf",
+        "https://archive.is/oHQSA",
+        "https://www.anthropic.com/news/higher-limits-spacex"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-tn-memphis-colossus-2",
+      "name": "Colossus 2",
+      "state": "TN",
+      "lat": 35.12,
+      "lon": -89.97,
+      "operator": "SpaceXAI",
+      "tenants": [
+        "Anthropic",
+        "Cursor",
+        "SpaceXAI",
+        "Reflection"
+      ],
+      "tickers": [],
+      "status": "construction",
+      "mw_planned": 1246,
+      "mw_operating": 1246,
+      "mw_basis": "it",
+      "capex_usd_bn": 47.2,
+      "first_power": "2025-10",
+      "announced": "2025-02",
+      "power": [
+        "grid",
+        "gas_onsite"
+      ],
+      "water_stress": null,
+      "financing": [
+        "balance_sheet",
+        "vendor"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://www.wsj.com/tech/elon-musk-xai-memphis-tennessee-power-dec4c70d",
+        "https://x.com/elonmusk/status/1947701807389515912",
+        "https://www.mlgw.com/images/content/files/pdf/new/5-5-25%20xAI%20Update.pdf#page=4",
+        "https://x.com/SpaceX/status/2046713419978453374",
+        "https://x.com/nottombrown/status/2057194829986300375"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-tx-abilene-crusoe-abilene-expansion",
+      "name": "Crusoe Abilene Expansion",
+      "state": "TX",
+      "lat": 32.49,
+      "lon": -99.8,
+      "operator": "Microsoft",
+      "tenants": [
+        "Microsoft"
+      ],
+      "tickers": [
+        "MSFT"
+      ],
+      "status": "construction",
+      "mw_planned": null,
+      "mw_operating": null,
+      "mw_basis": "it",
+      "capex_usd_bn": null,
+      "first_power": "2027-09",
+      "announced": "2025-11",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://www.bloomberg.com/news/articles/2026-03-06/oracle-and-openai-end-plans-to-expand-flagship-data-center",
+        "https://www.tceq.texas.gov/assets/public/permitting/air/reports/applications/400428-ac.pdf",
+        "https://www.aterio.io/blog/stargate-files-for-phase-3-expansion-in-abilene",
+        "https://x.com/mustafasuleyman/status/2037547756320141587"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-tx-abilene-stargate",
+      "name": "OpenAI Stargate Abilene",
+      "state": "TX",
+      "lat": 32.45,
+      "lon": -99.73,
+      "operator": "Oracle",
+      "tenants": [
+        "OpenAI"
+      ],
+      "tickers": [
+        "ORCL"
+      ],
+      "status": "construction",
+      "mw_planned": 824,
+      "mw_operating": 824,
+      "mw_basis": "it",
+      "capex_usd_bn": 40,
+      "first_power": "2025-09",
+      "announced": "2024-05",
+      "power": [
+        "grid",
+        "gas_onsite"
+      ],
+      "water_stress": null,
+      "financing": [
+        "project_debt",
+        "lease"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://drive.google.com/file/d/1oHWA9vmpvFOh-LvDy5fgq_wq5ITuxd1r/view?usp=sharing",
+        "https://drive.google.com/file/d/1FgfX6hqojlBtqNXJHjzJmnwWAMx4_M0b/view?usp=sharing",
+        "https://www.mortenson.com/projects/abilene-data-center-development",
+        "https://epoch.ai/data/data-centers"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-tx-denton-coreweave-denton-tx",
+      "name": "CoreWeave Denton TX",
+      "state": "TX",
+      "lat": 33.22,
+      "lon": -97.17,
+      "operator": "CoreWeave",
+      "tenants": [
+        "OpenAI"
+      ],
+      "tickers": [
+        "CRWV"
+      ],
+      "status": "operating",
+      "mw_planned": 262,
+      "mw_operating": 262,
+      "mw_basis": "it",
+      "capex_usd_bn": 9.93,
+      "first_power": "2025-12",
+      "announced": "2024-11",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://investors.corescientific.com/news-events/press-releases/detail/110/core-scientific-and-coreweave-announce-1-2-billion-expansion-at-denton-tx-site",
+        "https://corescientific.com/high-density-data-centers/denton-texas/",
+        "https://www.fool.com/earnings/call-transcripts/2026/03/02/core-scientific-corz-q4-2025-earnings-transcript/",
+        "https://www.wsj.com/tech/ai/coreweave-stock-market-ai-bubble-a3c8c321"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-tx-helios-galaxy",
+      "name": "Coreweave Helios",
+      "state": "TX",
+      "lat": 29.55,
+      "lon": -95.45,
+      "operator": "CoreWeave",
+      "status": "construction",
+      "mw_planned": 132,
+      "mw_basis": "it",
+      "power": [
+        "grid"
+      ],
+      "financing": [
+        "project_debt"
+      ],
+      "sources": [
+        "https://investor.galaxy.com/news/news-details/2025/Galaxy-Announces-Third-Quarter-2025-Financial-Results/default.aspx"
+      ],
+      "tenants": [],
+      "tickers": [
+        "CRWV"
+      ],
+      "flags": [],
+      "water_stress": null,
+      "mw_operating": null,
+      "capex_usd_bn": null,
+      "first_power": null,
+      "announced": null,
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-tx-midlothian-google-midlothian",
+      "name": "Google Midlothian",
+      "state": "TX",
+      "lat": 32.44,
+      "lon": -97.05,
+      "operator": "Google",
+      "tenants": [],
+      "tickers": [
+        "GOOGL"
+      ],
+      "status": "operating",
+      "mw_planned": 103,
+      "mw_operating": 103,
+      "mw_basis": "it",
+      "capex_usd_bn": 3.9,
+      "first_power": "2026-04",
+      "announced": "2023-11",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://ecode360.com/MI6405/laws/LF1665983.pdf",
+        "https://archive-stream.granicus.com/OnDemand/_definst_/mp4:swagitVideo/midlothiantx/eefcd9e0-4c12-41ba-986a-165a20124c72.mp4/playlist.m3u8"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-tx-red-oak-google-red-oak",
+      "name": "Google Red Oak",
+      "state": "TX",
+      "lat": 32.54,
+      "lon": -96.8,
+      "operator": "Google",
+      "tenants": [],
+      "tickers": [
+        "GOOGL"
+      ],
+      "status": "operating",
+      "mw_planned": 154,
+      "mw_operating": 154,
+      "mw_basis": "it",
+      "capex_usd_bn": 5.83,
+      "first_power": "2025-08",
+      "announced": "2023-03",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://www.mysanantonio.com/business/article/google-texas-data-center-21236627.php",
+        "https://datacenters.google/efficiency/"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-tx-san-antonio-microsoft-sat14",
+      "name": "Microsoft SAT14",
+      "state": "TX",
+      "lat": 29.48,
+      "lon": -98.69,
+      "operator": "Microsoft",
+      "tenants": [],
+      "tickers": [
+        "MSFT"
+      ],
+      "status": "operating",
+      "mw_planned": 47,
+      "mw_operating": 47,
+      "mw_basis": "it",
+      "capex_usd_bn": 1.78,
+      "first_power": "2024-07",
+      "announced": "2022-02",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2021019142",
+        "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2021019471",
+        "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2021019588",
+        "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2021019686"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-tx-san-antonio-vantage-tx1",
+      "name": "Vantage TX1",
+      "state": "TX",
+      "lat": 29.42,
+      "lon": -98.79,
+      "operator": null,
+      "tenants": [],
+      "tickers": [],
+      "status": "construction",
+      "mw_planned": 32,
+      "mw_operating": null,
+      "mw_basis": "it",
+      "capex_usd_bn": 1.21,
+      "first_power": "2026-02",
+      "announced": "2023-12",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2024007561",
+        "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026001234",
+        "https://drive.google.com/file/d/1rbF-RT5Sq-iZ26hK5cKzbM2K4Vq2vObY/view?usp=sharing"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-tx-temple-meta-temple",
+      "name": "Meta Temple",
+      "state": "TX",
+      "lat": 31.13,
+      "lon": -97.36,
+      "operator": "Meta",
+      "tenants": [
+        "Meta"
+      ],
+      "tickers": [
+        "META"
+      ],
+      "status": "operating",
+      "mw_planned": 178,
+      "mw_operating": 178,
+      "mw_basis": "it",
+      "capex_usd_bn": 6.74,
+      "first_power": "2025-12",
+      "announced": "2022-04",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://jedunn.com/projects/meta-temple-data-center/",
+        "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2022017728",
+        "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026008019"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-ut-eagle-mountain-qts-eagle-mountain",
+      "name": "QTS Eagle Mountain",
+      "state": "UT",
+      "lat": 40.27,
+      "lon": -112.03,
+      "operator": "Meta",
+      "tenants": [
+        "Meta"
+      ],
+      "tickers": [
+        "META"
+      ],
+      "status": "construction",
+      "mw_planned": null,
+      "mw_operating": null,
+      "mw_basis": "it",
+      "capex_usd_bn": null,
+      "first_power": "2026-12",
+      "announced": "2024-04",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://q.com/data-centers/eagle-mountain/",
+        "https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application/pdf"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-va-manassas-stack-infrastructure-nva02",
+      "name": "STACK Infrastructure NVA02",
+      "state": "VA",
+      "lat": 38.75,
+      "lon": -77.54,
+      "operator": null,
+      "tenants": [],
+      "tickers": [],
+      "status": "operating",
+      "mw_planned": 85,
+      "mw_operating": 85,
+      "mw_basis": "it",
+      "capex_usd_bn": 3.22,
+      "first_power": "2024-10",
+      "announced": "2019-10",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://www.stackinfra.com/locations/americas/northern-virginia/nva02/",
+        "https://www.stackinfra.com/about/news-press/press-releases/stack-infrastructure-expands-northern-virginia-data-center-campus/",
+        "https://www.deq.virginia.gov/home/showpublisheddocument/25966/638633868679100000"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-va-sandston-qts-richmond-1",
+      "name": "QTS Richmond 1",
+      "state": "VA",
+      "lat": 37.49,
+      "lon": -77.25,
+      "operator": null,
+      "tenants": [],
+      "tickers": [],
+      "status": "operating",
+      "mw_planned": 238,
+      "mw_operating": 238,
+      "mw_basis": "it",
+      "capex_usd_bn": 9.02,
+      "first_power": "2024-01",
+      "announced": "2023-09",
+      "power": [
+        "grid"
+      ],
+      "water_stress": null,
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://qtsdatacenters.com/data-centers/richmond-1/",
+        "https://www.deq.virginia.gov/home/showpublisheddocument/25650/638627871515730000"
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "id": "us-wi-mount-pleasant-fairwater",
+      "name": "Microsoft Fairwater",
+      "state": "WI",
+      "lat": 42.7,
+      "lon": -87.86,
+      "operator": "Microsoft",
+      "tenants": [
+        "OpenAI"
+      ],
+      "tickers": [
+        "MSFT"
+      ],
+      "status": "announced",
+      "mw_planned": 1200,
+      "mw_operating": 369,
+      "mw_basis": "facility",
+      "capex_usd_bn": 13.98,
+      "first_power": "2026-04",
+      "announced": "2023-07",
+      "power": [
+        "grid",
+        "nuclear_ppa"
+      ],
+      "water_stress": null,
+      "financing": [
+        "balance_sheet"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://blogs.microsoft.com/blog/2025/09/18/inside-the-worlds-most-powerful-ai-datacenter/",
+        "https://blogs.microsoft.com/on-the-issues/2025/09/18/made-in-wisconsin-the-worlds-most-powerful-ai-datacenter/",
+        "https://local.microsoft.com/wp-content/uploads/2026/06/Boards-Mount-Pleasant-6.2.pdf",
+        "https://openai.com/index/mrc-supercomputer-networking/",
+        "https://blogs.microsoft.com/on-the-issues/2025/07/01/fairwater-ai-datacenter-wisconsin/"
+      ],
+      "first_seen": "2026-12-16"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-12-10",
+      "kind": "pause",
+      "state": null,
+      "tickers": [],
+      "text": "Musk commented on tighter debt access after Nscale pause headlines (unverified social).",
+      "url": "https://x.com/KobeissiLetter/status/2131009276743188762",
+      "confidence": "social"
+    },
+    {
+      "date": "2025-11-25",
+      "kind": "financing",
+      "state": null,
+      "tickers": [],
+      "text": "Headline that banks were selling AI data-centre loan exposure (unverified social).",
+      "url": "https://x.com/DeItaone/status/2125562424111596003",
+      "confidence": "social"
+    },
+    {
+      "date": "2025-10-22",
+      "kind": "financing",
+      "state": null,
+      "tickers": [],
+      "text": "Discussion of neocloud debt versus equity funding (unverified social).",
+      "url": "https://x.com/SergeyCYW/status/2112169649936945490",
+      "confidence": "social"
+    },
+    {
+      "date": "2026-09-24",
+      "kind": "force_majeure",
+      "state": "NM",
+      "tickers": [
+        "ORCL"
+      ],
+      "text": "Trade press coverage of Oracle force majeure notice on New Mexico campus.",
+      "url": "https://techcrunch.com/2026/09/24/oracle-sends-force-majeure-notice-on-its-new-mexico-stargate-data-center/",
+      "confidence": "press"
+    },
+    {
+      "date": "2026-09-24",
+      "kind": "other",
+      "state": "NM",
+      "tickers": [
+        "ORCL",
+        "OWL"
+      ],
+      "text": "Reuters summary of Bloomberg reporting on Oracle–Blue Owl Project Jupiter notice.",
+      "url": "https://www.reuters.com/business/oracle-cites-force-majeure-shield-itself-controversial-data-center-bloomberg-2026-09-24/",
+      "confidence": "press"
+    }
+  ],
+  "changes": [],
+  "generators": [
+    {
+      "id": "eia-TX-gas_cc-11427",
+      "name": "Project Matador Gas Plant (PMG)",
+      "state": "TX",
+      "lat": 35.28,
+      "lon": -101.57,
+      "tech": "gas_cc",
+      "mw": 11427,
+      "status": "planned",
+      "online": "2027-12",
+      "near_site": null,
+      "owner": "Fermi America",
+      "tickers": []
+    },
+    {
+      "id": "eia-PA-gas_cc-4396",
+      "name": "Homer City Generating Station",
+      "state": "PA",
+      "lat": 40.51,
+      "lon": -79.2,
+      "tech": "gas_cc",
+      "mw": 4396,
+      "status": "planned",
+      "online": "2028-07",
+      "near_site": null,
+      "owner": "Homer City Generation, L.P.",
+      "tickers": []
+    },
+    {
+      "id": "eia-LA-gas_cc-2340",
+      "name": "Pointe Coupee Power Station",
+      "state": "LA",
+      "lat": 30.74,
+      "lon": -91.38,
+      "tech": "gas_cc",
+      "mw": 2340,
+      "status": "planned",
+      "online": "2031-10",
+      "near_site": null,
+      "owner": "Entergy Louisiana LLC",
+      "tickers": [
+        "ETR"
+      ]
+    },
+    {
+      "id": "eia-LA-gas_cc-1560",
+      "name": "Franklin Farms 1&2",
+      "state": "LA",
+      "lat": 32.53,
+      "lon": -91.63,
+      "tech": "gas_cc",
+      "mw": 1560,
+      "status": "planned",
+      "online": "2028-12",
+      "near_site": "us-la-richland-meta-hyperion",
+      "owner": "Entergy Louisiana LLC",
+      "tickers": [
+        "ETR"
+      ]
+    },
+    {
+      "id": "eia-LA-gas_cc-1560",
+      "name": "Richland Parish Power Station 1&2",
+      "state": "LA",
+      "lat": 32.47,
+      "lon": -91.68,
+      "tech": "gas_cc",
+      "mw": 1560,
+      "status": "planned",
+      "online": "2030-03",
+      "near_site": "us-la-richland-meta-hyperion",
+      "owner": "Entergy Louisiana LLC",
+      "tickers": [
+        "ETR"
+      ]
+    },
+    {
+      "id": "eia-TN-gas_cc-1556",
+      "name": "Cumberland (TN)",
+      "state": "TN",
+      "lat": 36.39,
+      "lon": -87.65,
+      "tech": "gas_cc",
+      "mw": 1556,
+      "status": "planned",
+      "online": "2029-01",
+      "near_site": null,
+      "owner": "Tennessee Valley Authority",
+      "tickers": []
+    },
+    {
+      "id": "eia-ND-gas_cc-1518",
+      "name": "Bison Generation Station",
+      "state": "ND",
+      "lat": 48.33,
+      "lon": -103.31,
+      "tech": "gas_cc",
+      "mw": 1518,
+      "status": "planned",
+      "online": "2029-02",
+      "near_site": null,
+      "owner": "Basin Electric Power Coop",
+      "tickers": []
+    },
+    {
+      "id": "eia-3166-2",
+      "name": "Peach Bottom",
+      "state": "PA",
+      "lat": 39.76,
+      "lon": -76.27,
+      "tech": "nuclear",
+      "mw": 1499,
+      "status": "operating",
+      "online": null,
+      "near_site": "us-pa-lancaster-coreweave-lancaster-greenfield-site",
+      "owner": "Constellation Nuclear",
+      "tickers": []
+    },
+    {
+      "id": "eia-GA-gas_ct-1449",
+      "name": "Yates",
+      "state": "GA",
+      "lat": 33.46,
+      "lon": -84.9,
+      "tech": "gas_ct",
+      "mw": 1449,
+      "status": "planned",
+      "online": "2027-02",
+      "near_site": "us-ga-fayetteville-microsoft-fairwater-atlanta",
+      "owner": "Georgia Power Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-TX-gas_cc-1444",
+      "name": "CPV Basin Ranch Energy Center",
+      "state": "TX",
+      "lat": 31.51,
+      "lon": -103.49,
+      "tech": "gas_cc",
+      "mw": 1444,
+      "status": "planned",
+      "online": "2029-02",
+      "near_site": null,
+      "owner": "CPV Basin Ranch",
+      "tickers": []
+    },
+    {
+      "id": "eia-6072-1",
+      "name": "Grand Gulf",
+      "state": "MS",
+      "lat": 32.01,
+      "lon": -91.05,
+      "tech": "nuclear",
+      "mw": 1440,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "System Energy Resources, Inc",
+      "tickers": []
+    },
+    {
+      "id": "eia-6008-1",
+      "name": "Palo Verde",
+      "state": "AZ",
+      "lat": 33.39,
+      "lon": -112.86,
+      "tech": "nuclear",
+      "mw": 1403,
+      "status": "operating",
+      "online": null,
+      "near_site": "us-az-goodyear-microsoft-goodyear",
+      "owner": "Arizona Public Service Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-6008-2",
+      "name": "Palo Verde",
+      "state": "AZ",
+      "lat": 33.39,
+      "lon": -112.86,
+      "tech": "nuclear",
+      "mw": 1403,
+      "status": "operating",
+      "online": null,
+      "near_site": "us-az-goodyear-microsoft-goodyear",
+      "owner": "Arizona Public Service Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-6008-3",
+      "name": "Palo Verde",
+      "state": "AZ",
+      "lat": 33.39,
+      "lon": -112.86,
+      "tech": "nuclear",
+      "mw": 1403,
+      "status": "operating",
+      "online": null,
+      "near_site": "us-az-goodyear-microsoft-goodyear",
+      "owner": "Arizona Public Service Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-3166-3",
+      "name": "Peach Bottom",
+      "state": "PA",
+      "lat": 39.76,
+      "lon": -76.27,
+      "tech": "nuclear",
+      "mw": 1377,
+      "status": "operating",
+      "online": null,
+      "near_site": "us-pa-lancaster-coreweave-lancaster-greenfield-site",
+      "owner": "Constellation Nuclear",
+      "tickers": []
+    },
+    {
+      "id": "eia-OK-gas_cc-1374",
+      "name": "Comanche (OK)",
+      "state": "OK",
+      "lat": 34.54,
+      "lon": -98.32,
+      "tech": "gas_cc",
+      "mw": 1374,
+      "status": "planned",
+      "online": "2029-09",
+      "near_site": null,
+      "owner": "Public Service Co of Oklahoma",
+      "tickers": []
+    },
+    {
+      "id": "eia-6251-1",
+      "name": "South Texas Project",
+      "state": "TX",
+      "lat": 28.8,
+      "lon": -96.05,
+      "tech": "nuclear",
+      "mw": 1354,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "STP Nuclear Operating Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-6251-2",
+      "name": "South Texas Project",
+      "state": "TX",
+      "lat": 28.8,
+      "lon": -96.05,
+      "tech": "nuclear",
+      "mw": 1354,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "STP Nuclear Operating Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-566-3",
+      "name": "Millstone",
+      "state": "CT",
+      "lat": 41.31,
+      "lon": -72.17,
+      "tech": "nuclear",
+      "mw": 1350,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Dominion Energy Nuclear Conn Inc",
+      "tickers": []
+    },
+    {
+      "id": "eia-6020-1",
+      "name": "Perry",
+      "state": "OH",
+      "lat": 41.8,
+      "lon": -81.14,
+      "tech": "nuclear",
+      "mw": 1312,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Energy Harbor Nuclear Generation LLC",
+      "tickers": []
+    },
+    {
+      "id": "eia-210-1",
+      "name": "Wolf Creek Generating Station",
+      "state": "KS",
+      "lat": 38.24,
+      "lon": -95.69,
+      "tech": "nuclear",
+      "mw": 1296,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Wolf Creek Nuclear Optg Corp",
+      "tickers": []
+    },
+    {
+      "id": "eia-46-3",
+      "name": "Browns Ferry",
+      "state": "AL",
+      "lat": 34.7,
+      "lon": -87.12,
+      "tech": "nuclear",
+      "mw": 1292,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Tennessee Valley Authority",
+      "tickers": []
+    },
+    {
+      "id": "eia-6118-1",
+      "name": "PSEG Hope Creek Generating Station",
+      "state": "NJ",
+      "lat": 39.47,
+      "lon": -75.54,
+      "tech": "nuclear",
+      "mw": 1291,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "PSEG Nuclear LLC",
+      "tickers": []
+    },
+    {
+      "id": "eia-TX-gas_cc-1290",
+      "name": "Sandow Lakes Energy Station",
+      "state": "TX",
+      "lat": 30.42,
+      "lon": -97.19,
+      "tech": "gas_cc",
+      "mw": 1290,
+      "status": "planned",
+      "online": "2028-10",
+      "near_site": null,
+      "owner": "SL Energy Power Plant I, LLC",
+      "tickers": []
+    },
+    {
+      "id": "eia-46-1",
+      "name": "Browns Ferry",
+      "state": "AL",
+      "lat": 34.7,
+      "lon": -87.12,
+      "tech": "nuclear",
+      "mw": 1281,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Tennessee Valley Authority",
+      "tickers": []
+    },
+    {
+      "id": "eia-46-2",
+      "name": "Browns Ferry",
+      "state": "AL",
+      "lat": 34.7,
+      "lon": -87.12,
+      "tech": "nuclear",
+      "mw": 1281,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Tennessee Valley Authority",
+      "tickers": []
+    },
+    {
+      "id": "eia-IL-gas_cc-1276",
+      "name": "Lincoln Land Energy Center",
+      "state": "IL",
+      "lat": 39.58,
+      "lon": -89.58,
+      "tech": "gas_cc",
+      "mw": 1276,
+      "status": "planned",
+      "online": "2030-06",
+      "near_site": null,
+      "owner": "Lincoln Land Energy Center LLC",
+      "tickers": []
+    },
+    {
+      "id": "eia-7722-1",
+      "name": "Watts Bar Nuclear Plant",
+      "state": "TN",
+      "lat": 35.6,
+      "lon": -84.79,
+      "tech": "nuclear",
+      "mw": 1270,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Tennessee Valley Authority",
+      "tickers": []
+    },
+    {
+      "id": "eia-7722-2",
+      "name": "Watts Bar Nuclear Plant",
+      "state": "TN",
+      "lat": 35.6,
+      "lon": -84.79,
+      "tech": "nuclear",
+      "mw": 1270,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Tennessee Valley Authority",
+      "tickers": []
+    },
+    {
+      "id": "eia-6103-1",
+      "name": "TalenEnergy Susquehanna",
+      "state": "PA",
+      "lat": 41.09,
+      "lon": -76.15,
+      "tech": "nuclear",
+      "mw": 1266,
+      "status": "operating",
+      "online": null,
+      "near_site": "us-pa-berwick-aws-berwick",
+      "owner": "TalenEnergy Susquehanna LLC",
+      "tickers": []
+    },
+    {
+      "id": "eia-6103-2",
+      "name": "TalenEnergy Susquehanna",
+      "state": "PA",
+      "lat": 41.09,
+      "lon": -76.15,
+      "tech": "nuclear",
+      "mw": 1266,
+      "status": "operating",
+      "online": null,
+      "near_site": "us-pa-berwick-aws-berwick",
+      "owner": "TalenEnergy Susquehanna LLC",
+      "tickers": []
+    },
+    {
+      "id": "eia-2589-2",
+      "name": "Nine Mile Point Nuclear Station",
+      "state": "NY",
+      "lat": 43.52,
+      "lon": -76.41,
+      "tech": "nuclear",
+      "mw": 1259,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Constellation Nuclear",
+      "tickers": []
+    },
+    {
+      "id": "eia-AZ-gas_cc-1250",
+      "name": "Saddleback Generation Station",
+      "state": "AZ",
+      "lat": 33.41,
+      "lon": -113.17,
+      "tech": "gas_cc",
+      "mw": 1250,
+      "status": "planned",
+      "online": "2030-12",
+      "near_site": null,
+      "owner": "Copia Power",
+      "tickers": []
+    },
+    {
+      "id": "eia-6115-1",
+      "name": "Seabrook",
+      "state": "NH",
+      "lat": 42.9,
+      "lon": -70.85,
+      "tech": "nuclear",
+      "mw": 1242,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "NextEra Energy Seabrook LLC",
+      "tickers": [
+        "NEE"
+      ]
+    },
+    {
+      "id": "eia-6153-1",
+      "name": "Callaway",
+      "state": "MO",
+      "lat": 38.76,
+      "lon": -91.78,
+      "tech": "nuclear",
+      "mw": 1236,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Union Electric Co - (MO)",
+      "tickers": []
+    },
+    {
+      "id": "eia-6022-1",
+      "name": "Braidwood Generation Station",
+      "state": "IL",
+      "lat": 41.24,
+      "lon": -88.23,
+      "tech": "nuclear",
+      "mw": 1225,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Constellation Nuclear",
+      "tickers": []
+    },
+    {
+      "id": "eia-6022-2",
+      "name": "Braidwood Generation Station",
+      "state": "IL",
+      "lat": 41.24,
+      "lon": -88.23,
+      "tech": "nuclear",
+      "mw": 1225,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Constellation Nuclear",
+      "tickers": []
+    },
+    {
+      "id": "eia-6023-1",
+      "name": "Byron Generating Station",
+      "state": "IL",
+      "lat": 42.07,
+      "lon": -89.28,
+      "tech": "nuclear",
+      "mw": 1225,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Constellation Nuclear",
+      "tickers": []
+    },
+    {
+      "id": "eia-6023-2",
+      "name": "Byron Generating Station",
+      "state": "IL",
+      "lat": 42.07,
+      "lon": -89.28,
+      "tech": "nuclear",
+      "mw": 1225,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Constellation Nuclear",
+      "tickers": []
+    },
+    {
+      "id": "eia-6038-1",
+      "name": "McGuire",
+      "state": "NC",
+      "lat": 35.43,
+      "lon": -80.95,
+      "tech": "nuclear",
+      "mw": 1220,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Duke Energy Carolinas, LLC",
+      "tickers": [
+        "DUK"
+      ]
+    },
+    {
+      "id": "eia-6038-2",
+      "name": "McGuire",
+      "state": "NC",
+      "lat": 35.43,
+      "lon": -80.95,
+      "tech": "nuclear",
+      "mw": 1220,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Duke Energy Carolinas, LLC",
+      "tickers": [
+        "DUK"
+      ]
+    },
+    {
+      "id": "eia-6152-1",
+      "name": "Sequoyah",
+      "state": "TN",
+      "lat": 35.23,
+      "lon": -85.09,
+      "tech": "nuclear",
+      "mw": 1220,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Tennessee Valley Authority",
+      "tickers": []
+    },
+    {
+      "id": "eia-6152-2",
+      "name": "Sequoyah",
+      "state": "TN",
+      "lat": 35.23,
+      "lon": -85.09,
+      "tech": "nuclear",
+      "mw": 1220,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Tennessee Valley Authority",
+      "tickers": []
+    },
+    {
+      "id": "eia-1729-2",
+      "name": "Fermi",
+      "state": "MI",
+      "lat": 41.96,
+      "lon": -83.26,
+      "tech": "nuclear",
+      "mw": 1217,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "DTE Electric Company",
+      "tickers": []
+    },
+    {
+      "id": "eia-649-1",
+      "name": "Vogtle",
+      "state": "GA",
+      "lat": 33.14,
+      "lon": -81.76,
+      "tech": "nuclear",
+      "mw": 1215,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Georgia Power Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-649-2",
+      "name": "Vogtle",
+      "state": "GA",
+      "lat": 33.14,
+      "lon": -81.76,
+      "tech": "nuclear",
+      "mw": 1215,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Georgia Power Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-6145-1",
+      "name": "Comanche Peak",
+      "state": "TX",
+      "lat": 32.3,
+      "lon": -97.79,
+      "tech": "nuclear",
+      "mw": 1215,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Luminant Generation Company LLC",
+      "tickers": []
+    },
+    {
+      "id": "eia-6145-2",
+      "name": "Comanche Peak",
+      "state": "TX",
+      "lat": 32.3,
+      "lon": -97.79,
+      "tech": "nuclear",
+      "mw": 1215,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Luminant Generation Company LLC",
+      "tickers": []
+    },
+    {
+      "id": "eia-WI-gas_ct-1210",
+      "name": "Red Oak Ridge Energy Center LLC",
+      "state": "WI",
+      "lat": 42.63,
+      "lon": -87.97,
+      "tech": "gas_ct",
+      "mw": 1210,
+      "status": "planned",
+      "online": "2029-12",
+      "near_site": "us-wi-mount-pleasant-fairwater",
+      "owner": "Invenergy Services LLC",
+      "tickers": []
+    },
+    {
+      "id": "eia-6036-1",
+      "name": "Catawba",
+      "state": "SC",
+      "lat": 35.05,
+      "lon": -81.07,
+      "tech": "nuclear",
+      "mw": 1205,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Duke Energy Carolinas, LLC",
+      "tickers": [
+        "DUK"
+      ]
+    },
+    {
+      "id": "eia-6036-2",
+      "name": "Catawba",
+      "state": "SC",
+      "lat": 35.05,
+      "lon": -81.07,
+      "tech": "nuclear",
+      "mw": 1205,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Duke Energy Carolinas, LLC",
+      "tickers": [
+        "DUK"
+      ]
+    },
+    {
+      "id": "eia-4270-3",
+      "name": "Waterford 3",
+      "state": "LA",
+      "lat": 30.0,
+      "lon": -90.47,
+      "tech": "nuclear",
+      "mw": 1200,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Entergy Louisiana LLC",
+      "tickers": [
+        "ETR"
+      ]
+    },
+    {
+      "id": "eia-371-2",
+      "name": "Columbia Generating Station",
+      "state": "WA",
+      "lat": 46.47,
+      "lon": -119.33,
+      "tech": "nuclear",
+      "mw": 1200,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Energy Northwest- Columbia",
+      "tickers": []
+    },
+    {
+      "id": "eia-WI-gas_ct-1180",
+      "name": "South Oak Creek",
+      "state": "WI",
+      "lat": 42.85,
+      "lon": -87.83,
+      "tech": "gas_ct",
+      "mw": 1180,
+      "status": "planned",
+      "online": "2028-02",
+      "near_site": "us-wi-mount-pleasant-fairwater",
+      "owner": "Wisconsin Electric Power Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-6026-1",
+      "name": "LaSalle Generating Station",
+      "state": "IL",
+      "lat": 41.25,
+      "lon": -88.67,
+      "tech": "nuclear",
+      "mw": 1170,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Constellation Nuclear",
+      "tickers": []
+    },
+    {
+      "id": "eia-6026-2",
+      "name": "LaSalle Generating Station",
+      "state": "IL",
+      "lat": 41.25,
+      "lon": -88.67,
+      "tech": "nuclear",
+      "mw": 1170,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Constellation Nuclear",
+      "tickers": []
+    },
+    {
+      "id": "eia-2410-1",
+      "name": "PSEG Salem Generating Station",
+      "state": "NJ",
+      "lat": 39.46,
+      "lon": -75.54,
+      "tech": "nuclear",
+      "mw": 1170,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "PSEG Nuclear LLC",
+      "tickers": []
+    },
+    {
+      "id": "eia-2410-2",
+      "name": "PSEG Salem Generating Station",
+      "state": "NJ",
+      "lat": 39.46,
+      "lon": -75.54,
+      "tech": "nuclear",
+      "mw": 1170,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "PSEG Nuclear LLC",
+      "tickers": []
+    },
+    {
+      "id": "eia-6099-2",
+      "name": "Diablo Canyon",
+      "state": "CA",
+      "lat": 35.21,
+      "lon": -120.86,
+      "tech": "nuclear",
+      "mw": 1164,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Pacific Gas & Electric Co.",
+      "tickers": []
+    },
+    {
+      "id": "eia-6099-1",
+      "name": "Diablo Canyon",
+      "state": "CA",
+      "lat": 35.21,
+      "lon": -120.86,
+      "tech": "nuclear",
+      "mw": 1159,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Pacific Gas & Electric Co.",
+      "tickers": []
+    },
+    {
+      "id": "eia-6000-1",
+      "name": "Donald C Cook",
+      "state": "MI",
+      "lat": 41.98,
+      "lon": -86.57,
+      "tech": "nuclear",
+      "mw": 1152,
+      "status": "operating",
+      "online": null,
+      "near_site": "us-in-new-carlisle-rainier",
+      "owner": "Indiana Michigan Power Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-204-1",
+      "name": "Clinton Power Station",
+      "state": "IL",
+      "lat": 40.17,
+      "lon": -88.83,
+      "tech": "nuclear",
+      "mw": 1138,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Constellation Nuclear",
+      "tickers": []
+    },
+    {
+      "id": "eia-6105-1",
+      "name": "Limerick",
+      "state": "PA",
+      "lat": 40.22,
+      "lon": -75.59,
+      "tech": "nuclear",
+      "mw": 1138,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Constellation Nuclear",
+      "tickers": []
+    },
+    {
+      "id": "eia-6105-2",
+      "name": "Limerick",
+      "state": "PA",
+      "lat": 40.22,
+      "lon": -75.59,
+      "tech": "nuclear",
+      "mw": 1138,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Constellation Nuclear",
+      "tickers": []
+    },
+    {
+      "id": "eia-6000-2",
+      "name": "Donald C Cook",
+      "state": "MI",
+      "lat": 41.98,
+      "lon": -86.57,
+      "tech": "nuclear",
+      "mw": 1133,
+      "status": "operating",
+      "online": null,
+      "near_site": "us-in-new-carlisle-rainier",
+      "owner": "Indiana Michigan Power Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-649-3",
+      "name": "Vogtle",
+      "state": "GA",
+      "lat": 33.14,
+      "lon": -81.76,
+      "tech": "nuclear",
+      "mw": 1114,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Georgia Power Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-649-4",
+      "name": "Vogtle",
+      "state": "GA",
+      "lat": 33.14,
+      "lon": -81.76,
+      "tech": "nuclear",
+      "mw": 1114,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Georgia Power Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-6045-1",
+      "name": "St Lucie",
+      "state": "FL",
+      "lat": 27.35,
+      "lon": -80.25,
+      "tech": "nuclear",
+      "mw": 1080,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Florida Power & Light Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-6045-2",
+      "name": "St Lucie",
+      "state": "FL",
+      "lat": 27.35,
+      "lon": -80.25,
+      "tech": "nuclear",
+      "mw": 1080,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Florida Power & Light Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-NM-gas_ct-1080",
+      "name": "NTEC Gas Plant",
+      "state": "NM",
+      "lat": 36.68,
+      "lon": -108.45,
+      "tech": "gas_ct",
+      "mw": 1080,
+      "status": "planned",
+      "online": "2028-06",
+      "near_site": null,
+      "owner": "Navajo Transitional Energy Company",
+      "tickers": []
+    },
+    {
+      "id": "eia-TN-gas_ct-1056",
+      "name": "Kingston",
+      "state": "TN",
+      "lat": 35.9,
+      "lon": -84.52,
+      "tech": "gas_ct",
+      "mw": 1056,
+      "status": "planned",
+      "online": "2027-12",
+      "near_site": null,
+      "owner": "Tennessee Valley Authority",
+      "tickers": []
+    },
+    {
+      "id": "eia-6462-1",
+      "name": "River Bend",
+      "state": "LA",
+      "lat": 30.76,
+      "lon": -91.33,
+      "tech": "nuclear",
+      "mw": 1036,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Entergy Louisiana LLC",
+      "tickers": [
+        "ETR"
+      ]
+    },
+    {
+      "id": "eia-6127-1",
+      "name": "V C Summer",
+      "state": "SC",
+      "lat": 34.3,
+      "lon": -81.32,
+      "tech": "nuclear",
+      "mw": 1030,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Dominion Energy South Carolina, Inc",
+      "tickers": []
+    },
+    {
+      "id": "eia-869-2",
+      "name": "Dresden Generating Station",
+      "state": "IL",
+      "lat": 41.39,
+      "lon": -88.27,
+      "tech": "nuclear",
+      "mw": 1009,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Constellation Nuclear",
+      "tickers": []
+    },
+    {
+      "id": "eia-869-3",
+      "name": "Dresden Generating Station",
+      "state": "IL",
+      "lat": 41.39,
+      "lon": -88.27,
+      "tech": "nuclear",
+      "mw": 1009,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Constellation Nuclear",
+      "tickers": []
+    },
+    {
+      "id": "eia-880-1",
+      "name": "Quad Cities Generating Station",
+      "state": "IL",
+      "lat": 41.73,
+      "lon": -90.31,
+      "tech": "nuclear",
+      "mw": 1009,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Constellation Nuclear",
+      "tickers": []
+    },
+    {
+      "id": "eia-880-2",
+      "name": "Quad Cities Generating Station",
+      "state": "IL",
+      "lat": 41.73,
+      "lon": -90.31,
+      "tech": "nuclear",
+      "mw": 1009,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Constellation Nuclear",
+      "tickers": []
+    },
+    {
+      "id": "eia-6014-1",
+      "name": "Brunswick Nuclear",
+      "state": "NC",
+      "lat": 33.96,
+      "lon": -78.01,
+      "tech": "nuclear",
+      "mw": 1002,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Duke Energy Progress - (NC)",
+      "tickers": [
+        "DUK"
+      ]
+    },
+    {
+      "id": "eia-6014-2",
+      "name": "Brunswick Nuclear",
+      "state": "NC",
+      "lat": 33.96,
+      "lon": -78.01,
+      "tech": "nuclear",
+      "mw": 1002,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Duke Energy Progress - (NC)",
+      "tickers": [
+        "DUK"
+      ]
+    },
+    {
+      "id": "eia-VA-gas_ct-1000",
+      "name": "Chesterfield",
+      "state": "VA",
+      "lat": 37.38,
+      "lon": -77.38,
+      "tech": "gas_ct",
+      "mw": 1000,
+      "status": "planned",
+      "online": "2029-06",
+      "near_site": "us-va-sandston-qts-richmond-1",
+      "owner": "Virginia Electric & Power Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-8011-1",
+      "name": "Crane Clean Energy Center",
+      "state": "PA",
+      "lat": 40.15,
+      "lon": -76.72,
+      "tech": "nuclear",
+      "mw": 981,
+      "status": "operating",
+      "online": null,
+      "near_site": "us-pa-lancaster-coreweave-lancaster-greenfield-site",
+      "owner": "Constellation Nuclear",
+      "tickers": []
+    },
+    {
+      "id": "eia-6168-1",
+      "name": "North Anna",
+      "state": "VA",
+      "lat": 38.06,
+      "lon": -77.79,
+      "tech": "nuclear",
+      "mw": 980,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Virginia Electric & Power Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-6168-2",
+      "name": "North Anna",
+      "state": "VA",
+      "lat": 38.06,
+      "lon": -77.79,
+      "tech": "nuclear",
+      "mw": 980,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Virginia Electric & Power Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-70359-SYRVS",
+      "name": "Sycamore Riverside Energy, LLC",
+      "state": "IN",
+      "lat": 39.21,
+      "lon": -87.55,
+      "tech": "gas_ct",
+      "mw": 964,
+      "status": "planned",
+      "online": "2029-03",
+      "near_site": null,
+      "owner": "Invenergy Services LLC",
+      "tickers": []
+    },
+    {
+      "id": "eia-6015-1",
+      "name": "Harris (NC)",
+      "state": "NC",
+      "lat": 35.63,
+      "lon": -78.96,
+      "tech": "nuclear",
+      "mw": 951,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Duke Energy Progress - (NC)",
+      "tickers": [
+        "DUK"
+      ]
+    },
+    {
+      "id": "eia-8055-2",
+      "name": "Arkansas Nuclear One",
+      "state": "AR",
+      "lat": 35.31,
+      "lon": -93.24,
+      "tech": "nuclear",
+      "mw": 942,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Entergy Arkansas LLC",
+      "tickers": [
+        "ETR"
+      ]
+    },
+    {
+      "id": "eia-6011-2",
+      "name": "Calvert Cliffs Nuclear Power Plant",
+      "state": "MD",
+      "lat": 38.43,
+      "lon": -76.44,
+      "tech": "nuclear",
+      "mw": 932,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Constellation Nuclear",
+      "tickers": []
+    },
+    {
+      "id": "eia-6149-1",
+      "name": "Davis Besse",
+      "state": "OH",
+      "lat": 41.6,
+      "lon": -83.09,
+      "tech": "nuclear",
+      "mw": 925,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Energy Harbor Nuclear Generation LLC",
+      "tickers": []
+    },
+    {
+      "id": "eia-6051-1",
+      "name": "Edwin I Hatch",
+      "state": "GA",
+      "lat": 31.93,
+      "lon": -82.34,
+      "tech": "nuclear",
+      "mw": 924,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Georgia Power Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-6051-2",
+      "name": "Edwin I Hatch",
+      "state": "GA",
+      "lat": 31.93,
+      "lon": -82.34,
+      "tech": "nuclear",
+      "mw": 924,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Georgia Power Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-6040-1",
+      "name": "Beaver Valley",
+      "state": "PA",
+      "lat": 40.62,
+      "lon": -80.43,
+      "tech": "nuclear",
+      "mw": 923,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Energy Harbor Nuclear Generation LLC",
+      "tickers": []
+    },
+    {
+      "id": "eia-6040-2",
+      "name": "Beaver Valley",
+      "state": "PA",
+      "lat": 40.62,
+      "lon": -80.43,
+      "tech": "nuclear",
+      "mw": 923,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Energy Harbor Nuclear Generation LLC",
+      "tickers": []
+    },
+    {
+      "id": "eia-6011-1",
+      "name": "Calvert Cliffs Nuclear Power Plant",
+      "state": "MD",
+      "lat": 38.43,
+      "lon": -76.44,
+      "tech": "nuclear",
+      "mw": 918,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Constellation Nuclear",
+      "tickers": []
+    },
+    {
+      "id": "eia-566-2",
+      "name": "Millstone",
+      "state": "CT",
+      "lat": 41.31,
+      "lon": -72.17,
+      "tech": "nuclear",
+      "mw": 910,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Dominion Energy Nuclear Conn Inc",
+      "tickers": []
+    },
+    {
+      "id": "eia-8055-1",
+      "name": "Arkansas Nuclear One",
+      "state": "AR",
+      "lat": 35.31,
+      "lon": -93.24,
+      "tech": "nuclear",
+      "mw": 902,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Entergy Arkansas LLC",
+      "tickers": [
+        "ETR"
+      ]
+    },
+    {
+      "id": "eia-TX-gas_ct-900",
+      "name": "Naples Power Plant",
+      "state": "TX",
+      "lat": 33.22,
+      "lon": -94.71,
+      "tech": "gas_ct",
+      "mw": 900,
+      "status": "planned",
+      "online": "2028-12",
+      "near_site": null,
+      "owner": "Arkansas Electric Coop Corp",
+      "tickers": []
+    },
+    {
+      "id": "eia-OK-gas_ct-896",
+      "name": "Horseshoe Lake",
+      "state": "OK",
+      "lat": 35.51,
+      "lon": -97.18,
+      "tech": "gas_ct",
+      "mw": 896,
+      "status": "planned",
+      "online": "2026-11",
+      "near_site": null,
+      "owner": "Oklahoma Gas & Electric Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-3265-3",
+      "name": "Oconee",
+      "state": "SC",
+      "lat": 34.79,
+      "lon": -82.9,
+      "tech": "nuclear",
+      "mw": 893,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Duke Energy Carolinas, LLC",
+      "tickers": [
+        "DUK"
+      ]
+    },
+    {
+      "id": "eia-6001-1",
+      "name": "Joseph M Farley",
+      "state": "AL",
+      "lat": 31.22,
+      "lon": -85.11,
+      "tech": "nuclear",
+      "mw": 888,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Alabama Power Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-6001-2",
+      "name": "Joseph M Farley",
+      "state": "AL",
+      "lat": 31.22,
+      "lon": -85.11,
+      "tech": "nuclear",
+      "mw": 888,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Alabama Power Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-3265-1",
+      "name": "Oconee",
+      "state": "SC",
+      "lat": 34.79,
+      "lon": -82.9,
+      "tech": "nuclear",
+      "mw": 887,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Duke Energy Carolinas, LLC",
+      "tickers": [
+        "DUK"
+      ]
+    },
+    {
+      "id": "eia-3265-2",
+      "name": "Oconee",
+      "state": "SC",
+      "lat": 34.79,
+      "lon": -82.9,
+      "tech": "nuclear",
+      "mw": 887,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Duke Energy Carolinas, LLC",
+      "tickers": [
+        "DUK"
+      ]
+    },
+    {
+      "id": "eia-6110-1",
+      "name": "James A Fitzpatrick",
+      "state": "NY",
+      "lat": 43.52,
+      "lon": -76.41,
+      "tech": "nuclear",
+      "mw": 883,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Constellation Nuclear",
+      "tickers": []
+    },
+    {
+      "id": "eia-TX-gas_ct-880",
+      "name": "Vast Sands Power",
+      "state": "TX",
+      "lat": 31.58,
+      "lon": -102.96,
+      "tech": "gas_ct",
+      "mw": 880,
+      "status": "planned",
+      "online": "2027-05",
+      "near_site": null,
+      "owner": "Permian Power I LLC",
+      "tickers": []
+    },
+    {
+      "id": "eia-621-3",
+      "name": "Turkey Point",
+      "state": "FL",
+      "lat": 25.44,
+      "lon": -80.33,
+      "tech": "nuclear",
+      "mw": 877,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Florida Power & Light Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-621-4",
+      "name": "Turkey Point",
+      "state": "FL",
+      "lat": 25.44,
+      "lon": -80.33,
+      "tech": "nuclear",
+      "mw": 877,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Florida Power & Light Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-3806-1",
+      "name": "Surry",
+      "state": "VA",
+      "lat": 37.17,
+      "lon": -76.7,
+      "tech": "nuclear",
+      "mw": 848,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Virginia Electric & Power Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-3806-2",
+      "name": "Surry",
+      "state": "VA",
+      "lat": 37.17,
+      "lon": -76.7,
+      "tech": "nuclear",
+      "mw": 848,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Virginia Electric & Power Co",
+      "tickers": []
+    },
+    {
+      "id": "eia-AR-gas_cc-820",
+      "name": "Jefferson Power Station",
+      "state": "AR",
+      "lat": 34.43,
+      "lon": -92.14,
+      "tech": "gas_cc",
+      "mw": 820,
+      "status": "planned",
+      "online": "2029-11",
+      "near_site": null,
+      "owner": "Entergy Arkansas LLC",
+      "tickers": [
+        "ETR"
+      ]
+    },
+    {
+      "id": "eia-LA-gas_cc-820",
+      "name": "Waterford 5",
+      "state": "LA",
+      "lat": 29.99,
+      "lon": -90.49,
+      "tech": "gas_cc",
+      "mw": 820,
+      "status": "planned",
+      "online": "2029-06",
+      "near_site": null,
+      "owner": "Entergy Louisiana LLC",
+      "tickers": [
+        "ETR"
+      ]
+    },
+    {
+      "id": "eia-LA-gas_cc-820",
+      "name": "Waterford 6",
+      "state": "LA",
+      "lat": 29.99,
+      "lon": -90.49,
+      "tech": "gas_cc",
+      "mw": 820,
+      "status": "planned",
+      "online": "2030-06",
+      "near_site": null,
+      "owner": "Entergy Louisiana LLC",
+      "tickers": [
+        "ETR"
+      ]
+    },
+    {
+      "id": "eia-LA-gas_cc-820",
+      "name": "Westlake Power Station",
+      "state": "LA",
+      "lat": 30.28,
+      "lon": -93.3,
+      "tech": "gas_cc",
+      "mw": 820,
+      "status": "planned",
+      "online": "2030-10",
+      "near_site": null,
+      "owner": "Entergy Louisiana LLC",
+      "tickers": [
+        "ETR"
+      ]
+    },
+    {
+      "id": "eia-MS-gas_cc-820",
+      "name": "Vicksburg Advanced Power Station",
+      "state": "MS",
+      "lat": 32.29,
+      "lon": -90.93,
+      "tech": "gas_cc",
+      "mw": 820,
+      "status": "planned",
+      "online": "2028-08",
+      "near_site": null,
+      "owner": "Entergy Mississippi LLC",
+      "tickers": [
+        "ETR"
+      ]
+    },
+    {
+      "id": "eia-MS-gas_cc-820",
+      "name": "Traceview Advanced Power Station",
+      "state": "MS",
+      "lat": 32.41,
+      "lon": -90.22,
+      "tech": "gas_cc",
+      "mw": 820,
+      "status": "planned",
+      "online": "2028-08",
+      "near_site": null,
+      "owner": "Entergy Mississippi LLC",
+      "tickers": [
+        "ETR"
+      ]
+    },
+    {
+      "id": "eia-MS-gas_cc-819",
+      "name": "Delta Blues Advanced Power Station",
+      "state": "MS",
+      "lat": 33.33,
+      "lon": -91.13,
+      "tech": "gas_cc",
+      "mw": 819,
+      "status": "planned",
+      "online": "2028-05",
+      "near_site": null,
+      "owner": "Entergy Mississippi LLC",
+      "tickers": [
+        "ETR"
+      ]
+    },
+    {
+      "id": "eia-1715-1",
+      "name": "Palisades",
+      "state": "MI",
+      "lat": 42.32,
+      "lon": -86.31,
+      "tech": "nuclear",
+      "mw": 812,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Holtec Palisades, LLC",
+      "tickers": []
+    },
+    {
+      "id": "eia-GA-gas_cc-804",
+      "name": "Smarr Combined Cycle Energy Facility",
+      "state": "GA",
+      "lat": 32.98,
+      "lon": -83.84,
+      "tech": "gas_cc",
+      "mw": 804,
+      "status": "planned",
+      "online": "2029-06",
+      "near_site": null,
+      "owner": "Oglethorpe Power Corporation",
+      "tickers": []
+    },
+    {
+      "id": "eia-8036-1",
+      "name": "Cooper Nuclear Station",
+      "state": "NE",
+      "lat": 40.36,
+      "lon": -95.64,
+      "tech": "nuclear",
+      "mw": 801,
+      "status": "operating",
+      "online": null,
+      "near_site": null,
+      "owner": "Nebraska Public Power District",
+      "tickers": []
+    },
+    {
+      "id": "eia-NE-gas_ct-792",
+      "name": "Cass County",
+      "state": "NE",
+      "lat": 40.95,
+      "lon": -95.96,
+      "tech": "gas_ct",
+      "mw": 792,
+      "status": "planned",
+      "online": "2029-02",
+      "near_site": "us-ia-council-bluffs-google-council-bluffs-east",
+      "owner": "Omaha Public Power District",
+      "tickers": []
+    },
+    {
+      "id": "eia-LA-gas_cc-780",
+      "name": "Richland Parish Power Station 3",
+      "state": "LA",
+      "lat": 32.5,
+      "lon": -91.7,
+      "tech": "gas_cc",
+      "mw": 780,
+      "status": "planned",
+      "online": "2030-10",
+      "near_site": "us-la-richland-meta-hyperion",
+      "owner": "Entergy Louisiana LLC",
+      "tickers": [
+        "ETR"
+      ]
+    }
+  ],
+  "nuclear_deals": [
+    {
+      "id": "crane-msft",
+      "name": "Crane Clean Energy Center (TMI-1 restart)",
+      "state": "PA",
+      "lat": 40.15,
+      "lon": -76.72,
+      "buyer": "Microsoft",
+      "tickers": [
+        "MSFT",
+        "CEG"
+      ],
+      "mw": 835,
+      "kind": "restart",
+      "target": "2027",
+      "url": "https://blogs.microsoft.com/on-the-issues/2024/09/20/three-mile-island-crane-clean-energy-center/"
+    },
+    {
+      "id": "susquehanna-amzn",
+      "name": "Susquehanna nuclear site PPA (Talen–Amazon)",
+      "state": "PA",
+      "lat": 41.09,
+      "lon": -76.15,
+      "buyer": "Amazon",
+      "tickers": [
+        "AMZN",
+        "TLN"
+      ],
+      "mw": 960,
+      "kind": "ppa",
+      "target": "2030s",
+      "url": "https://www.aboutamazon.com/news/aws/aws-talen-energy-nuclear-power-agreement"
+    },
+    {
+      "id": "clinton-meta",
+      "name": "Clinton Clean Energy Center PPA (Constellation–Meta)",
+      "state": "IL",
+      "lat": 40.17,
+      "lon": -88.83,
+      "buyer": "Meta",
+      "tickers": [
+        "META",
+        "CEG"
+      ],
+      "mw": 1100,
+      "kind": "ppa",
+      "target": "2030",
+      "url": "https://www.constellationenergy.com/newsroom/2024/meta-expands-nuclear-energy-purchases.html"
+    },
+    {
+      "id": "kairos-google",
+      "name": "Kairos Power SMR project (Google energy agreement)",
+      "state": "TN",
+      "lat": 35.96,
+      "lon": -83.92,
+      "buyer": "Google",
+      "tickers": [
+        "GOOGL"
+      ],
+      "mw": 50,
+      "kind": "smr",
+      "target": "2030",
+      "url": "https://blog.google/outreach-initiatives/sustainability/google-kairos-power-nuclear-energy-agreement/"
+    }
+  ],
+  "ticker_power": [
+    {
+      "ticker": "CRWV",
+      "role": "neocloud",
+      "secured_mw": null,
+      "contracted_mw": null,
+      "live_mw": null,
+      "as_of": "2025-09-30",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001769628&type=10-Q",
+      "confidence": "primary"
+    },
+    {
+      "ticker": "NBIS",
+      "role": "neocloud",
+      "secured_mw": null,
+      "contracted_mw": null,
+      "live_mw": null,
+      "as_of": "2025-09-30",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001995807&type=20-F",
+      "confidence": "primary"
+    },
+    {
+      "ticker": "IREN",
+      "role": "miner_host",
+      "secured_mw": null,
+      "contracted_mw": null,
+      "live_mw": null,
+      "as_of": "2025-09-30",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001878848&type=6-K",
+      "confidence": "primary"
+    },
+    {
+      "ticker": "APLD",
+      "role": "miner_host",
+      "secured_mw": 250,
+      "contracted_mw": 250,
+      "live_mw": null,
+      "as_of": "2025-06-17",
+      "url": "https://ir.applieddigital.com/news-events/press-releases/detail/123/applied-digital-announces-250mw-ai-data-center-lease-with",
+      "confidence": "primary"
+    },
+    {
+      "ticker": "WULF",
+      "role": "miner_host",
+      "secured_mw": null,
+      "contracted_mw": null,
+      "live_mw": null,
+      "as_of": "2025-12-31",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001083301&type=10-K",
+      "confidence": "primary"
+    },
+    {
+      "ticker": "HUT",
+      "role": "miner_host",
+      "secured_mw": null,
+      "contracted_mw": null,
+      "live_mw": null,
+      "as_of": "2025-09-30",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001964789&type=10-Q",
+      "confidence": "primary"
+    },
+    {
+      "ticker": "CORZ",
+      "role": "miner_host",
+      "secured_mw": null,
+      "contracted_mw": null,
+      "live_mw": null,
+      "as_of": "2025-09-30",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001839341&type=10-Q",
+      "confidence": "primary"
+    },
+    {
+      "ticker": "CIFR",
+      "role": "miner_host",
+      "secured_mw": null,
+      "contracted_mw": null,
+      "live_mw": null,
+      "as_of": "2025-09-30",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001819989&type=10-Q",
+      "confidence": "primary"
+    },
+    {
+      "ticker": "GLXY",
+      "role": "miner_host",
+      "secured_mw": null,
+      "contracted_mw": null,
+      "live_mw": null,
+      "as_of": "2025-09-30",
+      "url": "https://investor.galaxy.com/financial-information/sec-filings",
+      "confidence": "primary"
+    },
+    {
+      "ticker": "RIOT",
+      "role": "miner_host",
+      "secured_mw": null,
+      "contracted_mw": null,
+      "live_mw": null,
+      "as_of": "2025-09-30",
+      "url": "https://www.riotplatforms.com/investors/sec-filings",
+      "confidence": "primary"
+    },
+    {
+      "ticker": "CLSK",
+      "role": "miner_host",
+      "secured_mw": null,
+      "contracted_mw": null,
+      "live_mw": null,
+      "as_of": "2025-09-30",
+      "url": "https://investors.cleanspark.com/financial-information/sec-filings",
+      "confidence": "primary"
+    },
+    {
+      "ticker": "MARA",
+      "role": "miner_host",
+      "secured_mw": null,
+      "contracted_mw": null,
+      "live_mw": null,
+      "as_of": "2025-09-30",
+      "url": "https://ir.mara.com/financial-information/sec-filings",
+      "confidence": "primary"
+    }
+  ],
+  "context": [
+    {
+      "id": "epoch-sites-covered",
+      "group": "grid",
+      "label": "AI data centres covered in Epoch Frontier dataset (global count; US subset in map)",
+      "value": 101,
+      "unit": "sites",
+      "date": "2026-12-14",
+      "url": "https://epoch.ai/data/data-centers",
+      "confidence": "primary"
+    },
+    {
+      "id": "epoch-it-power",
+      "group": "grid",
+      "label": "Combined IT power capacity across Epoch-covered sites globally",
+      "value": 16.4,
+      "unit": "GW",
+      "date": "2026-12-14",
+      "url": "https://epoch.ai/data/data-centers",
+      "confidence": "primary"
+    },
+    {
+      "id": "census-dc-spend-oct26",
+      "group": "money",
+      "label": "US private data-centre construction put in place (SAAR, Census C30 Table private)",
+      "value": 105.19,
+      "unit": "$bn",
+      "date": "2026-10-01",
+      "url": "https://www.census.gov/construction/c30/xlsx/privsatime.xlsx",
+      "confidence": "primary"
+    },
+    {
+      "id": "census-dc-spend-sep26",
+      "group": "money",
+      "label": "Prior month data-centre construction SAAR for month-over-month comparison",
+      "value": 97.39,
+      "unit": "$bn",
+      "date": "2026-09-01",
+      "url": "https://www.census.gov/construction/c30/xlsx/privsatime.xlsx",
+      "confidence": "primary"
+    },
+    {
+      "id": "stargate-announcement",
+      "group": "money",
+      "label": "Stargate AI infrastructure initiative announced investment scale (headline)",
+      "value": 500,
+      "unit": "$bn",
+      "date": "2025-01-21",
+      "url": "https://www.whitehouse.gov/briefing-room/statements-releases/2025/01/21/the-stargate-project/",
+      "confidence": "primary"
+    },
+    {
+      "id": "oracle-jupiter-notice",
+      "group": "money",
+      "label": "Oracle Project Jupiter force majeure notice (event flag, not a $ total)",
+      "value": 1,
+      "unit": "event",
+      "date": "2026-09-24",
+      "url": "https://www.reuters.com/business/oracle-cites-force-majeure-shield-itself-controversial-data-center-bloomberg-2026-09-24/",
+      "confidence": "press"
+    },
+    {
+      "id": "social-loan-sales",
+      "group": "money",
+      "label": "Banks selling AI DC loan exposure (unverified social headline)",
+      "value": 1,
+      "unit": "flag",
+      "date": "2025-11-25",
+      "url": "https://x.com/DeItaone/status/2125562424111596003",
+      "confidence": "social"
+    },
+    {
+      "id": "social-nscale-pause",
+      "group": "money",
+      "label": "Nscale pause / debt access discussion (unverified social)",
+      "value": 1,
+      "unit": "flag",
+      "date": "2025-12-10",
+      "url": "https://x.com/KobeissiLetter/status/2131009276743188762",
+      "confidence": "social"
+    },
+    {
+      "id": "eia-generators",
+      "group": "grid",
+      "label": "EIA-860M monthly generator inventory used for gas/nuclear layer (source series)",
+      "value": 1,
+      "unit": "series",
+      "date": "2025-12-01",
+      "url": "https://www.eia.gov/electricity/data/eia860m/",
+      "confidence": "primary"
+    },
+    {
+      "id": "sec-capex-api",
+      "group": "market",
+      "label": "SEC XBRL capex facts feed (quarterly PPE purchases when SEC_USER_AGENT set)",
+      "value": 1,
+      "unit": "feed",
+      "date": "2026-12-16",
+      "url": "https://www.sec.gov/edgar/sec-api-documentation",
+      "confidence": "primary"
+    }
+  ],
+  "construction_spend": [
+    {
+      "month": "2022-01",
+      "usd_bn": 10.96
+    },
+    {
+      "month": "2022-02",
+      "usd_bn": 10.56
+    },
+    {
+      "month": "2022-05",
+      "usd_bn": 12.13
+    },
+    {
+      "month": "2022-06",
+      "usd_bn": 12.19
+    },
+    {
+      "month": "2022-07",
+      "usd_bn": 12.75
+    },
+    {
+      "month": "2022-08",
+      "usd_bn": 13.14
+    },
+    {
+      "month": "2022-10",
+      "usd_bn": 12.82
+    },
+    {
+      "month": "2022-11",
+      "usd_bn": 13.86
+    },
+    {
+      "month": "2022-12",
+      "usd_bn": 14.24
+    },
+    {
+      "month": "2023-01",
+      "usd_bn": 15.59
+    },
+    {
+      "month": "2023-02",
+      "usd_bn": 17.92
+    },
+    {
+      "month": "2023-05",
+      "usd_bn": 18.23
+    },
+    {
+      "month": "2023-06",
+      "usd_bn": 18.73
+    },
+    {
+      "month": "2023-07",
+      "usd_bn": 19.64
+    },
+    {
+      "month": "2023-08",
+      "usd_bn": 20.5
+    },
+    {
+      "month": "2023-10",
+      "usd_bn": 23.72
+    },
+    {
+      "month": "2023-11",
+      "usd_bn": 23.86
+    },
+    {
+      "month": "2023-12",
+      "usd_bn": 24.24
+    },
+    {
+      "month": "2024-01",
+      "usd_bn": 26.41
+    },
+    {
+      "month": "2024-02",
+      "usd_bn": 28.32
+    },
+    {
+      "month": "2024-05",
+      "usd_bn": 32.27
+    },
+    {
+      "month": "2024-06",
+      "usd_bn": 35.3
+    },
+    {
+      "month": "2024-07",
+      "usd_bn": 36.12
+    },
+    {
+      "month": "2024-08",
+      "usd_bn": 36.67
+    },
+    {
+      "month": "2024-10",
+      "usd_bn": 40.05
+    },
+    {
+      "month": "2024-11",
+      "usd_bn": 40.95
+    },
+    {
+      "month": "2024-12",
+      "usd_bn": 44.7
+    },
+    {
+      "month": "2025-01",
+      "usd_bn": 45.34
+    },
+    {
+      "month": "2025-02",
+      "usd_bn": 46.41
+    },
+    {
+      "month": "2025-05",
+      "usd_bn": 48.21
+    },
+    {
+      "month": "2025-06",
+      "usd_bn": 46.85
+    },
+    {
+      "month": "2025-07",
+      "usd_bn": 47.81
+    },
+    {
+      "month": "2025-08",
+      "usd_bn": 49.05
+    },
+    {
+      "month": "2025-10",
+      "usd_bn": 54.26
+    },
+    {
+      "month": "2025-11",
+      "usd_bn": 53.04
+    },
+    {
+      "month": "2025-12",
+      "usd_bn": 55.46
+    },
+    {
+      "month": "2026-01",
+      "usd_bn": 56.21
+    },
+    {
+      "month": "2026-02",
+      "usd_bn": 57.36
+    },
+    {
+      "month": "2026-05",
+      "usd_bn": 65.69
+    },
+    {
+      "month": "2026-06",
+      "usd_bn": 72.69
+    },
+    {
+      "month": "2026-07",
+      "usd_bn": 80.72
+    },
+    {
+      "month": "2026-08",
+      "usd_bn": 89.74
+    },
+    {
+      "month": "2026-10",
+      "usd_bn": 105.19
+    }
+  ],
+  "capex": []
+}

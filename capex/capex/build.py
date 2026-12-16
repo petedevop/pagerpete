@@ -1,0 +1,208 @@
+from __future__ import annotations
+
+import json
+import subprocess
+from datetime import UTC, date, datetime
+from pathlib import Path
+
+from capex.aqueduct_join import attach_water_stress
+from capex.curated_load import (
+    load_context,
+    load_flags,
+    load_nuclear,
+    load_sites,
+    load_ticker_power,
+    load_tickers,
+)
+from capex.eia_parse import parse_generators
+from capex.epoch_map import epoch_to_sites
+from capex.fetch.census_c30 import load_construction_spend
+from capex.fetch.common import latest_cached_file
+from capex.fetch.sec_xbrl import quarters_from_companyfacts
+from capex.outputs import write_csv, write_dictionary, write_summary
+from capex.resolve import apply_flags, iter_changes, merge_sites, tickers_for_site
+from capex.validate import validate_payload
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE_DATA = ROOT / "site-data"
+NOTES = ROOT / "NOTES.md"
+
+
+def _previous_map() -> dict | None:
+    try:
+        raw = subprocess.check_output(
+            ["git", "show", "HEAD:capex/site-data/capex-map.json"],
+            cwd=ROOT.parent,
+            stderr=subprocess.DEVNULL,
+        )
+        return json.loads(raw)
+    except (subprocess.CalledProcessError, FileNotFoundError, json.JSONDecodeError):
+        return None
+
+
+def _as_of(payload_parts: list) -> str:
+    dates: list[str] = []
+    for part in payload_parts:
+        if isinstance(part, list):
+            for row in part:
+                if isinstance(row, dict):
+                    for k in ("date", "retrieved", "filed", "as_of", "month"):
+                        v = row.get(k)
+                        if v and isinstance(v, str) and len(v) >= 7:
+                            dates.append(v[:10])
+    return max(dates) if dates else date.today().isoformat()
+
+
+def run_build() -> Path:
+    run_date = date.today().isoformat()
+    now = datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+    epoch_csv = latest_cached_file("epoch", "data_centers.csv")
+    if not epoch_csv:
+        raise SystemExit("No Epoch cache — run: python -m capex fetch --only epoch")
+    tl_csv = epoch_csv.parent / "data_center_timelines.csv"
+
+    epoch_sites = epoch_to_sites(epoch_csv, tl_csv, run_date=run_date)
+    curated = load_sites()
+    sites, merge_log = merge_sites(epoch_sites, curated)
+
+    flags_by_site, extra_events = load_flags()
+    apply_flags(sites, flags_by_site)
+
+    for site in sites:
+        site.setdefault("tenants", [])
+        site.setdefault("tickers", [])
+        site.setdefault("flags", [])
+        site.setdefault("power", ["grid"])
+        site.setdefault("financing", ["unknown"])
+        site.setdefault("water_stress", None)
+        site.setdefault("mw_operating", None)
+        site.setdefault("mw_planned", None)
+        site.setdefault("mw_basis", site.get("mw_basis"))
+        site.setdefault("capex_usd_bn", None)
+        site.setdefault("first_power", None)
+        site.setdefault("announced", None)
+
+    ticker_map = load_tickers()
+    for site in sites:
+        site["tickers"] = tickers_for_site(site, ticker_map)
+
+    aqueduct_dir = ROOT / "data" / "raw" / "aqueduct" / run_date
+    if not aqueduct_dir.is_dir():
+        ad = latest_cached_file("aqueduct", "SKIPPED")
+        aqueduct_dir = ad.parent if ad else ROOT / "data" / "raw" / "aqueduct"
+        for d in (ROOT / "data" / "raw" / "aqueduct").glob("*"):
+            if d.is_dir():
+                aqueduct_dir = d
+                break
+    attach_water_stress(sites, aqueduct_dir)
+
+    eia_x = latest_cached_file("eia860m", "*.xlsx")
+    generators = []
+    if eia_x:
+        generators = parse_generators(eia_x, sites, ticker_map)
+
+    c30_file = latest_cached_file("census_c30", "privsatime.xlsx")
+    construction_spend = load_construction_spend(c30_file.parent) if c30_file else []
+
+    capex_rows: list[dict] = []
+    sec_dir = ROOT / "data" / "raw" / "sec_xbrl"
+    if sec_dir.is_dir():
+        for jf in sorted(sec_dir.glob("*.json")):
+            if jf.stem.endswith(".missing"):
+                continue
+            payload = json.loads(jf.read_text(encoding="utf-8"))
+            capex_rows.extend(quarters_from_companyfacts(payload, jf.stem.upper()))
+
+    prev = _previous_map()
+    old_by_id = {s["id"]: s for s in (prev or {}).get("sites", [])}
+    for site in sites:
+        if site["id"] in old_by_id:
+            site["first_seen"] = old_by_id[site["id"]].get("first_seen") or run_date
+        else:
+            site["first_seen"] = run_date
+
+    sites.sort(key=lambda s: (s["state"], s["id"]))
+    new_by_id = {s["id"]: s for s in sites}
+    changes = list(iter_changes(old_by_id, new_by_id)) if prev else []
+
+    sources = [
+        {
+            "id": "epoch",
+            "name": "Epoch AI Frontier Data Centers",
+            "url": "https://epoch.ai/data/data-centers",
+            "licence": "CC-BY 4.0",
+            "retrieved": run_date,
+        },
+    ]
+    if eia_x:
+        sources.append(
+            {
+                "id": "eia860m",
+                "name": "EIA-860M Preliminary Monthly Electric Generator Inventory",
+                "url": "https://www.eia.gov/electricity/data/eia860m/",
+                "licence": "public domain",
+                "retrieved": run_date,
+            }
+        )
+    if construction_spend:
+        sources.append(
+            {
+                "id": "census_c30",
+                "name": "Census C30 Private Construction Spending (privsatime.xlsx)",
+                "url": "https://www.census.gov/construction/c30/xlsx/privsatime.xlsx",
+                "licence": "public domain",
+                "retrieved": run_date,
+            }
+        )
+    if capex_rows:
+        sources.append(
+            {
+                "id": "sec_xbrl",
+                "name": "SEC XBRL company facts API",
+                "url": "https://www.sec.gov/edgar/sec-api-documentation",
+                "licence": "public domain",
+                "retrieved": run_date,
+            }
+        )
+
+    payload = {
+        "schema": 1,
+        "generated_at": now,
+        "as_of": _as_of([sites, construction_spend, capex_rows, load_context()]),
+        "sources": sources,
+        "sites": sites,
+        "events": extra_events,
+        "changes": changes,
+        "generators": generators,
+        "nuclear_deals": load_nuclear(),
+        "ticker_power": load_ticker_power(),
+        "context": load_context(),
+        "construction_spend": construction_spend,
+        "capex": sorted(capex_rows, key=lambda r: (r["ticker"], r["period_end"]), reverse=True),
+    }
+
+    validate_payload(payload)
+
+    SITE_DATA.mkdir(parents=True, exist_ok=True)
+    out = SITE_DATA / "capex-map.json"
+    out.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    write_csv(SITE_DATA / "capex-sites.csv", sites, payload["as_of"])
+    write_dictionary(SITE_DATA / "DATA-DICTIONARY.md")
+    write_summary(SITE_DATA / "summary.md", payload)
+
+    _append_notes(merge_log)
+    print(f"wrote {out} ({out.stat().st_size} bytes)")
+    return out
+
+
+def _append_notes(merge_log: list[str]) -> None:
+    block = "\n".join(["", "## Build merge log (auto)", *merge_log, ""])
+    if NOTES.is_file():
+        text = NOTES.read_text(encoding="utf-8")
+        if "## Build merge log (auto)" in text:
+            text = text.split("## Build merge log (auto)")[0].rstrip()
+        NOTES.write_text(text + block + "\n", encoding="utf-8")
+    else:
+        NOTES.write_text("# Capex pipeline notes\n" + block, encoding="utf-8")

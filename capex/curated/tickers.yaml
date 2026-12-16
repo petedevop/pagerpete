@@ -1,0 +1,83 @@
+# Company name fragments → listed parent (role for ticker_power / generators).
+entities:
+  Oracle:
+    ticker: ORCL
+    role: hyperscaler
+  Microsoft:
+    ticker: MSFT
+    role: hyperscaler
+  Google:
+    ticker: GOOGL
+    role: hyperscaler
+  Meta:
+    ticker: META
+    role: hyperscaler
+  Amazon:
+    ticker: AMZN
+    role: hyperscaler
+  CoreWeave:
+    ticker: CRWV
+    role: neocloud
+  Coreweave:
+    ticker: CRWV
+    role: neocloud
+  Nebius:
+    ticker: NBIS
+    role: neocloud
+  IREN:
+    ticker: IREN
+    role: miner_host
+  Iris Energy:
+    ticker: IREN
+    role: miner_host
+  Applied Digital:
+    ticker: APLD
+    role: miner_host
+  TeraWulf:
+    ticker: WULF
+    role: miner_host
+  Hut 8:
+    ticker: HUT
+    role: miner_host
+  Core Scientific:
+    ticker: CORZ
+    role: miner_host
+  Cipher Mining:
+    ticker: CIFR
+    role: miner_host
+  Galaxy Digital:
+    ticker: GLXY
+    role: miner_host
+  Vistra:
+    ticker: VST
+    role: utility
+  Constellation Energy:
+    ticker: CEG
+    role: utility
+  NRG Energy:
+    ticker: NRG
+    role: utility
+  Talen Energy:
+    ticker: TLN
+    role: utility
+  Entergy:
+    ticker: ETR
+    role: utility
+  Southern Company:
+    ticker: SO
+    role: utility
+  Duke Energy:
+    ticker: DUK
+    role: utility
+  American Electric Power:
+    ticker: AEP
+    role: utility
+  NextEra:
+    ticker: NEE
+    role: utility
+  Bloom Energy:
+    ticker: BE
+    role: equipment
+  SpaceXAI:
+    ticker: null
+    role: null

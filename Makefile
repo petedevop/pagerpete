@@ -297,6 +297,19 @@ favicon:
 
 check: lint typecheck test test-web test-scripts schema site dist dryrun
 
+capex-install:
+	$(MAKE) -C capex install
+
+capex-fetch:
+	$(MAKE) -C capex fetch
+
+capex-build: capex-install
+	$(MAKE) -C capex fetch
+	$(MAKE) -C capex build
+
+capex-check:
+	$(MAKE) -C capex check
+
 # Git gate runs first (fail fast) and last (catch anything the checks regenerated).
 predeploy:
 	node scripts/deploy-git-check.mjs

@@ -6,6 +6,7 @@
 node_modules/
 .DS_Store
 .pagerpete/
+pagerpete/
 .local/
 .browser-verify/
 test-results/
@@ -15,6 +16,8 @@ test-results/
 dist/
 coverage/
 docs/ai/plans/
+capex/data/
+capex/.venv/
 wrangler.deploy.jsonc*
 *.log
 *.pem

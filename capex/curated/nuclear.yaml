@@ -1,0 +1,47 @@
+- id: crane-msft
+  name: Crane Clean Energy Center (TMI-1 restart)
+  state: PA
+  lat: 40.15
+  lon: -76.72
+  buyer: Microsoft
+  tickers: [MSFT, CEG]
+  mw: 835
+  kind: restart
+  target: "2027"
+  url: https://blogs.microsoft.com/on-the-issues/2024/09/20/three-mile-island-crane-clean-energy-center/
+
+- id: susquehanna-amzn
+  name: Susquehanna nuclear site PPA (Talen–Amazon)
+  state: PA
+  lat: 41.09
+  lon: -76.15
+  buyer: Amazon
+  tickers: [AMZN, TLN]
+  mw: 960
+  kind: ppa
+  target: "2030s"
+  url: https://www.aboutamazon.com/news/aws/aws-talen-energy-nuclear-power-agreement
+
+- id: clinton-meta
+  name: Clinton Clean Energy Center PPA (Constellation–Meta)
+  state: IL
+  lat: 40.17
+  lon: -88.83
+  buyer: Meta
+  tickers: [META, CEG]
+  mw: 1100
+  kind: ppa
+  target: "2030"
+  url: https://www.constellationenergy.com/newsroom/2024/meta-expands-nuclear-energy-purchases.html
+
+- id: kairos-google
+  name: Kairos Power SMR project (Google energy agreement)
+  state: TN
+  lat: 35.96
+  lon: -83.92
+  buyer: Google
+  tickers: [GOOGL]
+  mw: 50
+  kind: smr
+  target: "2030"
+  url: https://blog.google/outreach-initiatives/sustainability/google-kairos-power-nuclear-energy-agreement/
