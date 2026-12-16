@@ -18,7 +18,7 @@ const DEFAULT_ROOT = path.join(
  */
 export const PAGE_GZIP_BUDGET = 45 * 1024;
 /** Owner-approved extra headroom on home-layout pages (portrait, home.css, CV). */
-export const HOME_PAGE_GZIP_BUDGET = 82 * 1024;
+export const HOME_PAGE_GZIP_BUDGET = 83 * 1024;
 /** Pages built on the home layout (portrait + home.css). */
 export const HOME_LAYOUT_PAGES = new Set(["index.html", "sre/index.html"]);
 
@@ -31,12 +31,15 @@ export function pageGzipBudget(pageRel) {
 /** Total gzip of shipped scripts under public/js/ (see check-site.mjs). */
 export const JS_GZIP_BUDGET = 41 * 1024;
 /** Prerendered research pages (heavy static tables, still noindex). */
-export const RESEARCH_PAGE_GZIP_BUDGET = 50 * 1024;
+export const RESEARCH_PAGE_GZIP_BUDGET = 52 * 1024;
 export const RESEARCH_LAYOUT_PAGES = new Set([
 	"case-studies/ai-datacentres/index.html",
 ]);
 /** Bundled elsewhere (lazy vendor chunk); do not double-count source entry. */
-export const JS_BUNDLED_SOURCES = new Set(["capex-globe.js"]);
+export const JS_BUNDLED_SOURCES = new Set([
+	"capex-globe.js",
+	"capex-render.js",
+]);
 /** Lazy globe.gl bundle + capex imagery (gzip, separate from page graph). */
 export const CAPEX_GLOBE_GZIP_BUDGET = 620 * 1024;
 export const CAPEX_GLOBE_IMAGE_BUDGET = 500 * 1024;

@@ -50,7 +50,8 @@ for (const route of ROUTES) {
 		expect(head.canonical).toBe(`https://pagerpete.com${route}`);
 		expect(head.ogUrl ?? head.canonical).toBe(head.canonical);
 		expect(head.ogTitle).toBeTruthy();
-		expect(head.ogImage).toBe("https://pagerpete.com/og.png");
+		const wantOg = spec.ogImage ?? "https://pagerpete.com/og.png";
+		expect(head.ogImage).toBe(wantOg);
 		expect(head.viewport).toContain("width=device-width");
 		expect(head.h1).toBe(1);
 		expect(Boolean(head.robots?.includes("noindex"))).toBe(

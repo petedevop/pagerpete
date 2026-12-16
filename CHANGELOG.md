@@ -2,6 +2,11 @@
 
 Notable public-facing changes for [pagerpete.com](https://pagerpete.com). Format inspired by Keep a Changelog.
 
+## 2026-12-16 — US AI data centre case study
+
+- New case study at `/case-studies/ai-datacentres/`: interactive globe plus prerendered tables for 41 US AI mega-campuses (Epoch, EIA, Census, curated events), with CSV/JSON download.
+- Linked from the homepage with a static thumbnail; added to `sitemap.xml`.
+
 ## 2026-12-16 — Fractional data engineer for funds
 
 - Homepage repositioned for hedge funds, quant teams and small finance firms: Peter works as their fractional data engineer, and everything he builds belongs to the client, in the client's own accounts.

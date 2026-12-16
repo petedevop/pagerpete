@@ -1,6 +1,6 @@
 // @ts-check
 import Globe from "globe.gl";
-import { parseHash, serialiseHash, siteCapexBn, siteIsTroubled, sitePlannedMw, statusColor } from "./capex-render.js?v=d587356a8f00";
+import { parseHash, serialiseHash, siteCapexBn, siteIsTroubled, sitePlannedMw, statusColor } from "./capex-render.js?v=8ce2537bfe38";
 import { prefersReducedMotion } from "./motion.js?v=439279e0bba4";
 
 /** @typedef {import("./capex-render.js").CapexSite} CapexSite */

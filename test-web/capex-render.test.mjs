@@ -87,7 +87,8 @@ describe("capex-render fixtures", () => {
 		const data = await load();
 		const t = computeHeadlineTiles(data);
 		assert.equal(t.siteCount, data.sites.length);
-		assert.ok(t.plannedMw > 0);
+		const itSites = data.sites.filter((s) => s.mw_basis !== "facility");
+		if (itSites.length) assert.ok(t.plannedMw > 0);
 		assert.ok(t.totalCapexBn > 0);
 		assert.ok(t.flaggedCount >= 2);
 	});

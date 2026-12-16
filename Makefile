@@ -118,8 +118,15 @@ capex:
 	node scripts/bundle-capex-globe.mjs
 	node scripts/stamp-assets.mjs
 
+capex-import:
+	node scripts/capex-import.mjs
+	node scripts/prerender-capex.mjs
+	node scripts/bundle-capex-globe.mjs
+	node scripts/stamp-assets.mjs
+
 capex-poster:
 	node scripts/capex-poster.mjs
+	node scripts/capex-home-thumb.mjs
 
 site:
 	node scripts/prerender-testimonials.mjs --check

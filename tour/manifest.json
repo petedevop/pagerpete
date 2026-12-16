@@ -41,8 +41,8 @@
 			}
 		},
 		"/case-studies/ai-datacentres/": {
-			"title": "AI datacentres capex map",
-			"noindex": true,
+			"title": "US AI data centre capex map",
+			"ogImage": "https://pagerpete.com/case-studies/ai-datacentres/og.png",
 			"required": ["#capex-globe-mount", ".capex-tiles"],
 			"inventory": {
 				"button button.capex-globe-btn": "capex.spec.mjs",

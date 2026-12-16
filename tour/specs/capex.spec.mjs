@@ -2,13 +2,12 @@
 import { expect, test } from "../lib/fixtures.mjs";
 
 test.describe("capex case study", () => {
-	test("fixture page, noindex, downloads @gate", async ({ page }) => {
+	test("live page, downloads, headline tiles @gate", async ({ page }) => {
 		await page.goto("/case-studies/ai-datacentres/");
-		await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-			"content",
-			/noindex/,
-		);
-		await expect(page.locator("h1")).toContainText(/datacentre/i);
+		await expect(page.locator("h1")).toContainText(/data centre/i);
+		await expect(
+			page.locator(".capex-tiles .capex-tile-v").first(),
+		).not.toBeEmpty();
 		const res = await page.request.get(
 			"/case-studies/ai-datacentres/data/capex-map.json",
 		);

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T19:17:31Z",
+  "generated_at": "2026-12-16T19:45:51Z",
   "as_of": "2026-12-16",
   "sources": [
     {
@@ -1524,7 +1524,7 @@
       "tickers": [
         "ORCL"
       ],
-      "text": "Trade press coverage of Oracle force majeure notice on New Mexico campus.",
+      "text": "Trade press coverage of Oracle force majeure notice on NM campus.",
       "url": "https://techcrunch.com/2026/09/24/oracle-sends-force-majeure-notice-on-its-new-mexico-stargate-data-center/",
       "confidence": "press"
     },

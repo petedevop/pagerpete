@@ -52,6 +52,19 @@ export function siteOperatingMw(s) {
 	return v == null ? 0 : Number(v) || 0;
 }
 
+/** IT-basis MW for national totals (excludes facility-basis campuses). */
+/** @param {CapexSite} s */
+export function siteItPlannedMw(s) {
+	if (s.mw_basis === "facility") return 0;
+	return sitePlannedMw(s);
+}
+
+/** @param {CapexSite} s */
+export function siteItOperatingMw(s) {
+	if (s.mw_basis === "facility") return 0;
+	return siteOperatingMw(s);
+}
+
 /** @param {CapexSite} s */
 export function siteCapexBn(s) {
 	const v = s.capex_usd_bn ?? s.capex_bn;
@@ -67,6 +80,12 @@ export function siteAnnounced(s) {
 export function siteIsTroubled(s) {
 	if (s.troubled || s.flagged) return true;
 	if (s.status === "paused" || s.status === "cancelled") return true;
+	return (s.flags || []).some((f) => TROUBLE_KINDS.has(f.kind));
+}
+
+/** Headline $bn at flagged sites (pause / force_majeure / cancel only; matches A summary). */
+/** @param {CapexSite} s */
+export function siteHasTroubleFlag(s) {
 	return (s.flags || []).some((f) => TROUBLE_KINDS.has(f.kind));
 }
 
@@ -283,10 +302,10 @@ export function heightScale(values, maxPx = 120) {
 /** @param {CapexMapData} data */
 export function computeHeadlineTiles(data) {
 	const sites = data.sites || [];
-	const plannedMw = sites.reduce((a, s) => a + sitePlannedMw(s), 0);
-	const operatingMw = sites.reduce((a, s) => a + siteOperatingMw(s), 0);
+	const plannedMw = sites.reduce((a, s) => a + siteItPlannedMw(s), 0);
+	const operatingMw = sites.reduce((a, s) => a + siteItOperatingMw(s), 0);
 	const capex = sites.reduce((a, s) => a + siteCapexBn(s), 0);
-	const troubledCapex = sites.filter((s) => siteIsTroubled(s)).reduce((a, s) => a + siteCapexBn(s), 0);
+	const troubledCapex = sites.filter((s) => siteHasTroubleFlag(s)).reduce((a, s) => a + siteCapexBn(s), 0);
 	const pctOperating = plannedMw > 0 ? (operatingMw / plannedMw) * 100 : null;
 	const spend = data.construction_spend || [];
 	const latest = spend[spend.length - 1];
@@ -369,13 +388,69 @@ export function computeFindings(data, filtered) {
 			fallback: true,
 		};
 	}
-	const seed = data.findings_seed || [];
-	const top = computeStateLeaderboard({ ...data, sites }).slice(0, 2);
-	const lead = top.map((r) => `${r.state} leads with ${formatGw(r.mw)} in-sample.`).join(" ");
-	return {
-		items: [lead, ...seed].filter(Boolean).slice(0, 6),
-		fallback: false,
+	const items = buildFindingSentences({ ...data, sites });
+	return { items: items.slice(0, 6), fallback: false };
+}
+
+/** @param {CapexMapData} data */
+function buildFindingSentences(data) {
+	const sites = data.sites || [];
+	const spend = data.construction_spend || [];
+	const gens = data.generators || [];
+	/** @type {string[]} */
+	const out = [];
+
+	if (spend.length >= 2) {
+		const latest = spend[spend.length - 1];
+		const prevYear = spend.find((r) => r.month === `${Number(latest.month.slice(0, 4)) - 1}-${latest.month.slice(5, 7)}`);
+		const yoy = prevYear && prevYear.usd_bn ? (100 * (latest.usd_bn - prevYear.usd_bn)) / prevYear.usd_bn : null;
+		const flagged = sites.filter((s) => (s.flags || []).some((f) => TROUBLE_KINDS.has(f.kind) && (f.date || "") >= "2026-10-01"));
+		const flaggedBn = flagged.reduce((a, s) => a + siteCapexBn(s), 0);
+		const yoyText = yoy != null ? `${yoy.toFixed(0)}%` : "n/a";
+		out.push(`Construction spend is up ${yoyText} year on year (Census C30, ${formatMonth(latest.month)}), whilst ${flagged.length} flagged site(s) on this map carry ${formatBn(flaggedBn)} since October 2026. That juxtaposition does not prove cause; it does show money and trouble moving on different clocks.`);
+	}
+
+	const gasSites = sites.filter((s) => (s.power || []).includes("gas_onsite") || (s.power || []).includes("fuel_cell"));
+	const gridOnly = sites.filter((s) => !gasSites.includes(s));
+	const opPct = (/** @type {CapexSite[]} */ group) => {
+		const ann = group.reduce((a, s) => a + sitePlannedMw(s), 0);
+		const op = group.reduce((a, s) => a + siteOperatingMw(s), 0);
+		return ann > 0 ? (100 * op) / ann : 0;
 	};
+	if (gasSites.length >= 3 && gridOnly.length >= 3) {
+		out.push(`${opPct(gasSites).toFixed(0)}% of announced IT MW is already operating at on-site gas or fuel-cell sites, against ${opPct(gridOnly).toFixed(0)}% at grid-only campuses. Power choice alone does not explain every delay, but the gap is visible in the filings.`);
+	}
+
+	const ratios = sites
+		.map((s) => {
+			const c = siteCapexBn(s);
+			const m = sitePlannedMw(s);
+			if (!c || !m) return null;
+			return { ratio: (c * 1000) / m, id: s.id };
+		})
+		.filter(Boolean);
+	if (ratios.length >= 5) {
+		const vals = ratios.map((r) => r.ratio).sort((a, b) => a - b);
+		const med = vals[Math.floor(vals.length / 2)];
+		out.push(`Announced $ per IT MW clusters around $${med.toFixed(0)}m/MW on this sample (IT MW basis). The spread is wide; treat outliers as a prompt to read the footnotes, not as fair value.`);
+	}
+
+	const totalGas = gens.filter((g) => String(g.tech || "").startsWith("gas")).reduce((a, g) => a + (Number(g.mw) || 0), 0);
+	const listedGas = gens.filter((g) => String(g.tech || "").startsWith("gas") && (g.tickers || []).length).reduce((a, g) => a + (Number(g.mw) || 0), 0);
+	if (totalGas > 0) {
+		const share = (100 * listedGas) / totalGas;
+		out.push(`EIA-860M shows ${formatGw(totalGas)} of planned or under-construction gas within 50 km of a mapped campus; ${share.toFixed(0)}% of that capacity names a listed owner in our ticker map. The rest is still useful geography, not a clean trade.`);
+	}
+
+	const tp = (data.ticker_power || []).filter((r) => r.secured_mw && r.live_mw && Number(r.secured_mw) > 0);
+	if (tp.length >= 3) {
+		const med = tp.map((r) => Number(r.live_mw) / Number(r.secured_mw)).sort((a, b) => a - b)[Math.floor(tp.length / 2)] * 100;
+		out.push(`Where companies publish secured versus live MW, the median live share is about ${med.toFixed(0)}%. Definitions differ by issuer; compare within a ticker, not across them.`);
+	} else if (tp.length === 0) {
+		out.push(`Few miner-host and neocloud filers in this cut publish secured, contracted and live MW in one table. Site MW on the map still shows dispersion; the secured-versus-live bars stay sparse until filings fill in.`);
+	}
+
+	return out.length ? out : ["Findings will populate as more sites clear the MW and source threshold."];
 }
 
 /** @typedef {{ month?: string, status?: string, state?: string, troubled?: boolean, ticker?: string }} CapexFilters */
@@ -465,8 +540,8 @@ export function headlineTiles(data) {
 	const pct = t.pctOperating != null && Number.isFinite(t.pctOperating) ? `${t.pctOperating.toFixed(0)}% operating` : "—";
 	const cells = [
 		{ k: "$bn announced", v: formatBn(t.totalCapexBn) },
-		{ k: "GW announced", v: formatGw(t.plannedMw) },
-		{ k: "MW operating share", v: pct },
+		{ k: "GW announced (IT)", v: formatGw(t.plannedMw) },
+		{ k: "IT MW operating share", v: pct },
 		{ k: "$bn at troubled sites", v: formatBn(t.troubledCapexBn) },
 	];
 	return `<div class="capex-tiles" aria-label="Headline metrics">
@@ -481,6 +556,16 @@ ${cells
 </div>`;
 }
 
+/** @param {CapexContextCard} c */
+function contextSourceHref(c) {
+	const url = c.url || "#";
+	if (c.confidence === "social") {
+		const m = url.match(/x\.com\/([^/?#]+)/i);
+		if (m) return `https://x.com/${m[1]}`;
+	}
+	return url;
+}
+
 /** @param {CapexMapData} data @param {"money"|"grid"|"market"} group */
 export function contextCards(data, group) {
 	const cards = (data.context || []).filter((c) => c.group === group);
@@ -490,10 +575,11 @@ ${cards
 	.map((c) => {
 		const label = c.label || c.title || c.id;
 		const val = c.value != null ? `${c.value} ${c.unit || ""}`.trim() : c.metric || "";
+		const conf = c.confidence === "social" ? "unverified social" : escapeHtml(c.confidence || "");
 		return `  <article class="capex-context-card">
     <h3 class="capex-context-title">${escapeHtml(label)}</h3>
     <p class="capex-context-metric">${escapeHtml(val)}</p>
-    <p class="capex-context-body"><a href="${escapeHtml(c.url || "#")}">Source</a> · ${escapeHtml(formatDate(c.date))} · ${escapeHtml(c.confidence || "")}</p>
+    <p class="capex-context-body"><a href="${escapeHtml(contextSourceHref(c))}">Source</a> · ${escapeHtml(formatDate(c.date))} · ${conf}</p>
   </article>`;
 	})
 	.join("\n")}
@@ -583,21 +669,66 @@ ${rows.map((r) => `  <li><span class="capex-leaderboard-st">${escapeHtml(r.state
 </ol>`;
 }
 
+/** @param {string} ticker @param {CapexMapData} data */
+function tickerSiteStats(ticker, data) {
+	const sites = (data.sites || []).filter((s) => (s.tickers || []).includes(ticker));
+	const mwA = sites.reduce((a, s) => a + sitePlannedMw(s), 0);
+	const mwO = sites.reduce((a, s) => a + siteOperatingMw(s), 0);
+	const capex = sites.reduce((a, s) => a + siteCapexBn(s), 0);
+	const pct = mwA > 0 ? ((100 * mwO) / mwA).toFixed(0) : "—";
+	return { sites, mwA, mwO, capex, pct, lead: sites.sort((a, b) => siteCapexBn(b) - siteCapexBn(a))[0] };
+}
+
 /** @param {CapexMapData} data */
 export function spotlightsHtml(data) {
+	const orcl = tickerSiteStats("ORCL", data);
+	const crwv = tickerSiteStats("CRWV", data);
+	const goog = tickerSiteStats("GOOGL", data);
+	const minerTickers = ["IREN", "APLD", "WULF"];
+	const minerSites = (data.sites || []).filter((s) => (s.tickers || []).some((t) => minerTickers.includes(t)));
+	const minerMwA = minerSites.reduce((a, s) => a + sitePlannedMw(s), 0);
+	const minerMwO = minerSites.reduce((a, s) => a + siteOperatingMw(s), 0);
+
 	const cards = [
-		{ title: "Oracle", ticker: "ORCL", copy: "Fixture spotlight on Project Jupiter-style exposure." },
-		{ title: "CoreWeave & neoclouds", ticker: "CRWV", copy: "Fixture secured vs contracted vs live bars." },
-		{ title: "Miner-hosts", ticker: "IREN", copy: "Fixture miner-host secured/live gap." },
-		{ title: "Hyperscaler scale", ticker: "MSFT", copy: "Fixture campus MW and quarterly capex." },
+		{
+			title: "Oracle",
+			ticker: "ORCL",
+			show: orcl.sites.length > 0,
+			copy: (() => {
+				const jupiter = orcl.sites.find((s) => s.id.includes("jupiter"));
+				const jBn = jupiter ? formatBn(siteCapexBn(jupiter)) : "a stated $ figure";
+				return `Oracle links to ${orcl.sites.length} mapped campus(es) with ${formatGw(orcl.mwA)} announced and ${formatGw(orcl.mwO)} operating (${orcl.pct}% of announced IT MW). Project Jupiter (NM) still shows ${jBn} announced, with a September 2026 force majeure notice on the record alongside a later press interview saying the schedule holds.`;
+			})(),
+			lead: orcl.lead,
+		},
+		{
+			title: "CoreWeave & neoclouds",
+			ticker: "CRWV",
+			show: crwv.sites.length > 0,
+			copy: `CoreWeave appears on ${crwv.sites.length} sites here, ${formatGw(crwv.mwA)} announced and ${formatGw(crwv.mwO)} operating (${crwv.pct}% operating). Neocloud equity stories run ahead of filed MW; this map keeps to what Epoch and EIA tie to coordinates.`,
+			lead: crwv.lead,
+		},
+		{
+			title: "Miner-hosts",
+			ticker: "IREN",
+			show: minerSites.length > 0,
+			copy: `Miner-host names on the map (IREN, APLD, WULF and others) sum to ${formatGw(minerMwA)} announced IT MW and ${formatGw(minerMwO)} operating. Where SEC filings state secured capacity, the secured-versus-live bars above show how much is still on paper.`,
+			lead: minerSites.sort((a, b) => sitePlannedMw(b) - sitePlannedMw(a))[0],
+		},
+		{
+			title: "Google (hyperscaler)",
+			ticker: "GOOGL",
+			show: goog.sites.length > 0,
+			copy: `Alphabet has the widest footprint in this cut: ${goog.sites.length} sites, ${formatGw(goog.mwA)} announced, ${formatGw(goog.mwO)} operating (${goog.pct}% operating), ${formatBn(goog.capex)} on campuses with a stated $ figure. Ohio and Oklahoma clusters dominate the state leaderboard.`,
+			lead: goog.lead,
+		},
 	];
-	const byTicker = (t) => (data.sites || []).filter((s) => (s.tickers || []).includes(t));
+
 	return `<div class="capex-spotlights">
 ${cards
+	.filter((c) => c.show)
 	.map((c) => {
-		const sites = byTicker(c.ticker);
-		if (!sites.length && !(data.ticker_power || []).some((r) => r.ticker === c.ticker)) return "";
-		const lead = sites[0];
+		const lead = c.lead;
 		return `  <article class="capex-spotlight">
     <h3>${escapeHtml(c.title)}</h3>
     <p>${escapeHtml(c.copy)}</p>
@@ -605,7 +736,6 @@ ${cards
     <button type="button" class="capex-link-btn" data-capex-ticker="${escapeHtml(c.ticker)}">Show on globe</button>
   </article>`;
 	})
-	.filter(Boolean)
 	.join("\n")}
 </div>`;
 }
@@ -682,9 +812,12 @@ ${items.map((d) => `  <li><a href="${escapeHtml(d.href)}" download>${escapeHtml(
 /** @param {CapexMapData} data */
 export function methodologyHtml(data) {
 	const sources = data.sources || [];
+	const asOf = data.as_of || "";
+	const generated = data.generated_at || "";
 	return `<div class="capex-methodology">
-  <p>Fixture methodology placeholder. Point-in-time sources listed below; unknowns stay blank.</p>
-  <ul>${sources.map((s) => `<li>${escapeHtml(s.name)} (${escapeHtml(s.licence)}) · retrieved ${escapeHtml(s.retrieved)}</li>`).join("")}</ul>
-  <p class="capex-micro">Analysis, not investment advice. NASA Blue Marble imagery credit in globe section.</p>
+  <p>Point-in-time map as of ${escapeHtml(asOf)}. Each site row links to at least one primary source; unknown MW or $ fields stay blank rather than estimated. Social posts appear only as dated flags marked unverified. IT MW totals use the IT basis where Epoch states it; mixed-basis sites are not summed silently.</p>
+  <ul>${sources.map((s) => `<li><a href="${escapeHtml(s.url)}">${escapeHtml(s.name)}</a> (${escapeHtml(s.licence)}) · retrieved ${escapeHtml(s.retrieved)}</li>`).join("")}</ul>
+  <p>Campus list and coordinates: Epoch AI Frontier Data Centers (CC-BY 4.0). Gas and nuclear layer: EIA-860M planned and under-construction units. Construction spend: Census C30 private data-centre series (SAAR). Curated pauses, nuclear deals and headline context stats are hand-entered with source URLs and confidence tags.</p>
+  <p class="capex-micro">Generated ${escapeHtml(formatDate(generated))}. Analysis, not investment advice. Globe imagery: site-hosted earth texture; credit NASA Blue Marble where used.</p>
 </div>`;
 }

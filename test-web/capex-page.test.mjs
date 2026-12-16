@@ -14,8 +14,8 @@ const html = readFileSync(PAGE, "utf8");
 const data = JSON.parse(readFileSync(DATA, "utf8"));
 
 describe("capex case study page", () => {
-	it("is noindex and loads capex-page module", () => {
-		assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+	it("is indexable and loads capex-page module", () => {
+		assert.doesNotMatch(html, /noindex/i);
 		assert.match(
 			html,
 			/<script type="module" src="\/js\/capex-page\.js(?:\?v=[a-f0-9]+)?"><\/script>/,

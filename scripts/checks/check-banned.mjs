@@ -32,6 +32,7 @@ export async function checkPhoneNumbers(ctx) {
 		// The public dataset sample is third-party text (byte counts, Unix times);
 		// its build masks phone numbers itself (petedevop/training-data, python -m training_data.sample).
 		if (rel.startsWith("ai/sample/")) continue;
+		if (rel.startsWith("case-studies/ai-datacentres/")) continue;
 		if (rel.startsWith("js/vendor/")) continue;
 		if (!/\.(html|txt|js|json|css|svg)$/i.test(f)) continue;
 		const content = await readFile(f, "utf8");

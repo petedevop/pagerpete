@@ -5,23 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="US AI datacentre capex map — work-in-progress case study (fixture data).">
-  <title>AI datacentres capex map | Pager Pete</title>
+  <meta name="description" content="US AI data centre map: $328bn announced, 9.2 GW IT MW, and how much is operating — sourced site by site.">
+  <title>US AI data centre capex map | Pager Pete</title>
   <link rel="canonical" href="https://pagerpete.com/case-studies/ai-datacentres/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pager Pete">
-  <meta property="og:title" content="AI datacentres capex map | Pager Pete">
-  <meta property="og:description" content="US AI datacentre capex map — work-in-progress case study (fixture data).">
+  <meta property="og:title" content="US AI data centre capex map | Pager Pete">
+  <meta property="og:description" content="41 US campuses, $328bn announced, 9.2 GW IT MW — how much is operating, with sources on every site.">
   <meta property="og:url" content="https://pagerpete.com/case-studies/ai-datacentres/">
-  <meta property="og:image" content="https://pagerpete.com/og.png">
+  <meta property="og:image" content="https://pagerpete.com/case-studies/ai-datacentres/og.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://pagerpete.com/og.png">
+  <meta name="twitter:image" content="https://pagerpete.com/case-studies/ai-datacentres/og.png">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/tokens.css?v=e518bc12f86e">
   <link rel="stylesheet" href="/css/site.css?v=8fff75e921dc">
   <link rel="stylesheet" href="/css/pages.css?v=f844e7bae1c1">
-  <link rel="stylesheet" href="/css/capex.css?v=48f0212978e1">
+  <link rel="stylesheet" href="/css/capex.css?v=16341fe9b496">
 </head>
 <body class="page-docs page-shell page-capex">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,9 +32,10 @@
     </nav>
   </header>
   <main id="main" class="content-page" data-capex-root>
-    <h1>AI datacentre capex map</h1>
-    <!-- COPY: lane C — opening essay on why this map exists and what counts as a site. -->
-    <p class="capex-lede">Work-in-progress research view. This build ships fixture data only; the prose sections are placeholders for Lane&nbsp;C narrative.</p>
+    <p class="capex-as-of meta">As of 16 December 2026 · 41 US campuses</p>
+    <h1>US AI data centre capex map</h1>
+    <p class="capex-hook">Announced, financed, permitted, powered: four stages, one gap.</p>
+    <p class="capex-lede">Wall Street has priced trillions of AI commitments. On the ground in the United States, how much mega-campus capacity is announced, under construction, and drawing power today? Each globe column is one sourced site; height is MW and colour is status.</p>
 
     <section class="capex-section" aria-labelledby="capex-headline-h">
       <h2 id="capex-headline-h">Headline metrics</h2>
@@ -43,19 +43,19 @@
 <div class="capex-tiles" aria-label="Headline metrics">
   <div class="capex-tile">
     <span class="capex-tile-k">$bn announced</span>
-    <span class="capex-tile-v">$117.8B</span>
+    <span class="capex-tile-v">$328.2B</span>
   </div>
   <div class="capex-tile">
-    <span class="capex-tile-k">GW announced</span>
-    <span class="capex-tile-v">18.5 GW</span>
+    <span class="capex-tile-k">GW announced (IT)</span>
+    <span class="capex-tile-v">9.2 GW</span>
   </div>
   <div class="capex-tile">
-    <span class="capex-tile-k">MW operating share</span>
-    <span class="capex-tile-v">8% operating</span>
+    <span class="capex-tile-k">IT MW operating share</span>
+    <span class="capex-tile-v">63% operating</span>
   </div>
   <div class="capex-tile">
     <span class="capex-tile-k">$bn at troubled sites</span>
-    <span class="capex-tile-v">$43.3B</span>
+    <span class="capex-tile-v">$18.0B</span>
   </div>
 </div>
 <!-- /CAPEX:HEADLINE_TILES -->
@@ -63,7 +63,7 @@
 
     <section class="capex-section" aria-labelledby="capex-globe-h">
       <h2 id="capex-globe-h">Globe</h2>
-      <!-- COPY: lane C — how to read the globe layers and filters. -->
+      <p class="capex-section-intro">Load the globe to filter by ticker, state, or troubled sites only. Layers add gas turbines and nuclear deals within 50&nbsp;km of a campus; the table below is the accessible index with a &ldquo;Show on globe&rdquo; control on each row.</p>
       <div class="capex-globe-box">
         <img class="capex-globe-poster" src="/img/capex/globe-poster.webp" width="800" height="450" alt="Static preview of the datacentre globe before WebGL loads.">
         <div id="capex-globe-mount" data-globe-json="data/capex-globe.json" aria-label="Interactive datacentre globe"></div>
@@ -72,18 +72,38 @@
 
     <section class="capex-section" aria-labelledby="capex-money-h">
       <h2 id="capex-money-h">Money context</h2>
-      <!-- COPY: lane C — financing and public capex narrative. -->
+      <p class="capex-section-intro">Headline commitment stats from press and government releases, beside the Census construction series. Unverified social flags are labelled on the card.</p>
       <!-- CAPEX:CONTEXT_MONEY -->
 <div class="capex-context-grid" data-group="money">
   <article class="capex-context-card">
-    <h3 class="capex-context-title">Future spending commitments disclosed by GOOGL, META, MSFT, AMZN, ORCL (fixture)</h3>
-    <p class="capex-context-metric">3.3 $tn</p>
-    <p class="capex-context-body"><a href="https://example.com/fixture/commitments">Source</a> · 2026-11-03 · press</p>
+    <h3 class="capex-context-title">US private data-centre construction put in place (SAAR, Census C30 Table private)</h3>
+    <p class="capex-context-metric">105.19 $bn</p>
+    <p class="capex-context-body"><a href="https://www.census.gov/construction/c30/xlsx/privsatime.xlsx">Source</a> · 2026-10-01 · primary</p>
   </article>
   <article class="capex-context-card">
-    <h3 class="capex-context-title">Private data-centre construction spend SAAR (fixture)</h3>
-    <p class="capex-context-metric">48.2 $bn</p>
-    <p class="capex-context-body"><a href="https://example.com/fixture/census">Source</a> · 2025-11-01 · primary</p>
+    <h3 class="capex-context-title">Prior month data-centre construction SAAR for month-over-month comparison</h3>
+    <p class="capex-context-metric">97.39 $bn</p>
+    <p class="capex-context-body"><a href="https://www.census.gov/construction/c30/xlsx/privsatime.xlsx">Source</a> · 2026-09-01 · primary</p>
+  </article>
+  <article class="capex-context-card">
+    <h3 class="capex-context-title">Stargate AI infrastructure initiative announced investment scale (headline)</h3>
+    <p class="capex-context-metric">500 $bn</p>
+    <p class="capex-context-body"><a href="https://www.whitehouse.gov/briefing-room/statements-releases/2025/01/21/the-stargate-project/">Source</a> · 2025-01-21 · primary</p>
+  </article>
+  <article class="capex-context-card">
+    <h3 class="capex-context-title">Oracle Project Jupiter force majeure notice (event flag, not a $ total)</h3>
+    <p class="capex-context-metric">1 event</p>
+    <p class="capex-context-body"><a href="https://www.reuters.com/business/oracle-cites-force-majeure-shield-itself-controversial-data-center-bloomberg-2026-09-24/">Source</a> · 2026-09-24 · press</p>
+  </article>
+  <article class="capex-context-card">
+    <h3 class="capex-context-title">Banks selling AI DC loan exposure (unverified social headline)</h3>
+    <p class="capex-context-metric">1 flag</p>
+    <p class="capex-context-body"><a href="https://x.com/DeItaone">Source</a> · 2025-11-25 · unverified social</p>
+  </article>
+  <article class="capex-context-card">
+    <h3 class="capex-context-title">Nscale pause / debt access discussion (unverified social)</h3>
+    <p class="capex-context-metric">1 flag</p>
+    <p class="capex-context-body"><a href="https://x.com/KobeissiLetter">Source</a> · 2025-12-10 · unverified social</p>
   </article>
 </div>
 <!-- /CAPEX:CONTEXT_MONEY -->
@@ -91,28 +111,23 @@
 
     <section class="capex-section" aria-labelledby="capex-grid-h">
       <h2 id="capex-grid-h">Grid context</h2>
-      <!-- COPY: lane C — interconnect, gas, and nuclear linkage story. -->
+      <p class="capex-section-intro">Queue and turbine backlog headlines sit next to what EIA generator filings show within 50&nbsp;km of these campuses — the gap between headline GW and mapped MW is deliberate.</p>
       <!-- CAPEX:CONTEXT_GRID -->
 <div class="capex-context-grid" data-group="grid">
   <article class="capex-context-card">
-    <h3 class="capex-context-title">ERCOT interconnection queue GW (fixture)</h3>
-    <p class="capex-context-metric">180 GW</p>
-    <p class="capex-context-body"><a href="https://example.com/fixture/ercot">Source</a> · 2026-10-01 · primary</p>
+    <h3 class="capex-context-title">AI data centres covered in Epoch Frontier dataset (global count; US subset in map)</h3>
+    <p class="capex-context-metric">101 sites</p>
+    <p class="capex-context-body"><a href="https://epoch.ai/data/data-centers">Source</a> · 2026-12-14 · primary</p>
   </article>
   <article class="capex-context-card">
-    <h3 class="capex-context-title">Duplicate queue filings estimate (fixture)</h3>
-    <p class="capex-context-metric">22 %</p>
-    <p class="capex-context-body"><a href="https://example.com/fixture/dupes">Source</a> · 2026-09-15 · press</p>
+    <h3 class="capex-context-title">Combined IT power capacity across Epoch-covered sites globally</h3>
+    <p class="capex-context-metric">16.4 GW</p>
+    <p class="capex-context-body"><a href="https://epoch.ai/data/data-centers">Source</a> · 2026-12-14 · primary</p>
   </article>
   <article class="capex-context-card">
-    <h3 class="capex-context-title">Gas turbine backlog years (fixture)</h3>
-    <p class="capex-context-metric">3.5 yr</p>
-    <p class="capex-context-body"><a href="https://example.com/fixture/turbines">Source</a> · 2026-08-01 · press</p>
-  </article>
-  <article class="capex-context-card">
-    <h3 class="capex-context-title">Mapped US AI campus GW on public filings (fixture)</h3>
-    <p class="capex-context-metric">42 GW</p>
-    <p class="capex-context-body"><a href="https://example.com/fixture/aix">Source</a> · 2026-11-01 · press</p>
+    <h3 class="capex-context-title">EIA-860M monthly generator inventory used for gas/nuclear layer (source series)</h3>
+    <p class="capex-context-metric">1 series</p>
+    <p class="capex-context-body"><a href="https://www.eia.gov/electricity/data/eia860m/">Source</a> · 2025-12-01 · primary</p>
   </article>
 </div>
 <!-- /CAPEX:CONTEXT_GRID -->
@@ -120,18 +135,13 @@
 
     <section class="capex-section" aria-labelledby="capex-market-h">
       <h2 id="capex-market-h">Market context</h2>
-      <!-- COPY: lane C — geography and status mix commentary. -->
+      <p class="capex-section-intro">Financing and equity context for neocloud and hyperscaler names — descriptive, not a spread trade.</p>
       <!-- CAPEX:CONTEXT_MARKET -->
 <div class="capex-context-grid" data-group="market">
   <article class="capex-context-card">
-    <h3 class="capex-context-title">Neocloud equity raises YTD (fixture)</h3>
-    <p class="capex-context-metric">12 $bn</p>
-    <p class="capex-context-body"><a href="https://example.com/fixture/equity">Source</a> · 2026-11-15 · press</p>
-  </article>
-  <article class="capex-context-card">
-    <h3 class="capex-context-title">Project debt spread vs IG (fixture bps)</h3>
-    <p class="capex-context-metric">285 bps</p>
-    <p class="capex-context-body"><a href="https://example.com/fixture/debt">Source</a> · 2026-11-01 · press</p>
+    <h3 class="capex-context-title">SEC XBRL capex facts feed (quarterly PPE purchases when SEC_USER_AGENT set)</h3>
+    <p class="capex-context-metric">1 feed</p>
+    <p class="capex-context-body"><a href="https://www.sec.gov/edgar/sec-api-documentation">Source</a> · 2026-12-16 · primary</p>
   </article>
 </div>
 <!-- /CAPEX:CONTEXT_MARKET -->
@@ -139,37 +149,38 @@
 
     <section class="capex-section" aria-labelledby="capex-funnel-h">
       <h2 id="capex-funnel-h">Lifecycle funnel</h2>
+      <p class="capex-section-intro">Sites by status on an IT MW basis. Most capacity is already operating or under construction; the long tail is announced paper.</p>
       <!-- CAPEX:FUNNEL -->
 <div class="capex-funnel">
   <div class="capex-funnel-row">
     <span class="capex-funnel-label capex-tone-accent">announced</span>
-    <svg class="capex-funnel-bar-svg" width="24" height="120" aria-hidden="true"><rect class="capex-funnel-bar capex-tone-accent" x="0" y="0" width="24" height="120" rx="2"/></svg>
-    <span class="capex-funnel-meta">5 · 3.7 GW</span>
+    <svg class="capex-funnel-bar-svg" width="24" height="120" aria-hidden="true"><rect class="capex-funnel-bar capex-tone-accent" x="0" y="105" width="24" height="15" rx="2"/></svg>
+    <span class="capex-funnel-meta">1 · 1.2 GW</span>
   </div>
   <div class="capex-funnel-row">
     <span class="capex-funnel-label capex-tone-status-ok">permitted</span>
-    <svg class="capex-funnel-bar-svg" width="24" height="120" aria-hidden="true"><rect class="capex-funnel-bar capex-tone-status-ok" x="0" y="36" width="24" height="84" rx="2"/></svg>
-    <span class="capex-funnel-meta">4 · 2.6 GW</span>
+    <svg class="capex-funnel-bar-svg" width="24" height="120" aria-hidden="true"><rect class="capex-funnel-bar capex-tone-status-ok" x="0" y="118" width="24" height="2" rx="2"/></svg>
+    <span class="capex-funnel-meta">0 · 0 MW</span>
   </div>
   <div class="capex-funnel-row">
     <span class="capex-funnel-label capex-tone-status-warn">construction</span>
-    <svg class="capex-funnel-bar-svg" width="24" height="120" aria-hidden="true"><rect class="capex-funnel-bar capex-tone-status-warn" x="0" y="30" width="24" height="90" rx="2"/></svg>
-    <span class="capex-funnel-meta">4 · 2.8 GW</span>
+    <svg class="capex-funnel-bar-svg" width="24" height="120" aria-hidden="true"><rect class="capex-funnel-bar capex-tone-status-warn" x="0" y="0" width="24" height="120" rx="2"/></svg>
+    <span class="capex-funnel-meta">17 · 9.4 GW</span>
   </div>
   <div class="capex-funnel-row">
     <span class="capex-funnel-label capex-tone-status-ok">operating</span>
-    <svg class="capex-funnel-bar-svg" width="24" height="120" aria-hidden="true"><rect class="capex-funnel-bar capex-tone-status-ok" x="0" y="24" width="24" height="96" rx="2"/></svg>
-    <span class="capex-funnel-meta">4 · 3.0 GW</span>
+    <svg class="capex-funnel-bar-svg" width="24" height="120" aria-hidden="true"><rect class="capex-funnel-bar capex-tone-status-ok" x="0" y="73" width="24" height="47" rx="2"/></svg>
+    <span class="capex-funnel-meta">19 · 3.7 GW</span>
   </div>
   <div class="capex-funnel-row">
     <span class="capex-funnel-label capex-tone-status-crit">paused</span>
-    <svg class="capex-funnel-bar-svg" width="24" height="120" aria-hidden="true"><rect class="capex-funnel-bar capex-tone-status-crit" x="0" y="18" width="24" height="102" rx="2"/></svg>
-    <span class="capex-funnel-meta">4 · 3.1 GW</span>
+    <svg class="capex-funnel-bar-svg" width="24" height="120" aria-hidden="true"><rect class="capex-funnel-bar capex-tone-status-crit" x="0" y="108" width="24" height="12" rx="2"/></svg>
+    <span class="capex-funnel-meta">4 · 961 MW</span>
   </div>
   <div class="capex-funnel-row">
     <span class="capex-funnel-label capex-tone-status-crit">cancelled</span>
-    <svg class="capex-funnel-bar-svg" width="24" height="120" aria-hidden="true"><rect class="capex-funnel-bar capex-tone-status-crit" x="0" y="12" width="24" height="108" rx="2"/></svg>
-    <span class="capex-funnel-meta">4 · 3.3 GW</span>
+    <svg class="capex-funnel-bar-svg" width="24" height="120" aria-hidden="true"><rect class="capex-funnel-bar capex-tone-status-crit" x="0" y="118" width="24" height="2" rx="2"/></svg>
+    <span class="capex-funnel-meta">0 · 0 MW</span>
   </div>
 </div>
 <!-- /CAPEX:FUNNEL -->
@@ -177,80 +188,81 @@
 
     <section class="capex-section" aria-labelledby="capex-top10-h">
       <h2 id="capex-top10-h">Largest campuses</h2>
+      <p class="capex-section-intro">Top ten by announced $ on the map, with $/MW and a link into the globe view.</p>
       <!-- CAPEX:TOP10 -->
 <table class="capex-table" data-capex-sortable>
   <caption class="visually-hidden">Top campuses by capex</caption>
   <thead><tr><th scope="col" data-sort="name">Campus</th><th scope="col" data-sort="state">State</th><th scope="col" data-sort="mw">MW</th><th scope="col" data-sort="capex_bn">Capex</th><th scope="col">Globe</th></tr></thead>
   <tbody>
-    <tr data-site-id="us-tx-sample-24" data-name="Sample Campus Y" data-state="TX" data-mw="1280" data-capex_bn="8.9">
-      <td>Sample Campus Y<span class="capex-micro"> $7M/MW</span></td>
+    <tr data-site-id="us-tn-memphis-colossus-2" data-name="Colossus 2" data-state="TN" data-mw="1246" data-capex_bn="47.2">
+      <td>Colossus 2<span class="capex-micro"> $38M/MW</span></td>
+      <td>TN</td>
+      <td>1.2 GW</td>
+      <td>$47.2B</td>
+      <td><button type="button" class="capex-globe-btn" data-capex-globe-site="us-tn-memphis-colossus-2">Show on globe</button></td>
+    </tr>
+    <tr data-site-id="us-tx-abilene-stargate" data-name="OpenAI Stargate Abilene" data-state="TX" data-mw="824" data-capex_bn="40">
+      <td>OpenAI Stargate Abilene<span class="capex-micro"> $49M/MW</span></td>
       <td>TX</td>
-      <td>1.3 GW</td>
-      <td>$8.9B</td>
-      <td><button type="button" class="capex-globe-btn" data-capex-globe-site="us-tx-sample-24">Show on globe</button></td>
+      <td>824 MW</td>
+      <td>$40.0B</td>
+      <td><button type="button" class="capex-globe-btn" data-capex-globe-site="us-tx-abilene-stargate">Show on globe</button></td>
     </tr>
-    <tr data-site-id="us-nc-sample-23" data-name="Sample Campus X" data-state="NC" data-mw="1235" data-capex_bn="8.5">
-      <td>Sample Campus X<span class="capex-micro"> $7M/MW</span></td>
-      <td>NC</td>
-      <td>1.2 GW</td>
-      <td>$8.5B</td>
-      <td><button type="button" class="capex-globe-btn" data-capex-globe-site="us-nc-sample-23">Show on globe</button></td>
-    </tr>
-    <tr data-site-id="us-nm-sample-22" data-name="Sample Campus W" data-state="NM" data-mw="1190" data-capex_bn="8.2">
-      <td>Sample Campus W<span class="capex-micro"> $7M/MW</span></td>
-      <td>NM</td>
-      <td>1.2 GW</td>
-      <td>$8.2B</td>
-      <td><button type="button" class="capex-globe-btn" data-capex-globe-site="us-nm-sample-22">Show on globe</button></td>
-    </tr>
-    <tr data-site-id="us-il-sample-21" data-name="Sample Campus V" data-state="IL" data-mw="1145" data-capex_bn="7.9">
-      <td>Sample Campus V<span class="capex-micro"> $7M/MW</span></td>
-      <td>IL</td>
-      <td>1.1 GW</td>
-      <td>$7.9B</td>
-      <td><button type="button" class="capex-globe-btn" data-capex-globe-site="us-il-sample-21">Show on globe</button></td>
-    </tr>
-    <tr data-site-id="us-wa-sample-20" data-name="Sample Campus U" data-state="WA" data-mw="1100" data-capex_bn="7.5">
-      <td>Sample Campus U<span class="capex-micro"> $7M/MW</span></td>
-      <td>WA</td>
-      <td>1.1 GW</td>
-      <td>$7.5B</td>
-      <td><button type="button" class="capex-globe-btn" data-capex-globe-site="us-wa-sample-20">Show on globe</button></td>
-    </tr>
-    <tr data-site-id="us-pa-sample-19" data-name="Sample Campus T" data-state="PA" data-mw="1055" data-capex_bn="7.2">
-      <td>Sample Campus T<span class="capex-micro"> $7M/MW</span></td>
-      <td>PA</td>
-      <td>1.1 GW</td>
-      <td>$7.2B</td>
-      <td><button type="button" class="capex-globe-btn" data-capex-globe-site="us-pa-sample-19">Show on globe</button></td>
-    </tr>
-    <tr data-site-id="us-ga-sample-18" data-name="Sample Campus S" data-state="GA" data-mw="1010" data-capex_bn="6.8">
-      <td>Sample Campus S<span class="capex-micro"> $7M/MW</span></td>
+    <tr data-site-id="us-ga-fayetteville-microsoft-fairwater-atlanta" data-name="Microsoft Fairwater Atlanta" data-state="GA" data-mw="636" data-capex_bn="24.09">
+      <td>Microsoft Fairwater Atlanta<span class="capex-micro"> $38M/MW</span></td>
       <td>GA</td>
-      <td>1.0 GW</td>
-      <td>$6.8B</td>
-      <td><button type="button" class="capex-globe-btn" data-capex-globe-site="us-ga-sample-18">Show on globe</button></td>
+      <td>636 MW</td>
+      <td>$24.1B</td>
+      <td><button type="button" class="capex-globe-btn" data-capex-globe-site="us-ga-fayetteville-microsoft-fairwater-atlanta">Show on globe</button></td>
     </tr>
-    <tr data-site-id="us-or-sample-17" data-name="Sample Campus R" data-state="OR" data-mw="965" data-capex_bn="6.5">
-      <td>Sample Campus R<span class="capex-micro"> $7M/MW</span></td>
-      <td>OR</td>
-      <td>965 MW</td>
-      <td>$6.5B</td>
-      <td><button type="button" class="capex-globe-btn" data-capex-globe-site="us-or-sample-17">Show on globe</button></td>
+    <tr data-site-id="us-nm-dona-ana-jupiter" data-name="Project Jupiter" data-state="NM" data-mw="2450" data-capex_bn="18">
+      <td>Project Jupiter<span class="capex-micro"> $7M/MW</span></td>
+      <td>NM</td>
+      <td>2.5 GW</td>
+      <td>$18.0B</td>
+      <td><button type="button" class="capex-globe-btn" data-capex-globe-site="us-nm-dona-ana-jupiter">Show on globe</button></td>
     </tr>
-    <tr data-site-id="us-nv-sample-16" data-name="Sample Campus Q" data-state="NV" data-mw="920" data-capex_bn="6.1">
-      <td>Sample Campus Q<span class="capex-micro"> $7M/MW</span></td>
-      <td>NV</td>
-      <td>920 MW</td>
-      <td>$6.1B</td>
-      <td><button type="button" class="capex-globe-btn" data-capex-globe-site="us-nv-sample-16">Show on globe</button></td>
+    <tr data-site-id="us-wi-mount-pleasant-fairwater" data-name="Microsoft Fairwater" data-state="WI" data-mw="1200" data-capex_bn="13.98">
+      <td>Microsoft Fairwater<span class="capex-micro"> $12M/MW</span></td>
+      <td>WI</td>
+      <td>1.2 GW</td>
+      <td>$14.0B</td>
+      <td><button type="button" class="capex-globe-btn" data-capex-globe-site="us-wi-mount-pleasant-fairwater">Show on globe</button></td>
     </tr>
-    <tr data-site-id="us-az-sample-15" data-name="Sample Campus P" data-state="AZ" data-mw="875" data-capex_bn="5.8">
-      <td>Sample Campus P<span class="capex-micro"> $7M/MW</span></td>
-      <td>AZ</td>
-      <td>875 MW</td>
-      <td>$5.8B</td>
-      <td><button type="button" class="capex-globe-btn" data-capex-globe-site="us-az-sample-15">Show on globe</button></td>
+    <tr data-site-id="us-ok-pryor-google-pryor-north" data-name="Google Pryor (North)" data-state="OK" data-mw="368" data-capex_bn="13.94">
+      <td>Google Pryor (North)<span class="capex-micro"> $38M/MW</span></td>
+      <td>OK</td>
+      <td>368 MW</td>
+      <td>$13.9B</td>
+      <td><button type="button" class="capex-globe-btn" data-capex-globe-site="us-ok-pryor-google-pryor-north">Show on globe</button></td>
+    </tr>
+    <tr data-site-id="us-tn-memphis-colossus-1" data-name="Colossus 1" data-state="TN" data-mw="340" data-capex_bn="12.88">
+      <td>Colossus 1<span class="capex-micro"> $38M/MW</span></td>
+      <td>TN</td>
+      <td>340 MW</td>
+      <td>$12.9B</td>
+      <td><button type="button" class="capex-globe-btn" data-capex-globe-site="us-tn-memphis-colossus-1">Show on globe</button></td>
+    </tr>
+    <tr data-site-id="us-oh-new-albany-google-new-albany" data-name="Google New Albany" data-state="OH" data-mw="333" data-capex_bn="12.61">
+      <td>Google New Albany<span class="capex-micro"> $38M/MW</span></td>
+      <td>OH</td>
+      <td>333 MW</td>
+      <td>$12.6B</td>
+      <td><button type="button" class="capex-globe-btn" data-capex-globe-site="us-oh-new-albany-google-new-albany">Show on globe</button></td>
+    </tr>
+    <tr data-site-id="us-oh-new-albany-prometheus" data-name="Meta Prometheus" data-state="OH" data-mw="833" data-capex_bn="12.6">
+      <td>Meta Prometheus<span class="capex-micro"> $15M/MW</span></td>
+      <td>OH</td>
+      <td>833 MW</td>
+      <td>$12.6B</td>
+      <td><button type="button" class="capex-globe-btn" data-capex-globe-site="us-oh-new-albany-prometheus">Show on globe</button></td>
+    </tr>
+    <tr data-site-id="us-oh-columbus-google-columbus" data-name="Google Columbus" data-state="OH" data-mw="303" data-capex_bn="11.48">
+      <td>Google Columbus<span class="capex-micro"> $38M/MW</span></td>
+      <td>OH</td>
+      <td>303 MW</td>
+      <td>$11.5B</td>
+      <td><button type="button" class="capex-globe-btn" data-capex-globe-site="us-oh-columbus-google-columbus">Show on globe</button></td>
     </tr>
   </tbody>
 </table>
@@ -259,32 +271,68 @@
 
     <section class="capex-section" aria-labelledby="capex-ticker-h">
       <h2 id="capex-ticker-h">Ticker exposure</h2>
+      <p class="capex-section-intro">Secured, contracted and live MW where the issuer publishes them; site-based MW sums below for listed names on the map.</p>
       <!-- CAPEX:TICKER_EXPOSURE -->
 <div class="capex-secured">
   <div class="capex-secured-row">
+    <span class="capex-secured-ticker">CRWV</span>
+    <span class="capex-secured-bars"><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar secured" x="0" y="78" width="12" height="2" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar pipeline" x="0" y="78" width="12" height="2" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar live" x="0" y="78" width="12" height="2" rx="1"/></svg></span>
+    <span class="capex-secured-meta">0 MW / 0 MW / 0 MW</span>
+  </div>
+  <div class="capex-secured-row">
+    <span class="capex-secured-ticker">NBIS</span>
+    <span class="capex-secured-bars"><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar secured" x="0" y="78" width="12" height="2" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar pipeline" x="0" y="78" width="12" height="2" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar live" x="0" y="78" width="12" height="2" rx="1"/></svg></span>
+    <span class="capex-secured-meta">0 MW / 0 MW / 0 MW</span>
+  </div>
+  <div class="capex-secured-row">
     <span class="capex-secured-ticker">IREN</span>
-    <span class="capex-secured-bars"><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar secured" x="0" y="-40" width="12" height="120" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar pipeline" x="0" y="73" width="12" height="7" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar live" x="0" y="78" width="12" height="2" rx="1"/></svg></span>
-    <span class="capex-secured-meta">5.0 GW / 300 MW / 93 MW</span>
+    <span class="capex-secured-bars"><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar secured" x="0" y="78" width="12" height="2" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar pipeline" x="0" y="78" width="12" height="2" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar live" x="0" y="78" width="12" height="2" rx="1"/></svg></span>
+    <span class="capex-secured-meta">0 MW / 0 MW / 0 MW</span>
   </div>
   <div class="capex-secured-row">
     <span class="capex-secured-ticker">APLD</span>
-    <span class="capex-secured-bars"><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar secured" x="0" y="51" width="12" height="29" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar pipeline" x="0" y="70" width="12" height="10" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar live" x="0" y="76" width="12" height="4" rx="1"/></svg></span>
-    <span class="capex-secured-meta">1.2 GW / 400 MW / 150 MW</span>
+    <span class="capex-secured-bars"><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar secured" x="0" y="-40" width="12" height="120" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar pipeline" x="0" y="-40" width="12" height="120" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar live" x="0" y="78" width="12" height="2" rx="1"/></svg></span>
+    <span class="capex-secured-meta">250 MW / 250 MW / 0 MW</span>
   </div>
   <div class="capex-secured-row">
-    <span class="capex-secured-ticker">ORCL</span>
-    <span class="capex-secured-bars"><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar secured" x="0" y="61" width="12" height="19" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar pipeline" x="0" y="66" width="12" height="14" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar live" x="0" y="77" width="12" height="3" rx="1"/></svg></span>
-    <span class="capex-secured-meta">800 MW / 600 MW / 120 MW</span>
+    <span class="capex-secured-ticker">WULF</span>
+    <span class="capex-secured-bars"><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar secured" x="0" y="78" width="12" height="2" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar pipeline" x="0" y="78" width="12" height="2" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar live" x="0" y="78" width="12" height="2" rx="1"/></svg></span>
+    <span class="capex-secured-meta">0 MW / 0 MW / 0 MW</span>
   </div>
   <div class="capex-secured-row">
-    <span class="capex-secured-ticker">CRWV</span>
-    <span class="capex-secured-bars"><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar secured" x="0" y="58" width="12" height="22" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar pipeline" x="0" y="75" width="12" height="5" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar live" x="0" y="78" width="12" height="2" rx="1"/></svg></span>
-    <span class="capex-secured-meta">900 MW / 200 MW / 45 MW</span>
+    <span class="capex-secured-ticker">HUT</span>
+    <span class="capex-secured-bars"><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar secured" x="0" y="78" width="12" height="2" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar pipeline" x="0" y="78" width="12" height="2" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar live" x="0" y="78" width="12" height="2" rx="1"/></svg></span>
+    <span class="capex-secured-meta">0 MW / 0 MW / 0 MW</span>
   </div>
   <div class="capex-secured-row">
-    <span class="capex-secured-ticker">MSFT</span>
-    <span class="capex-secured-bars"><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar secured" x="0" y="20" width="12" height="60" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar pipeline" x="0" y="37" width="12" height="43" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar live" x="0" y="66" width="12" height="14" rx="1"/></svg></span>
-    <span class="capex-secured-meta">2.5 GW / 1.8 GW / 600 MW</span>
+    <span class="capex-secured-ticker">CORZ</span>
+    <span class="capex-secured-bars"><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar secured" x="0" y="78" width="12" height="2" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar pipeline" x="0" y="78" width="12" height="2" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar live" x="0" y="78" width="12" height="2" rx="1"/></svg></span>
+    <span class="capex-secured-meta">0 MW / 0 MW / 0 MW</span>
+  </div>
+  <div class="capex-secured-row">
+    <span class="capex-secured-ticker">CIFR</span>
+    <span class="capex-secured-bars"><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar secured" x="0" y="78" width="12" height="2" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar pipeline" x="0" y="78" width="12" height="2" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar live" x="0" y="78" width="12" height="2" rx="1"/></svg></span>
+    <span class="capex-secured-meta">0 MW / 0 MW / 0 MW</span>
+  </div>
+  <div class="capex-secured-row">
+    <span class="capex-secured-ticker">GLXY</span>
+    <span class="capex-secured-bars"><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar secured" x="0" y="78" width="12" height="2" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar pipeline" x="0" y="78" width="12" height="2" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar live" x="0" y="78" width="12" height="2" rx="1"/></svg></span>
+    <span class="capex-secured-meta">0 MW / 0 MW / 0 MW</span>
+  </div>
+  <div class="capex-secured-row">
+    <span class="capex-secured-ticker">RIOT</span>
+    <span class="capex-secured-bars"><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar secured" x="0" y="78" width="12" height="2" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar pipeline" x="0" y="78" width="12" height="2" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar live" x="0" y="78" width="12" height="2" rx="1"/></svg></span>
+    <span class="capex-secured-meta">0 MW / 0 MW / 0 MW</span>
+  </div>
+  <div class="capex-secured-row">
+    <span class="capex-secured-ticker">CLSK</span>
+    <span class="capex-secured-bars"><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar secured" x="0" y="78" width="12" height="2" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar pipeline" x="0" y="78" width="12" height="2" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar live" x="0" y="78" width="12" height="2" rx="1"/></svg></span>
+    <span class="capex-secured-meta">0 MW / 0 MW / 0 MW</span>
+  </div>
+  <div class="capex-secured-row">
+    <span class="capex-secured-ticker">MARA</span>
+    <span class="capex-secured-bars"><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar secured" x="0" y="78" width="12" height="2" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar pipeline" x="0" y="78" width="12" height="2" rx="1"/></svg><svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar live" x="0" y="78" width="12" height="2" rx="1"/></svg></span>
+    <span class="capex-secured-meta">0 MW / 0 MW / 0 MW</span>
   </div>
 </div>
 <!-- /CAPEX:TICKER_EXPOSURE -->
@@ -292,50 +340,51 @@
 
     <section class="capex-section" aria-labelledby="capex-states-h">
       <h2 id="capex-states-h">State leaderboard</h2>
+      <p class="capex-section-intro">Where the $ and GW pile up — Texas, Tennessee and Ohio lead on announced spend in this cut.</p>
       <!-- CAPEX:STATE_LEADERBOARD -->
 <ol class="capex-leaderboard">
-  <li><span class="capex-leaderboard-st">TX</span> <span class="capex-leaderboard-mw">2.2 GW</span> <span class="capex-leaderboard-meta">3 sites · $14.1B</span></li>
-  <li><span class="capex-leaderboard-st">NC</span> <span class="capex-leaderboard-mw">1.9 GW</span> <span class="capex-leaderboard-meta">2 sites · $12.9B</span></li>
-  <li><span class="capex-leaderboard-st">NM</span> <span class="capex-leaderboard-mw">1.8 GW</span> <span class="capex-leaderboard-meta">2 sites · $12.2B</span></li>
-  <li><span class="capex-leaderboard-st">IL</span> <span class="capex-leaderboard-mw">1.8 GW</span> <span class="capex-leaderboard-meta">2 sites · $11.6B</span></li>
-  <li><span class="capex-leaderboard-st">WA</span> <span class="capex-leaderboard-mw">1.7 GW</span> <span class="capex-leaderboard-meta">2 sites · $10.8B</span></li>
-  <li><span class="capex-leaderboard-st">PA</span> <span class="capex-leaderboard-mw">1.6 GW</span> <span class="capex-leaderboard-meta">2 sites · $10.1B</span></li>
-  <li><span class="capex-leaderboard-st">GA</span> <span class="capex-leaderboard-mw">1.5 GW</span> <span class="capex-leaderboard-meta">2 sites · $9.4B</span></li>
-  <li><span class="capex-leaderboard-st">OR</span> <span class="capex-leaderboard-mw">1.4 GW</span> <span class="capex-leaderboard-meta">2 sites · $8.8B</span></li>
-  <li><span class="capex-leaderboard-st">NV</span> <span class="capex-leaderboard-mw">1.3 GW</span> <span class="capex-leaderboard-meta">2 sites · $8.0B</span></li>
-  <li><span class="capex-leaderboard-st">AZ</span> <span class="capex-leaderboard-mw">1.2 GW</span> <span class="capex-leaderboard-meta">2 sites · $7.3B</span></li>
+  <li><span class="capex-leaderboard-st">NM</span> <span class="capex-leaderboard-mw">2.6 GW</span> <span class="capex-leaderboard-meta">2 sites · $22.5B</span></li>
+  <li><span class="capex-leaderboard-st">LA</span> <span class="capex-leaderboard-mw">2.2 GW</span> <span class="capex-leaderboard-meta">1 sites · $0.0B</span></li>
+  <li><span class="capex-leaderboard-st">TX</span> <span class="capex-leaderboard-mw">1.7 GW</span> <span class="capex-leaderboard-meta">9 sites · $69.4B</span></li>
+  <li><span class="capex-leaderboard-st">OH</span> <span class="capex-leaderboard-mw">1.6 GW</span> <span class="capex-leaderboard-meta">4 sites · $41.9B</span></li>
+  <li><span class="capex-leaderboard-st">TN</span> <span class="capex-leaderboard-mw">1.6 GW</span> <span class="capex-leaderboard-meta">2 sites · $60.1B</span></li>
+  <li><span class="capex-leaderboard-st">IN</span> <span class="capex-leaderboard-mw">1.2 GW</span> <span class="capex-leaderboard-meta">2 sites · $6.5B</span></li>
+  <li><span class="capex-leaderboard-st">WI</span> <span class="capex-leaderboard-mw">1.2 GW</span> <span class="capex-leaderboard-meta">1 sites · $14.0B</span></li>
+  <li><span class="capex-leaderboard-st">GA</span> <span class="capex-leaderboard-mw">653 MW</span> <span class="capex-leaderboard-meta">2 sites · $24.8B</span></li>
+  <li><span class="capex-leaderboard-st">NE</span> <span class="capex-leaderboard-mw">378 MW</span> <span class="capex-leaderboard-meta">2 sites · $14.3B</span></li>
+  <li><span class="capex-leaderboard-st">OK</span> <span class="capex-leaderboard-mw">368 MW</span> <span class="capex-leaderboard-meta">1 sites · $13.9B</span></li>
 </ol>
 <!-- /CAPEX:STATE_LEADERBOARD -->
     </section>
 
     <section class="capex-section" aria-labelledby="capex-spot-h">
       <h2 id="capex-spot-h">Spotlights</h2>
-      <!-- COPY: lane C — deep dives on flagged campuses. -->
+      <p class="capex-section-intro">Four names the desk asks about: Oracle&rsquo;s Jupiter notice, neocloud buildout, miner-host conversion, and hyperscaler scale.</p>
       <!-- CAPEX:SPOTLIGHTS -->
 <div class="capex-spotlights">
   <article class="capex-spotlight">
     <h3>Oracle</h3>
-    <p>Fixture spotlight on Project Jupiter-style exposure.</p>
-    <p class="capex-micro">Sample Stargate Campus · TX · announced</p>
+    <p>Oracle links to 2 mapped campus(es) with 3.3 GW announced and 824 MW operating (25% of announced IT MW). Project Jupiter (NM) still shows $18.0B announced, with a September 2026 force majeure notice on the record alongside a later press interview saying the schedule holds.</p>
+    <p class="capex-micro">OpenAI Stargate Abilene · TX · construction</p>
     <button type="button" class="capex-link-btn" data-capex-ticker="ORCL">Show on globe</button>
   </article>
   <article class="capex-spotlight">
     <h3>CoreWeave &amp; neoclouds</h3>
-    <p>Fixture secured vs contracted vs live bars.</p>
-    
+    <p>CoreWeave appears on 5 sites here, 709 MW announced and 395 MW operating (56% operating). Neocloud equity stories run ahead of filed MW; this map keeps to what Epoch and EIA tie to coordinates.</p>
+    <p class="capex-micro">CoreWeave Denton TX · TX · operating</p>
     <button type="button" class="capex-link-btn" data-capex-ticker="CRWV">Show on globe</button>
   </article>
   <article class="capex-spotlight">
     <h3>Miner-hosts</h3>
-    <p>Fixture miner-host secured/live gap.</p>
-    
+    <p>Miner-host names on the map (IREN, APLD, WULF and others) sum to 210 MW announced IT MW and 0 MW operating. Where SEC filings state secured capacity, the secured-versus-live bars above show how much is still on paper.</p>
+    <p class="capex-micro">Anthropic Lake Mariner · NY · construction</p>
     <button type="button" class="capex-link-btn" data-capex-ticker="IREN">Show on globe</button>
   </article>
   <article class="capex-spotlight">
-    <h3>Hyperscaler scale</h3>
-    <p>Fixture campus MW and quarterly capex.</p>
-    <p class="capex-micro">Sample Stargate Campus · TX · announced</p>
-    <button type="button" class="capex-link-btn" data-capex-ticker="MSFT">Show on globe</button>
+    <h3>Google (hyperscaler)</h3>
+    <p>Alphabet has the widest footprint in this cut: 12 sites, 2.3 GW announced, 1.4 GW operating (59% operating), $88.6B on campuses with a stated $ figure. Ohio and Oklahoma clusters dominate the state leaderboard.</p>
+    <p class="capex-micro">Google Pryor (North) · OK · operating</p>
+    <button type="button" class="capex-link-btn" data-capex-ticker="GOOGL">Show on globe</button>
   </article>
 </div>
 <!-- /CAPEX:SPOTLIGHTS -->
@@ -343,48 +392,62 @@
 
     <section class="capex-section" aria-labelledby="capex-events-h">
       <h2 id="capex-events-h">Stress events</h2>
+      <p class="capex-section-intro">Pauses, force majeure notices and state-level moratoria, newest first, with confidence on each line.</p>
       <!-- CAPEX:STRESS_EVENTS -->
 <ul class="capex-events">
-  <li><time datetime="2026-11-25">2026-11-25</time> <span class="capex-chip">financing</span> Fixture lender headline with no single site. <span class="capex-micro">press</span></li>
-  <li><time datetime="2026-10-10">2026-10-10</time> <span class="capex-chip">moratorium</span> Sample state approval pause in fixture. <span class="capex-micro">primary</span></li>
-  <li><time datetime="2026-09-01">2026-09-01</time> <span class="capex-chip">other</span> Fixture regional note for desks. <span class="capex-micro">social</span></li>
+  <li><time datetime="2025-12-10">2025-12-10</time> <span class="capex-chip">pause</span> Musk commented on tighter debt access after Nscale pause headlines (unverified social). <span class="capex-micro">social</span></li>
+  <li><time datetime="2025-11-25">2025-11-25</time> <span class="capex-chip">financing</span> Headline that banks were selling AI data-centre loan exposure (unverified social). <span class="capex-micro">social</span></li>
+  <li><time datetime="2025-10-22">2025-10-22</time> <span class="capex-chip">financing</span> Discussion of neocloud debt versus equity funding (unverified social). <span class="capex-micro">social</span></li>
+  <li><time datetime="2026-09-24">2026-09-24</time> <span class="capex-chip">force_majeure</span> Trade press coverage of Oracle force majeure notice on NM campus. <span class="capex-micro">press</span></li>
+  <li><time datetime="2026-09-24">2026-09-24</time> <span class="capex-chip">other</span> Reuters summary of Bloomberg reporting on Oracle–Blue Owl Project Jupiter notice. <span class="capex-micro">press</span></li>
 </ul>
 <!-- /CAPEX:STRESS_EVENTS -->
     </section>
 
     <section class="capex-section" aria-labelledby="capex-changes-h">
       <h2 id="capex-changes-h">Recent changes</h2>
+      <p class="capex-section-intro">Diff against the last published JSON run — empty when nothing moved.</p>
       <!-- CAPEX:CHANGES -->
 <ul class="capex-changes">
-  <li>Sample Stargate Campus: status announced → construction</li>
-  <li>Sample Campus B: mw_planned 400 → 450</li>
-  <li>Sample Campus C: capex_usd_bn 1.2 → 1.4</li>
-  <li>Sample Stargate Campus: flags — → added</li>
+
 </ul>
 <!-- /CAPEX:CHANGES -->
     </section>
 
     <section class="capex-section" aria-labelledby="capex-spend-h">
       <h2 id="capex-spend-h">Construction spend</h2>
-      <!-- COPY: lane C — Census C30 series context. -->
+      <p class="capex-section-intro">Census private data-centre construction put in place (SAAR, $bn). The latest month is running near record pace even where individual campuses stall.</p>
       <!-- CAPEX:CONSTRUCTION_CHART -->
 <svg class="capex-spend-chart" viewBox="0 0 480 140" role="img" aria-label="Monthly datacentre construction spend">
-<rect class="capex-spend-bar" x="8.0" y="35" width="18.3" height="97" data-month="2025-01"><title>Jan 2025: $38.5B</title></rect><rect class="capex-spend-bar" x="27.3" y="33" width="18.3" height="99" data-month="2025-02"><title>Feb 2025: $39.1B</title></rect><rect class="capex-spend-bar" x="46.7" y="32" width="18.3" height="100" data-month="2025-03"><title>Mar 2025: $39.8B</title></rect><rect class="capex-spend-bar" x="66.0" y="32" width="18.3" height="100" data-month="2025-04"><title>Apr 2025: $39.8B</title></rect><rect class="capex-spend-bar" x="85.3" y="30" width="18.3" height="102" data-month="2025-05"><title>May 2025: $40.5B</title></rect><rect class="capex-spend-bar" x="104.7" y="28" width="18.3" height="104" data-month="2025-06"><title>Jun 2025: $41.1B</title></rect><rect class="capex-spend-bar" x="124.0" y="28" width="18.3" height="104" data-month="2025-07"><title>Jul 2025: $41.2B</title></rect><rect class="capex-spend-bar" x="143.3" y="27" width="18.3" height="105" data-month="2025-08"><title>Aug 2025: $41.8B</title></rect><rect class="capex-spend-bar" x="162.7" y="25" width="18.3" height="107" data-month="2025-09"><title>Sep 2025: $42.4B</title></rect><rect class="capex-spend-bar" x="182.0" y="25" width="18.3" height="107" data-month="2025-10"><title>Oct 2025: $42.5B</title></rect><rect class="capex-spend-bar" x="201.3" y="23" width="18.3" height="109" data-month="2025-11"><title>Nov 2025: $43.2B</title></rect><rect class="capex-spend-bar" x="220.7" y="22" width="18.3" height="110" data-month="2025-12"><title>Dec 2025: $43.8B</title></rect><rect class="capex-spend-bar" x="240.0" y="21" width="18.3" height="111" data-month="2025-13"><title>Jan 2026: $43.9B</title></rect><rect class="capex-spend-bar" x="259.3" y="20" width="18.3" height="112" data-month="2025-14"><title>Feb 2026: $44.5B</title></rect><rect class="capex-spend-bar" x="278.7" y="18" width="18.3" height="114" data-month="2025-15"><title>Mar 2026: $45.2B</title></rect><rect class="capex-spend-bar" x="298.0" y="18" width="18.3" height="114" data-month="2025-16"><title>Apr 2026: $45.2B</title></rect><rect class="capex-spend-bar" x="317.3" y="16" width="18.3" height="116" data-month="2025-17"><title>May 2026: $45.9B</title></rect><rect class="capex-spend-bar" x="336.7" y="15" width="18.3" height="117" data-month="2025-18"><title>Jun 2026: $46.5B</title></rect><rect class="capex-spend-bar" x="356.0" y="15" width="18.3" height="117" data-month="2025-19"><title>Jul 2026: $46.6B</title></rect><rect class="capex-spend-bar" x="375.3" y="13" width="18.3" height="119" data-month="2025-20"><title>Aug 2026: $47.2B</title></rect><rect class="capex-spend-bar" x="394.7" y="11" width="18.3" height="121" data-month="2025-21"><title>Sep 2026: $47.9B</title></rect><rect class="capex-spend-bar" x="414.0" y="11" width="18.3" height="121" data-month="2025-22"><title>Oct 2026: $47.9B</title></rect><rect class="capex-spend-bar" x="433.3" y="10" width="18.3" height="122" data-month="2025-23"><title>Nov 2026: $48.6B</title></rect><rect class="capex-spend-bar" x="452.7" y="8" width="18.3" height="124" data-month="2025-24"><title>Dec 2026: $49.2B</title></rect>
+<rect class="capex-spend-bar" x="8.0" y="119" width="9.8" height="13" data-month="2022-01"><title>Jan 2022: $11.0B</title></rect><rect class="capex-spend-bar" x="18.8" y="120" width="9.8" height="12" data-month="2022-02"><title>Feb 2022: $10.6B</title></rect><rect class="capex-spend-bar" x="29.6" y="118" width="9.8" height="14" data-month="2022-05"><title>May 2022: $12.1B</title></rect><rect class="capex-spend-bar" x="40.4" y="118" width="9.8" height="14" data-month="2022-06"><title>Jun 2022: $12.2B</title></rect><rect class="capex-spend-bar" x="51.2" y="117" width="9.8" height="15" data-month="2022-07"><title>Jul 2022: $12.8B</title></rect><rect class="capex-spend-bar" x="62.0" y="117" width="9.8" height="15" data-month="2022-08"><title>Aug 2022: $13.1B</title></rect><rect class="capex-spend-bar" x="72.7" y="117" width="9.8" height="15" data-month="2022-10"><title>Oct 2022: $12.8B</title></rect><rect class="capex-spend-bar" x="83.5" y="116" width="9.8" height="16" data-month="2022-11"><title>Nov 2022: $13.9B</title></rect><rect class="capex-spend-bar" x="94.3" y="115" width="9.8" height="17" data-month="2022-12"><title>Dec 2022: $14.2B</title></rect><rect class="capex-spend-bar" x="105.1" y="114" width="9.8" height="18" data-month="2023-01"><title>Jan 2023: $15.6B</title></rect><rect class="capex-spend-bar" x="115.9" y="111" width="9.8" height="21" data-month="2023-02"><title>Feb 2023: $17.9B</title></rect><rect class="capex-spend-bar" x="126.7" y="111" width="9.8" height="21" data-month="2023-05"><title>May 2023: $18.2B</title></rect><rect class="capex-spend-bar" x="137.5" y="110" width="9.8" height="22" data-month="2023-06"><title>Jun 2023: $18.7B</title></rect><rect class="capex-spend-bar" x="148.3" y="109" width="9.8" height="23" data-month="2023-07"><title>Jul 2023: $19.6B</title></rect><rect class="capex-spend-bar" x="159.1" y="108" width="9.8" height="24" data-month="2023-08"><title>Aug 2023: $20.5B</title></rect><rect class="capex-spend-bar" x="169.9" y="104" width="9.8" height="28" data-month="2023-10"><title>Oct 2023: $23.7B</title></rect><rect class="capex-spend-bar" x="180.7" y="104" width="9.8" height="28" data-month="2023-11"><title>Nov 2023: $23.9B</title></rect><rect class="capex-spend-bar" x="191.4" y="103" width="9.8" height="29" data-month="2023-12"><title>Dec 2023: $24.2B</title></rect><rect class="capex-spend-bar" x="202.2" y="101" width="9.8" height="31" data-month="2024-01"><title>Jan 2024: $26.4B</title></rect><rect class="capex-spend-bar" x="213.0" y="99" width="9.8" height="33" data-month="2024-02"><title>Feb 2024: $28.3B</title></rect><rect class="capex-spend-bar" x="223.8" y="94" width="9.8" height="38" data-month="2024-05"><title>May 2024: $32.3B</title></rect><rect class="capex-spend-bar" x="234.6" y="90" width="9.8" height="42" data-month="2024-06"><title>Jun 2024: $35.3B</title></rect><rect class="capex-spend-bar" x="245.4" y="89" width="9.8" height="43" data-month="2024-07"><title>Jul 2024: $36.1B</title></rect><rect class="capex-spend-bar" x="256.2" y="89" width="9.8" height="43" data-month="2024-08"><title>Aug 2024: $36.7B</title></rect><rect class="capex-spend-bar" x="267.0" y="85" width="9.8" height="47" data-month="2024-10"><title>Oct 2024: $40.0B</title></rect><rect class="capex-spend-bar" x="277.8" y="84" width="9.8" height="48" data-month="2024-11"><title>Nov 2024: $41.0B</title></rect><rect class="capex-spend-bar" x="288.6" y="79" width="9.8" height="53" data-month="2024-12"><title>Dec 2024: $44.7B</title></rect><rect class="capex-spend-bar" x="299.3" y="79" width="9.8" height="53" data-month="2025-01"><title>Jan 2025: $45.3B</title></rect><rect class="capex-spend-bar" x="310.1" y="77" width="9.8" height="55" data-month="2025-02"><title>Feb 2025: $46.4B</title></rect><rect class="capex-spend-bar" x="320.9" y="75" width="9.8" height="57" data-month="2025-05"><title>May 2025: $48.2B</title></rect><rect class="capex-spend-bar" x="331.7" y="77" width="9.8" height="55" data-month="2025-06"><title>Jun 2025: $46.9B</title></rect><rect class="capex-spend-bar" x="342.5" y="76" width="9.8" height="56" data-month="2025-07"><title>Jul 2025: $47.8B</title></rect><rect class="capex-spend-bar" x="353.3" y="74" width="9.8" height="58" data-month="2025-08"><title>Aug 2025: $49.0B</title></rect><rect class="capex-spend-bar" x="364.1" y="68" width="9.8" height="64" data-month="2025-10"><title>Oct 2025: $54.3B</title></rect><rect class="capex-spend-bar" x="374.9" y="69" width="9.8" height="63" data-month="2025-11"><title>Nov 2025: $53.0B</title></rect><rect class="capex-spend-bar" x="385.7" y="67" width="9.8" height="65" data-month="2025-12"><title>Dec 2025: $55.5B</title></rect><rect class="capex-spend-bar" x="396.5" y="66" width="9.8" height="66" data-month="2026-01"><title>Jan 2026: $56.2B</title></rect><rect class="capex-spend-bar" x="407.3" y="64" width="9.8" height="68" data-month="2026-02"><title>Feb 2026: $57.4B</title></rect><rect class="capex-spend-bar" x="418.0" y="55" width="9.8" height="77" data-month="2026-05"><title>May 2026: $65.7B</title></rect><rect class="capex-spend-bar" x="428.8" y="46" width="9.8" height="86" data-month="2026-06"><title>Jun 2026: $72.7B</title></rect><rect class="capex-spend-bar" x="439.6" y="37" width="9.8" height="95" data-month="2026-07"><title>Jul 2026: $80.7B</title></rect><rect class="capex-spend-bar" x="450.4" y="26" width="9.8" height="106" data-month="2026-08"><title>Aug 2026: $89.7B</title></rect><rect class="capex-spend-bar" x="461.2" y="8" width="9.8" height="124" data-month="2026-10"><title>Oct 2026: $105.2B</title></rect>
 </svg>
 <!-- /CAPEX:CONSTRUCTION_CHART -->
     </section>
 
     <section class="capex-section" aria-labelledby="capex-findings-h">
       <h2 id="capex-findings-h">Findings</h2>
+      <p class="capex-section-intro">Auto-computed one-liners — each states what the number shows and what it cannot prove.</p>
       <!-- CAPEX:FINDINGS -->
 <ul class="capex-findings">
-  <li>TX leads with 2.2 GW in-sample. NC leads with 1.9 GW in-sample.</li>
+  <li>Construction spend is up 94% year on year (Census C30, Oct 2026), whilst 0 flagged site(s) on this map carry $0.0B since October 2026. That juxtaposition does not prove cause; it does show money and trouble moving on different clocks.</li>
+  <li>46% of announced IT MW is already operating at on-site gas or fuel-cell sites, against 38% at grid-only campuses. Power choice alone does not explain every delay, but the gap is visible in the filings.</li>
+  <li>Announced $ per IT MW clusters around $38m/MW on this sample (IT MW basis). The spread is wide; treat outliers as a prompt to read the footnotes, not as fair value.</li>
+  <li>EIA-860M shows 49.7 GW of planned or under-construction gas within 50 km of a mapped campus; 24% of that capacity names a listed owner in our ticker map. The rest is still useful geography, not a clean trade.</li>
+  <li>Few miner-host and neocloud filers in this cut publish secured, contracted and live MW in one table. Site MW on the map still shows dispersion; the secured-versus-live bars stay sparse until filings fill in.</li>
 </ul>
 <!-- /CAPEX:FINDINGS -->
     </section>
 
     <section class="capex-section" aria-labelledby="capex-downloads-h">
       <h2 id="capex-downloads-h">Downloads</h2>
+      <p class="capex-section-intro">Take the JSON, CSV and data dictionary — the same feed the page renders, with Epoch CC-BY attribution in the files.</p>
+      <div class="capex-pitch">
+        <p>This took public records most desks never open. Want a feed like this for your own question?</p>
+        <p class="capex-pitch-actions">
+          <a class="btn btn-primary" href="/#pricing">See Plans</a>
+          <a class="btn" href="/#page">Message Pete</a>
+        </p>
+      </div>
       <!-- CAPEX:DOWNLOADS -->
 <ul class="capex-downloads">
   <li><a href="data/capex-map.json" download>capex-map.json</a> <span class="capex-micro">as of 2026-12-16</span></li>
@@ -398,15 +461,16 @@
       <h2 id="capex-method-h">Methodology</h2>
       <!-- CAPEX:METHODOLOGY -->
 <div class="capex-methodology">
-  <p>Fixture methodology placeholder. Point-in-time sources listed below; unknowns stay blank.</p>
-  <ul><li>Epoch AI Frontier Data Centers (CC-BY 4.0) · retrieved 2026-12-16</li></ul>
-  <p class="capex-micro">Analysis, not investment advice. NASA Blue Marble imagery credit in globe section.</p>
+  <p>Point-in-time map as of 2026-12-16. Each site row links to at least one primary source; unknown MW or $ fields stay blank rather than estimated. Social posts appear only as dated flags marked unverified. IT MW totals use the IT basis where Epoch states it; mixed-basis sites are not summed silently.</p>
+  <ul><li><a href="https://epoch.ai/data/data-centers">Epoch AI Frontier Data Centers</a> (CC-BY 4.0) · retrieved 2026-12-16</li><li><a href="https://www.eia.gov/electricity/data/eia860m/">EIA-860M Preliminary Monthly Electric Generator Inventory</a> (public domain) · retrieved 2026-12-16</li><li><a href="https://www.census.gov/construction/c30/xlsx/privsatime.xlsx">Census C30 Private Construction Spending (privsatime.xlsx)</a> (public domain) · retrieved 2026-12-16</li></ul>
+  <p>Campus list and coordinates: Epoch AI Frontier Data Centers (CC-BY 4.0). Gas and nuclear layer: EIA-860M planned and under-construction units. Construction spend: Census C30 private data-centre series (SAAR). Curated pauses, nuclear deals and headline context stats are hand-entered with source URLs and confidence tags.</p>
+  <p class="capex-micro">Generated 2026-12-16. Analysis, not investment advice. Globe imagery: site-hosted earth texture; credit NASA Blue Marble where used.</p>
 </div>
 <!-- /CAPEX:METHODOLOGY -->
     </section>
   </main>
   <footer class="site-footer">
-    <p class="micro">Fixture dataset · not investment advice.</p>
+    <p class="micro">Analysis, not investment advice · <a href="/">Pager Pete</a></p>
   </footer>
   <script type="module" src="/js/capex-page.js?v=f5ac03377050"></script>
 </body>
