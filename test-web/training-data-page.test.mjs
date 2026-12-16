@@ -179,7 +179,7 @@ describe("training-data page", () => {
 		assert.doesNotMatch(html, /\sstyle="/i);
 		assert.match(html, /from \$4,750 <span class="td-price-unit">/);
 		assert.match(html, /from \$9,500 <span class="td-price-unit">/);
-		assert.match(html, /\$19,500 <span class="td-price-unit">/);
+		assert.match(html, /\$22,500 <span class="td-price-unit">/);
 		assert.doesNotMatch(
 			html,
 			/\bpilot\b|free trial|\bhours? a (week|month)\b/i,
