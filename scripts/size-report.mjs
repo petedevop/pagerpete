@@ -7,6 +7,8 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import {
 	brSize,
+	CAPEX_GLOBE_GZIP_BUDGET,
+	capexGlobeGzipTotal,
 	gzSize,
 	JS_GZIP_BUDGET,
 	jsGzipTotal,
@@ -63,6 +65,10 @@ console.log(
 console.log(
 	`JS served brotli ${jsBr} B · source gzip ${jsSrcGz} B (comments are free: budgets use served bytes)`,
 );
+const globeGz = await capexGlobeGzipTotal();
+console.log(
+	`capex globe lazy gzip (bundle + earth/poster): ${globeGz} B / cap ${CAPEX_GLOBE_GZIP_BUDGET} B (headroom ${CAPEX_GLOBE_GZIP_BUDGET - globeGz} B)`,
+);
 const home = rows.find((r) => r.page === "index.html");
 if (home) {
 	console.log(`home (index.html): ${home.bytes} B`);
@@ -78,6 +84,12 @@ for (const { page, bytes } of rows) {
 }
 if (jsTotal > JS_GZIP_BUDGET) {
 	console.error(`FAIL: JS gzip total ${jsTotal} > ${JS_GZIP_BUDGET}`);
+	failed = true;
+}
+if (globeGz > CAPEX_GLOBE_GZIP_BUDGET) {
+	console.error(
+		`FAIL: capex globe gzip ${globeGz} > ${CAPEX_GLOBE_GZIP_BUDGET}`,
+	);
 	failed = true;
 }
 if (failed) process.exit(1);

@@ -2,6 +2,15 @@
 import { escapeHtml } from "./escape.js?v=83de26f862d2";
 
 /**
+ * @typedef {object} CapexSiteFlag
+ * @property {string} date
+ * @property {string} kind
+ * @property {string} text
+ * @property {string} [url]
+ * @property {string} [confidence]
+ */
+
+/**
  * @typedef {object} CapexSite
  * @property {string} id
  * @property {string} name
@@ -9,71 +18,133 @@ import { escapeHtml } from "./escape.js?v=83de26f862d2";
  * @property {number} lat
  * @property {number} lon
  * @property {string} status
- * @property {number} mw
- * @property {number} capex_bn
- * @property {string} [financing]
+ * @property {number} [mw_planned]
+ * @property {number|null} [mw_operating]
+ * @property {string|null} [mw_basis]
+ * @property {number|null} [capex_usd_bn]
+ * @property {number} [mw]
+ * @property {number} [capex_bn]
+ * @property {string[]} [financing]
  * @property {string} [water_stress]
- * @property {string} [power_risk]
+ * @property {string[]} [power]
  * @property {string[]} [tickers]
+ * @property {string[]} [tenants]
+ * @property {string} [operator]
+ * @property {string|null} [announced]
+ * @property {string|null} [first_power]
+ * @property {CapexSiteFlag[]} [flags]
  * @property {boolean} [flagged]
  * @property {boolean} [troubled]
  * @property {string} [online_month]
  */
 
+const TROUBLE_KINDS = new Set(["pause", "force_majeure", "delay", "cancel"]);
+
+/** @param {CapexSite} s */
+export function sitePlannedMw(s) {
+	const v = s.mw_planned ?? s.mw;
+	return v == null ? 0 : Number(v) || 0;
+}
+
+/** @param {CapexSite} s */
+export function siteOperatingMw(s) {
+	const v = s.mw_operating;
+	return v == null ? 0 : Number(v) || 0;
+}
+
+/** @param {CapexSite} s */
+export function siteCapexBn(s) {
+	const v = s.capex_usd_bn ?? s.capex_bn;
+	return v == null ? 0 : Number(v) || 0;
+}
+
+/** @param {CapexSite} s */
+export function siteAnnounced(s) {
+	return s.announced ?? s.online_month ?? null;
+}
+
+/** @param {CapexSite} s */
+export function siteIsTroubled(s) {
+	if (s.troubled || s.flagged) return true;
+	if (s.status === "paused" || s.status === "cancelled") return true;
+	return (s.flags || []).some((f) => TROUBLE_KINDS.has(f.kind));
+}
+
 /**
  * @typedef {object} CapexContextCard
  * @property {string} id
  * @property {"money"|"grid"|"market"} group
- * @property {string} title
- * @property {string} metric
- * @property {string} body
+ * @property {string} label
+ * @property {number|string} value
+ * @property {string} unit
+ * @property {string} date
+ * @property {string} url
+ * @property {string} confidence
+ * @property {string} [title]
+ * @property {string} [metric]
+ * @property {string} [body]
  */
 
 /**
  * @typedef {object} CapexEvent
- * @property {string} id
  * @property {string} date
- * @property {string} title
- * @property {string} summary
+ * @property {string} kind
+ * @property {string|null} state
+ * @property {string[]} tickers
+ * @property {string} text
+ * @property {string} [url]
+ * @property {string} confidence
  */
 
 /**
  * @typedef {object} CapexChange
- * @property {string} id
- * @property {string} date
- * @property {string} site_id
+ * @property {string} site
  * @property {string} field
- * @property {string} before
- * @property {string} after
- * @property {string} [note]
+ * @property {string|null} from
+ * @property {string} to
+ * @property {string} [date]
  */
 
 /**
  * @typedef {object} CapexGenerator
  * @property {string} id
  * @property {string} name
+ * @property {string} state
  * @property {number} lat
  * @property {number} lon
+ * @property {string} tech
  * @property {number} mw
- * @property {string} fuel
- * @property {string} linked_site_id
+ * @property {string} status
+ * @property {string|null} near_site
+ * @property {string} owner
+ * @property {string[]} tickers
  */
 
 /**
  * @typedef {object} CapexNuclearDeal
  * @property {string} id
- * @property {string} title
+ * @property {string} name
  * @property {number} mw
  * @property {string} state
- * @property {string} site_id
- * @property {string} ticker
+ * @property {number} lat
+ * @property {number} lon
+ * @property {string} buyer
+ * @property {string[]} tickers
+ * @property {string} kind
+ * @property {string} target
+ * @property {string} url
  */
 
 /**
  * @typedef {object} TickerPowerRow
  * @property {string} ticker
- * @property {number} mw_secured
- * @property {number} mw_pipeline
+ * @property {string} role
+ * @property {number} secured_mw
+ * @property {number} contracted_mw
+ * @property {number} live_mw
+ * @property {string} as_of
+ * @property {string} url
+ * @property {string} confidence
  */
 
 /**
@@ -104,7 +175,9 @@ import { escapeHtml } from "./escape.js?v=83de26f862d2";
  * @property {TickerPowerRow[]} [ticker_power]
  * @property {CapexContextCard[]} [context]
  * @property {{ month: string, usd_bn: number }[]} [construction_spend]
- * @property {object[]} [tickers_capex]
+ * @property {{ ticker: string, period_end: string, filed: string, usd_bn: number }[]} [capex]
+ * @property {{ id: string, name: string, url: string, licence: string, retrieved: string }[]} [sources]
+ * @property {string} [as_of]
  * @property {CapexLink[]} [links]
  * @property {CapexSpotlight[]} [spotlights]
  * @property {{ summary?: string, bullets?: string[] }} [methodology]
@@ -115,8 +188,8 @@ import { escapeHtml } from "./escape.js?v=83de26f862d2";
 /** @param {string} status */
 export function statusColor(status) {
 	const s = String(status || "").toLowerCase();
-	if (s === "operating" || s === "commissioning") return "status-ok";
-	if (s === "construction" || s === "planning") return "status-warn";
+	if (s === "operating" || s === "permitted") return "status-ok";
+	if (s === "construction") return "status-warn";
 	if (s === "paused" || s === "cancelled") return "status-crit";
 	if (s === "announced" || s === "rumored") return "accent";
 	return "text-muted";
@@ -125,9 +198,9 @@ export function statusColor(status) {
 /** @param {string} financing */
 export function financingColor(financing) {
 	const f = String(financing || "").toLowerCase();
-	if (f === "equity" || f === "public") return "status-ok";
-	if (f === "debt") return "status-warn";
-	if (f === "hybrid") return "accent";
+	if (f.includes("balance")) return "status-ok";
+	if (f.includes("project") || f.includes("debt")) return "status-warn";
+	if (f.includes("private") || f.includes("lease")) return "accent";
 	return "text-muted";
 }
 
@@ -210,18 +283,21 @@ export function heightScale(values, maxPx = 120) {
 /** @param {CapexMapData} data */
 export function computeHeadlineTiles(data) {
 	const sites = data.sites || [];
-	const mw = sites.reduce((a, s) => a + (Number(s.mw) || 0), 0);
-	const capex = sites.reduce((a, s) => a + (Number(s.capex_bn) || 0), 0);
-	const states = new Set(sites.map((s) => s.state).filter(Boolean));
-	const flagged = sites.filter((s) => s.flagged).length;
+	const plannedMw = sites.reduce((a, s) => a + sitePlannedMw(s), 0);
+	const operatingMw = sites.reduce((a, s) => a + siteOperatingMw(s), 0);
+	const capex = sites.reduce((a, s) => a + siteCapexBn(s), 0);
+	const troubledCapex = sites.filter((s) => siteIsTroubled(s)).reduce((a, s) => a + siteCapexBn(s), 0);
+	const pctOperating = plannedMw > 0 ? (operatingMw / plannedMw) * 100 : null;
 	const spend = data.construction_spend || [];
 	const latest = spend[spend.length - 1];
 	return {
 		siteCount: sites.length,
-		totalMw: mw,
+		plannedMw,
+		operatingMw,
+		pctOperating,
 		totalCapexBn: capex,
-		stateCount: states.size,
-		flaggedCount: flagged,
+		troubledCapexBn: troubledCapex,
+		flaggedCount: sites.filter((s) => siteIsTroubled(s)).length,
 		latestSpendBn: latest?.usd_bn ?? null,
 		latestSpendMonth: latest?.month ?? null,
 	};
@@ -229,16 +305,7 @@ export function computeHeadlineTiles(data) {
 
 /** @param {CapexMapData} data */
 export function computeFunnel(data) {
-	const order = [
-		"rumored",
-		"announced",
-		"planning",
-		"construction",
-		"commissioning",
-		"operating",
-		"paused",
-		"cancelled",
-	];
+	const order = ["announced", "permitted", "construction", "operating", "paused", "cancelled"];
 	const sites = data.sites || [];
 	/** @type {Record<string, { count: number, mw: number, capex_bn: number }>} */
 	const buckets = {};
@@ -246,17 +313,15 @@ export function computeFunnel(data) {
 	for (const s of sites) {
 		const key = order.includes(s.status) ? s.status : "announced";
 		buckets[key].count += 1;
-		buckets[key].mw += Number(s.mw) || 0;
-		buckets[key].capex_bn += Number(s.capex_bn) || 0;
+		buckets[key].mw += sitePlannedMw(s);
+		buckets[key].capex_bn += siteCapexBn(s);
 	}
 	return order.map((status) => ({ status, ...buckets[status] }));
 }
 
 /** @param {CapexMapData} data @param {number} [n] */
 export function computeTop10(data, n = 10) {
-	return [...(data.sites || [])]
-		.sort((a, b) => (Number(b.capex_bn) || 0) - (Number(a.capex_bn) || 0))
-		.slice(0, n);
+	return [...(data.sites || [])].sort((a, b) => siteCapexBn(b) - siteCapexBn(a)).slice(0, n);
 }
 
 /** @param {CapexMapData} data */
@@ -268,7 +333,7 @@ export function computeTickerExposure(data) {
 			if (!byTicker.has(t)) byTicker.set(t, { ticker: t, sites: 0, mw: 0 });
 			const row = byTicker.get(t);
 			row.sites += 1;
-			row.mw += Number(s.mw) || 0;
+			row.mw += sitePlannedMw(s);
 		}
 	}
 	return rows.map((r) => ({
@@ -286,8 +351,8 @@ export function computeStateLeaderboard(data) {
 		const st = s.state || "??";
 		if (!map[st]) map[st] = { state: st, sites: 0, mw: 0, capex_bn: 0 };
 		map[st].sites += 1;
-		map[st].mw += Number(s.mw) || 0;
-		map[st].capex_bn += Number(s.capex_bn) || 0;
+		map[st].mw += sitePlannedMw(s);
+		map[st].capex_bn += siteCapexBn(s);
 	}
 	return Object.values(map).sort((a, b) => b.mw - a.mw);
 }
@@ -323,9 +388,10 @@ export function filterSites(sites, filters = {}) {
 	return sites.filter((s) => {
 		if (filters.status && s.status !== filters.status) return false;
 		if (filters.state && s.state !== filters.state) return false;
-		if (filters.troubled && !s.troubled && !s.flagged) return false;
+		if (filters.troubled && !siteIsTroubled(s)) return false;
 		if (filters.ticker && !(s.tickers || []).includes(filters.ticker)) return false;
-		if (filters.month && s.online_month && s.online_month > filters.month) return false;
+		const ann = siteAnnounced(s);
+		if (filters.month && ann && ann > filters.month) return false;
 		return true;
 	});
 }
@@ -365,6 +431,7 @@ export function globeTrimData(data) {
 	return {
 		schema: data.schema,
 		generated_at: data.generated_at,
+		as_of: data.as_of,
 		sites: (data.sites || []).map((s) => ({
 			id: s.id,
 			name: s.name,
@@ -372,29 +439,21 @@ export function globeTrimData(data) {
 			lat: s.lat,
 			lon: s.lon,
 			status: s.status,
-			mw: s.mw,
-			capex_bn: s.capex_bn,
-			flagged: !!s.flagged,
-			troubled: !!(s.troubled || s.flagged),
+			mw_planned: sitePlannedMw(s),
+			mw_operating: s.mw_operating,
+			capex_usd_bn: siteCapexBn(s) || null,
+			announced: siteAnnounced(s),
+			financing: s.financing || [],
+			water_stress: s.water_stress,
+			power: s.power || [],
+			flags: s.flags || [],
+			troubled: siteIsTroubled(s),
 			tickers: s.tickers || [],
+			tenants: s.tenants || [],
+			operator: s.operator,
 		})),
-		generators: (data.generators || []).map((g) => ({
-			id: g.id,
-			name: g.name,
-			lat: g.lat,
-			lon: g.lon,
-			mw: g.mw,
-			fuel: g.fuel,
-			linked_site_id: g.linked_site_id,
-		})),
-		nuclear_deals: (data.nuclear_deals || []).map((n) => ({
-			id: n.id,
-			title: n.title,
-			mw: n.mw,
-			state: n.state,
-			site_id: n.site_id,
-			ticker: n.ticker,
-		})),
+		generators: data.generators || [],
+		nuclear_deals: data.nuclear_deals || [],
 		links: data.links || [],
 		construction_spend: data.construction_spend || [],
 	};
@@ -403,16 +462,12 @@ export function globeTrimData(data) {
 /** @param {CapexMapData} data */
 export function headlineTiles(data) {
 	const t = computeHeadlineTiles(data);
+	const pct = t.pctOperating != null && Number.isFinite(t.pctOperating) ? `${t.pctOperating.toFixed(0)}% operating` : "—";
 	const cells = [
-		{ k: "Campuses", v: String(t.siteCount) },
-		{ k: "Capacity", v: formatGw(t.totalMw) },
-		{ k: "Capex", v: formatBn(t.totalCapexBn) },
-		{ k: "States", v: String(t.stateCount) },
-		{ k: "Flagged", v: String(t.flaggedCount) },
-		{
-			k: "Construction spend",
-			v: t.latestSpendBn != null ? `${formatBn(t.latestSpendBn)} · ${formatMonth(t.latestSpendMonth || "")}` : "—",
-		},
+		{ k: "$bn announced", v: formatBn(t.totalCapexBn) },
+		{ k: "GW announced", v: formatGw(t.plannedMw) },
+		{ k: "MW operating share", v: pct },
+		{ k: "$bn at troubled sites", v: formatBn(t.troubledCapexBn) },
 	];
 	return `<div class="capex-tiles" aria-label="Headline metrics">
 ${cells
@@ -432,13 +487,15 @@ export function contextCards(data, group) {
 	if (!cards.length) return `<p class="capex-empty">No ${escapeHtml(group)} context in this dataset.</p>`;
 	return `<div class="capex-context-grid" data-group="${escapeHtml(group)}">
 ${cards
-	.map(
-		(c) => `  <article class="capex-context-card">
-    <h3 class="capex-context-title">${escapeHtml(c.title)}</h3>
-    <p class="capex-context-metric">${escapeHtml(c.metric)}</p>
-    <p class="capex-context-body">${escapeHtml(c.body)}</p>
-  </article>`,
-	)
+	.map((c) => {
+		const label = c.label || c.title || c.id;
+		const val = c.value != null ? `${c.value} ${c.unit || ""}`.trim() : c.metric || "";
+		return `  <article class="capex-context-card">
+    <h3 class="capex-context-title">${escapeHtml(label)}</h3>
+    <p class="capex-context-metric">${escapeHtml(val)}</p>
+    <p class="capex-context-body"><a href="${escapeHtml(c.url || "#")}">Source</a> · ${escapeHtml(formatDate(c.date))} · ${escapeHtml(c.confidence || "")}</p>
+  </article>`;
+	})
 	.join("\n")}
 </div>`;
 }
@@ -452,9 +509,10 @@ ${rows
 	.map((r) => {
 		const h = scale(r.mw);
 		const col = statusColor(r.status);
+		const y = 120 - h;
 		return `  <div class="capex-funnel-row">
     <span class="capex-funnel-label capex-tone-${escapeHtml(col)}">${escapeHtml(r.status)}</span>
-    <span class="capex-funnel-bar-wrap" style="--bar-h:${h}px"><span class="capex-funnel-bar capex-tone-${escapeHtml(col)}"></span></span>
+    <svg class="capex-funnel-bar-svg" width="24" height="120" aria-hidden="true"><rect class="capex-funnel-bar capex-tone-${escapeHtml(col)}" x="0" y="${y}" width="24" height="${h}" rx="2"/></svg>
     <span class="capex-funnel-meta">${escapeHtml(String(r.count))} · ${escapeHtml(formatGw(r.mw))}</span>
   </div>`;
 	})
@@ -471,13 +529,15 @@ export function top10Html(data) {
   <tbody>
 ${rows
 	.map((s) => {
-		const dpm = dollarsPerMw(s.capex_bn, s.mw);
+		const mw = sitePlannedMw(s);
+		const cbn = siteCapexBn(s);
+		const dpm = dollarsPerMw(cbn, mw);
 		const hint = dpm != null ? `$${Math.round(dpm / 1e6)}M/MW` : "";
-		return `    <tr data-site-id="${escapeHtml(s.id)}" data-name="${escapeHtml(s.name)}" data-state="${escapeHtml(s.state)}" data-mw="${Number(s.mw)}" data-capex_bn="${Number(s.capex_bn)}">
+		return `    <tr data-site-id="${escapeHtml(s.id)}" data-name="${escapeHtml(s.name)}" data-state="${escapeHtml(s.state)}" data-mw="${mw}" data-capex_bn="${cbn}">
       <td>${escapeHtml(s.name)}${hint ? `<span class="capex-micro"> ${escapeHtml(hint)}</span>` : ""}</td>
       <td>${escapeHtml(s.state)}</td>
-      <td>${escapeHtml(formatGw(s.mw))}</td>
-      <td>${escapeHtml(formatBn(s.capex_bn))}</td>
+      <td>${escapeHtml(formatGw(mw))}</td>
+      <td>${escapeHtml(formatBn(cbn))}</td>
       <td><button type="button" class="capex-globe-btn" data-capex-globe-site="${escapeHtml(s.id)}">Show on globe</button></td>
     </tr>`;
 	})
@@ -489,21 +549,21 @@ ${rows
 /** @param {CapexMapData} data */
 export function securedBarsHtml(data) {
 	const rows = computeTickerExposure(data);
-	const scale = heightScale(
-		rows.flatMap((r) => [Number(r.mw_secured) || 0, Number(r.mw_pipeline) || 0]),
-	);
+	const scale = heightScale(rows.flatMap((r) => [Number(r.secured_mw) || 0, Number(r.contracted_mw) || 0, Number(r.live_mw) || 0]));
 	return `<div class="capex-secured">
 ${rows
 	.map((r) => {
-		const a = scale(r.mw_secured);
-		const b = scale(r.mw_pipeline);
+		const a = scale(r.secured_mw);
+		const b = scale(r.contracted_mw);
+		const c = scale(r.live_mw);
+		const bar = (/** @type {number} */ ht, /** @type {string} */ cls) => {
+			const y = 80 - ht;
+			return `<svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar ${cls}" x="0" y="${y}" width="12" height="${ht}" rx="1"/></svg>`;
+		};
 		return `  <div class="capex-secured-row">
     <span class="capex-secured-ticker">${escapeHtml(r.ticker)}</span>
-    <span class="capex-secured-bars">
-      <span class="capex-bar secured" style="--bar-h:${a}px" title="${escapeHtml(formatGw(r.mw_secured))} secured"></span>
-      <span class="capex-bar pipeline" style="--bar-h:${b}px" title="${escapeHtml(formatGw(r.mw_pipeline))} pipeline"></span>
-    </span>
-    <span class="capex-secured-meta">${escapeHtml(formatGw(r.mw_secured))} / ${escapeHtml(formatGw(r.mw_pipeline))}</span>
+    <span class="capex-secured-bars">${bar(a, "secured")}${bar(b, "pipeline")}${bar(c, "live")}</span>
+    <span class="capex-secured-meta">${escapeHtml(formatGw(r.secured_mw))} / ${escapeHtml(formatGw(r.contracted_mw))} / ${escapeHtml(formatGw(r.live_mw))}</span>
   </div>`;
 	})
 	.join("\n")}
@@ -519,29 +579,33 @@ export function tickerExposureHtml(data) {
 export function stateLeaderboardHtml(data) {
 	const rows = computeStateLeaderboard(data).slice(0, 10);
 	return `<ol class="capex-leaderboard">
-${rows
-	.map(
-		(r) => `  <li><span class="capex-leaderboard-st">${escapeHtml(r.state)}</span> <span class="capex-leaderboard-mw">${escapeHtml(formatGw(r.mw))}</span> <span class="capex-leaderboard-meta">${escapeHtml(String(r.sites))} sites · ${escapeHtml(formatBn(r.capex_bn))}</span></li>`,
-	)
-	.join("\n")}
+${rows.map((r) => `  <li><span class="capex-leaderboard-st">${escapeHtml(r.state)}</span> <span class="capex-leaderboard-mw">${escapeHtml(formatGw(r.mw))}</span> <span class="capex-leaderboard-meta">${escapeHtml(String(r.sites))} sites · ${escapeHtml(formatBn(r.capex_bn))}</span></li>`).join("\n")}
 </ol>`;
 }
 
 /** @param {CapexMapData} data */
 export function spotlightsHtml(data) {
-	const spots = data.spotlights || [];
-	const siteById = new Map((data.sites || []).map((s) => [s.id, s]));
+	const cards = [
+		{ title: "Oracle", ticker: "ORCL", copy: "Fixture spotlight on Project Jupiter-style exposure." },
+		{ title: "CoreWeave & neoclouds", ticker: "CRWV", copy: "Fixture secured vs contracted vs live bars." },
+		{ title: "Miner-hosts", ticker: "IREN", copy: "Fixture miner-host secured/live gap." },
+		{ title: "Hyperscaler scale", ticker: "MSFT", copy: "Fixture campus MW and quarterly capex." },
+	];
+	const byTicker = (t) => (data.sites || []).filter((s) => (s.tickers || []).includes(t));
 	return `<div class="capex-spotlights">
-${spots
-	.map((sp) => {
-		const site = siteById.get(sp.site_id);
+${cards
+	.map((c) => {
+		const sites = byTicker(c.ticker);
+		if (!sites.length && !(data.ticker_power || []).some((r) => r.ticker === c.ticker)) return "";
+		const lead = sites[0];
 		return `  <article class="capex-spotlight">
-    <h3>${escapeHtml(sp.headline)}</h3>
-    <p>${escapeHtml(sp.blurb)}</p>
-    ${site ? `<p class="capex-micro">${escapeHtml(site.name)} · ${escapeHtml(site.state)}</p>` : ""}
-    <button type="button" class="capex-globe-btn" data-capex-globe-site="${escapeHtml(sp.site_id)}">Show on globe</button>
+    <h3>${escapeHtml(c.title)}</h3>
+    <p>${escapeHtml(c.copy)}</p>
+    ${lead ? `<p class="capex-micro">${escapeHtml(lead.name)} · ${escapeHtml(lead.state)} · ${escapeHtml(lead.status)}</p>` : ""}
+    <button type="button" class="capex-link-btn" data-capex-ticker="${escapeHtml(c.ticker)}">Show on globe</button>
   </article>`;
 	})
+	.filter(Boolean)
 	.join("\n")}
 </div>`;
 }
@@ -550,11 +614,7 @@ ${spots
 export function stressEventsHtml(data) {
 	const events = data.events || [];
 	return `<ul class="capex-events">
-${events
-	.map(
-		(e) => `  <li><time datetime="${escapeHtml(e.date)}">${escapeHtml(formatDate(e.date))}</time> <strong>${escapeHtml(e.title)}</strong> — ${escapeHtml(e.summary)}</li>`,
-	)
-	.join("\n")}
+${events.map((e) => `  <li><time datetime="${escapeHtml(e.date)}">${escapeHtml(formatDate(e.date))}</time> <span class="capex-chip">${escapeHtml(e.kind)}</span> ${escapeHtml(e.text)} <span class="capex-micro">${escapeHtml(e.confidence)}</span></li>`).join("\n")}
 </ul>`;
 }
 
@@ -565,9 +625,9 @@ export function changesHtml(data) {
 	return `<ul class="capex-changes">
 ${changes
 	.map((c) => {
-		const site = siteById.get(c.site_id);
-		const label = site?.name || c.site_id;
-		return `  <li><time datetime="${escapeHtml(c.date)}">${escapeHtml(formatDate(c.date))}</time> ${escapeHtml(label)}: ${escapeHtml(c.field)} ${escapeHtml(c.before)} → ${escapeHtml(c.after)}. ${escapeHtml(c.note || "")}</li>`;
+		const site = siteById.get(c.site);
+		const label = site?.name || c.site;
+		return `  <li>${escapeHtml(label)}: ${escapeHtml(c.field)} ${escapeHtml(String(c.from ?? "—"))} → ${escapeHtml(c.to)}</li>`;
 	})
 	.join("\n")}
 </ul>`;
@@ -580,7 +640,10 @@ export function constructionChartSvg(data) {
 	const w = 480;
 	const h = 140;
 	const pad = 8;
-	const scale = heightScale(rows.map((r) => r.usd_bn), h - pad * 2);
+	const scale = heightScale(
+		rows.map((r) => r.usd_bn),
+		h - pad * 2,
+	);
 	const step = (w - pad * 2) / Math.max(1, rows.length);
 	const bars = rows
 		.map((r, i) => {
@@ -605,22 +668,23 @@ ${items.map((t) => `  <li>${escapeHtml(t)}</li>`).join("\n")}
 
 /** @param {CapexMapData} data */
 export function downloadsHtml(data) {
-	const items = data.downloads || [];
+	const asOf = data.as_of || "";
+	const items = [
+		{ label: "capex-map.json", href: "data/capex-map.json" },
+		{ label: "capex-sites.csv", href: "data/capex-sites.csv" },
+		{ label: "DATA-DICTIONARY.md", href: "data/DATA-DICTIONARY.md" },
+	];
 	return `<ul class="capex-downloads">
-${items
-	.map(
-		(d) => `  <li><a href="${escapeHtml(d.href)}" download>${escapeHtml(d.label)}</a> <span class="capex-micro">${escapeHtml(d.kind || "")}</span></li>`,
-	)
-	.join("\n")}
+${items.map((d) => `  <li><a href="${escapeHtml(d.href)}" download>${escapeHtml(d.label)}</a> <span class="capex-micro">as of ${escapeHtml(asOf)}</span></li>`).join("\n")}
 </ul>`;
 }
 
 /** @param {CapexMapData} data */
 export function methodologyHtml(data) {
-	const m = data.methodology || {};
-	const bullets = m.bullets || [];
+	const sources = data.sources || [];
 	return `<div class="capex-methodology">
-  <p>${escapeHtml(m.summary || "")}</p>
-  <ul>${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
+  <p>Fixture methodology placeholder. Point-in-time sources listed below; unknowns stay blank.</p>
+  <ul>${sources.map((s) => `<li>${escapeHtml(s.name)} (${escapeHtml(s.licence)}) · retrieved ${escapeHtml(s.retrieved)}</li>`).join("")}</ul>
+  <p class="capex-micro">Analysis, not investment advice. NASA Blue Marble imagery credit in globe section.</p>
 </div>`;
 }

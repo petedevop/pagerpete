@@ -1,4 +1,6 @@
 import {
+	CAPEX_GLOBE_GZIP_BUDGET,
+	capexGlobeGzipTotal,
 	JS_GZIP_BUDGET,
 	jsGzipTotal,
 	listHtmlPages,
@@ -23,4 +25,9 @@ export async function checkWeight(ctx) {
 	if (jsTotal > JS_GZIP_BUDGET)
 		ctx.fail(`JS gzip total ${jsTotal} > ${JS_GZIP_BUDGET}`);
 	else ctx.ok(`JS gzip total ${jsTotal} B (≤ ${JS_GZIP_BUDGET})`);
+	const globeTotal = await capexGlobeGzipTotal({ publicDir: PUBLIC });
+	if (globeTotal > CAPEX_GLOBE_GZIP_BUDGET)
+		ctx.fail(`capex globe gzip ${globeTotal} > ${CAPEX_GLOBE_GZIP_BUDGET}`);
+	else
+		ctx.ok(`capex globe gzip ${globeTotal} B (≤ ${CAPEX_GLOBE_GZIP_BUDGET})`);
 }

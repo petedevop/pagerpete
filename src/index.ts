@@ -9,7 +9,11 @@ import { runDailyJobSafe } from "./jobs/daily.ts";
 import { runProbeJobSafe } from "./jobs/probe.ts";
 import { handleMtaStsRequest } from "./mta-sts.ts";
 import { lookupLegacyRedirect } from "./redirects.ts";
-import { redirectResponse, workerSecurityHeaders } from "./security-headers.ts";
+import {
+	CAPEX_PAGE_CSP,
+	redirectResponse,
+	workerSecurityHeaders,
+} from "./security-headers.ts";
 
 function shouldRedirectHttpToHttps(request: Request, url: URL): boolean {
 	if (url.protocol !== "http:") return false;
@@ -143,7 +147,17 @@ async function handleFetch(
 		});
 	}
 	if (!preview) trackPageView(request, url, env.DB, ctx);
-	return env.ASSETS.fetch(request);
+	const assetRes = await env.ASSETS.fetch(request);
+	if (url.pathname.startsWith("/case-studies/ai-datacentres/") && assetRes.ok) {
+		const headers = new Headers(assetRes.headers);
+		headers.set("Content-Security-Policy", CAPEX_PAGE_CSP);
+		return new Response(assetRes.body, {
+			status: assetRes.status,
+			statusText: assetRes.statusText,
+			headers,
+		});
+	}
+	return assetRes;
 }
 
 export default {

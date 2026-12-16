@@ -1,20 +1,11 @@
 // @ts-check
 import Globe from "globe.gl";
-import { parseHash, serialiseHash, statusColor } from "./capex-render.js?v=dedaa3f128dc";
+import { parseHash, serialiseHash, siteCapexBn, siteIsTroubled, sitePlannedMw, statusColor } from "./capex-render.js?v=d587356a8f00";
 import { prefersReducedMotion } from "./motion.js?v=439279e0bba4";
 
 /** @typedef {import("./capex-render.js").CapexSite} CapexSite */
 
-const TOKEN_KEYS = [
-	"--status-ok",
-	"--status-warn",
-	"--status-crit",
-	"--accent",
-	"--text-muted",
-	"--surface",
-	"--text",
-	"--hairline",
-];
+const TOKEN_KEYS = ["--status-ok", "--status-warn", "--status-crit", "--accent", "--text-muted", "--surface", "--text", "--hairline"];
 
 /** @returns {Record<string, string>} */
 function readTokens() {
@@ -33,8 +24,7 @@ function tokenColor(cssKey, tokens) {
 /** @param {string} status @param {Record<string, string>} tokens */
 function siteColor(status, tokens) {
 	const key = statusColor(status);
-	const cssKey =
-		key === "accent" ? "--accent" : key === "text-muted" ? "--text-muted" : `--${key}`;
+	const cssKey = key === "accent" ? "--accent" : key === "text-muted" ? "--text-muted" : `--${key}`;
 	return tokenColor(cssKey, tokens);
 }
 
@@ -82,29 +72,21 @@ function applyFilters() {
 		if (f.status && s.status !== f.status) return false;
 		if (f.state && s.state !== f.state) return false;
 		if (f.ticker && !(s.tickers || []).includes(f.ticker)) return false;
-		if (f.troubled && !s.troubled && !s.flagged) return false;
+		if (f.troubled && !siteIsTroubled(s)) return false;
 		return true;
 	});
 	const siteIds = new Set(sites.map((s) => s.id));
 	const tokens = readTokens();
-	const gas = (payload.generators || [])
-		.filter((g) => siteIds.has(g.linked_site_id))
-		.map((g) => ({ ...g, layer: "gas" }));
-	const nuclear = (payload.nuclear_deals || [])
-		.filter((n) => siteIds.has(n.site_id))
-		.map((n) => {
-			const site = sites.find((s) => s.id === n.site_id);
-			return site ? { lat: site.lat, lon: site.lon, layer: "nuclear", mw: n.mw } : null;
-		})
-		.filter(Boolean);
-	const money = spend
-		? sites.map((s) => ({ lat: s.lat, lon: s.lon, layer: "money", weight: spend.usd_bn }))
-		: [];
-	const pointCloud = [
-		...sites.map((s) => ({ ...s, layer: "site" })),
-		...gas,
-		...nuclear,
-	];
+	const gas = (payload.generators || []).filter((g) => g.near_site && siteIds.has(g.near_site)).map((g) => ({ ...g, lat: g.lat, lon: g.lon, layer: "gas" }));
+	const nuclear = (payload.nuclear_deals || []).map((n) => ({
+		lat: n.lat,
+		lon: n.lon,
+		layer: "nuclear",
+		mw: n.mw,
+		name: n.name,
+	}));
+	const money = spend ? sites.map((s) => ({ lat: s.lat, lon: s.lon, layer: "money", weight: spend.usd_bn })) : [];
+	const pointCloud = [...sites.map((s) => ({ ...s, layer: "site" })), ...gas, ...nuclear];
 
 	globe
 		.pointsData(pointCloud)
@@ -113,29 +95,31 @@ function applyFilters() {
 		.pointAltitude((/** @type {any} */ d) => {
 			if (d.layer === "gas") return 0.012;
 			if (d.layer === "nuclear") return 0.018;
-			return Math.sqrt(Number(d.mw) || 1) * 0.002;
+			const mw = d.mw_planned != null ? Number(d.mw_planned) : sitePlannedMw(d);
+			return Math.sqrt(mw || 1) * 0.002;
 		})
 		.pointRadius((/** @type {any} */ d) => (d.layer === "site" ? 0.35 : 0.2))
 		.pointColor((/** @type {any} */ d) => {
 			if (d.layer === "gas") return tokenColor("--status-warn", tokens);
 			if (d.layer === "nuclear") return tokenColor("--accent", tokens);
 			if (colourBy === "mw") {
-				const t = Math.min(1, (Number(d.mw) || 0) / 2000);
+				const mw = d.mw_planned != null ? Number(d.mw_planned) : sitePlannedMw(d);
+				const t = Math.min(1, mw / 2000);
 				return t > 0.66 ? tokenColor("--status-crit", tokens) : t > 0.33 ? tokenColor("--status-warn", tokens) : tokenColor("--status-ok", tokens);
 			}
 			if (colourBy === "capex") {
-				const t = Math.min(1, (Number(d.capex_bn) || 0) / 20);
+				const t = Math.min(1, siteCapexBn(d) / 20);
 				return t > 0.66 ? tokenColor("--status-crit", tokens) : t > 0.33 ? tokenColor("--status-warn", tokens) : tokenColor("--status-ok", tokens);
 			}
 			return siteColor(d.status, tokens);
 		})
-		.ringsData(sites.filter((s) => s.flagged || s.troubled))
+		.ringsData(sites.filter((s) => siteIsTroubled(s)))
 		.ringLat("lat")
 		.ringLng("lon")
 		.ringMaxRadius(3)
 		.ringPropagationSpeed(prefersReducedMotion() ? 0 : 0.8)
 		.ringRepeatPeriod(prefersReducedMotion() ? 0 : 1200)
-		.labelsData(sites.filter((s) => s.flagged).slice(0, 12))
+		.labelsData(sites.filter((s) => siteIsTroubled(s)).slice(0, 12))
 		.labelLat("lat")
 		.labelLng("lon")
 		.labelText("name")
@@ -164,9 +148,7 @@ function applyFilters() {
 		.arcStroke(0.4);
 
 	if (panelEl && spend) {
-		panelEl.querySelector("[data-capex-spend-label]")?.replaceChildren(
-			document.createTextNode(`${spend.month}: $${spend.usd_bn}B`),
-		);
+		panelEl.querySelector("[data-capex-spend-label]")?.replaceChildren(document.createTextNode(`${spend.month}: $${spend.usd_bn}B`));
 	}
 }
 
@@ -249,15 +231,19 @@ function renderPanel() {
 		colourSel.addEventListener("change", () => applyFilters());
 	}
 
-	const parsed = parseHash(location.hash);
-	if (parsed.status) statusSel.value = parsed.status;
-	if (parsed.state) stateSel.value = parsed.state;
-	if (parsed.ticker) tickerSel.value = parsed.ticker;
-	if (parsed.troubled) troubled.checked = true;
-	if (parsed.month && payload?.construction_spend) {
-		const i = payload.construction_spend.findIndex((r) => r.month === parsed.month);
-		if (i >= 0) spendSlider.value = String(i);
-	}
+	const applyParsedHash = () => {
+		const parsed = parseHash(location.hash);
+		if (parsed.status) statusSel.value = parsed.status;
+		if (parsed.state) stateSel.value = parsed.state;
+		if (parsed.ticker) tickerSel.value = parsed.ticker;
+		if (parsed.troubled) troubled.checked = true;
+		if (parsed.month && payload?.construction_spend) {
+			const i = payload.construction_spend.findIndex((r) => r.month === parsed.month);
+			if (i >= 0) spendSlider.value = String(i);
+		}
+	};
+	applyParsedHash();
+	window.addEventListener("hashchange", applyParsedHash);
 }
 
 async function boot() {
@@ -269,7 +255,7 @@ async function boot() {
 	renderPanel();
 	const reduce = prefersReducedMotion();
 	globe = new Globe(mount)
-		.globeImageUrl("https://unpkg.com/three-globe/example/img/earth-dark.jpg")
+		.globeImageUrl("/img/capex/earth.webp")
 		.backgroundColor("rgba(0,0,0,0)")
 		.showAtmosphere(true)
 		.atmosphereColor(readTokens()["--hairline"] || "rgba(255,255,255,0.15)")

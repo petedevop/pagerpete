@@ -6,7 +6,13 @@
 import { VISITOR_WRITES } from "./budget.ts";
 
 /** Pages worth counting; anything else is ignored (bounds row cardinality). */
-const COUNTED_PATHS = new Set(["/", "/security/", "/recruiters/", "/sre/"]);
+const COUNTED_PATHS = new Set([
+	"/",
+	"/security/",
+	"/recruiters/",
+	"/sre/",
+	"/case-studies/ai-datacentres/",
+]);
 
 const RECRUITER_REF_RE = /^[a-z0-9-]{1,40}$/;
 

@@ -112,12 +112,23 @@ td-samples:
 	node scripts/prerender-td-samples.mjs
 	node scripts/stamp-assets.mjs
 
+capex:
+	node scripts/generate-capex-fixture.mjs
+	node scripts/prerender-capex.mjs
+	node scripts/bundle-capex-globe.mjs
+	node scripts/stamp-assets.mjs
+
+capex-poster:
+	node scripts/capex-poster.mjs
+
 site:
 	node scripts/prerender-testimonials.mjs --check
 	node scripts/prerender-incidents.mjs --check
+	node scripts/prerender-capex.mjs --check
 	node scripts/check-site.mjs
 
 dist:
+	node scripts/bundle-capex-globe.mjs
 	node scripts/build-dist.mjs
 
 dryrun:

@@ -18,8 +18,8 @@
 				"a[href='/ai/sample/kubernetes-concepts-sample.jsonl']"
 			],
 			"inventory": {
-				"button button#compose-send": "messages.spec.mjs",
 				"button button#any-data-tip-btn": "tooltips.spec.mjs",
+				"button button#compose-send": "messages.spec.mjs",
 				"button button#delivery-tip-btn": "tooltips.spec.mjs",
 				"button button#pay-tip-btn": "tooltips.spec.mjs",
 				"button button#prev-tip-btn": "tooltips.spec.mjs",
@@ -38,6 +38,22 @@
 				"tooltip span#delivery-tip": "tooltips.spec.mjs",
 				"tooltip span#pay-tip": "tooltips.spec.mjs",
 				"tooltip span#prev-tip": "tooltips.spec.mjs"
+			}
+		},
+		"/case-studies/ai-datacentres/": {
+			"title": "AI datacentres capex map",
+			"noindex": true,
+			"required": ["#capex-globe-mount", ".capex-tiles"],
+			"inventory": {
+				"button button.capex-globe-btn": "capex.spec.mjs",
+				"button button.capex-link-btn": "capex.spec.mjs",
+				"field input#capex-filter-troubled": "capex.spec.mjs",
+				"field input#capex-spend-month": "capex.spec.mjs",
+				"field select#capex-colour-by": "capex.spec.mjs",
+				"field select#capex-filter-state": "capex.spec.mjs",
+				"field select#capex-filter-status": "capex.spec.mjs",
+				"field select#capex-filter-ticker": "capex.spec.mjs",
+				"form form.capex-globe-controls": "capex.spec.mjs"
 			}
 		},
 		"/security/": {
@@ -72,12 +88,12 @@
 				"button button[data-copy-email]": "gestures.spec.mjs",
 				"button button[data-runner]": "gestures.spec.mjs",
 				"details details#faq-cost": "disclosure.spec.mjs",
+				"details details#incident-argo-cd-deleted-production": "disclosure.spec.mjs",
+				"details details#incident-fast-path-quietly-wasnt": "disclosure.spec.mjs",
+				"details details#incident-pod-resize-out-of-sync": "disclosure.spec.mjs",
 				"details details.cv-role-details": "disclosure.spec.mjs",
 				"details details.cv-skill-tile": "disclosure.spec.mjs",
 				"details details.faq-item": "disclosure.spec.mjs",
-				"details details#incident-argo-cd-deleted-production": "disclosure.spec.mjs",
-				"details details#incident-pod-resize-out-of-sync": "disclosure.spec.mjs",
-				"details details#incident-fast-path-quietly-wasnt": "disclosure.spec.mjs",
 				"details details.scene-fold": "disclosure.spec.mjs",
 				"dialog div#keys-help": "disclosure.spec.mjs",
 				"field input#compose-contact": "messages.spec.mjs",

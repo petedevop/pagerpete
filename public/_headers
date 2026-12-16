@@ -48,3 +48,7 @@
 /ai/sample/*.jsonl.gz
   Content-Type: application/gzip
   Cache-Control: public, max-age=3600
+
+# globe.gl / three.js set element.style for canvas sizing and use blob workers — this path only
+/case-studies/ai-datacentres/*
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; script-src 'self'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'unsafe-inline'; style-src-attr 'unsafe-inline'; worker-src 'self' blob:; frame-ancestors 'none'; upgrade-insecure-requests

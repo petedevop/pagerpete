@@ -12,6 +12,7 @@
 			"tour/**",
 			"vitest.config.ts",
 			"public/js/**",
+			"!public/js/vendor",
 			"*.mjs",
 			"*.{json,jsonc}",
 			"Makefile"

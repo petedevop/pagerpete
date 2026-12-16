@@ -70,14 +70,24 @@ function bindGlobeButtons() {
 	document.addEventListener("click", (ev) => {
 		const t = ev.target;
 		if (!(t instanceof Element)) return;
-		const btn = t.closest("[data-capex-globe-site]");
-		if (!btn) return;
-		const siteId = btn.getAttribute("data-capex-globe-site");
-		if (!siteId) return;
-		ev.preventDefault();
-		void loadGlobeBundle().then(() => {
-			document.dispatchEvent(new CustomEvent(GLOBE_EVENT, { detail: { siteId } }));
-		});
+		const siteBtn = t.closest("[data-capex-globe-site]");
+		if (siteBtn) {
+			const siteId = siteBtn.getAttribute("data-capex-globe-site");
+			if (!siteId) return;
+			ev.preventDefault();
+			void loadGlobeBundle().then(() => {
+				document.dispatchEvent(new CustomEvent(GLOBE_EVENT, { detail: { siteId } }));
+			});
+			return;
+		}
+		const tickerBtn = t.closest("[data-capex-ticker]");
+		if (tickerBtn) {
+			const ticker = tickerBtn.getAttribute("data-capex-ticker");
+			if (!ticker) return;
+			ev.preventDefault();
+			location.hash = `ticker=${encodeURIComponent(ticker)}`;
+			void loadGlobeBundle();
+		}
 	});
 }
 

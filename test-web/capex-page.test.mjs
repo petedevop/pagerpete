@@ -3,8 +3,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { bake, syncDataFiles } from "../scripts/prerender-capex.mjs";
 import { globeTrimData } from "../public/js/capex-render.js";
+import { bake, syncDataFiles } from "../scripts/prerender-capex.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PAGE = path.join(ROOT, "public/case-studies/ai-datacentres/index.html");
@@ -16,17 +16,23 @@ const data = JSON.parse(readFileSync(DATA, "utf8"));
 describe("capex case study page", () => {
 	it("is noindex and loads capex-page module", () => {
 		assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
-		assert.match(html, /<script type="module" src="\/js\/capex-page\.js"><\/script>/);
+		assert.match(
+			html,
+			/<script type="module" src="\/js\/capex-page\.js(?:\?v=[a-f0-9]+)?"><\/script>/,
+		);
 	});
 
 	it("has globe poster before WebGL", () => {
 		assert.match(html, /class="capex-globe-poster"/);
-		assert.match(html, /globe-poster\.svg/);
+		assert.match(html, /globe-poster\.webp/);
 		assert.match(html, /id="capex-globe-mount"/);
 	});
 
 	it("prerender bake fills markers", () => {
-		const shell = readFileSync(PAGE, "utf8").replace(/<!-- CAPEX:HEADLINE_TILES -->[\s\S]*?<!-- \/CAPEX:HEADLINE_TILES -->/, "<!-- CAPEX:HEADLINE_TILES -->\n<!-- /CAPEX:HEADLINE_TILES -->");
+		const shell = readFileSync(PAGE, "utf8").replace(
+			/<!-- CAPEX:HEADLINE_TILES -->[\s\S]*?<!-- \/CAPEX:HEADLINE_TILES -->/,
+			"<!-- CAPEX:HEADLINE_TILES -->\n<!-- /CAPEX:HEADLINE_TILES -->",
+		);
 		const baked = bake(shell, data);
 		assert.doesNotMatch(
 			baked,

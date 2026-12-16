@@ -3,12 +3,7 @@
  * Bake content/capex into the AI datacentres case study page.
  * Usage: node scripts/prerender-capex.mjs [--check]
  */
-import {
-	cpSync,
-	mkdirSync,
-	readFileSync,
-	writeFileSync,
-} from "node:fs";
+import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -64,8 +59,9 @@ export function bake(html, data) {
 			`(<!-- CAPEX:${key} -->)[\\s\\S]*?(<!-- /CAPEX:${key} -->)`,
 		);
 		const inner = render(data);
-		if (!rx.test(out)) throw new Error(`prerender-capex: marker missing: ${key}`);
-		out = out.replace(rx, `$1\n${inner}\n$2`);
+		if (!rx.test(out))
+			throw new Error(`prerender-capex: marker missing: ${key}`);
+		out = out.replace(rx, (_m, open, close) => `${open}\n${inner}\n${close}`);
 	}
 	return out;
 }
@@ -87,7 +83,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	const baked = bake(html, data);
 	if (process.argv.includes("--check")) {
 		if (baked !== html) {
-			console.error("prerender-capex: page is out of date; run node scripts/prerender-capex.mjs");
+			console.error(
+				"prerender-capex: page is out of date; run node scripts/prerender-capex.mjs",
+			);
 			process.exit(1);
 		}
 		const globePath = path.join(OUT_DATA, "capex-globe.json");

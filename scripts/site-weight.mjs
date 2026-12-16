@@ -37,6 +37,33 @@ export const RESEARCH_LAYOUT_PAGES = new Set([
 ]);
 /** Bundled elsewhere (lazy vendor chunk); do not double-count source entry. */
 export const JS_BUNDLED_SOURCES = new Set(["capex-globe.js"]);
+/** Lazy globe.gl bundle + capex imagery (gzip, separate from page graph). */
+export const CAPEX_GLOBE_GZIP_BUDGET = 620 * 1024;
+export const CAPEX_GLOBE_IMAGE_BUDGET = 500 * 1024;
+
+/**
+ * Gzip weight of lazy globe vendor bundle + public/img/capex/* (excluding counted elsewhere).
+ * @param {{ publicDir?: string }} [opts]
+ */
+export async function capexGlobeGzipTotal(opts = {}) {
+	const publicDir = opts.publicDir ?? path.join(DEFAULT_ROOT, "public");
+	let total = 0;
+	try {
+		total += gzSize(
+			await readServed(publicDir, "js/vendor/capex-globe.bundle.js"),
+		);
+	} catch {
+		return 0;
+	}
+	for (const rel of ["img/capex/earth.webp", "img/capex/globe-poster.webp"]) {
+		try {
+			total += gzSize(await readPublic(publicDir, rel));
+		} catch {
+			/* optional */
+		}
+	}
+	return total;
+}
 
 /** @param {Buffer} buf */
 export function gzSize(buf) {

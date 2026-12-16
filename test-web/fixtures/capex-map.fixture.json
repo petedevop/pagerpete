@@ -1,1089 +1,1158 @@
 {
-  "fixture": true,
-  "schema": 1,
-  "generated_at": "2026-12-01T12:00:00Z",
-  "title": "US AI datacentre capex map (fixture)",
-  "subtitle": "Sample dataset for development — not live intelligence.",
-  "sites": [
-    {
-      "id": "us-tx-abilene-stargate",
-      "name": "Sample Stargate Campus",
-      "state": "TX",
-      "city": "Abilene",
-      "lat": 25,
-      "lon": -124,
-      "status": "announced",
-      "mw": 50,
-      "capex_bn": 0.4,
-      "operator": "Sample Operator 1",
-      "hyperscaler": "OpenAI",
-      "financing": "equity",
-      "water_stress": "low",
-      "power_risk": "low",
-      "tickers": [
-        "ORCL",
-        "MSFT"
-      ],
-      "flagged": true,
-      "troubled": true,
-      "spotlight": "stargate",
-      "online_month": "2024-01",
-      "notes": "Fixture storyline: Oracle Jupiter campus tied to Stargate sample narrative."
-    },
-    {
-      "id": "us-va-sample-1",
-      "name": "Sample Campus B",
-      "state": "VA",
-      "city": "Sample City 1",
-      "lat": 26.7,
-      "lon": -121.7,
-      "status": "planning",
-      "mw": 87,
-      "capex_bn": 0.7,
-      "operator": "Sample Operator 2",
-      "hyperscaler": "Google",
-      "financing": "debt",
-      "water_stress": "medium",
-      "power_risk": "medium",
-      "tickers": [
-        "MSFT"
-      ],
-      "flagged": true,
-      "troubled": true,
-      "spotlight": "water",
-      "online_month": "2025-02"
-    },
-    {
-      "id": "us-oh-sample-2",
-      "name": "Sample Campus C",
-      "state": "OH",
-      "city": "Sample City 2",
-      "lat": 28.4,
-      "lon": -119.4,
-      "status": "construction",
-      "mw": 124,
-      "capex_bn": 1,
-      "operator": "Sample Operator 3",
-      "hyperscaler": "Amazon",
-      "financing": "hybrid",
-      "water_stress": "high",
-      "power_risk": "high",
-      "tickers": [
-        "GOOGL"
-      ],
-      "flagged": false,
-      "troubled": true,
-      "online_month": "2024-03"
-    },
-    {
-      "id": "us-az-sample-3",
-      "name": "Sample Campus D",
-      "state": "AZ",
-      "city": "Sample City 3",
-      "lat": 30.1,
-      "lon": -117.1,
-      "status": "commissioning",
-      "mw": 161,
-      "capex_bn": 1.3,
-      "operator": "Sample Operator 4",
-      "hyperscaler": "Microsoft",
-      "financing": "public",
-      "water_stress": "extreme",
-      "power_risk": "critical",
-      "tickers": [
-        "AMZN",
-        "MSFT"
-      ],
-      "flagged": false,
-      "troubled": false,
-      "online_month": "2025-04"
-    },
-    {
-      "id": "us-nv-sample-4",
-      "name": "Sample Campus E",
-      "state": "NV",
-      "city": "Sample City 4",
-      "lat": 31.8,
-      "lon": -114.8,
-      "status": "operating",
-      "mw": 198,
-      "capex_bn": 1.6,
-      "operator": "Sample Operator 5",
-      "hyperscaler": "Oracle",
-      "financing": "unknown",
-      "water_stress": "low",
-      "power_risk": "low",
-      "tickers": [
-        "META"
-      ],
-      "flagged": false,
-      "troubled": false,
-      "online_month": "2024-05"
-    },
-    {
-      "id": "us-or-sample-5",
-      "name": "Sample Campus F",
-      "state": "OR",
-      "city": "Sample City 5",
-      "lat": 33.5,
-      "lon": -112.5,
-      "status": "paused",
-      "mw": 235,
-      "capex_bn": 2,
-      "operator": "Sample Operator 1",
-      "hyperscaler": "Meta",
-      "financing": "equity",
-      "water_stress": "medium",
-      "power_risk": "medium",
-      "tickers": [
-        "ORCL"
-      ],
-      "flagged": false,
-      "troubled": false,
-      "online_month": "2025-06"
-    },
-    {
-      "id": "us-ga-sample-6",
-      "name": "Sample Campus G",
-      "state": "GA",
-      "city": "Sample City 6",
-      "lat": 35.2,
-      "lon": -110.2,
-      "status": "cancelled",
-      "mw": 272,
-      "capex_bn": 2.3,
-      "operator": "Sample Operator 2",
-      "hyperscaler": "Google",
-      "financing": "debt",
-      "water_stress": "high",
-      "power_risk": "high",
-      "tickers": [
-        "MSFT"
-      ],
-      "flagged": false,
-      "troubled": false,
-      "online_month": "2024-07"
-    },
-    {
-      "id": "us-ia-sample-7",
-      "name": "Sample Campus H",
-      "state": "IA",
-      "city": "Sample City 7",
-      "lat": 36.9,
-      "lon": -107.9,
-      "status": "rumored",
-      "mw": 309,
-      "capex_bn": 2.6,
-      "operator": "Sample Operator 3",
-      "hyperscaler": "Amazon",
-      "financing": "hybrid",
-      "water_stress": "extreme",
-      "power_risk": "critical",
-      "tickers": [
-        "GOOGL"
-      ],
-      "flagged": false,
-      "troubled": false,
-      "online_month": "2025-08"
-    },
-    {
-      "id": "us-ne-sample-8",
-      "name": "Sample Campus I",
-      "state": "NE",
-      "city": "Sample City 8",
-      "lat": 38.6,
-      "lon": -105.6,
-      "status": "announced",
-      "mw": 346,
-      "capex_bn": 2.9,
-      "operator": "Sample Operator 4",
-      "hyperscaler": "Microsoft",
-      "financing": "public",
-      "water_stress": "low",
-      "power_risk": "low",
-      "tickers": [
-        "AMZN"
-      ],
-      "flagged": false,
-      "troubled": false,
-      "online_month": "2024-09"
-    },
-    {
-      "id": "us-nm-sample-9",
-      "name": "Sample Campus J",
-      "state": "NM",
-      "city": "Sample City 9",
-      "lat": 40.3,
-      "lon": -103.3,
-      "status": "planning",
-      "mw": 383,
-      "capex_bn": 3.2,
-      "operator": "Sample Operator 5",
-      "hyperscaler": "Oracle",
-      "financing": "unknown",
-      "water_stress": "medium",
-      "power_risk": "medium",
-      "tickers": [
-        "META",
-        "MSFT"
-      ],
-      "flagged": false,
-      "troubled": false,
-      "online_month": "2025-10"
-    },
-    {
-      "id": "us-pa-sample-10",
-      "name": "Sample Campus K",
-      "state": "PA",
-      "city": "Sample City 10",
-      "lat": 42,
-      "lon": -101,
-      "status": "construction",
-      "mw": 420,
-      "capex_bn": 3.5,
-      "operator": "Sample Operator 1",
-      "hyperscaler": "Meta",
-      "financing": "equity",
-      "water_stress": "high",
-      "power_risk": "high",
-      "tickers": [
-        "ORCL"
-      ],
-      "flagged": false,
-      "troubled": false,
-      "online_month": "2024-11"
-    },
-    {
-      "id": "us-wa-sample-11",
-      "name": "Sample Campus L",
-      "state": "WA",
-      "city": "Sample City 11",
-      "lat": 43.7,
-      "lon": -98.7,
-      "status": "commissioning",
-      "mw": 457,
-      "capex_bn": 3.8,
-      "operator": "Sample Operator 2",
-      "hyperscaler": "Google",
-      "financing": "debt",
-      "water_stress": "extreme",
-      "power_risk": "critical",
-      "tickers": [
-        "MSFT"
-      ],
-      "flagged": false,
-      "troubled": false,
-      "online_month": "2025-12"
-    },
-    {
-      "id": "us-tx-sample-12",
-      "name": "Sample Campus M",
-      "state": "TX",
-      "city": "Sample City 12",
-      "lat": 45.4,
-      "lon": -96.4,
-      "status": "operating",
-      "mw": 494,
-      "capex_bn": 4.1,
-      "operator": "Sample Operator 3",
-      "hyperscaler": "Amazon",
-      "financing": "hybrid",
-      "water_stress": "low",
-      "power_risk": "low",
-      "tickers": [
-        "GOOGL",
-        "MSFT"
-      ],
-      "flagged": false,
-      "troubled": false,
-      "online_month": "2024-01"
-    },
-    {
-      "id": "us-va-sample-13",
-      "name": "Sample Campus N",
-      "state": "VA",
-      "city": "Sample City 13",
-      "lat": 47.1,
-      "lon": -94.1,
-      "status": "paused",
-      "mw": 531,
-      "capex_bn": 4.4,
-      "operator": "Sample Operator 4",
-      "hyperscaler": "Microsoft",
-      "financing": "public",
-      "water_stress": "medium",
-      "power_risk": "medium",
-      "tickers": [
-        "AMZN"
-      ],
-      "flagged": false,
-      "troubled": false,
-      "online_month": "2025-02"
-    },
-    {
-      "id": "us-oh-sample-14",
-      "name": "Sample Campus O",
-      "state": "OH",
-      "city": "Sample City 14",
-      "lat": 25.8,
-      "lon": -91.8,
-      "status": "cancelled",
-      "mw": 568,
-      "capex_bn": 4.7,
-      "operator": "Sample Operator 5",
-      "hyperscaler": "Oracle",
-      "financing": "unknown",
-      "water_stress": "high",
-      "power_risk": "high",
-      "tickers": [
-        "META"
-      ],
-      "flagged": false,
-      "troubled": false,
-      "online_month": "2024-03"
-    },
-    {
-      "id": "us-az-sample-15",
-      "name": "Sample Campus P",
-      "state": "AZ",
-      "city": "Sample City 15",
-      "lat": 27.5,
-      "lon": -89.5,
-      "status": "rumored",
-      "mw": 605,
-      "capex_bn": 5.1,
-      "operator": "Sample Operator 1",
-      "hyperscaler": "Meta",
-      "financing": "equity",
-      "water_stress": "extreme",
-      "power_risk": "critical",
-      "tickers": [
-        "ORCL",
-        "MSFT"
-      ],
-      "flagged": false,
-      "troubled": false,
-      "online_month": "2025-04"
-    },
-    {
-      "id": "us-nv-sample-16",
-      "name": "Sample Campus Q",
-      "state": "NV",
-      "city": "Sample City 16",
-      "lat": 29.2,
-      "lon": -87.2,
-      "status": "announced",
-      "mw": 642,
-      "capex_bn": 5.4,
-      "operator": "Sample Operator 2",
-      "hyperscaler": "Google",
-      "financing": "debt",
-      "water_stress": "low",
-      "power_risk": "low",
-      "tickers": [
-        "MSFT"
-      ],
-      "flagged": false,
-      "troubled": false,
-      "online_month": "2024-05"
-    },
-    {
-      "id": "us-or-sample-17",
-      "name": "Sample Campus R",
-      "state": "OR",
-      "city": "Sample City 17",
-      "lat": 30.9,
-      "lon": -84.9,
-      "status": "planning",
-      "mw": 679,
-      "capex_bn": 5.7,
-      "operator": "Sample Operator 3",
-      "hyperscaler": "Amazon",
-      "financing": "hybrid",
-      "water_stress": "medium",
-      "power_risk": "medium",
-      "tickers": [
-        "GOOGL"
-      ],
-      "flagged": false,
-      "troubled": false,
-      "online_month": "2025-06"
-    },
-    {
-      "id": "us-ga-sample-18",
-      "name": "Sample Campus S",
-      "state": "GA",
-      "city": "Sample City 18",
-      "lat": 32.6,
-      "lon": -82.6,
-      "status": "construction",
-      "mw": 716,
-      "capex_bn": 6,
-      "operator": "Sample Operator 4",
-      "hyperscaler": "Microsoft",
-      "financing": "public",
-      "water_stress": "high",
-      "power_risk": "high",
-      "tickers": [
-        "AMZN",
-        "MSFT"
-      ],
-      "flagged": false,
-      "troubled": false,
-      "online_month": "2024-07"
-    },
-    {
-      "id": "us-ia-sample-19",
-      "name": "Sample Campus T",
-      "state": "IA",
-      "city": "Sample City 19",
-      "lat": 34.3,
-      "lon": -80.3,
-      "status": "commissioning",
-      "mw": 753,
-      "capex_bn": 6.3,
-      "operator": "Sample Operator 5",
-      "hyperscaler": "Oracle",
-      "financing": "unknown",
-      "water_stress": "extreme",
-      "power_risk": "critical",
-      "tickers": [
-        "META"
-      ],
-      "flagged": false,
-      "troubled": false,
-      "online_month": "2025-08"
-    },
-    {
-      "id": "us-ne-sample-20",
-      "name": "Sample Campus U",
-      "state": "NE",
-      "city": "Sample City 20",
-      "lat": 36,
-      "lon": -78,
-      "status": "operating",
-      "mw": 790,
-      "capex_bn": 6.6,
-      "operator": "Sample Operator 1",
-      "hyperscaler": "Meta",
-      "financing": "equity",
-      "water_stress": "low",
-      "power_risk": "low",
-      "tickers": [
-        "ORCL"
-      ],
-      "flagged": false,
-      "troubled": false,
-      "online_month": "2024-09"
-    },
-    {
-      "id": "us-nm-sample-21",
-      "name": "Sample Campus V",
-      "state": "NM",
-      "city": "Sample City 21",
-      "lat": 37.7,
-      "lon": -75.7,
-      "status": "paused",
-      "mw": 827,
-      "capex_bn": 6.9,
-      "operator": "Sample Operator 2",
-      "hyperscaler": "Google",
-      "financing": "debt",
-      "water_stress": "medium",
-      "power_risk": "medium",
-      "tickers": [
-        "MSFT"
-      ],
-      "flagged": false,
-      "troubled": false,
-      "online_month": "2025-10"
-    },
-    {
-      "id": "us-pa-sample-22",
-      "name": "Sample Campus W",
-      "state": "PA",
-      "city": "Sample City 22",
-      "lat": 39.4,
-      "lon": -73.4,
-      "status": "cancelled",
-      "mw": 864,
-      "capex_bn": 7.2,
-      "operator": "Sample Operator 3",
-      "hyperscaler": "Amazon",
-      "financing": "hybrid",
-      "water_stress": "high",
-      "power_risk": "high",
-      "tickers": [
-        "GOOGL"
-      ],
-      "flagged": false,
-      "troubled": false,
-      "online_month": "2024-11"
-    },
-    {
-      "id": "us-wa-sample-23",
-      "name": "Sample Campus X",
-      "state": "WA",
-      "city": "Sample City 23",
-      "lat": 41.1,
-      "lon": -71.1,
-      "status": "rumored",
-      "mw": 901,
-      "capex_bn": 7.5,
-      "operator": "Sample Operator 4",
-      "hyperscaler": "Microsoft",
-      "financing": "public",
-      "water_stress": "extreme",
-      "power_risk": "critical",
-      "tickers": [
-        "AMZN"
-      ],
-      "flagged": false,
-      "troubled": false,
-      "online_month": "2025-12"
-    },
-    {
-      "id": "us-tx-sample-24",
-      "name": "Sample Campus Y",
-      "state": "TX",
-      "city": "Sample City 24",
-      "lat": 42.8,
-      "lon": -68.8,
-      "status": "announced",
-      "mw": 938,
-      "capex_bn": 7.8,
-      "operator": "Sample Operator 5",
-      "hyperscaler": "Oracle",
-      "financing": "unknown",
-      "water_stress": "low",
-      "power_risk": "low",
-      "tickers": [
-        "META",
-        "MSFT"
-      ],
-      "flagged": false,
-      "troubled": false,
-      "online_month": "2024-01"
-    }
-  ],
-  "events": [
-    {
-      "id": "evt-1",
-      "date": "2026-06-15",
-      "title": "Sample grid interconnection delay",
-      "severity": "high",
-      "states": [
-        "TX",
-        "OH"
-      ],
-      "summary": "Fixture event: regional queue slowdown."
-    },
-    {
-      "id": "evt-2",
-      "date": "2026-08-02",
-      "title": "Sample water permit review",
-      "severity": "medium",
-      "states": [
-        "AZ",
-        "NV"
-      ],
-      "summary": "Fixture event: municipal water stress hearing."
-    },
-    {
-      "id": "evt-3",
-      "date": "2026-10-20",
-      "title": "Sample transformer lead time spike",
-      "severity": "medium",
-      "states": [
-        "VA"
-      ],
-      "summary": "Fixture event: equipment backlog."
-    }
-  ],
-  "changes": [
-    {
-      "id": "chg-1",
-      "date": "2026-11-01",
-      "site_id": "us-tx-abilene-stargate",
-      "field": "mw",
-      "before": "900",
-      "after": "1200",
-      "note": "Raised capacity estimate."
-    },
-    {
-      "id": "chg-2",
-      "date": "2026-11-05",
-      "site_id": "us-az-sample-3",
-      "field": "status",
-      "before": "planning",
-      "after": "construction",
-      "note": "Broke ground (fixture)."
-    },
-    {
-      "id": "chg-3",
-      "date": "2026-11-12",
-      "site_id": "us-ia-sample-7",
-      "field": "capex_bn",
-      "before": "2.1",
-      "after": "2.8",
-      "note": "Budget refresh."
-    },
-    {
-      "id": "chg-4",
-      "date": "2026-11-20",
-      "site_id": "us-wa-sample-11",
-      "field": "water_stress",
-      "before": "medium",
-      "after": "high",
-      "note": "Aqueduct band change."
-    }
-  ],
-  "generators": [
-    {
-      "id": "gen-1",
-      "name": "Sample Gas Plant 1",
-      "fuel": "gas",
-      "mw": 200,
-      "state": "TX",
-      "lat": 30,
-      "lon": -100,
-      "status": "planned",
-      "linked_site_id": "us-tx-abilene-stargate"
-    },
-    {
-      "id": "gen-2",
-      "name": "Sample Gas Plant 2",
-      "fuel": "gas",
-      "mw": 250,
-      "state": "VA",
-      "lat": 31,
-      "lon": -101,
-      "status": "operating",
-      "linked_site_id": "us-va-sample-1"
-    },
-    {
-      "id": "gen-3",
-      "name": "Sample Gas Plant 3",
-      "fuel": "gas",
-      "mw": 300,
-      "state": "OH",
-      "lat": 32,
-      "lon": -102,
-      "status": "operating",
-      "linked_site_id": "us-oh-sample-2"
-    },
-    {
-      "id": "gen-4",
-      "name": "Sample Gas Plant 4",
-      "fuel": "gas",
-      "mw": 350,
-      "state": "AZ",
-      "lat": 33,
-      "lon": -103,
-      "status": "planned",
-      "linked_site_id": "us-az-sample-3"
-    },
-    {
-      "id": "gen-5",
-      "name": "Sample Gas Plant 5",
-      "fuel": "gas",
-      "mw": 400,
-      "state": "NV",
-      "lat": 34,
-      "lon": -104,
-      "status": "operating",
-      "linked_site_id": "us-nv-sample-4"
-    },
-    {
-      "id": "gen-6",
-      "name": "Sample Gas Plant 6",
-      "fuel": "gas",
-      "mw": 450,
-      "state": "OR",
-      "lat": 35,
-      "lon": -105,
-      "status": "operating",
-      "linked_site_id": "us-or-sample-5"
-    },
-    {
-      "id": "gen-7",
-      "name": "Sample Gas Plant 7",
-      "fuel": "gas",
-      "mw": 500,
-      "state": "GA",
-      "lat": 36,
-      "lon": -106,
-      "status": "planned",
-      "linked_site_id": "us-ga-sample-6"
-    },
-    {
-      "id": "gen-8",
-      "name": "Sample Gas Plant 8",
-      "fuel": "gas",
-      "mw": 550,
-      "state": "IA",
-      "lat": 37,
-      "lon": -107,
-      "status": "operating",
-      "linked_site_id": "us-ia-sample-7"
-    },
-    {
-      "id": "gen-9",
-      "name": "Sample Gas Plant 9",
-      "fuel": "gas",
-      "mw": 600,
-      "state": "NE",
-      "lat": 38,
-      "lon": -108,
-      "status": "operating",
-      "linked_site_id": "us-ne-sample-8"
-    },
-    {
-      "id": "gen-10",
-      "name": "Sample Gas Plant 10",
-      "fuel": "gas",
-      "mw": 650,
-      "state": "NM",
-      "lat": 39,
-      "lon": -109,
-      "status": "planned",
-      "linked_site_id": "us-nm-sample-9"
-    }
-  ],
-  "nuclear_deals": [
-    {
-      "id": "nuke-1",
-      "title": "Sample SMR PPA A",
-      "vendor": "Sample Nuclear Co",
-      "mw": 300,
-      "state": "TX",
-      "status": "moU",
-      "ticker": "ORCL",
-      "site_id": "us-tx-abilene-stargate"
-    },
-    {
-      "id": "nuke-2",
-      "title": "Sample Campus PPA B",
-      "vendor": "Sample Reactor LLC",
-      "mw": 480,
-      "state": "OH",
-      "status": "announced",
-      "ticker": "AMZN",
-      "site_id": "us-nv-sample-4"
-    },
-    {
-      "id": "nuke-3",
-      "title": "Sample retrofit C",
-      "vendor": "Sample Energy",
-      "mw": 900,
-      "state": "VA",
-      "status": "exploring",
-      "ticker": "MSFT",
-      "site_id": "us-oh-sample-2"
-    },
-    {
-      "id": "nuke-4",
-      "title": "Sample colocation D",
-      "vendor": "Sample Atom",
-      "mw": 150,
-      "state": "PA",
-      "status": "announced",
-      "ticker": "GOOGL",
-      "site_id": "us-nm-sample-9"
-    }
-  ],
-  "ticker_power": [
-    {
-      "ticker": "ORCL",
-      "mw_secured": 2200,
-      "mw_pipeline": 4100,
-      "notes": "Fixture secured vs pipeline."
-    },
-    {
-      "ticker": "MSFT",
-      "mw_secured": 1800,
-      "mw_pipeline": 3500,
-      "notes": "Sample exposure."
-    },
-    {
-      "ticker": "GOOGL",
-      "mw_secured": 1500,
-      "mw_pipeline": 2800,
-      "notes": "Sample exposure."
-    },
-    {
-      "ticker": "AMZN",
-      "mw_secured": 1300,
-      "mw_pipeline": 2600,
-      "notes": "Sample exposure."
-    },
-    {
-      "ticker": "META",
-      "mw_secured": 900,
-      "mw_pipeline": 1900,
-      "notes": "Sample exposure."
-    }
-  ],
-  "context": [
-    {
-      "id": "ctx-1",
-      "group": "money",
-      "title": "Sample financing mix",
-      "metric": "62%",
-      "body": "Fixture: debt-heavy new builds in sample set."
-    },
-    {
-      "id": "ctx-2",
-      "group": "money",
-      "title": "Sample $/MW band",
-      "metric": "$9.2M",
-      "body": "Median dollars per MW across operating+construction."
-    },
-    {
-      "id": "ctx-3",
-      "group": "money",
-      "title": "Sample public capex",
-      "metric": "2 tickers",
-      "body": "SEC cash-flow slice in tickers_capex."
-    },
-    {
-      "id": "ctx-4",
-      "group": "grid",
-      "title": "Sample queue pressure",
-      "metric": "18 mo",
-      "body": "Fixture interconnection wait for stressed sites."
-    },
-    {
-      "id": "ctx-5",
-      "group": "grid",
-      "title": "Sample gas linkage",
-      "metric": "10 plants",
-      "body": "Generators within sample linkage radius."
-    },
-    {
-      "id": "ctx-6",
-      "group": "grid",
-      "title": "Sample nuclear PPAs",
-      "metric": "4 deals",
-      "body": "Fixture nuclear colocation announcements."
-    },
-    {
-      "id": "ctx-7",
-      "group": "market",
-      "title": "Sample state concentration",
-      "metric": "TX+VA",
-      "body": "Top states by MW in fixture."
-    },
-    {
-      "id": "ctx-8",
-      "group": "market",
-      "title": "Sample status mix",
-      "metric": "8 statuses",
-      "body": "Full lifecycle coverage in fixture sites."
-    }
-  ],
-  "construction_spend": [
-    {
-      "month": "2024-01",
-      "usd_bn": 8.5
-    },
-    {
-      "month": "2024-02",
-      "usd_bn": 9
-    },
-    {
-      "month": "2024-03",
-      "usd_bn": 9.2
-    },
-    {
-      "month": "2024-04",
-      "usd_bn": 9.2
-    },
-    {
-      "month": "2024-05",
-      "usd_bn": 9.2
-    },
-    {
-      "month": "2024-06",
-      "usd_bn": 9.3
-    },
-    {
-      "month": "2024-07",
-      "usd_bn": 9.7
-    },
-    {
-      "month": "2024-08",
-      "usd_bn": 10.2
-    },
-    {
-      "month": "2024-09",
-      "usd_bn": 10.6
-    },
-    {
-      "month": "2024-10",
-      "usd_bn": 10.6
-    },
-    {
-      "month": "2024-11",
-      "usd_bn": 10.5
-    },
-    {
-      "month": "2024-12",
-      "usd_bn": 10.6
-    },
-    {
-      "month": "2025-01",
-      "usd_bn": 11
-    },
-    {
-      "month": "2025-02",
-      "usd_bn": 11.5
-    },
-    {
-      "month": "2025-03",
-      "usd_bn": 11.9
-    },
-    {
-      "month": "2025-04",
-      "usd_bn": 12
-    },
-    {
-      "month": "2025-05",
-      "usd_bn": 11.9
-    },
-    {
-      "month": "2025-06",
-      "usd_bn": 12
-    },
-    {
-      "month": "2025-07",
-      "usd_bn": 12.2
-    },
-    {
-      "month": "2025-08",
-      "usd_bn": 12.7
-    },
-    {
-      "month": "2025-09",
-      "usd_bn": 13.2
-    },
-    {
-      "month": "2025-10",
-      "usd_bn": 13.4
-    },
-    {
-      "month": "2025-11",
-      "usd_bn": 13.3
-    },
-    {
-      "month": "2025-12",
-      "usd_bn": 13.3
-    }
-  ],
-  "tickers_capex": [
-    {
-      "ticker": "ORCL",
-      "label": "Oracle",
-      "quarters": [
-        {
-          "period": "2025-Q1",
-          "usd_bn": 1.2
-        },
-        {
-          "period": "2025-Q2",
-          "usd_bn": 1.4
-        },
-        {
-          "period": "2025-Q3",
-          "usd_bn": 1.5
-        },
-        {
-          "period": "2025-Q4",
-          "usd_bn": 1.7
-        }
-      ]
-    },
-    {
-      "ticker": "MSFT",
-      "label": "Microsoft",
-      "quarters": [
-        {
-          "period": "2025-Q1",
-          "usd_bn": 4.1
-        },
-        {
-          "period": "2025-Q2",
-          "usd_bn": 4.3
-        },
-        {
-          "period": "2025-Q3",
-          "usd_bn": 4.6
-        },
-        {
-          "period": "2025-Q4",
-          "usd_bn": 5
-        }
-      ]
-    }
-  ],
-  "links": [
-    {
-      "from": "us-tx-abilene-stargate",
-      "to": "us-va-sample-1",
-      "kind": "power",
-      "label": "Sample tie-line"
-    },
-    {
-      "from": "us-or-sample-5",
-      "to": "us-ga-sample-6",
-      "kind": "fiber",
-      "label": "Sample backbone"
-    }
-  ],
-  "spotlights": [
-    {
-      "id": "spot-stargate",
-      "site_id": "us-tx-abilene-stargate",
-      "headline": "Stargate / Jupiter (fixture)",
-      "blurb": "Oracle–OpenAI sample campus storyline for Abilene."
-    },
-    {
-      "id": "spot-water",
-      "site_id": "us-va-sample-1",
-      "headline": "Water stress watch",
-      "blurb": "Flagged site with elevated aqueduct band."
-    }
-  ],
-  "methodology": {
-    "summary": "Fixture methodology blurb for unit tests.",
-    "bullets": [
-      "Sample sites are fictional.",
-      "Sources listed in DATA-DICTIONARY.",
-      "Globe trims fields for weight."
-    ]
-  },
-  "downloads": [
-    {
-      "label": "capex-map.json",
-      "href": "data/capex-map.json",
-      "kind": "json"
-    },
-    {
-      "label": "capex-sites.csv",
-      "href": "data/capex-sites.csv",
-      "kind": "csv"
-    },
-    {
-      "label": "capex-globe.json",
-      "href": "data/capex-globe.json",
-      "kind": "json"
-    }
-  ],
-  "findings_seed": [
-    "Texas and Virginia concentrate sample MW.",
-    "Construction status dominates the fixture funnel.",
-    "Two flagged sites drive stress callouts.",
-    "Gas-linked generation appears near multiple campuses.",
-    "Public capex tickers show accelerating quarters in fixture."
-  ]
+	"fixture": true,
+	"schema": 1,
+	"generated_at": "2026-12-16T18:00:00Z",
+	"as_of": "2026-12-16",
+	"sources": [
+		{
+			"id": "epoch",
+			"name": "Epoch AI Frontier Data Centers",
+			"url": "https://epoch.ai/data/data-centers",
+			"licence": "CC-BY 4.0",
+			"retrieved": "2026-12-16"
+		}
+	],
+	"sites": [
+		{
+			"id": "us-tx-abilene-stargate",
+			"name": "Sample Stargate Campus",
+			"state": "TX",
+			"lat": 30.5,
+			"lon": -115,
+			"operator": "Sample Operator 1",
+			"tenants": ["OpenAI", "Oracle"],
+			"tickers": ["ORCL", "MSFT"],
+			"status": "announced",
+			"mw_planned": 200,
+			"mw_operating": null,
+			"mw_basis": "facility",
+			"capex_usd_bn": 0.5,
+			"first_power": "2026-01",
+			"announced": "2023-01",
+			"power": ["grid", "gas_onsite"],
+			"water_stress": "low",
+			"financing": ["project_debt", "lease"],
+			"flags": [
+				{
+					"date": "2026-09-24",
+					"kind": "force_majeure",
+					"text": "Fixture pause notice for sample campus.",
+					"url": "https://example.com/fixture/stargate",
+					"confidence": "press"
+				}
+			],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-va-sample-01",
+			"name": "Sample Campus B",
+			"state": "VA",
+			"lat": 32.35,
+			"lon": -118.8,
+			"operator": "Sample Operator 2",
+			"tenants": ["Tenant 1"],
+			"tickers": ["GOOGL"],
+			"status": "permitted",
+			"mw_planned": 245,
+			"mw_operating": null,
+			"mw_basis": "facility",
+			"capex_usd_bn": 0.9,
+			"first_power": "2027-02",
+			"announced": "2024-02",
+			"power": ["grid"],
+			"water_stress": "low_medium",
+			"financing": ["balance_sheet"],
+			"flags": [
+				{
+					"date": "2026-08-01",
+					"kind": "delay",
+					"text": "Sample schedule slip in fixture data.",
+					"confidence": "press"
+				}
+			],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-oh-sample-02",
+			"name": "Sample Campus C",
+			"state": "OH",
+			"lat": 34.2,
+			"lon": -122.6,
+			"operator": "Sample Operator 3",
+			"tenants": ["Tenant 2"],
+			"tickers": ["AMZN"],
+			"status": "construction",
+			"mw_planned": 290,
+			"mw_operating": 29,
+			"mw_basis": "facility",
+			"capex_usd_bn": 1.2,
+			"first_power": "2028-03",
+			"announced": "2025-03",
+			"power": ["grid", "nuclear_ppa"],
+			"water_stress": "medium_high",
+			"financing": ["private_credit", "lease"],
+			"flags": [],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-az-sample-03",
+			"name": "Sample Campus D",
+			"state": "AZ",
+			"lat": 36.05,
+			"lon": -126.4,
+			"operator": "Sample Operator 4",
+			"tenants": ["Tenant 3"],
+			"tickers": ["META"],
+			"status": "operating",
+			"mw_planned": 335,
+			"mw_operating": 134,
+			"mw_basis": "facility",
+			"capex_usd_bn": 1.5,
+			"first_power": "2026-04",
+			"announced": "2023-04",
+			"power": ["grid", "gas_onsite"],
+			"water_stress": "high",
+			"financing": ["unknown"],
+			"flags": [],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-nv-sample-04",
+			"name": "Sample Campus E",
+			"state": "NV",
+			"lat": 37.9,
+			"lon": -130.2,
+			"operator": "Sample Operator 5",
+			"tenants": ["Tenant 4"],
+			"tickers": ["ORCL"],
+			"status": "paused",
+			"mw_planned": 380,
+			"mw_operating": null,
+			"mw_basis": "facility",
+			"capex_usd_bn": 1.9,
+			"first_power": "2027-05",
+			"announced": "2024-05",
+			"power": ["grid"],
+			"water_stress": "low",
+			"financing": ["project_debt", "lease"],
+			"flags": [
+				{
+					"date": "2026-08-01",
+					"kind": "delay",
+					"text": "Sample schedule slip in fixture data.",
+					"confidence": "press"
+				}
+			],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-or-sample-05",
+			"name": "Sample Campus F",
+			"state": "OR",
+			"lat": 39.75,
+			"lon": -134,
+			"operator": "Sample Operator 1",
+			"tenants": ["Tenant 5"],
+			"tickers": ["MSFT"],
+			"status": "cancelled",
+			"mw_planned": 425,
+			"mw_operating": null,
+			"mw_basis": "facility",
+			"capex_usd_bn": 2.3,
+			"first_power": "2028-06",
+			"announced": "2025-06",
+			"power": ["grid", "nuclear_ppa"],
+			"water_stress": "low_medium",
+			"financing": ["balance_sheet"],
+			"flags": [
+				{
+					"date": "2026-08-01",
+					"kind": "delay",
+					"text": "Sample schedule slip in fixture data.",
+					"confidence": "press"
+				}
+			],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-ga-sample-06",
+			"name": "Sample Campus G",
+			"state": "GA",
+			"lat": 41.6,
+			"lon": -137.8,
+			"operator": "Sample Operator 2",
+			"tenants": ["Tenant 6"],
+			"tickers": ["GOOGL"],
+			"status": "announced",
+			"mw_planned": 470,
+			"mw_operating": null,
+			"mw_basis": "facility",
+			"capex_usd_bn": 2.6,
+			"first_power": "2026-07",
+			"announced": "2023-07",
+			"power": ["grid", "gas_onsite"],
+			"water_stress": "medium_high",
+			"financing": ["private_credit", "lease"],
+			"flags": [],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-pa-sample-07",
+			"name": "Sample Campus H",
+			"state": "PA",
+			"lat": 43.45,
+			"lon": -141.6,
+			"operator": "Sample Operator 3",
+			"tenants": ["Tenant 7"],
+			"tickers": ["AMZN"],
+			"status": "permitted",
+			"mw_planned": 515,
+			"mw_operating": null,
+			"mw_basis": "facility",
+			"capex_usd_bn": 2.9,
+			"first_power": "2027-08",
+			"announced": "2024-08",
+			"power": ["grid"],
+			"water_stress": "high",
+			"financing": ["unknown"],
+			"flags": [],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-wa-sample-08",
+			"name": "Sample Campus I",
+			"state": "WA",
+			"lat": 45.3,
+			"lon": -145.4,
+			"operator": "Sample Operator 4",
+			"tenants": ["Tenant 8"],
+			"tickers": ["META"],
+			"status": "construction",
+			"mw_planned": 560,
+			"mw_operating": 56,
+			"mw_basis": "facility",
+			"capex_usd_bn": 3.3,
+			"first_power": "2028-09",
+			"announced": "2025-09",
+			"power": ["grid", "nuclear_ppa"],
+			"water_stress": "low",
+			"financing": ["project_debt", "lease"],
+			"flags": [],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-il-sample-09",
+			"name": "Sample Campus J",
+			"state": "IL",
+			"lat": 47.15,
+			"lon": -149.2,
+			"operator": "Sample Operator 5",
+			"tenants": ["Tenant 9"],
+			"tickers": ["ORCL"],
+			"status": "operating",
+			"mw_planned": 605,
+			"mw_operating": 242,
+			"mw_basis": "facility",
+			"capex_usd_bn": 3.7,
+			"first_power": "2026-10",
+			"announced": "2023-10",
+			"power": ["grid", "gas_onsite"],
+			"water_stress": "low_medium",
+			"financing": ["balance_sheet"],
+			"flags": [],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-nm-sample-10",
+			"name": "Sample Campus K",
+			"state": "NM",
+			"lat": 30.5,
+			"lon": -115,
+			"operator": "Sample Operator 1",
+			"tenants": ["Tenant 10"],
+			"tickers": ["MSFT"],
+			"status": "paused",
+			"mw_planned": 650,
+			"mw_operating": null,
+			"mw_basis": "facility",
+			"capex_usd_bn": 4,
+			"first_power": "2027-11",
+			"announced": "2024-11",
+			"power": ["grid"],
+			"water_stress": "medium_high",
+			"financing": ["private_credit", "lease"],
+			"flags": [
+				{
+					"date": "2026-08-01",
+					"kind": "delay",
+					"text": "Sample schedule slip in fixture data.",
+					"confidence": "press"
+				}
+			],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-nc-sample-11",
+			"name": "Sample Campus L",
+			"state": "NC",
+			"lat": 32.35,
+			"lon": -118.8,
+			"operator": "Sample Operator 2",
+			"tenants": ["Tenant 11"],
+			"tickers": ["GOOGL"],
+			"status": "cancelled",
+			"mw_planned": 695,
+			"mw_operating": null,
+			"mw_basis": "facility",
+			"capex_usd_bn": 4.4,
+			"first_power": "2028-12",
+			"announced": "2025-12",
+			"power": ["grid", "nuclear_ppa"],
+			"water_stress": "high",
+			"financing": ["unknown"],
+			"flags": [
+				{
+					"date": "2026-08-01",
+					"kind": "delay",
+					"text": "Sample schedule slip in fixture data.",
+					"confidence": "press"
+				}
+			],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-tx-sample-12",
+			"name": "Sample Campus M",
+			"state": "TX",
+			"lat": 34.2,
+			"lon": -122.6,
+			"operator": "Sample Operator 3",
+			"tenants": ["Tenant 12"],
+			"tickers": ["AMZN"],
+			"status": "announced",
+			"mw_planned": 740,
+			"mw_operating": null,
+			"mw_basis": "facility",
+			"capex_usd_bn": 4.7,
+			"first_power": "2026-01",
+			"announced": "2023-01",
+			"power": ["grid", "gas_onsite"],
+			"water_stress": "low",
+			"financing": ["project_debt", "lease"],
+			"flags": [],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-va-sample-13",
+			"name": "Sample Campus N",
+			"state": "VA",
+			"lat": 36.05,
+			"lon": -126.4,
+			"operator": "Sample Operator 4",
+			"tenants": ["Tenant 13"],
+			"tickers": ["META"],
+			"status": "permitted",
+			"mw_planned": 785,
+			"mw_operating": null,
+			"mw_basis": "facility",
+			"capex_usd_bn": 5.1,
+			"first_power": "2027-02",
+			"announced": "2024-02",
+			"power": ["grid"],
+			"water_stress": "low_medium",
+			"financing": ["balance_sheet"],
+			"flags": [],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-oh-sample-14",
+			"name": "Sample Campus O",
+			"state": "OH",
+			"lat": 37.9,
+			"lon": -130.2,
+			"operator": "Sample Operator 5",
+			"tenants": ["Tenant 14"],
+			"tickers": ["ORCL"],
+			"status": "construction",
+			"mw_planned": 830,
+			"mw_operating": 83,
+			"mw_basis": "facility",
+			"capex_usd_bn": 5.4,
+			"first_power": "2028-03",
+			"announced": "2025-03",
+			"power": ["grid", "nuclear_ppa"],
+			"water_stress": "medium_high",
+			"financing": ["private_credit", "lease"],
+			"flags": [],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-az-sample-15",
+			"name": "Sample Campus P",
+			"state": "AZ",
+			"lat": 39.75,
+			"lon": -134,
+			"operator": "Sample Operator 1",
+			"tenants": ["Tenant 15"],
+			"tickers": ["MSFT"],
+			"status": "operating",
+			"mw_planned": 875,
+			"mw_operating": 350,
+			"mw_basis": "facility",
+			"capex_usd_bn": 5.8,
+			"first_power": "2026-04",
+			"announced": "2023-04",
+			"power": ["grid", "gas_onsite"],
+			"water_stress": "high",
+			"financing": ["unknown"],
+			"flags": [],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-nv-sample-16",
+			"name": "Sample Campus Q",
+			"state": "NV",
+			"lat": 41.6,
+			"lon": -137.8,
+			"operator": "Sample Operator 2",
+			"tenants": ["Tenant 16"],
+			"tickers": ["GOOGL"],
+			"status": "paused",
+			"mw_planned": 920,
+			"mw_operating": null,
+			"mw_basis": "facility",
+			"capex_usd_bn": 6.1,
+			"first_power": "2027-05",
+			"announced": "2024-05",
+			"power": ["grid"],
+			"water_stress": "low",
+			"financing": ["project_debt", "lease"],
+			"flags": [
+				{
+					"date": "2026-08-01",
+					"kind": "delay",
+					"text": "Sample schedule slip in fixture data.",
+					"confidence": "press"
+				}
+			],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-or-sample-17",
+			"name": "Sample Campus R",
+			"state": "OR",
+			"lat": 43.45,
+			"lon": -141.6,
+			"operator": "Sample Operator 3",
+			"tenants": ["Tenant 17"],
+			"tickers": ["AMZN"],
+			"status": "cancelled",
+			"mw_planned": 965,
+			"mw_operating": null,
+			"mw_basis": "facility",
+			"capex_usd_bn": 6.5,
+			"first_power": "2028-06",
+			"announced": "2025-06",
+			"power": ["grid", "nuclear_ppa"],
+			"water_stress": "low_medium",
+			"financing": ["balance_sheet"],
+			"flags": [
+				{
+					"date": "2026-08-01",
+					"kind": "delay",
+					"text": "Sample schedule slip in fixture data.",
+					"confidence": "press"
+				}
+			],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-ga-sample-18",
+			"name": "Sample Campus S",
+			"state": "GA",
+			"lat": 45.3,
+			"lon": -145.4,
+			"operator": "Sample Operator 4",
+			"tenants": ["Tenant 18"],
+			"tickers": ["META"],
+			"status": "announced",
+			"mw_planned": 1010,
+			"mw_operating": null,
+			"mw_basis": "facility",
+			"capex_usd_bn": 6.8,
+			"first_power": "2026-07",
+			"announced": "2023-07",
+			"power": ["grid", "gas_onsite"],
+			"water_stress": "medium_high",
+			"financing": ["private_credit", "lease"],
+			"flags": [],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-pa-sample-19",
+			"name": "Sample Campus T",
+			"state": "PA",
+			"lat": 47.15,
+			"lon": -149.2,
+			"operator": "Sample Operator 5",
+			"tenants": ["Tenant 19"],
+			"tickers": ["ORCL"],
+			"status": "permitted",
+			"mw_planned": 1055,
+			"mw_operating": null,
+			"mw_basis": "facility",
+			"capex_usd_bn": 7.2,
+			"first_power": "2027-08",
+			"announced": "2024-08",
+			"power": ["grid"],
+			"water_stress": "high",
+			"financing": ["unknown"],
+			"flags": [],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-wa-sample-20",
+			"name": "Sample Campus U",
+			"state": "WA",
+			"lat": 30.5,
+			"lon": -115,
+			"operator": "Sample Operator 1",
+			"tenants": ["Tenant 20"],
+			"tickers": ["MSFT"],
+			"status": "construction",
+			"mw_planned": 1100,
+			"mw_operating": 110,
+			"mw_basis": "facility",
+			"capex_usd_bn": 7.5,
+			"first_power": "2028-09",
+			"announced": "2025-09",
+			"power": ["grid", "nuclear_ppa"],
+			"water_stress": "low",
+			"financing": ["project_debt", "lease"],
+			"flags": [],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-il-sample-21",
+			"name": "Sample Campus V",
+			"state": "IL",
+			"lat": 32.35,
+			"lon": -118.8,
+			"operator": "Sample Operator 2",
+			"tenants": ["Tenant 21"],
+			"tickers": ["GOOGL"],
+			"status": "operating",
+			"mw_planned": 1145,
+			"mw_operating": 458,
+			"mw_basis": "facility",
+			"capex_usd_bn": 7.9,
+			"first_power": "2026-10",
+			"announced": "2023-10",
+			"power": ["grid", "gas_onsite"],
+			"water_stress": "low_medium",
+			"financing": ["balance_sheet"],
+			"flags": [],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-nm-sample-22",
+			"name": "Sample Campus W",
+			"state": "NM",
+			"lat": 34.2,
+			"lon": -122.6,
+			"operator": "Sample Operator 3",
+			"tenants": ["Tenant 22"],
+			"tickers": ["AMZN"],
+			"status": "paused",
+			"mw_planned": 1190,
+			"mw_operating": null,
+			"mw_basis": "facility",
+			"capex_usd_bn": 8.2,
+			"first_power": "2027-11",
+			"announced": "2024-11",
+			"power": ["grid"],
+			"water_stress": "medium_high",
+			"financing": ["private_credit", "lease"],
+			"flags": [
+				{
+					"date": "2026-08-01",
+					"kind": "delay",
+					"text": "Sample schedule slip in fixture data.",
+					"confidence": "press"
+				}
+			],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-nc-sample-23",
+			"name": "Sample Campus X",
+			"state": "NC",
+			"lat": 36.05,
+			"lon": -126.4,
+			"operator": "Sample Operator 4",
+			"tenants": ["Tenant 23"],
+			"tickers": ["META"],
+			"status": "cancelled",
+			"mw_planned": 1235,
+			"mw_operating": null,
+			"mw_basis": "facility",
+			"capex_usd_bn": 8.5,
+			"first_power": "2028-12",
+			"announced": "2025-12",
+			"power": ["grid", "nuclear_ppa"],
+			"water_stress": "high",
+			"financing": ["unknown"],
+			"flags": [
+				{
+					"date": "2026-08-01",
+					"kind": "delay",
+					"text": "Sample schedule slip in fixture data.",
+					"confidence": "press"
+				}
+			],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		},
+		{
+			"id": "us-tx-sample-24",
+			"name": "Sample Campus Y",
+			"state": "TX",
+			"lat": 37.9,
+			"lon": -130.2,
+			"operator": "Sample Operator 5",
+			"tenants": ["Tenant 24"],
+			"tickers": ["ORCL"],
+			"status": "announced",
+			"mw_planned": 1280,
+			"mw_operating": null,
+			"mw_basis": "facility",
+			"capex_usd_bn": 8.9,
+			"first_power": "2026-01",
+			"announced": "2023-01",
+			"power": ["grid", "gas_onsite"],
+			"water_stress": "low",
+			"financing": ["project_debt", "lease"],
+			"flags": [],
+			"sources": ["epoch", "https://example.com/fixture/site"],
+			"first_seen": "2026-12-16"
+		}
+	],
+	"events": [
+		{
+			"date": "2026-11-25",
+			"kind": "financing",
+			"state": null,
+			"tickers": [],
+			"text": "Fixture lender headline with no single site.",
+			"url": "https://example.com/fixture/financing",
+			"confidence": "press"
+		},
+		{
+			"date": "2026-10-10",
+			"kind": "moratorium",
+			"state": "GA",
+			"tickers": [],
+			"text": "Sample state approval pause in fixture.",
+			"confidence": "primary"
+		},
+		{
+			"date": "2026-09-01",
+			"kind": "other",
+			"state": "VA",
+			"tickers": ["ORCL"],
+			"text": "Fixture regional note for desks.",
+			"confidence": "social"
+		}
+	],
+	"changes": [
+		{
+			"site": "us-tx-abilene-stargate",
+			"field": "status",
+			"from": "announced",
+			"to": "construction"
+		},
+		{
+			"site": "us-va-sample-01",
+			"field": "mw_planned",
+			"from": "400",
+			"to": "450"
+		},
+		{
+			"site": "us-oh-sample-02",
+			"field": "capex_usd_bn",
+			"from": "1.2",
+			"to": "1.4"
+		},
+		{
+			"site": "us-tx-abilene-stargate",
+			"field": "flags",
+			"from": null,
+			"to": "added"
+		}
+	],
+	"generators": [
+		{
+			"id": "eia-fixture-0",
+			"name": "Fixture Gas Plant 0",
+			"state": "TX",
+			"lat": 30,
+			"lon": -100,
+			"tech": "gas_ct",
+			"mw": 80,
+			"status": "construction",
+			"online": "2027-01",
+			"near_site": "us-tx-abilene-stargate",
+			"owner": "Fixture Power Co",
+			"tickers": ["VST"]
+		},
+		{
+			"id": "eia-fixture-1",
+			"name": "Fixture Gas Plant 1",
+			"state": "VA",
+			"lat": 31,
+			"lon": -101,
+			"tech": "gas_cc",
+			"mw": 120,
+			"status": "planned",
+			"online": "2027-02",
+			"near_site": "us-va-sample-01",
+			"owner": "Fixture Power Co",
+			"tickers": []
+		},
+		{
+			"id": "eia-fixture-2",
+			"name": "Fixture Gas Plant 2",
+			"state": "OH",
+			"lat": 32,
+			"lon": -102,
+			"tech": "gas_ct",
+			"mw": 160,
+			"status": "construction",
+			"online": "2027-03",
+			"near_site": "us-oh-sample-02",
+			"owner": "Fixture Power Co",
+			"tickers": []
+		},
+		{
+			"id": "eia-fixture-3",
+			"name": "Fixture Gas Plant 3",
+			"state": "AZ",
+			"lat": 33,
+			"lon": -103,
+			"tech": "gas_cc",
+			"mw": 200,
+			"status": "planned",
+			"online": "2027-04",
+			"near_site": "us-az-sample-03",
+			"owner": "Fixture Power Co",
+			"tickers": ["VST"]
+		},
+		{
+			"id": "eia-fixture-4",
+			"name": "Fixture Gas Plant 4",
+			"state": "NV",
+			"lat": 34,
+			"lon": -104,
+			"tech": "gas_ct",
+			"mw": 240,
+			"status": "construction",
+			"online": "2027-05",
+			"near_site": "us-nv-sample-04",
+			"owner": "Fixture Power Co",
+			"tickers": []
+		},
+		{
+			"id": "eia-fixture-5",
+			"name": "Fixture Gas Plant 5",
+			"state": "OR",
+			"lat": 35,
+			"lon": -105,
+			"tech": "gas_cc",
+			"mw": 280,
+			"status": "planned",
+			"online": "2027-06",
+			"near_site": "us-or-sample-05",
+			"owner": "Fixture Power Co",
+			"tickers": []
+		},
+		{
+			"id": "eia-fixture-6",
+			"name": "Fixture Gas Plant 6",
+			"state": "GA",
+			"lat": 36,
+			"lon": -106,
+			"tech": "gas_ct",
+			"mw": 320,
+			"status": "construction",
+			"online": "2027-07",
+			"near_site": "us-ga-sample-06",
+			"owner": "Fixture Power Co",
+			"tickers": ["VST"]
+		},
+		{
+			"id": "eia-fixture-7",
+			"name": "Fixture Gas Plant 7",
+			"state": "PA",
+			"lat": 37,
+			"lon": -107,
+			"tech": "gas_cc",
+			"mw": 360,
+			"status": "planned",
+			"online": "2027-08",
+			"near_site": "us-pa-sample-07",
+			"owner": "Fixture Power Co",
+			"tickers": []
+		},
+		{
+			"id": "eia-fixture-8",
+			"name": "Fixture Gas Plant 8",
+			"state": "WA",
+			"lat": 38,
+			"lon": -108,
+			"tech": "gas_ct",
+			"mw": 400,
+			"status": "construction",
+			"online": "2027-09",
+			"near_site": "us-wa-sample-08",
+			"owner": "Fixture Power Co",
+			"tickers": []
+		},
+		{
+			"id": "eia-fixture-9",
+			"name": "Fixture Gas Plant 9",
+			"state": "IL",
+			"lat": 39,
+			"lon": -109,
+			"tech": "gas_cc",
+			"mw": 440,
+			"status": "planned",
+			"online": "2027-10",
+			"near_site": "us-il-sample-09",
+			"owner": "Fixture Power Co",
+			"tickers": ["VST"]
+		}
+	],
+	"nuclear_deals": [
+		{
+			"id": "crane-msft",
+			"name": "Fixture TMI restart sample",
+			"state": "PA",
+			"lat": 40.15,
+			"lon": -76.72,
+			"buyer": "Microsoft",
+			"tickers": ["MSFT", "CEG"],
+			"mw": 835,
+			"kind": "restart",
+			"target": "2027",
+			"url": "https://example.com/fixture/nuclear"
+		},
+		{
+			"id": "smr-amzn",
+			"name": "Fixture SMR PPA sample",
+			"state": "WA",
+			"lat": 47.6,
+			"lon": -122.3,
+			"buyer": "Amazon",
+			"tickers": ["AMZN"],
+			"mw": 320,
+			"kind": "smr",
+			"target": "2030",
+			"url": "https://example.com/fixture/smr"
+		},
+		{
+			"id": "ppa-meta",
+			"name": "Fixture nuclear PPA sample",
+			"state": "IL",
+			"lat": 41.88,
+			"lon": -87.63,
+			"buyer": "Meta",
+			"tickers": ["META"],
+			"mw": 200,
+			"kind": "ppa",
+			"target": "2028",
+			"url": "https://example.com/fixture/ppa"
+		},
+		{
+			"id": "restart-orcl",
+			"name": "Fixture campus-linked restart",
+			"state": "TX",
+			"lat": 32.45,
+			"lon": -99.73,
+			"buyer": "Oracle",
+			"tickers": ["ORCL"],
+			"mw": 400,
+			"kind": "restart",
+			"target": "2029",
+			"url": "https://example.com/fixture/orcl"
+		}
+	],
+	"ticker_power": [
+		{
+			"ticker": "IREN",
+			"role": "miner_host",
+			"secured_mw": 5000,
+			"contracted_mw": 300,
+			"live_mw": 93,
+			"as_of": "2026-11-15",
+			"url": "https://example.com/fixture/iren",
+			"confidence": "primary"
+		},
+		{
+			"ticker": "APLD",
+			"role": "miner_host",
+			"secured_mw": 1200,
+			"contracted_mw": 400,
+			"live_mw": 150,
+			"as_of": "2026-11-01",
+			"url": "https://example.com/fixture/apld",
+			"confidence": "primary"
+		},
+		{
+			"ticker": "ORCL",
+			"role": "hyperscaler",
+			"secured_mw": 800,
+			"contracted_mw": 600,
+			"live_mw": 120,
+			"as_of": "2026-10-30",
+			"url": "https://example.com/fixture/orcl",
+			"confidence": "press"
+		},
+		{
+			"ticker": "CRWV",
+			"role": "neocloud",
+			"secured_mw": 900,
+			"contracted_mw": 200,
+			"live_mw": 45,
+			"as_of": "2026-11-20",
+			"url": "https://example.com/fixture/crwv",
+			"confidence": "press"
+		},
+		{
+			"ticker": "MSFT",
+			"role": "hyperscaler",
+			"secured_mw": 2500,
+			"contracted_mw": 1800,
+			"live_mw": 600,
+			"as_of": "2026-09-30",
+			"url": "https://example.com/fixture/msft",
+			"confidence": "primary"
+		}
+	],
+	"context": [
+		{
+			"id": "hyperscaler-commitments",
+			"group": "money",
+			"label": "Future spending commitments disclosed by GOOGL, META, MSFT, AMZN, ORCL (fixture)",
+			"value": 3.3,
+			"unit": "$tn",
+			"date": "2026-11-03",
+			"url": "https://example.com/fixture/commitments",
+			"confidence": "press"
+		},
+		{
+			"id": "dc-construction-record",
+			"group": "money",
+			"label": "Private data-centre construction spend SAAR (fixture)",
+			"value": 48.2,
+			"unit": "$bn",
+			"date": "2025-11-01",
+			"url": "https://example.com/fixture/census",
+			"confidence": "primary"
+		},
+		{
+			"id": "equity-raises",
+			"group": "market",
+			"label": "Neocloud equity raises YTD (fixture)",
+			"value": 12,
+			"unit": "$bn",
+			"date": "2026-11-15",
+			"url": "https://example.com/fixture/equity",
+			"confidence": "press"
+		},
+		{
+			"id": "debt-spreads",
+			"group": "market",
+			"label": "Project debt spread vs IG (fixture bps)",
+			"value": 285,
+			"unit": "bps",
+			"date": "2026-11-01",
+			"url": "https://example.com/fixture/debt",
+			"confidence": "press"
+		},
+		{
+			"id": "ercot-queue",
+			"group": "grid",
+			"label": "ERCOT interconnection queue GW (fixture)",
+			"value": 180,
+			"unit": "GW",
+			"date": "2026-10-01",
+			"url": "https://example.com/fixture/ercot",
+			"confidence": "primary"
+		},
+		{
+			"id": "duplicate-filings",
+			"group": "grid",
+			"label": "Duplicate queue filings estimate (fixture)",
+			"value": 22,
+			"unit": "%",
+			"date": "2026-09-15",
+			"url": "https://example.com/fixture/dupes",
+			"confidence": "press"
+		},
+		{
+			"id": "turbine-backlog",
+			"group": "grid",
+			"label": "Gas turbine backlog years (fixture)",
+			"value": 3.5,
+			"unit": "yr",
+			"date": "2026-08-01",
+			"url": "https://example.com/fixture/turbines",
+			"confidence": "press"
+		},
+		{
+			"id": "aix-energy",
+			"group": "grid",
+			"label": "Mapped US AI campus GW on public filings (fixture)",
+			"value": 42,
+			"unit": "GW",
+			"date": "2026-11-01",
+			"url": "https://example.com/fixture/aix",
+			"confidence": "press"
+		}
+	],
+	"construction_spend": [
+		{
+			"month": "2025-01",
+			"usd_bn": 38.5
+		},
+		{
+			"month": "2025-02",
+			"usd_bn": 39.1
+		},
+		{
+			"month": "2025-03",
+			"usd_bn": 39.8
+		},
+		{
+			"month": "2025-04",
+			"usd_bn": 39.8
+		},
+		{
+			"month": "2025-05",
+			"usd_bn": 40.5
+		},
+		{
+			"month": "2025-06",
+			"usd_bn": 41.1
+		},
+		{
+			"month": "2025-07",
+			"usd_bn": 41.2
+		},
+		{
+			"month": "2025-08",
+			"usd_bn": 41.8
+		},
+		{
+			"month": "2025-09",
+			"usd_bn": 42.4
+		},
+		{
+			"month": "2025-10",
+			"usd_bn": 42.5
+		},
+		{
+			"month": "2025-11",
+			"usd_bn": 43.2
+		},
+		{
+			"month": "2025-12",
+			"usd_bn": 43.8
+		},
+		{
+			"month": "2025-13",
+			"usd_bn": 43.9
+		},
+		{
+			"month": "2025-14",
+			"usd_bn": 44.5
+		},
+		{
+			"month": "2025-15",
+			"usd_bn": 45.2
+		},
+		{
+			"month": "2025-16",
+			"usd_bn": 45.2
+		},
+		{
+			"month": "2025-17",
+			"usd_bn": 45.9
+		},
+		{
+			"month": "2025-18",
+			"usd_bn": 46.5
+		},
+		{
+			"month": "2025-19",
+			"usd_bn": 46.6
+		},
+		{
+			"month": "2025-20",
+			"usd_bn": 47.2
+		},
+		{
+			"month": "2025-21",
+			"usd_bn": 47.9
+		},
+		{
+			"month": "2025-22",
+			"usd_bn": 47.9
+		},
+		{
+			"month": "2025-23",
+			"usd_bn": 48.6
+		},
+		{
+			"month": "2025-24",
+			"usd_bn": 49.2
+		}
+	],
+	"capex": [
+		{
+			"ticker": "MSFT",
+			"period_end": "2026-09-30",
+			"filed": "2026-10-29",
+			"usd_bn": 19.4
+		},
+		{
+			"ticker": "ORCL",
+			"period_end": "2026-08-31",
+			"filed": "2026-09-12",
+			"usd_bn": 4.2
+		}
+	]
 }
