@@ -177,7 +177,7 @@ describe("training-data page", () => {
 
 	it("has no inline styles and publishes the three monthly plans", () => {
 		assert.doesNotMatch(html, /\sstyle="/i);
-		assert.match(html, /from \$4,500 <span class="td-price-unit">/);
+		assert.match(html, /from \$4,750 <span class="td-price-unit">/);
 		assert.match(html, /from \$9,500 <span class="td-price-unit">/);
 		assert.match(html, /\$19,500 <span class="td-price-unit">/);
 		assert.doesNotMatch(
