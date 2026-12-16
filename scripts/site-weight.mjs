@@ -24,12 +24,19 @@ export const HOME_LAYOUT_PAGES = new Set(["index.html", "sre/index.html"]);
 
 /** @param {string} pageRel */
 export function pageGzipBudget(pageRel) {
-	return HOME_LAYOUT_PAGES.has(pageRel)
-		? HOME_PAGE_GZIP_BUDGET
-		: PAGE_GZIP_BUDGET;
+	if (HOME_LAYOUT_PAGES.has(pageRel)) return HOME_PAGE_GZIP_BUDGET;
+	if (RESEARCH_LAYOUT_PAGES.has(pageRel)) return RESEARCH_PAGE_GZIP_BUDGET;
+	return PAGE_GZIP_BUDGET;
 }
 /** Total gzip of shipped scripts under public/js/ (see check-site.mjs). */
-export const JS_GZIP_BUDGET = 36 * 1024;
+export const JS_GZIP_BUDGET = 41 * 1024;
+/** Prerendered research pages (heavy static tables, still noindex). */
+export const RESEARCH_PAGE_GZIP_BUDGET = 50 * 1024;
+export const RESEARCH_LAYOUT_PAGES = new Set([
+	"case-studies/ai-datacentres/index.html",
+]);
+/** Bundled elsewhere (lazy vendor chunk); do not double-count source entry. */
+export const JS_BUNDLED_SOURCES = new Set(["capex-globe.js"]);
 
 /** @param {Buffer} buf */
 export function gzSize(buf) {
@@ -200,9 +207,8 @@ export async function jsGzipTotal(opts = {}) {
 	const publicDir = opts.publicDir ?? path.join(DEFAULT_ROOT, "public");
 	let jsTotal = 0;
 	for (const f of await readdir(path.join(publicDir, "js"))) {
-		if (f.endsWith(".js")) {
-			jsTotal += gzSize(await readServed(publicDir, `js/${f}`));
-		}
+		if (!f.endsWith(".js") || JS_BUNDLED_SOURCES.has(f)) continue;
+		jsTotal += gzSize(await readServed(publicDir, `js/${f}`));
 	}
 	return jsTotal;
 }

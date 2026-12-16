@@ -80,6 +80,7 @@ export async function checkGitHubPolicy(ctx) {
 		if (rel.startsWith("fonts/licenses/")) continue;
 		// Dataset sample rows cite their sources (advisories, textbook repos): data, not profile links.
 		if (rel.startsWith("ai/sample/")) continue;
+		if (rel.startsWith("js/vendor/")) continue;
 		if (!/\.(html|txt|js|css|json|svg)$/i.test(f)) continue;
 		const content = await readFile(f, "utf8");
 		GITHUB_RE.lastIndex = 0;

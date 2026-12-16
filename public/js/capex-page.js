@@ -1,0 +1,93 @@
+// @ts-check
+/** Lightweight shell: lazy vendor globe, table sort, globe focus buttons. */
+
+const BUNDLE = "/js/vendor/capex-globe.bundle.js";
+const GLOBE_EVENT = "capex:show-site";
+
+/** @type {Promise<void> | null} */
+let bundlePromise = null;
+
+function loadGlobeBundle() {
+	if (bundlePromise) return bundlePromise;
+	bundlePromise = import(BUNDLE).then(() => undefined);
+	return bundlePromise;
+}
+
+function scheduleGlobe() {
+	const root = document.querySelector("[data-capex-root]");
+	if (!root) return;
+	const run = () => {
+		void loadGlobeBundle();
+	};
+	if ("requestIdleCallback" in window) {
+		requestIdleCallback(run, { timeout: 2500 });
+	} else {
+		setTimeout(run, 400);
+	}
+	const box = document.querySelector(".capex-globe-box");
+	if (box && "IntersectionObserver" in window) {
+		const io = new IntersectionObserver(
+			(entries) => {
+				if (entries.some((e) => e.isIntersecting)) {
+					void loadGlobeBundle();
+					io.disconnect();
+				}
+			},
+			{ rootMargin: "120px" },
+		);
+		io.observe(box);
+	}
+}
+
+/**
+ * @param {HTMLTableElement} table
+ */
+function bindTableSort(table) {
+	const tbody = table.tBodies[0];
+	if (!tbody) return;
+	/** @param {string} key */
+	const getVal = (row, key) => row.dataset[key] ?? row.querySelector(`[data-${key}]`)?.textContent ?? "";
+	table.querySelectorAll("th[data-sort]").forEach((th) => {
+		th.addEventListener("click", () => {
+			const key = th.getAttribute("data-sort");
+			if (!key) return;
+			const rows = [...tbody.querySelectorAll("tr")];
+			const num = key === "mw" || key === "capex_bn";
+			const dir = th.getAttribute("aria-sort") === "ascending" ? -1 : 1;
+			rows.sort((a, b) => {
+				const av = getVal(a, key);
+				const bv = getVal(b, key);
+				if (num) return (Number(av) - Number(bv)) * dir;
+				return String(av).localeCompare(String(bv)) * dir;
+			});
+			th.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending");
+			for (const r of rows) tbody.appendChild(r);
+		});
+	});
+}
+
+function bindGlobeButtons() {
+	document.addEventListener("click", (ev) => {
+		const t = ev.target;
+		if (!(t instanceof Element)) return;
+		const btn = t.closest("[data-capex-globe-site]");
+		if (!btn) return;
+		const siteId = btn.getAttribute("data-capex-globe-site");
+		if (!siteId) return;
+		ev.preventDefault();
+		void loadGlobeBundle().then(() => {
+			document.dispatchEvent(new CustomEvent(GLOBE_EVENT, { detail: { siteId } }));
+		});
+	});
+}
+
+function boot() {
+	scheduleGlobe();
+	bindGlobeButtons();
+	for (const table of document.querySelectorAll("table[data-capex-sortable]")) {
+		if (table instanceof HTMLTableElement) bindTableSort(table);
+	}
+}
+
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+else boot();

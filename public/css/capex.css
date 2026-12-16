@@ -1,0 +1,210 @@
+/* AI datacentre capex map — dark institutional layout (tokens only). */
+
+.page-capex.page-shell .content-page {
+  max-width: 52rem;
+}
+
+.page-capex h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+  color: var(--text);
+}
+
+.capex-lede {
+  color: var(--text-muted);
+  margin-block: var(--space-2) var(--space-3);
+}
+
+.capex-section {
+  margin-block: var(--space-4);
+  padding-block-start: var(--space-2);
+  border-block-start: 1px solid var(--hairline);
+}
+
+.capex-section h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-l);
+  margin-block-end: var(--space-2);
+  color: var(--text);
+}
+
+.capex-globe-box {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  margin-block: var(--space-3);
+}
+
+.capex-globe-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+}
+
+.capex-globe-box[data-globe-ready="true"] .capex-globe-poster {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#capex-globe-mount {
+  position: absolute;
+  inset: 0;
+}
+
+.capex-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-2);
+}
+
+.capex-tile {
+  padding: var(--space-2);
+  border: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--surface) 88%, var(--text) 12%);
+}
+
+.capex-tile-k {
+  display: block;
+  font-family: var(--font-meta);
+  font-size: var(--text-micro);
+  letter-spacing: var(--tracking-meta);
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.capex-tile-v {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  color: var(--text);
+}
+
+.capex-context-grid,
+.capex-spotlights {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.capex-context-card,
+.capex-spotlight {
+  padding: var(--space-2);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+}
+
+.capex-context-metric {
+  font-family: var(--font-meta);
+  color: var(--accent);
+}
+
+.capex-micro {
+  font-family: var(--font-meta);
+  font-size: var(--text-micro);
+  color: var(--text-muted);
+}
+
+.capex-tone-status-ok { color: var(--status-ok); }
+.capex-tone-status-warn { color: var(--status-warn); }
+.capex-tone-status-crit { color: var(--status-crit); }
+.capex-tone-accent { color: var(--accent); }
+.capex-tone-text-muted { color: var(--text-muted); }
+
+.capex-funnel-row,
+.capex-secured-row {
+  display: grid;
+  grid-template-columns: 7rem 1fr auto;
+  gap: var(--space-1);
+  align-items: end;
+  margin-block-end: var(--space-1);
+}
+
+.capex-funnel-bar-wrap {
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(var(--bar-h, 4px) + 4px);
+}
+
+.capex-funnel-bar,
+.capex-bar {
+  display: block;
+  width: 0.75rem;
+  height: var(--bar-h, 4px);
+  background: var(--accent);
+}
+
+.capex-bar.secured { background: var(--status-ok); margin-inline-end: 2px; }
+.capex-bar.pipeline { background: var(--status-warn); }
+
+.capex-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+}
+
+.capex-table th,
+.capex-table td {
+  border-bottom: 1px solid var(--hairline);
+  padding: var(--space-1);
+  text-align: start;
+}
+
+.capex-table th {
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.capex-globe-btn {
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--hairline);
+  padding: var(--space-0_5) var(--space-1);
+}
+
+.capex-globe-btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.capex-spend-chart {
+  width: 100%;
+  max-width: 32rem;
+  height: auto;
+}
+
+.capex-spend-bar {
+  fill: var(--accent);
+}
+
+.capex-leaderboard {
+  padding-inline-start: var(--space-3);
+}
+
+.capex-globe-panel {
+  margin-block-start: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+}
+
+.capex-globe-controls {
+  display: grid;
+  gap: var(--space-1);
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+}
+
+.capex-downloads a {
+  color: var(--accent);
+}
+
+.capex-empty {
+  color: var(--text-muted);
+}
