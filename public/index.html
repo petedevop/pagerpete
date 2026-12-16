@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="/css/tokens.css?v=e518bc12f86e">
   <link rel="stylesheet" href="/css/site.css?v=8fff75e921dc">
   <link rel="stylesheet" href="/css/home.css?v=12564ce0ac4c">
-  <link rel="stylesheet" href="/css/training.css?v=d2ee19fe716d">
+  <link rel="stylesheet" href="/css/training.css?v=6b8094498cd3">
 </head>
 <body class="page-home page-shell page-training">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -159,23 +159,11 @@
         <p class="td-lede">A website changes its numbers without telling anyone. Most scraped data keeps only the latest value, so a backtest quietly sees the future. I keep every version with the time I first saw it.</p>
         <figure class="td-pit-figure">
           <p class="visually-hidden">Monday 09:30, first seen, 412 open roles. Thursday 14:10, revised to 398. A backtest as of Tuesday reads 412.</p>
-          <div class="td-pit-timeline">
-            <svg class="td-pit-axis-svg" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><path class="td-pit-axis-line" d="M0 2 H100"/></svg>
-            <ol class="td-pit-markers">
-              <li class="td-pit-marker td-pit-marker--first">
-                <span class="td-pit-marker-cap" aria-hidden="true"></span>
-                <p class="td-pit-marker-body"><span class="td-pit-time">Mon 09:30</span> <span class="td-pit-sep" aria-hidden="true">·</span> <span class="td-pit-kind">First seen</span> <span class="td-pit-sep" aria-hidden="true">·</span> <code class="td-pit-field">open_roles: 412</code></p>
-              </li>
-              <li class="td-pit-marker td-pit-marker--rev">
-                <span class="td-pit-marker-cap" aria-hidden="true"></span>
-                <p class="td-pit-marker-body"><span class="td-pit-time">Thu 14:10</span> <span class="td-pit-sep" aria-hidden="true">·</span> <span class="td-pit-kind">Revised</span> <span class="td-pit-sep" aria-hidden="true">·</span> <code class="td-pit-field">open_roles: 398</code></p>
-              </li>
-            </ol>
-            <div class="td-pit-asof-wrap">
-              <span class="td-pit-asof-line" aria-hidden="true"></span>
-              <p class="td-pit-asof"><span class="td-pit-asof-label">Backtest as of Tue</span> <span class="td-pit-asof-arrow" aria-hidden="true">→</span> <span class="td-pit-asof-reads">reads <code class="td-pit-field td-pit-field--accent">412</code></span> <span class="td-pit-asof-struck"><s class="td-pit-field">398</s></span> <span class="td-pit-asof-note meta">Not known yet</span></p>
-            </div>
-          </div>
+          <ol class="td-pit-line" aria-hidden="true">
+            <li class="td-pit-stop"><span class="td-pit-time">Mon 09:30</span><span class="td-pit-kind">First Seen</span><span class="td-pit-value">412</span><code class="td-pit-field">open_roles</code></li>
+            <li class="td-pit-stop td-pit-stop--asof"><span class="td-pit-time">Tue</span><span class="td-pit-kind">Backtest as Of</span><span class="td-pit-value">412</span><span class="td-pit-note">Sees what was public</span></li>
+            <li class="td-pit-stop td-pit-stop--later"><span class="td-pit-time">Thu 14:10</span><span class="td-pit-kind">Revised</span><span class="td-pit-value">398</span><span class="td-pit-note">Not known on Tuesday</span></li>
+          </ol>
           <figcaption class="td-pit-caption meta">Example values. Every row keeps <code>first_seen</code>, <code>valid_from</code> and <code>source_url</code>; history before the first crawl comes from archives where they exist and is labelled as backfilled.</figcaption>
         </figure>
         <ul class="proof-list">

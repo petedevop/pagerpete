@@ -201,8 +201,9 @@
 
 .page-training .td-stat-value {
   font-family: var(--font-meta);
-  font-size: clamp(1.375rem, 0.9rem + 2.5vw, 2.25rem);
+  font-size: clamp(1.25rem, 0.95rem + 1.3vw, 1.875rem);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-meta);
   color: var(--text);
@@ -850,167 +851,177 @@
   }
 }
 
-/* ---- Point in time: timeline and backtest-as-of pointer ---- */
+/* ---- Point in time: three stops on one axis; the as-of stop carries the accent ---- */
 .page-training .td-pit-figure {
-  margin: 0 0 var(--space-3);
+  margin: var(--space-3) 0 var(--space-4);
 }
 
-.page-training .td-pit-timeline {
+.page-training .td-pit-line {
+  --pit-dot: 0.625rem;
   position: relative;
-  margin: var(--space-2) 0 var(--space-1);
-  padding: var(--space-2) 0 var(--space-3);
-  animation: td-pit-in var(--dur-slow) var(--ease-emphasis) both;
-}
-
-@keyframes td-pit-in {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page-training .td-pit-timeline {
-    animation: none;
-  }
-}
-
-.page-training .td-pit-axis-svg {
-  display: block;
-  width: 100%;
-  height: 2px;
-  margin-bottom: var(--space-2);
-}
-
-.page-training .td-pit-axis-line {
-  fill: none;
-  stroke: var(--hairline-strong);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.page-training .td-pit-markers {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2) var(--space-3);
-  margin: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 0 var(--space-2);
   padding: 0;
   list-style: none;
+  border: var(--border-w) solid var(--hairline);
+  background: var(--td-panel-fill);
 }
 
-.page-training .td-pit-marker {
-  position: relative;
-  padding-top: var(--space-1_5);
-}
-
-.page-training .td-pit-marker-cap {
+/* The axis runs through every stop's marker. */
+.page-training .td-pit-line::before {
+  content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 0.5rem;
-  height: 0.5rem;
-  background: var(--text-muted);
-  transform: translateY(-50%);
+  inset-inline: 0;
+  top: calc(var(--space-3) + var(--pit-dot) / 2);
+  border-top: var(--border-w) solid var(--hairline-strong);
 }
 
-.page-training .td-pit-marker--rev .td-pit-marker-cap {
-  left: auto;
-  right: 0;
+.page-training .td-pit-stop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-0_5);
+  padding: calc(var(--space-3) + var(--pit-dot) + var(--space-2)) var(--space-2) var(--space-3);
+  text-align: center;
 }
 
-.page-training .td-pit-marker-body {
-  margin: 0;
-  font-size: var(--type-text);
-  line-height: var(--leading-body);
-  text-wrap: balance;
+.page-training .td-pit-stop::before {
+  content: "";
+  position: absolute;
+  top: var(--space-3);
+  left: 50%;
+  width: var(--pit-dot);
+  height: var(--pit-dot);
+  background: var(--text);
+  transform: translateX(-50%);
+}
+
+.page-training .td-pit-stop + .td-pit-stop {
+  border-left: var(--border-w) solid var(--hairline);
 }
 
 .page-training .td-pit-time,
-.page-training .td-pit-field,
-.page-training .td-pit-asof-label {
+.page-training .td-pit-kind,
+.page-training .td-pit-value,
+.page-training .td-pit-field {
   font-family: var(--font-meta);
   font-variant-numeric: tabular-nums;
 }
 
 .page-training .td-pit-time {
-  font-weight: 600;
+  font-size: var(--type-text);
   color: var(--text);
 }
 
-.page-training .td-pit-sep {
+.page-training .td-pit-kind {
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
   color: var(--text-muted);
 }
 
-.page-training .td-pit-field {
-  font-size: 0.95em;
+.page-training .td-pit-value {
+  margin-top: var(--space-1);
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+  line-height: var(--leading-tight);
   color: var(--text);
 }
 
-.page-training .td-pit-field--accent {
+.page-training .td-pit-field,
+.page-training .td-pit-note {
+  font-size: var(--text-meta);
+  color: var(--text-muted);
+}
+
+.page-training .td-pit-stop--asof {
+  background: var(--accent-soft);
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+
+.page-training .td-pit-stop--asof::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-a22);
+}
+
+.page-training .td-pit-stop--asof :is(.td-pit-kind, .td-pit-value) {
   color: var(--accent);
 }
 
-.page-training .td-pit-asof-wrap {
-  position: relative;
-  margin-top: var(--space-3);
-  padding-left: var(--space-2);
-  border-left: 2px solid var(--accent);
+.page-training .td-pit-stop--later::before {
+  background: transparent;
+  border: var(--border-w) solid var(--text-muted);
 }
 
-.page-training .td-pit-asof {
-  margin: 0;
-  font-size: var(--type-text);
-  line-height: var(--leading-body);
-  text-wrap: balance;
-}
-
-.page-training .td-pit-asof-arrow {
+.page-training .td-pit-stop--later .td-pit-value {
   color: var(--text-muted);
-}
-
-.page-training .td-pit-asof-struck {
-  color: var(--text-muted);
-}
-
-.page-training .td-pit-asof-struck .td-pit-field {
-  color: inherit;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
 }
 
 .page-training .td-pit-caption {
-  margin: 0;
-  max-width: 52ch;
-  font-size: var(--text-micro);
-  line-height: 1.45;
+  max-width: 60ch;
+  margin: 0 auto;
+  font-size: var(--text-meta);
+  line-height: 1.5;
+  text-align: center;
   text-wrap: pretty;
+  color: var(--text-muted);
 }
 
 .page-training .td-pit-caption code {
   font-family: var(--font-meta);
-  font-size: 0.92em;
+  color: var(--text);
 }
 
+/* Phones: stack the stops; the axis turns vertical down the left. */
 @media (max-width: 599px) {
-  .page-training .td-pit-axis-svg {
-    display: none;
+  .page-training .td-pit-line {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .page-training .td-pit-markers {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-2);
-    padding-left: var(--space-2);
+  .page-training .td-pit-line::before {
+    inset-inline: auto;
+    left: calc(var(--space-3) + var(--pit-dot) / 2);
+    top: 0;
+    bottom: 0;
+    border-top: 0;
     border-left: var(--border-w) solid var(--hairline-strong);
   }
 
-  .page-training .td-pit-marker-cap {
-    left: calc(-1 * var(--space-2) - 0.25rem);
-    transform: translate(-50%, -50%);
+  .page-training .td-pit-stop {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "time value" "kind value" "note value";
+    align-items: center;
+    column-gap: var(--space-2);
+    padding: var(--space-2) var(--space-3) var(--space-2) calc(var(--space-3) * 2 + var(--pit-dot));
+    text-align: left;
   }
 
-  .page-training .td-pit-marker--rev .td-pit-marker-cap {
-    left: calc(-1 * var(--space-2) - 0.25rem);
-    right: auto;
+  .page-training .td-pit-stop::before {
+    top: 50%;
+    left: var(--space-3);
+    transform: translateY(-50%);
+  }
+
+  .page-training .td-pit-stop + .td-pit-stop {
+    border-left: 0;
+    border-top: var(--border-w) solid var(--hairline);
+  }
+
+  .page-training .td-pit-stop--asof {
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+
+  .page-training .td-pit-time { grid-area: time; }
+  .page-training .td-pit-kind { grid-area: kind; }
+  .page-training :is(.td-pit-field, .td-pit-note) { grid-area: note; }
+
+  .page-training .td-pit-value {
+    grid-area: value;
+    justify-self: end;
+    margin-top: 0;
   }
 }
