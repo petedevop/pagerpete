@@ -35,7 +35,7 @@ describe("training-data page", () => {
 		);
 		assert.match(
 			html,
-			/placeholder="What signal are you researching\?&#10;Ask for a pilot\."/,
+			/placeholder="What signal are you researching\?&#10;Ask about a plan\."/,
 		);
 		assert.match(html, /id="prev-tip-btn"[^>]*aria-describedby="prev-tip"/);
 		assert.match(
@@ -175,9 +175,16 @@ describe("training-data page", () => {
 		assert.doesNotMatch(sitemap, /https:\/\/pagerpete\.com\/ai\//);
 	});
 
-	it("has no inline styles and publishes no prices", () => {
+	it("has no inline styles and publishes the three monthly plans", () => {
 		assert.doesNotMatch(html, /\sstyle="/i);
-		assert.doesNotMatch(html, /\$[0-9]/);
+		assert.match(html, /from \$4,500 <span class="td-price-unit">/);
+		assert.match(html, /from \$9,500 <span class="td-price-unit">/);
+		assert.match(html, /\$19,500 <span class="td-price-unit">/);
+		assert.doesNotMatch(
+			html,
+			/\bpilot\b|free trial|\bhours? a (week|month)\b/i,
+		);
+		assert.doesNotMatch(html, /high-frequency/i);
 	});
 
 	it("uses section-title treatment for Sample Data and the contract line", () => {
