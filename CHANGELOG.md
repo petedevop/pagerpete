@@ -2,6 +2,13 @@
 
 Notable public-facing changes for [pagerpete.com](https://pagerpete.com). Format inspired by Keep a Changelog.
 
+## 2026-12-16 — Fractional data engineer for funds
+
+- Homepage repositioned for hedge funds, quant teams and small finance firms: Peter works as their fractional data engineer, and everything he builds belongs to the client, in the client's own accounts.
+- Three monthly plans published at `/#pricing`: Feed (from $4,500), Desk (from $9,500) and Exclusive ($19,500). No minimum term or notice period, and a cap on how many clients he takes at once.
+- Ticker mapping, point-in-time history and a compliance pack are standard on every plan. Pilot and trial wording removed.
+- `/sre/` now links to Data for Funds and points data questions at the plans.
+
 ## 2026-12-14 — Homepage swap
 
 - Data for AI is now the site homepage at `/`. The previous SRE/DevOps home (latency board, CV, on-call) moves to `/sre/`.

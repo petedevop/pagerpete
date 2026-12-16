@@ -1,12 +1,10 @@
 # pagerpete
 
-**Status: maintenance mode (Dec 2026).** No new features planned; only security and dependency updates.
-
 [![CI](https://github.com/petedevop/pagerpete/actions/workflows/ci.yml/badge.svg)](https://github.com/petedevop/pagerpete/actions/workflows/ci.yml) [![CodeQL](https://github.com/petedevop/pagerpete/actions/workflows/codeql.yml/badge.svg)](https://github.com/petedevop/pagerpete/actions/workflows/codeql.yml) [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/petedevop/pagerpete/badge)](https://scorecard.dev/viewer/?uri=github.com/petedevop/pagerpete)
 
-Source for [pagerpete.com](https://pagerpete.com): the site of Peter Gilham, a freelance DevOps engineer offering 24/7 on-call cover, incident rescue and platform builds.
+Source for [pagerpete.com](https://pagerpete.com): the site of Peter Gilham, a fractional data engineer for funds. Hedge funds, quant teams and small finance firms pick the sources; he scrapes, cleans, maps and delivers them point-in-time into their own accounts, on a monthly plan (Feed, Desk or Exclusive) with no tie-in. The `/sre/` page keeps his DevOps and on-call work.
 
-It's a single Cloudflare Worker with D1 on the **free tier**. It serves a fast static site, takes contact-form leads, and runs a live probe of 8 public Ethereum RPC providers every minute (uptime and latency), shown on `/sre/` as a live latency board with an optional chip-betting toy. The site homepage (`/`) is Data for Funds; the SRE/DevOps page lives at `/sre/`.
+It's a single Cloudflare Worker with D1 on the **free tier**. It serves a fast static site, takes contact-form leads, and runs a live probe of 8 public Ethereum RPC providers every minute (uptime and latency), shown on `/sre/` as a live latency board with an optional chip-betting toy. The homepage (`/`) is Data for Funds, with pricing at `/#pricing`; the SRE/DevOps page lives at `/sre/`.
 
 ## What's interesting here
 

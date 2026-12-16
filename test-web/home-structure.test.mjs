@@ -221,7 +221,7 @@ describe("home structure", () => {
 		);
 		assert.match(
 			indexHtml,
-			/id="hero-book"[\s\S]*?<a class="btn" href="\/">Data for AI<\/a>/,
+			/id="hero-book"[\s\S]*?<a class="btn" href="\/">Data for Funds<\/a>/,
 		);
 		assert.doesNotMatch(indexHtml, /recruiters/);
 		assert.doesNotMatch(
@@ -331,7 +331,7 @@ describe("home structure", () => {
 		);
 		assert.match(
 			pageChunk,
-			/id="compose-need"[^>]*placeholder="On-call cover, a rescue, or data for your AI\?"/,
+			/id="compose-need"[^>]*placeholder="On-call cover, a rescue, or data for your fund\?"/,
 		);
 		assert.match(pageChunk, /data-copy-email/);
 		assert.doesNotMatch(pageChunk, /phone/i);
