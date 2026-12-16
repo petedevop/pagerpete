@@ -1,7 +1,7 @@
 {
 	"routes": {
 		"/": {
-			"title": "Point-in-Time Alternative Data for Funds",
+			"title": "Alternative Data for Funds",
 			"required": [
 				"a[href='#main']",
 				"#hero-title",

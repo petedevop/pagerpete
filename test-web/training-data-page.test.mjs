@@ -151,17 +151,16 @@ describe("training-data page", () => {
 			(m) => m[1],
 		);
 		assert.deepEqual(labels, [
-			"As published, revisions kept",
-			"Tickers, CIKs, LEIs and FIGIs",
-			"Built for you, never resold",
-			"DDQ and sourcing statements",
 			"Nothing to hire, nothing to host",
+			"Built for you, never resold",
 			"Data and alerts tuned weekly",
+			"DDQ and sourcing statements",
+			"Tickers, CIKs, LEIs and FIGIs",
+			"As published, revisions kept",
 		]);
-		// Desktop 3-up cells wrap past ~39 glyphs; keep the two that were
-		// wrapping at or under the longest one-line neighbour (38).
-		assert.ok(labels[2].length <= 38);
-		assert.ok(labels[4].length <= 38);
+		// Desktop 3-up cells wrap past ~39 glyphs; keep every subtext at or
+		// under the longest one-line label (38).
+		for (const l of labels) assert.ok(l.length <= 38, l);
 	});
 
 	it("is indexable, canonical and in sitemap.xml", () => {

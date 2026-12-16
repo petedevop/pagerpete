@@ -213,6 +213,8 @@ describe("ci guardrails", () => {
 		const wf = readRepo(".github/workflows/ci.yml");
 		assert.doesNotMatch(wf, /paths-ignore:/);
 		assert.match(wf, /make tour-gate/);
+		// Heavy runs (iPhone, macOS line breaks) live in `make slow`, not CI.
+		assert.doesNotMatch(wf, /tour-gate-full|runs-on: macos/);
 	});
 
 	it("package.json pins devDependencies and lists MIT metadata", () => {

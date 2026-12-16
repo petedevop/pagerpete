@@ -29,16 +29,15 @@ describe("browser tour wiring", () => {
 		);
 		assert.match(workflow, /SKIP_PW_INSTALL: "1"/);
 		assert.match(workflow, /su pwuser -s \/bin\/bash -c/);
-		assert.match(workflow, /make tour-gate-full/);
-		// The Linux browser job uses the image's browsers; only the macOS
-		// line-breaks job downloads Chromium.
-		const browserJob = workflow.slice(
-			workflow.indexOf("  browser:"),
-			workflow.indexOf("  line-breaks:"),
-		);
+		// Desktop Chromium only in CI; iPhone and the macOS line-break checks
+		// run locally in `make slow`.
+		assert.match(workflow, /make tour-gate"/);
+		assert.doesNotMatch(workflow, /tour-gate-full/);
+		assert.doesNotMatch(workflow, /^\s+line-breaks:/m);
+		assert.doesNotMatch(workflow, /runs-on: macos-/);
+		// The browser job uses the image's browsers.
+		const browserJob = workflow.slice(workflow.indexOf("  browser:"));
 		assert.doesNotMatch(browserJob, /npx playwright install/);
-		assert.match(workflow, /^\s+line-breaks:/m);
-		assert.match(workflow, /runs-on: macos-/);
 		const gatesBlock = workflow.slice(
 			workflow.indexOf("  gates:"),
 			workflow.indexOf("  browser:"),

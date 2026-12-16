@@ -7,13 +7,14 @@ GitHub Actions runs **three jobs** on **pushes to `main`** and on **pull request
 | Job | Environment | What it runs |
 |-----|-------------|--------------|
 | **`gates`** | `ubuntu-24.04` | Docs scan through size report, hook smoke tests, history scan, security.txt expiry (no Playwright) |
-| **`browser`** | `ubuntu-24.04` + **`mcr.microsoft.com/playwright:v1.65.1-noble`** (digest-pinned) | `make tour-gate-full` (Chromium + iPhone), **in parallel with `gates`**, on every push to `main` and every PR that touches site paths. Deploy waits for it. |
-| **`line-breaks (macOS)`** | `macos-15` | Copy-fit and CV widow checks (`tour/specs/copy-fit.spec.mjs`, `cv-widows.spec.mjs`) on desktop Chromium. Line breaks are tuned on macOS, so Linux skips these. Same trigger as `browser`; Deploy waits for it. |
+| **`browser`** | `ubuntu-24.04` + **`mcr.microsoft.com/playwright:v1.65.1-noble`** (digest-pinned) | `make tour-gate` (desktop Chromium), **in parallel with `gates`**, on every push to `main` and every PR that touches site paths. Deploy waits for it. |
+
+**Kept out of CI (16 Dec 2026):** the iPhone project and the macOS line-break checks (`copy-fit`, `cv-widows`) were slow and often stuck waiting for a macOS runner. Run them locally with **`make slow`** now and then, and before big copy changes.
 | **`workflow-lint`** | `ubuntu-24.04` | actionlint, zizmor; dependency review on public-repo PRs only |
 | **`live-checks`** (`.github/workflows/live-checks.yml`) | `ubuntu-24.04` | Scheduled / manual read-only `scripts/live-posture.mjs` against production (no secrets) |
 | **`Deploy`** (`.github/workflows/deploy.yml`) | `ubuntu-24.04` | After the whole **CI** run is green on a **`main`** push (or `workflow_dispatch`); skips docs/tests-only; then `/api/health` and `scripts/smoke.sh` against production |
 
-The **`browser`** job sets `SKIP_PW_INSTALL=1` (Chromium from the image). **`make tour-gate-full`** and **`scan-docs-ai`** tests run as container user **`pwuser`** via `su`; on failure CI uploads **`.browser-verify/`** as the `browser-verify` artifact.
+The **`browser`** job sets `SKIP_PW_INSTALL=1` (Chromium from the image). **`make tour-gate`** and **`scan-docs-ai`** tests run as container user **`pwuser`** via `su`; on failure CI uploads **`.browser-verify/`** as the `browser-verify` artifact.
 
 Locally, **`make gates`** mirrors CI **`gates`** plus **`tour-gate`**, and also runs **`make lint-workflows`** (same checks as the **`workflow-lint`** job, except dependency review is CI-only on public PRs).
 
@@ -165,7 +166,7 @@ Routine changes ship as **push to `main`**. CI must be green on that commit; fol
 | Command | When |
 |---------|------|
 | `bash scripts/smoke.sh --local http://127.0.0.1:8787` | With `make dev` |
-| `make tour` | Full Playwright Test click-through on Chromium + WebKit (desktop + mobile): links, inventory guard, disclosures, tooltips, long press/drag, scroll, message form → local D1, race game, layout, visual baselines, keyboard + axe in states. ~4 min. See `tour/README.md`. CI `browser` job runs `make tour-gate-full` on every site-touching push; the pre-push hook runs `make tour-gate` only with `RUN_TOUR_GATE=1` |
+| `make tour` | Full Playwright Test click-through on Chromium + WebKit (desktop + mobile): links, inventory guard, disclosures, tooltips, long press/drag, scroll, message form → local D1, race game, layout, visual baselines, keyboard + axe in states. ~4 min. See `tour/README.md`. CI `browser` job runs `make tour-gate` on every site-touching push; `make slow` adds iPhone and the macOS line-break checks; the pre-push hook runs `make tour-gate` only with `RUN_TOUR_GATE=1` |
 | `make tour-findings` | Runs the tests that guard known site bugs (`docs/verification/tour-findings.md`) for real: a pass means a fix closed one |
 | `make live-posture` | Read-only production posture JSON (`scripts/live-posture.mjs`); `--expect-mta-sts` checks enforce policy body + apex 404 (use after deploy) |
 

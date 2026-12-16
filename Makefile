@@ -2,7 +2,7 @@
 
 BASE ?= main
 
-.PHONY: help install lint format format-check typecheck wrangler-types test test-web test-scripts coverage schema site dist dryrun check predeploy dev seed migrate-local verify-upstreams scan-history cv cv-pdf cv-widows-update cv-widows-record og favicon scan-docs size-report gates hooks test-hooks tour-prep tour tour-gate tour-gate-full tour-ui tour-ux tour-chaos tour-report tour-shots-update tour-clean tour-findings tour-copy tour-coverage tour-live lint-workflows live-posture stamp preview promote release d1-export leads lead-blocks leads-backup install-leads-backup traffic events testimonials td-samples
+.PHONY: help install lint format format-check typecheck wrangler-types test test-web test-scripts coverage schema site dist dryrun check predeploy dev seed migrate-local verify-upstreams scan-history cv cv-pdf cv-widows-update cv-widows-record og favicon scan-docs size-report gates hooks test-hooks tour-prep tour tour-gate tour-gate-full slow tour-ui tour-ux tour-chaos tour-report tour-shots-update tour-clean tour-findings tour-copy tour-coverage tour-live lint-workflows live-posture stamp preview promote release d1-export leads lead-blocks leads-backup install-leads-backup traffic events testimonials td-samples
 
 help:
 	@echo "pagerpete.com — common targets"
@@ -49,6 +49,8 @@ help:
 	@echo "  make tour-shots-update    accept current screenshots as visual baselines"
 	@echo "  make tour-clean           wipe .browser-verify/tour (runs + baselines)"
 	@echo "  make tour-findings        run the known-bug tests for real (pass = fixed)"
+	@echo "  make slow                 heavy browser checks kept out of CI: @gate on Chromium + iPhone,"
+	@echo "                           incl. line-break checks on macOS (run now and then)"
 	@echo "  make tour-copy            line counts + stub last lines in home card groups, all sizes"
 	@echo "  make tour-coverage        tour with JS coverage; lists public/js never run"
 	@echo "  make tour-live            read-only tour against https://pagerpete.com"
@@ -158,6 +160,11 @@ tour-gate: tour-prep
 
 tour-gate-full: tour-prep
 	$(TOUR_PW) --grep @gate --project=desktop-chromium --project=iphone $(ARGS)
+
+# Heavy browser checks kept out of CI so pushes stay quick: the full @gate run on
+# Chromium + iPhone. On macOS this includes the copy-fit and CV widow line-break
+# checks (Linux skips them). Run it now and then, and before big copy changes.
+slow: tour-gate-full
 
 # Soft UX audit across the measure matrix; builds .browser-verify/tour/runs/latest/ux/.
 # Optional: AI=1 (needs ANTHROPIC_API_KEY), TOUR_UX_LIGHTHOUSE=1, UX_STRICT=1.
