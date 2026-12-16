@@ -5,7 +5,7 @@ const LEGACY_REDIRECTS: Readonly<Record<string, string>> = {
 	// Incident-era pages, retired 2026-11-30.
 	"/runbook": "/sre/",
 	"/postmortems": "/sre/",
-	// Data for AI marketing page moved from /ai/ to /.
+	// Data for Funds marketing page moved from /ai/ to /.
 	"/ai": "/",
 	// Optional caps path people type by hand.
 	"/SRE": "/sre/",
@@ -32,7 +32,7 @@ export function lookupLegacyRedirect(
 	if (legacy) return legacy;
 	// Bare /sre only (not /sre/ or /sre/index.html — those are the live page).
 	if (pathname === "/sre") return "/sre/";
-	// Older Data for AI path was /training-data/; page is now at /.
+	// Older training-data path was /training-data/; page is now at /.
 	if (p === "/training-data") return "/";
 	// Sample (and other) assets under /training-data/… still live under /ai/….
 	if (pathname.startsWith("/training-data/")) {

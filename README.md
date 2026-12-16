@@ -6,7 +6,7 @@
 
 Source for [pagerpete.com](https://pagerpete.com): the site of Peter Gilham, a freelance DevOps engineer offering 24/7 on-call cover, incident rescue and platform builds.
 
-It's a single Cloudflare Worker with D1 on the **free tier**. It serves a fast static site, takes contact-form leads, and runs a live probe of 8 public Ethereum RPC providers every minute (uptime and latency), shown on `/sre/` as a live latency board with an optional chip-betting toy. The site homepage (`/`) is Data for AI; the SRE/DevOps page lives at `/sre/`.
+It's a single Cloudflare Worker with D1 on the **free tier**. It serves a fast static site, takes contact-form leads, and runs a live probe of 8 public Ethereum RPC providers every minute (uptime and latency), shown on `/sre/` as a live latency board with an optional chip-betting toy. The site homepage (`/`) is Data for Funds; the SRE/DevOps page lives at `/sre/`.
 
 ## What's interesting here
 

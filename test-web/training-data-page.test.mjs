@@ -35,12 +35,12 @@ describe("training-data page", () => {
 		);
 		assert.match(
 			html,
-			/placeholder="What data does your model need\?&#10;Request a sample\."/,
+			/placeholder="What should your fund be watching\?&#10;Request a sample\."/,
 		);
 		assert.match(html, /id="prev-tip-btn"[^>]*aria-describedby="prev-tip"/);
 		assert.match(
 			html,
-			/id="prev-tip"[^>]*>[\s\S]*Paradigm[\s\S]*Barclays Capital/,
+			/id="prev-tip"[^>]*>[\s\S]*Barclays Capital[\s\S]*Paradigm/,
 		);
 		assert.match(
 			html,
@@ -110,43 +110,40 @@ describe("training-data page", () => {
 		assert.match(html, /id="feeds-title"[^>]*>Feeds I Build</);
 		assert.match(
 			html,
-			/aria-label="Data categories"[\s\S]*?>Financial<[\s\S]*?>Company<[\s\S]*?>Healthcare<[\s\S]*?>Web</,
+			/aria-label="Data categories"[\s\S]*?>Filings<[\s\S]*?>Hiring<[\s\S]*?>Shipping<[\s\S]*?>Web</,
 		);
+		const feedsBlock = html.match(/id="feeds"[\s\S]*?id="crawler"/)[0];
 		const cards = [
-			...html.matchAll(
+			...feedsBlock.matchAll(
 				/<span>([^<]+)<\/span><span class="td-card-num">0([1-6])<\/span><\/h3><p class="proof-text">([^<]+)<\/p>/g,
 			),
-		]
-			.filter((m) => Number(m[2]) >= 1 && Number(m[2]) <= 6)
-			.map((m) => [m[1], m[3]]);
-		// First six numbered proof cards on the page are the Feeds examples.
-		assert.deepEqual(cards.slice(0, 6), [
+		].map((m) => [m[1], m[3]]);
+		assert.deepEqual(cards, [
 			[
-				"Markets and Finance",
-				"Prices, filings and alternative signals, dated so you can backtest.",
+				"Filings and Disclosures",
+				"8-Ks, 13Fs, insider trades and Companies House changes, timestamped to the minute.",
 			],
 			[
-				"Companies",
-				"Who&#39;s hiring, who&#39;s raised and who&#39;s new, for every company you track.",
+				"Hiring and Headcount",
+				"Job ads by company, role and city, with history, so a slowdown shows early.",
 			],
 			[
-				"Commerce",
-				"Prices, stock and product details from sellers&#39; own pages.",
+				"Prices and Stock",
+				"Prices, discounts and stock levels from retailers&#39; own pages, SKU by SKU.",
 			],
 			[
-				"Property and Places",
-				"Listings, rents and places, with price history by area.",
+				"Contracts and Approvals",
+				"Government awards, drug approvals and patents, matched to the listed company.",
 			],
 			[
-				"Legal and Public Records",
-				"Court records, licences and regulations, each linked to its source.",
+				"On-Chain and Crypto",
+				"Blocks, mempool and DEX trades, from someone who ran a 300-node arbitrage fleet.",
 			],
 			[
-				"Documents for AI",
-				"Papers, docs and pages in your field, kept current for search or RAG.",
+				"Documents for Research",
+				"Filings, reports and regulator papers in your sector, kept current for search or RAG.",
 			],
 		]);
-		assert.doesNotMatch(html, /Hiring and Job Ads/);
 	});
 
 	it("keeps the six value-box subtexts to one line each", () => {
@@ -155,11 +152,11 @@ describe("training-data page", () => {
 		);
 		assert.deepEqual(labels, [
 			"No data team to recruit or manage",
-			"Crawlers built and kept running",
-			"Custom to Your Infrastructure",
+			"First-seen date on every row",
+			"Built for you, never resold",
 			"Tell me what to change. I build it in.",
-			"Weekly Deltas, All Dated",
-			"Source and date on every row",
+			"Tickers, LEIs and FIGIs",
+			"Source and licence on every row",
 		]);
 		// Desktop 3-up cells wrap past ~39 glyphs; keep the two that were
 		// wrapping at or under the longest one-line neighbour (38).

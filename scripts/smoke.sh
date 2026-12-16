@@ -83,7 +83,7 @@ for page in / /sre/ /security/; do
 	echo "ok: ${page} 200 h1"
 done
 
-# Data for AI used to live at /ai/; marketing page is now /.
+# Data for Funds used to live at /ai/; marketing page is now /.
 ai_code="$(curl -sS -o /dev/null -w '%{http_code}' -I "${BASE}/ai/")"
 ai_loc="$(curl -sS -I "${BASE}/ai/" | tr -d '\r' | grep -i '^location:' | head -1 || true)"
 if [[ "$ai_code" != "301" ]]; then

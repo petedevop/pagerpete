@@ -1,10 +1,11 @@
 {
 	"routes": {
 		"/": {
-			"title": "Data Your AI Can Trust",
+			"title": "Data Your Fund Can Backtest",
 			"required": [
 				"a[href='#main']",
 				"#hero-title",
+				"#point-in-time",
 				"#contract",
 				"#feeds",
 				"#crawler",
