@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="/css/tokens.css?v=e518bc12f86e">
   <link rel="stylesheet" href="/css/site.css?v=8fff75e921dc">
   <link rel="stylesheet" href="/css/home.css?v=12564ce0ac4c">
-  <link rel="stylesheet" href="/css/training.css?v=8641600ee2e5">
+  <link rel="stylesheet" href="/css/training.css?v=70b7840515ab">
 </head>
 <body class="page-home page-shell page-training">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -65,7 +65,7 @@
         <div class="hero-copy">
           <p class="hero-eyebrow"><span class="hero-eyebrow-role">Alternative Data for Funds</span></p>
           <h1 id="hero-title" class="hero-title"><span class="hero-title-line">Data Your Fund</span> <span class="hero-title-line">Can Backtest</span></h1>
-          <p class="hero-lede">Tell me the signal you&#39;re looking for. I find the sources, run the crawlers and the pipeline, and deliver point-in-time data to S3, Snowflake or your API every week, mapped to tickers and LEIs, with its source and licence on every row. You deal with the engineer who built it, and a compliance pack comes with every feed.</p>
+          <p class="hero-lede">Tell me the signal you&#39;re looking for. I find the sources, run the crawlers and the pipeline, and deliver point-in-time data to your database, S3, Snowflake or your API every week, mapped to tickers and LEIs, with its source and licence on every row. You deal with the engineer who built it, and a compliance pack comes with every feed.</p>
           <div class="hero-book-stack">
             <p class="hero-cta">
               <a class="btn btn-primary" href="https://cal.com/pagerpete/chat" target="_blank" rel="noopener" data-book>Book a Call</a>
@@ -84,7 +84,7 @@
           <form id="compose-form" class="compose-form">
             <p class="compose-field">
               <label class="visually-hidden" for="compose-need">Message</label>
-              <textarea id="compose-need" name="need" maxlength="1000" rows="3" enterkeyhint="send" placeholder="What signal are you researching?&#10;Ask for a trial." aria-label="Message"></textarea>
+              <textarea id="compose-need" name="need" maxlength="1000" rows="3" enterkeyhint="send" placeholder="What signal are you researching?&#10;Ask for a pilot." aria-label="Message"></textarea>
             </p>
             <p class="compose-field">
               <label class="visually-hidden" for="compose-contact">Reply to</label>
@@ -118,7 +118,7 @@
             </span>
             <span class="face-pay face-prev face-delivery">
               <button type="button" id="delivery-tip-btn" class="hero-stat face-pay-btn" aria-label="Delivery" aria-describedby="delivery-tip" aria-expanded="false" aria-controls="delivery-tip">Delivery</button>
-              <span id="delivery-tip" role="tooltip" class="face-pay-tip face-prev-tip"><span class="face-prev-col"><span class="face-prev-label">Cloud</span> <span>S3</span> <span>GCS</span> <span>Azure Blob</span> <span>sFTP</span></span> <span class="face-prev-col"><span class="face-prev-label">Shares</span> <span>Snowflake</span> <span>Databricks Delta Share</span> <span>BigQuery</span></span> <span class="face-prev-col"><span class="face-prev-label">API</span> <span>REST</span> <span>Streaming</span> <span>MCP</span></span> <span class="face-prev-col"><span class="face-prev-label">Formats</span> <span>Parquet</span> <span>CSV</span> <span>JSONL</span></span></span>
+              <span id="delivery-tip" role="tooltip" class="face-pay-tip face-prev-tip"><span class="face-prev-col"><span class="face-prev-label">Your Stack</span> <span>S3</span> <span>GCS</span> <span>Azure Blob</span> <span>Snowflake</span> <span>Databricks</span> <span>sFTP</span></span> <span class="face-prev-col"><span class="face-prev-label">Your Team</span> <span>Hosted database</span> <span>Excel</span> <span>Web view</span> <span>Alerts</span></span> <span class="face-prev-col"><span class="face-prev-label">Your Code</span> <span>REST API</span> <span>Python</span> <span>MCP</span> <span>Private LLM</span></span></span>
             </span>
             <span class="face-pay">
               <button type="button" id="pay-tip-btn" class="hero-stat face-pay-btn" aria-label="Billing" aria-describedby="pay-tip" aria-expanded="false" aria-controls="pay-tip">Billing</button>
@@ -138,18 +138,18 @@
           <li><a class="hero-stat hero-stat-link" id="face-linkedin" href="https://www.linkedin.com/in/peter-gilham/" data-linkedin target="_blank" rel="me noopener" aria-label="LinkedIn profile"><svg class="hero-stat-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a></li>
           <li><a class="hero-stat hero-stat-link" id="face-github" href="https://github.com/petedevop" target="_blank" rel="me noopener" aria-label="GitHub profile"><svg class="hero-stat-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a></li>
         </ul>
-        <p class="visually-hidden" id="face-name-hero">Peter Gilham, custom alternative data for funds · US Central hours · Sourcing from the public web, filings and vendors you license, one contract end to end · Delivered to S3, GCS, Azure, sFTP, Snowflake, Databricks, BigQuery or an API, as Parquet, CSV or JSONL · Billing by ACH, wire or card in the US, SEPA or Wise in the EU and UK, Deel, or your procurement process</p>
+        <p class="visually-hidden" id="face-name-hero">Peter Gilham, custom alternative data for funds · US Central hours · Sourcing from the public web, filings and vendors you license, one contract end to end · Delivered to S3, GCS, Azure, Snowflake, Databricks or sFTP, to a hosted database, Excel, a web view and alerts, or over an API, Python, MCP or a private LLM · Billing by ACH, wire or card in the US, SEPA or Wise in the EU and UK, Deel, or your procurement process</p>
       </div>
     </section>
 
     <section id="why" class="scene td-why">
       <ul class="td-stats td-stats--six" aria-label="What you get">
-        <li class="td-stat"><span class="td-stat-value">Point in Time</span><span class="td-stat-label">As first published, revisions kept</span></li>
+        <li class="td-stat"><span class="td-stat-value">Point in Time</span><span class="td-stat-label">As published, revisions kept</span></li>
         <li class="td-stat"><span class="td-stat-value">Mapped</span><span class="td-stat-label">Tickers, CIKs, LEIs and FIGIs</span></li>
         <li class="td-stat"><span class="td-stat-value">Yours Alone</span><span class="td-stat-label">Built for you, never resold</span></li>
-        <li class="td-stat"><span class="td-stat-value">Compliance Pack</span><span class="td-stat-label">DDQ, sourcing statement, data card</span></li>
-        <li class="td-stat"><span class="td-stat-value">Traceable</span><span class="td-stat-label">Source and licence on every row</span></li>
-        <li class="td-stat"><span class="td-stat-value">Weekly Review</span><span class="td-stat-label">Every release reviewed with you</span></li>
+        <li class="td-stat"><span class="td-stat-value">Compliance Pack</span><span class="td-stat-label">DDQ and sourcing statements</span></li>
+        <li class="td-stat"><span class="td-stat-value">No Data Team</span><span class="td-stat-label">Nothing to hire, nothing to host</span></li>
+        <li class="td-stat"><span class="td-stat-value">Weekly Call</span><span class="td-stat-label">Data and alerts tuned weekly</span></li>
       </ul>
     </section>
 
@@ -183,12 +183,12 @@
         <p class="td-lede">I find the data, whether it&#39;s public on the web, in filings or with a vendor you already license, and deliver it end to end. One fee covers the infrastructure, the code and the running costs, so your analysts spend their time on research, not on&nbsp;scrapers.</p>
         <ul class="td-tags td-tags--centre" aria-label="Keywords"><li class="td-tag">Research Partner</li><li class="td-tag">Engineer</li><li class="td-tag">SRE</li><li class="td-tag">Costs Included</li></ul>
         <ul class="td-features td-features--six">
-          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">01</span><h3 class="td-feature-title">Your Data Partner</h3><p class="td-feature-text">Business consultant and engineer in one. I meet your analysts every week and turn research questions into new fields.</p></li>
+          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">01</span><h3 class="td-feature-title">Your Data Partner</h3><p class="td-feature-text">Business consultant and engineer in one. I meet your analysts every week and turn research questions into new fields, views and alerts.</p></li>
           <li class="td-feature"><span class="td-feature-num" aria-hidden="true">02</span><h3 class="td-feature-title">Your Crawler Engineer</h3><p class="td-feature-text">I write and maintain your crawlers and keep up with crawling research, so adding a source is quick and collection never stops.</p></li>
           <li class="td-feature"><span class="td-feature-num" aria-hidden="true">03</span><h3 class="td-feature-title">Your Pipeline Engineer</h3><p class="td-feature-text">I build every pipeline stage to your spec so your quants get clean, point-in-time records matched to the right ticker.</p></li>
           <li class="td-feature"><span class="td-feature-num" aria-hidden="true">04</span><h3 class="td-feature-title">Your SRE</h3><p class="td-feature-text">Crawlers and pipelines run on hardened infrastructure, so your data keeps arriving. They&#39;re monitored around the clock by me.</p></li>
           <li class="td-feature"><span class="td-feature-num" aria-hidden="true">05</span><h3 class="td-feature-title">Infrastructure Included</h3><p class="td-feature-text">I build and run everything on AWS and pay the bill, so your team has no cloud cost to track. It is all in one monthly fee.</p></li>
-          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">06</span><h3 class="td-feature-title">Trial Before You License</h3><p class="td-feature-text">A call about the signal you need, then a trial on your universe with history and a data card so your team can test before you license.</p></li>
+          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">06</span><h3 class="td-feature-title">Pilot Before You Commit</h3><p class="td-feature-text">We start with a call about the signal you need, then a short pilot on your sources, history included, before you go monthly.</p></li>
         </ul>
         </div>
       </div>
@@ -220,6 +220,20 @@
           <li class="proof-item"><h3 class="td-card-title"><span>Prices and Stock</span><span class="td-card-num">04</span></h3><p class="proof-text">Prices, discounts and stock levels from retailers&#39; own pages, SKU by SKU.</p></li>
           <li class="proof-item"><h3 class="td-card-title"><span>Regulation and Enforcement</span><span class="td-card-num">05</span></h3><p class="proof-text">Actions, rule proposals and approvals from the SEC, CFTC, FCA and others, linked to the company and the source.</p></li>
           <li class="proof-item"><h3 class="td-card-title"><span>Digital Assets</span><span class="td-card-num">06</span></h3><p class="proof-text">Treasury-company holdings, tokenised funds and protocol disclosures, joined to on-chain data.</p></li>
+        </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="beyond" class="scene scene-services" aria-labelledby="beyond-title">
+      <div class="services-wrap">
+        <div class="services-chapter services-chapter--proof">
+        <h2 id="beyond-title" class="services-subtitle">Beyond the Feed</h2>
+        <p class="td-lede">Not every fund needs a new feed. Most already pay for datasets that don&#39;t line up, and run scrapers nobody looks after. I can start&nbsp;there.</p>
+        <ul class="proof-list">
+          <li class="proof-item"><h3 class="td-card-title"><span>Join What You Already Buy</span><span class="td-card-num">01</span></h3><p class="proof-text">Your vendor feeds use different names, tickers and dates. I map them into one point-in-time table by company and day, so your analysts compare like with like.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Entity mapping</li><li class="td-tag">One table</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Dataset Audits</span><span class="td-card-num">02</span></h3><p class="proof-text">Before you sign or renew, I test a dataset for look-ahead and survivorship bias, gaps in coverage and where it really came from, and write up what I&nbsp;find.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Before you renew</li><li class="td-tag">Written report</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Health Checks and Repairs</span><span class="td-card-num">03</span></h3><p class="proof-text">I check your warehouse, pipelines, vendor feeds and scrapers, fix what&#39;s broken, then keep them running, with alerts coming to me rather than your&nbsp;analysts.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Health check</li><li class="td-tag">Kept running</li></ul></li>
         </ul>
         </div>
       </div>
@@ -263,7 +277,7 @@
         <ul class="proof-list">
           <li class="proof-item"><h3 class="td-card-title"><span>Checked, not guessed</span><span class="td-card-num">01</span></h3><p class="proof-text">Every page or filing is read into the fields of your schema, and every field is checked. Anything I can&#39;t verify is flagged rather than guessed. No personal data and nothing non-public.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Your schema</li><li class="td-tag">No PII or MNPI</li></ul></li>
           <li class="proof-item"><h3 class="td-card-title"><span>Matched and dated</span><span class="td-card-num">02</span></h3><p class="proof-text">The same company is matched to its ticker on every source, then enriched from your connected sources by a local LLM. Each value keeps its first-seen time; your&nbsp;data&nbsp;never&nbsp;leaves.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Local LLM</li><li class="td-tag">Point-in-time history</li></ul></li>
-          <li class="proof-item"><h3 class="td-card-title"><span>Delivered your way</span><span class="td-card-num">03</span></h3><p class="proof-text">Into your cloud, as a Snowflake or Databricks share, or over an API or MCP, with a data dictionary for every field. Weekly deltas land ready to load, with no reshaping on your side.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Weekly deltas</li><li class="td-tag">Data dictionary</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Delivered your way</span><span class="td-card-num">03</span></h3><p class="proof-text">Raw history lands in your cloud or warehouse, with a data dictionary for every field. No data team? I host a database your analysts open in Excel, with a simple web view and alerts.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Weekly deltas</li><li class="td-tag">Excel and alerts</li></ul></li>
         </ul>
         <div class="td-sample-wrap" id="samples">
         <p class="td-lede">Every feed ships in this format: the records, a data card, a funnel report showing what was dropped and why, and Croissant metadata.</p>
@@ -322,9 +336,9 @@
       <div class="services-wrap">
         <div class="services-chapter services-chapter--proof">
         <h2 id="compliance-title" class="services-subtitle">Compliance and Due Diligence</h2>
-        <p class="td-lede">Your compliance team signs off before your analysts see a row, so everything they need is ready before the&nbsp;trial.</p>
+        <p class="td-lede">Your compliance team signs off before your analysts see a row, so everything they need is ready before the&nbsp;pilot.</p>
         <ul class="td-features td-features--six">
-          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">01</span><h3 class="td-feature-title">DDQ Answered</h3><p class="td-feature-text">I answer the FISD alternative-data questionnaire, or your own, before the trial starts.</p></li>
+          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">01</span><h3 class="td-feature-title">DDQ Answered</h3><p class="td-feature-text">I answer the FISD alternative-data questionnaire, or your own, before the pilot starts.</p></li>
           <li class="td-feature"><span class="td-feature-num" aria-hidden="true">02</span><h3 class="td-feature-title">Sourcing Statement</h3><p class="td-feature-text">One page per source: what&#39;s collected, how, and under which terms and licence.</p></li>
           <li class="td-feature"><span class="td-feature-num" aria-hidden="true">03</span><h3 class="td-feature-title">Public and Logged Out</h3><p class="td-feature-text">From public pages only, never behind a login, with robots rules and AI opt-outs honoured and logged.</p></li>
           <li class="td-feature"><span class="td-feature-num" aria-hidden="true">04</span><h3 class="td-feature-title">No PII, No MNPI</h3><p class="td-feature-text">No personal data and no MNPI: nothing obtained in confidence, by deception or from anyone with a duty not to share it.</p></li>
@@ -341,7 +355,7 @@
         <div class="faq-list">
           <details class="faq-item">
             <summary class="faq-q">Who is this for?</summary>
-            <p class="faq-a">Hedge funds, asset managers, PE and VC firms, quant teams and the data vendors that serve them, and fintechs&nbsp;building&nbsp;on&nbsp;financial&nbsp;data, need filings, fund documents and web data cleaned, mapped and dated for quantitative research and backtesting.</p>
+            <p class="faq-a">Hedge funds, asset managers, PE and VC firms and quant teams that need filings, fund documents and web data cleaned, mapped and dated for research and backtesting. It suits smaller funds best: there&#39;s no data team to hire, and the data lands wherever you work, in your database, Excel or&nbsp;your&nbsp;own&nbsp;models.</p>
           </details>
           <details class="faq-item">
             <summary class="faq-q">Can I backtest it before I commit?</summary>
@@ -353,7 +367,7 @@
           </details>
           <details class="faq-item">
             <summary class="faq-q">How far back does the history go?</summary>
-            <p class="faq-a">From the first collection, every value is point in time. Before that, I rebuild history from filings, which carry their own dates, and from archived copies of pages where they exist, each row labelled as backfilled. We agree the history depth for your universe before the&nbsp;trial.</p>
+            <p class="faq-a">From the first collection, every value is point in time. Before that, I rebuild history from filings, which carry their own dates, and from archived copies of pages where they exist, each row labelled as backfilled. We agree the history depth for your universe before the&nbsp;pilot.</p>
           </details>
           <details class="faq-item">
             <summary class="faq-q">Will it get through our compliance review?</summary>
@@ -361,7 +375,11 @@
           </details>
           <details class="faq-item">
             <summary class="faq-q">Is the data exclusive?</summary>
-            <p class="faq-a">Yes. I build the feed for you and don&#39;t sell it to anyone else. Your specs, sources and ideas stay&nbsp;with&nbsp;us.</p>
+            <p class="faq-a">Yes. The feed is built for you, licensed to you alone and never sold to anyone else. It changes every week to whatever your research needs, and your specs, sources and ideas stay with us, never shared with another&nbsp;client.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">How do we get the data?</summary>
+            <p class="faq-a">However suits your team. I deliver into the cloud storage or Snowflake you already use, or set Snowflake up for you in your own cloud account. No data team? I host a database your analysts can open in Excel, with a simple web view and alerts on top. I can also build you an API, an MCP server, or a private LLM in your own cloud that answers questions about the data without it leaving your account. In the weekly call we change any of it: the data, the database, the views and the&nbsp;alerts.</p>
           </details>
           <details class="faq-item">
             <summary class="faq-q">Who will I be working with?</summary>
@@ -384,7 +402,7 @@
     </section>
     <section class="td-cta" aria-labelledby="cta-title">
       <h2 id="cta-title" class="td-cta-title">What Signal Is Your Research Missing?</h2>
-      <p class="td-cta-text">Book with the engineer who will build it. I&#39;ll scope a trial on the sources and universe you care about. I&#39;m available now, and we can start this week.</p>
+      <p class="td-cta-text">Book with the engineer who will build it. I&#39;ll scope a pilot on the sources and universe you care about. I&#39;m available now, and we can start this week.</p>
       <p class="services-cta"><a class="btn btn-primary" href="https://cal.com/pagerpete/chat" target="_blank" rel="noopener" data-book>Book a Call</a><a class="btn" href="#page">Send a message</a></p>
     </section>
   </main>

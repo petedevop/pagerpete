@@ -336,10 +336,11 @@
 /* Feeds I Build categories: equal pills in a grid as wide as the lede,
    two rows of six on desktop, three columns on a phone. */
 .page-training .td-tags--grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-1);
-  max-width: 38rem;
+  max-width: 46rem;
   margin: 0 auto var(--space-3);
   padding: 0;
   list-style: none;
@@ -353,12 +354,6 @@
   text-transform: uppercase;
   letter-spacing: 0.14em;
   font-variant-numeric: tabular-nums;
-}
-
-@media (min-width: 640px) {
-  .page-training .td-tags--grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
 }
 
 /* ---- Feeds I Build: example cards in a centred 3-up wrap (six = two rows) ---- */

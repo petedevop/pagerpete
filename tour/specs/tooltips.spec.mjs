@@ -203,10 +203,10 @@ test.describe("delivered-your-way tip on /", () => {
 			"S3",
 			"GCS",
 			"Azure Blob",
-			"REST",
+			"REST API",
 			"MCP",
 			"Snowflake",
-			"Parquet",
+			"Excel",
 		]) {
 			await expect(tip).toContainText(t);
 		}

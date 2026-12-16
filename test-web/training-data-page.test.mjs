@@ -35,7 +35,7 @@ describe("training-data page", () => {
 		);
 		assert.match(
 			html,
-			/placeholder="What signal are you researching\?&#10;Ask for a trial\."/,
+			/placeholder="What signal are you researching\?&#10;Ask for a pilot\."/,
 		);
 		assert.match(html, /id="prev-tip-btn"[^>]*aria-describedby="prev-tip"/);
 		assert.match(
@@ -64,7 +64,7 @@ describe("training-data page", () => {
 		);
 		assert.match(
 			html,
-			/id="delivery-tip"[^>]*>[\s\S]*S3[\s\S]*MCP[\s\S]*Snowflake/,
+			/id="delivery-tip"[^>]*>[\s\S]*S3[\s\S]*Snowflake[\s\S]*Excel[\s\S]*MCP/,
 		);
 		assert.doesNotMatch(html, /Monitored 24\/7/);
 		assert.match(html, /any-data-tip-btn[\s\S]*delivery-tip-btn/);
@@ -112,7 +112,7 @@ describe("training-data page", () => {
 			html,
 			/aria-label="Data categories"[\s\S]*?>Filings<[\s\S]*?>Fund Documents<[\s\S]*?>Digital Assets</,
 		);
-		const feedsBlock = html.match(/id="feeds"[\s\S]*?id="crawler"/)[0];
+		const feedsBlock = html.match(/id="feeds"[\s\S]*?id="beyond"/)[0];
 		const cards = [
 			...feedsBlock.matchAll(
 				/<span>([^<]+)<\/span><span class="td-card-num">0([1-6])<\/span><\/h3><p class="proof-text">([^<]+)<\/p>/g,
@@ -151,12 +151,12 @@ describe("training-data page", () => {
 			(m) => m[1],
 		);
 		assert.deepEqual(labels, [
-			"As first published, revisions kept",
+			"As published, revisions kept",
 			"Tickers, CIKs, LEIs and FIGIs",
 			"Built for you, never resold",
-			"DDQ, sourcing statement, data card",
-			"Source and licence on every row",
-			"Every release reviewed with you",
+			"DDQ and sourcing statements",
+			"Nothing to hire, nothing to host",
+			"Data and alerts tuned weekly",
 		]);
 		// Desktop 3-up cells wrap past ~39 glyphs; keep the two that were
 		// wrapping at or under the longest one-line neighbour (38).
