@@ -35,7 +35,7 @@ describe("training-data page", () => {
 		);
 		assert.match(
 			html,
-			/placeholder="What should your fund be watching\?&#10;Request a sample\."/,
+			/placeholder="What signal are you researching\?&#10;Ask for a trial\."/,
 		);
 		assert.match(html, /id="prev-tip-btn"[^>]*aria-describedby="prev-tip"/);
 		assert.match(
@@ -44,7 +44,7 @@ describe("training-data page", () => {
 		);
 		assert.match(
 			html,
-			/id="face-sre-career"[^>]*href="\/sre\/"[^>]*>SRE track record</,
+			/id="face-sre-career"[^>]*href="\/sre\/"[^>]*>Track Record</,
 		);
 		assert.match(
 			html,
@@ -52,19 +52,19 @@ describe("training-data page", () => {
 		);
 		assert.match(
 			html,
-			/id="any-data-tip-btn"[^>]*aria-describedby="any-data-tip"[^>]*>Data Detective</,
+			/id="any-data-tip-btn"[^>]*aria-describedby="any-data-tip"[^>]*>Sourcing</,
 		);
 		assert.match(
 			html,
-			/id="any-data-tip"[^>]*>[\s\S]*On the web[\s\S]*One contract/,
+			/id="any-data-tip"[^>]*>[\s\S]*Public web[\s\S]*One contract/,
 		);
 		assert.match(
 			html,
-			/id="delivery-tip-btn"[^>]*aria-describedby="delivery-tip"[^>]*>Delivered Your Way</,
+			/id="delivery-tip-btn"[^>]*aria-describedby="delivery-tip"[^>]*>Delivery</,
 		);
 		assert.match(
 			html,
-			/id="delivery-tip"[^>]*>[\s\S]*S3[\s\S]*MCP[\s\S]*Snowflake Share/,
+			/id="delivery-tip"[^>]*>[\s\S]*S3[\s\S]*MCP[\s\S]*Snowflake/,
 		);
 		assert.doesNotMatch(html, /Monitored 24\/7/);
 		assert.match(html, /any-data-tip-btn[\s\S]*delivery-tip-btn/);
@@ -110,7 +110,7 @@ describe("training-data page", () => {
 		assert.match(html, /id="feeds-title"[^>]*>Feeds I Build</);
 		assert.match(
 			html,
-			/aria-label="Data categories"[\s\S]*?>Filings<[\s\S]*?>Hiring<[\s\S]*?>Shipping<[\s\S]*?>Web</,
+			/aria-label="Data categories"[\s\S]*?>Filings<[\s\S]*?>Fund Documents<[\s\S]*?>Digital Assets</,
 		);
 		const feedsBlock = html.match(/id="feeds"[\s\S]*?id="crawler"/)[0];
 		const cards = [
@@ -120,28 +120,28 @@ describe("training-data page", () => {
 		].map((m) => [m[1], m[3]]);
 		assert.deepEqual(cards, [
 			[
-				"Filings and Disclosures",
-				"8-Ks, 13Fs, insider trades and Companies House changes, timestamped to the minute.",
+				"Filings and Fund Documents",
+				"SEC and global filings, factsheets and investor letters, parsed to your schema and dated as first published.",
 			],
 			[
 				"Hiring and Headcount",
-				"Job ads by company, role and city, with history, so a slowdown shows early.",
+				"Job ads from company career pages, by role and city, each dated when it appears and when it&#39;s gone.",
+			],
+			[
+				"Private Markets",
+				"Portfolio pages, funding rounds, Form D filings and launches, matched to one record per company.",
 			],
 			[
 				"Prices and Stock",
 				"Prices, discounts and stock levels from retailers&#39; own pages, SKU by SKU.",
 			],
 			[
-				"Contracts and Approvals",
-				"Government awards, drug approvals and patents, matched to the listed company.",
+				"Regulation and Enforcement",
+				"Actions, rule proposals and approvals from the SEC, CFTC, FCA and others, linked to the company and the source.",
 			],
 			[
-				"On-Chain and Crypto",
-				"Blocks, mempool and DEX trades, from someone who ran a 300-node arbitrage fleet.",
-			],
-			[
-				"Documents for Research",
-				"Filings, reports and regulator papers in your sector, kept current for search or RAG.",
+				"Digital Assets",
+				"Treasury-company holdings, tokenised funds and protocol disclosures, joined to on-chain data.",
 			],
 		]);
 	});
@@ -151,12 +151,12 @@ describe("training-data page", () => {
 			(m) => m[1],
 		);
 		assert.deepEqual(labels, [
-			"No data team to recruit or manage",
-			"First-seen date on every row",
+			"As first published, revisions kept",
+			"Tickers, CIKs, LEIs and FIGIs",
 			"Built for you, never resold",
-			"Tell me what to change. I build it in.",
-			"Tickers, LEIs and FIGIs",
+			"DDQ, sourcing statement, data card",
 			"Source and licence on every row",
+			"Every release reviewed with you",
 		]);
 		// Desktop 3-up cells wrap past ~39 glyphs; keep the two that were
 		// wrapping at or under the longest one-line neighbour (38).

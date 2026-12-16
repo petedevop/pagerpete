@@ -8,7 +8,6 @@
   --td-rhythm: clamp(var(--space-5), 2rem + 3vw, var(--space-7));
   /* Framed panels (stats, features, reading card) and their body copy. */
   --td-panel-fill: color-mix(in srgb, var(--surface) 60%, transparent);
-  --td-panel-glow: radial-gradient(70% 90% at 50% 0%, var(--accent-soft), transparent 70%);
   --td-copy: color-mix(in srgb, var(--text) 78%, var(--text-muted));
   --td-tracking-label: 0.06em;
   /* Home's 960px column in rem, so it grows with the reader's text size and
@@ -17,15 +16,11 @@
 }
 
 /* One frame for every panel on the page. */
-.page-training :is(.td-stats, .td-features, .td-paper) {
+.page-training :is(.td-stats, .td-features) {
   border: var(--border-w) solid var(--hairline-strong);
-  border-radius: var(--radius-l);
+  border-radius: var(--radius-s);
   background: var(--td-panel-fill);
   box-shadow: var(--shadow-card);
-}
-
-.page-training :is(.td-features, .td-paper) {
-  background: var(--td-panel-glow), var(--td-panel-fill);
 }
 
 /* Unstyled lists of pills: keyword rows and pipeline tool tags. */
@@ -83,9 +78,10 @@
   width: max-content;
   max-width: calc(100vw - var(--space-4));
   padding: var(--space-2) var(--space-3);
-  border-color: var(--td-line);
-  background: var(--td-panel-glow), var(--surface);
-  box-shadow: var(--shadow-card), var(--pill-hover-glow);
+  border-color: var(--hairline-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
   white-space: nowrap;
 }
 
@@ -119,7 +115,7 @@
   font-size: var(--text-meta);
   letter-spacing: var(--td-tracking-label);
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--text-muted);
 }
 
 /* Hero: one full screen on every device, content centred, a hairline
@@ -281,8 +277,7 @@
 }
 
 .page-training .proof-item:hover {
-  border-color: var(--td-line);
-  box-shadow: var(--pill-hover-glow);
+  border-color: var(--hairline-strong);
 }
 
 .page-training .proof-item:hover::before {
@@ -300,11 +295,11 @@
   font-weight: var(--weight);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--text);
 }
 
 .page-training .td-card-num {
-  color: var(--text-muted);
+  color: var(--accent);
   letter-spacing: var(--tracking-meta);
 }
 
@@ -636,7 +631,7 @@
   max-width: 42rem;
   margin: var(--space-2) auto 0;
   border: var(--border-w) solid var(--hairline-strong);
-  border-radius: var(--radius-m);
+  border-radius: var(--radius-s);
   background: var(--surface);
   box-shadow: var(--shadow-card);
   overflow: clip;
@@ -737,12 +732,9 @@
   width: min(100% - 2 * var(--grid-margin), 46rem);
   margin: var(--td-rhythm) auto;
   padding: var(--space-5) var(--space-3);
-  border: var(--border-w) solid var(--td-line);
-  border-radius: var(--radius-l);
-  background:
-    radial-gradient(80% 120% at 50% 0%, var(--accent-soft), transparent 70%),
-    var(--surface-a70);
-  box-shadow: var(--accent-glow);
+  border: var(--border-w) solid var(--hairline-strong);
+  border-radius: var(--radius-s);
+  background: var(--td-panel-fill);
   text-align: center;
 }
 
@@ -789,47 +781,6 @@
       animation-range: entry 0% entry 55%;
     }
   }
-}
-
-/* ---- What I'm Reading: one linked research card ---- */
-.page-training .td-paper {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: var(--space-3);
-  color: inherit;
-  text-decoration: none;
-  transition: border-color var(--dur-fast) ease;
-}
-
-.page-training .td-paper:hover,
-.page-training .td-paper:focus-visible {
-  border-color: var(--accent);
-}
-
-.page-training .td-paper-meta,
-.page-training .td-paper-link {
-  font-family: var(--font-meta);
-  font-size: var(--text-meta);
-  letter-spacing: var(--tracking-meta);
-  color: var(--accent);
-}
-
-.page-training .td-paper-title {
-  font-family: var(--font-display);
-  font-size: var(--type-title);
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-display);
-  color: var(--text);
-}
-
-.page-training .td-paper-text {
-  font-size: var(--type-text);
-  line-height: var(--leading-body);
-  text-wrap: pretty;
-  color: var(--td-copy);
 }
 
 /* Wide hero: give the intro paragraph more line length so the left column
@@ -1024,4 +975,61 @@
     justify-self: end;
     margin-top: 0;
   }
+}
+
+/* ---- Professional look: calm, ruled, square (funds page only) ---- */
+.page-training .hero-backdrop {
+  opacity: 0.14;
+}
+
+@media not (prefers-reduced-motion: reduce) {
+  .page-training .hero-backdrop {
+    animation: none;
+  }
+
+  .page-training .hero-compose-beam::before {
+    animation: none;
+    opacity: 0.08;
+  }
+}
+
+.page-training .proof-item::before {
+  opacity: 0.15;
+}
+
+.page-training .proof-item:hover::before {
+  opacity: 0.25;
+}
+
+.page-training :is(
+    #point-in-time,
+    #contract,
+    #feeds,
+    #crawler,
+    #pipeline,
+    #compliance,
+    #faq,
+    .td-cta
+  ) {
+  border-top: var(--border-w) solid var(--hairline);
+}
+
+.page-training .faq-item {
+  border-radius: var(--radius-s);
+}
+
+@media (max-width: 479px) {
+  .page-training .site-header nav a[href="#compliance"] {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-training .td-stat-value {
+    font-size: clamp(1.05rem, 0.8rem + 1.1vw, 1.875rem);
+  }
+}
+
+.page-training .td-sample-wrap > .td-lede {
+  margin-top: var(--space-3);
 }

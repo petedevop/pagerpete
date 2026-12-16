@@ -133,10 +133,10 @@ test.describe("any-data tip on /", () => {
 		await btn.focus();
 		await expect(tip).toBeVisible();
 		for (const t of [
-			"On the web",
-			"From partners you buy",
+			"Public web",
+			"Filings",
 			"One contract",
-			"I deliver the feed",
+			"Delivered to your stack",
 		]) {
 			await expect(tip).toContainText(t);
 		}
@@ -205,8 +205,8 @@ test.describe("delivered-your-way tip on /", () => {
 			"Azure Blob",
 			"REST",
 			"MCP",
-			"Snowflake Share",
-			"BigQuery",
+			"Snowflake",
+			"Parquet",
 		]) {
 			await expect(tip).toContainText(t);
 		}

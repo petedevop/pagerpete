@@ -1,7 +1,7 @@
 {
 	"routes": {
 		"/": {
-			"title": "Data Your Fund Can Backtest",
+			"title": "Point-in-Time Alternative Data for Funds",
 			"required": [
 				"a[href='#main']",
 				"#hero-title",
@@ -10,6 +10,7 @@
 				"#feeds",
 				"#crawler",
 				"#pipeline",
+				"#compliance",
 				"#faq",
 				"#compose-form",
 				"#compose-service",
