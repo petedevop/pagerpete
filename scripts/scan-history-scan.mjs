@@ -91,6 +91,14 @@ const DATASET_SAMPLE_DIRS = [
 ];
 const isDatasetSample = (f) => DATASET_SAMPLE_DIRS.some((d) => f.startsWith(d));
 
+/** Capex case-study data cites public source URLs, some with UUIDs in the path (council video IDs). */
+const SOURCE_URL_DIRS = [
+	"capex/",
+	"content/capex/",
+	"public/case-studies/",
+];
+const isSourceUrlData = (f) => SOURCE_URL_DIRS.some((d) => f.startsWith(d));
+
 const hits = [];
 const MAX = 20;
 
@@ -117,7 +125,10 @@ function scanText(_cat, lineNo, text, file) {
 	// The public dataset sample is Kubernetes docs text, whose examples carry
 	// made-up UUIDs. Secret patterns above still apply to it.
 	if (isDatasetSample(file)) return;
-	const uuids = text.match(UUID_RE) ?? [];
+	const scanned = isSourceUrlData(file)
+		? text.replace(/https?:\/\/[^\s"']+/g, "")
+		: text;
+	const uuids = scanned.match(UUID_RE) ?? [];
 	if (uuids.some((u) => u.toLowerCase() !== committedD1Id)) {
 		pushHit("uuid-leak", lineNo, file);
 	}
