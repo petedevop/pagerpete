@@ -456,6 +456,7 @@ function buildFindingSentences(data) {
 
 	const ratios = sites
 		.map((s) => {
+			if (s.mw_basis === "facility") return null;
 			const c = siteCapexBn(s);
 			const m = sitePlannedMw(s);
 			if (!c || !m) return null;
@@ -651,12 +652,14 @@ ${rows
 	.map((s) => {
 		const mw = sitePlannedMw(s);
 		const cbn = siteCapexBn(s);
-		const dpm = dollarsPerMw(cbn, mw);
+		const facility = s.mw_basis === "facility";
+		const dpm = facility ? null : dollarsPerMw(cbn, mw);
 		const hint = dpm != null ? `$${Math.round(dpm / 1e6)}M/MW` : "";
+		const basis = facility ? `<span class="capex-micro"> facility MW</span>` : "";
 		return `    <tr data-site-id="${escapeHtml(s.id)}" data-name="${escapeHtml(s.name)}" data-state="${escapeHtml(s.state)}" data-mw="${mw}" data-capex_bn="${cbn}">
       <td>${escapeHtml(s.name)}${hint ? `<span class="capex-micro"> ${escapeHtml(hint)}</span>` : ""}</td>
       <td>${escapeHtml(s.state)}</td>
-      <td>${escapeHtml(formatGw(mw))}</td>
+      <td>${escapeHtml(formatGw(mw))}${basis}</td>
       <td>${escapeHtml(formatBn(cbn))}</td>
       <td><button type="button" class="capex-globe-btn" data-capex-globe-site="${escapeHtml(s.id)}">Show on map</button></td>
     </tr>`;

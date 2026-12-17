@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T21:37:35Z",
+  "generated_at": "2026-12-17T03:34:04Z",
   "as_of": "2026-12-14",
   "sources": [
     {
@@ -1490,33 +1490,6 @@
     }
   ],
   "events": [
-    {
-      "date": "2025-12-10",
-      "kind": "pause",
-      "state": null,
-      "tickers": [],
-      "text": "Musk commented on tighter debt access after Nscale pause headlines (unverified social).",
-      "url": "https://x.com/KobeissiLetter/status/2131009276743188762",
-      "confidence": "social"
-    },
-    {
-      "date": "2025-11-25",
-      "kind": "financing",
-      "state": null,
-      "tickers": [],
-      "text": "Headline that banks were selling AI data-centre loan exposure (unverified social).",
-      "url": "https://x.com/DeItaone/status/2125562424111596003",
-      "confidence": "social"
-    },
-    {
-      "date": "2025-10-22",
-      "kind": "financing",
-      "state": null,
-      "tickers": [],
-      "text": "Discussion of neocloud debt versus equity funding (unverified social).",
-      "url": "https://x.com/SergeyCYW/status/2112169649936945490",
-      "confidence": "social"
-    },
     {
       "date": "2026-09-24",
       "kind": "force_majeure",
@@ -3503,26 +3476,6 @@
       "date": "2026-09-24",
       "url": "https://www.reuters.com/business/oracle-cites-force-majeure-shield-itself-controversial-data-center-bloomberg-2026-09-24/",
       "confidence": "press"
-    },
-    {
-      "id": "social-loan-sales",
-      "group": "money",
-      "label": "Banks selling AI data-centre loan exposure",
-      "value": 1,
-      "unit": "flag",
-      "date": "2025-11-25",
-      "url": "https://x.com/DeItaone/status/2125562424111596003",
-      "confidence": "social"
-    },
-    {
-      "id": "social-nscale-pause",
-      "group": "money",
-      "label": "Nscale pause / debt-access discussion",
-      "value": 1,
-      "unit": "flag",
-      "date": "2025-12-10",
-      "url": "https://x.com/KobeissiLetter/status/2131009276743188762",
-      "confidence": "social"
     },
     {
       "id": "epoch-sites-covered",

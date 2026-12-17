@@ -15,7 +15,12 @@ describe("training-data page", () => {
 		const scripts = [...html.matchAll(/<script\b[^>]*>/gi)]
 			.map((m) => m[0])
 			.filter((t) => !/type="application\/ld\+json"/.test(t));
-		const want = ["js/tap.js", "js/payments-tip.js", "js/training.js"];
+		const want = [
+			"js/tap.js",
+			"js/payments-tip.js",
+			"js/training.js",
+			"js/home-capex-globe.js",
+		];
 		assert.equal(scripts.length, want.length);
 		want.forEach((f, i) => {
 			const v = stamps.get(f);
@@ -98,12 +103,12 @@ describe("training-data page", () => {
 		);
 	});
 
-	it("keeps Your SRE on the monitored-around-the-clock line without paging me", () => {
+	it("keeps monitored infrastructure copy without paging me on the pricing cards", () => {
 		assert.match(
 			html,
-			/Your SRE<\/h3><p class="td-feature-text">Crawlers and pipelines run on hardened infrastructure, so your data keeps arriving\. They&#39;re monitored around the clock by me\.<\/p>/,
+			/Monitored · Yours to Keep<\/span>[\s\S]*?watch around the clock/,
 		);
-		assert.doesNotMatch(html, /failed run pages me/);
+		assert.doesNotMatch(html, /Your SRE<\/h3>/);
 	});
 
 	it("sells Feeds I Build with category range and six example cards", () => {
@@ -112,7 +117,7 @@ describe("training-data page", () => {
 			html,
 			/aria-label="Data categories"[\s\S]*?>Filings<[\s\S]*?>Fund Documents<[\s\S]*?>Digital Assets</,
 		);
-		const feedsBlock = html.match(/id="feeds"[\s\S]*?id="beyond"/)[0];
+		const feedsBlock = html.match(/id="feeds"[\s\S]*?id="pricing"/)[0];
 		const cards = [
 			...feedsBlock.matchAll(
 				/<span>([^<]+)<\/span><span class="td-card-num">0([1-6])<\/span><\/h3><p class="proof-text">([^<]+)<\/p>/g,
@@ -186,13 +191,15 @@ describe("training-data page", () => {
 		assert.doesNotMatch(html, /high-frequency/i);
 	});
 
-	it("uses section-title treatment for the contract line and links the case study", () => {
+	it("links the case study in nav and shows the proof band above pricing", () => {
 		assert.match(
 			html,
-			/<h2 id="contract-title" class="services-subtitle">One Contract · Data Delivered End to End<\/h2>/,
+			/<h2 id="pricing-title" class="services-subtitle">One Contract · Three Monthly Plans<\/h2>/,
 		);
 		assert.match(html, /<a href="#case-study"[^>]*>Case Study<\/a>/);
+		assert.match(html, /id="case-study"[\s\S]*globe-poster\.webp/);
 		assert.match(html, /href="\/case-studies\/ai-datacentres\/"/);
+		assert.doesNotMatch(html, /id="point-in-time"|id="contract"|id="beyond"/);
 		assert.doesNotMatch(html, /td-sample-pick|id="td-industry"/);
 	});
 });

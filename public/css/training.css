@@ -450,6 +450,10 @@
   --td-n: 6;
 }
 
+.page-training .td-flow--three {
+  --td-n: 3;
+}
+
 /* Vertical rail on phones. */
 .page-training .td-flow::before {
   content: "";
@@ -1002,11 +1006,11 @@
 }
 
 .page-training :is(
-    #point-in-time,
-    #contract,
+    #case-study,
+    #why,
     #feeds,
-    #crawler,
-    #pipeline,
+    #pricing,
+    #how-it-works,
     #compliance,
     #faq,
     .td-cta

@@ -30,8 +30,9 @@
   <link rel="preload" href="/css/site.css?v=8fff75e921dc" as="style">
   <link rel="stylesheet" href="/css/tokens.css?v=e518bc12f86e">
   <link rel="stylesheet" href="/css/site.css?v=8fff75e921dc">
-  <link rel="stylesheet" href="/css/home.css?v=b6ee5827c5cd">
-  <link rel="stylesheet" href="/css/training.css?v=4ee3b6f17d4b">
+  <link rel="stylesheet" href="/css/home.css?v=23b491abf27d">
+  <link rel="stylesheet" href="/css/training.css?v=e85b018829db">
+  <link id="home-capex-css-href" rel="prefetch" as="style" href="/css/capex.css?v=bcce295d44dd">
 </head>
 <body class="page-home page-shell page-training">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -39,6 +40,7 @@
     <a href="/" class="site-brand" id="site-brand" aria-label="Pager Pete, home">Pager Pete</a>
     <nav aria-label="Primary">
       <a href="#case-study" aria-label="Case study — US AI data centre capex map">Case Study</a>
+      <a href="#pricing" aria-label="Monthly plans and pricing">Pricing</a>
       <a href="#compliance" aria-label="Compliance — due diligence pack for every feed">Compliance</a>
       <a href="#faq" aria-label="FAQ — how an engagement works">FAQ</a>
       <a href="https://cal.com/pagerpete/chat" target="_blank" rel="noopener" data-book aria-label="Book a call with Pete">Book a Call</a>
@@ -69,7 +71,7 @@
           <div class="hero-book-stack">
             <p class="hero-cta">
               <a class="btn btn-primary" href="https://cal.com/pagerpete/chat" target="_blank" rel="noopener" data-book>Book a Call</a>
-              <a class="btn" href="#point-in-time">See How It Works</a>
+              <a class="btn" href="#case-study">See the Proof</a>
             </p>
           </div>
         </div>
@@ -142,6 +144,35 @@
       </div>
     </section>
 
+    <section id="case-study" class="scene scene-services home-proof" aria-labelledby="case-study-title">
+      <div class="services-wrap">
+        <div class="services-chapter services-chapter--proof">
+        <h2 id="case-study-title" class="services-subtitle">US AI Data Centre Capex · Case Study</h2>
+        <p class="home-proof-stats meta" aria-label="Headline map statistics">41 US campuses · $328bn announced · 63% operating · CSV &amp; JSON downloads</p>
+        <figure class="home-proof-figure">
+          <img class="home-proof-poster" src="/img/capex/globe-poster.webp" width="800" height="500" loading="lazy" decoding="async" alt="Night-time map of the United States with a column of light on each sourced AI data centre campus.">
+        </figure>
+        <p class="home-proof-actions">
+          <button type="button" class="btn btn-primary" id="home-explore-map">Explore interactive map</button>
+          <a class="btn" href="/case-studies/ai-datacentres/">Read the case study</a>
+        </p>
+        <div id="home-proof-map-panel" class="home-proof-map-panel" hidden>
+          <div class="capex-globe-box home-proof-globe-box">
+            <img class="capex-globe-poster" src="/img/capex/globe-poster.webp" width="800" height="500" decoding="async" alt="" aria-hidden="true">
+            <div id="capex-globe-mount" data-globe-json="/case-studies/ai-datacentres/data/capex-globe.json" aria-label="Interactive 3D map of US data centre campuses"></div>
+          </div>
+          <p class="home-proof-map-links meta">
+            <a href="/case-studies/ai-datacentres/">Full case study</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/case-studies/ai-datacentres/data/capex-map.json" download>capex-map.json</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/case-studies/ai-datacentres/data/capex-sites.csv" download>capex-sites.csv</a>
+          </p>
+        </div>
+        </div>
+      </div>
+    </section>
+
     <section id="why" class="scene td-why">
       <ul class="td-stats td-stats--six" aria-label="What you get">
         <li class="td-stat"><span class="td-stat-value">No Data Team</span><span class="td-stat-label">Nothing to hire, nothing to host</span></li>
@@ -151,56 +182,6 @@
         <li class="td-stat"><span class="td-stat-value">Mapped</span><span class="td-stat-label">Tickers, CIKs, LEIs and FIGIs</span></li>
         <li class="td-stat"><span class="td-stat-value">Point in Time</span><span class="td-stat-label">As published, revisions kept</span></li>
       </ul>
-    </section>
-
-    <section id="contract" class="scene scene-services" aria-labelledby="contract-title">
-      <div class="services-wrap">
-        <div class="services-chapter services-chapter--proof">
-        <h2 id="contract-title" class="services-subtitle">One Contract · Data Delivered End to End</h2>
-        <p class="td-lede">I find the data, whether it&#39;s public on the web, in filings or with a vendor you already license, and deliver it end to end. I work as your fractional data engineer, on a monthly contract rather than a hire, so your analysts spend their time on research, not on&nbsp;scrapers.</p>
-        <ul class="td-features td-features--six">
-          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">01</span><h3 class="td-feature-title">Your Data Partner</h3><p class="td-feature-text">Business consultant and engineer in one. I meet your analysts every week and turn research questions into new fields, views and alerts.</p></li>
-          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">02</span><h3 class="td-feature-title">Your Crawler Engineer</h3><p class="td-feature-text">I write and maintain your crawlers and keep up with crawling research, so adding a source is quick and collection never stops.</p></li>
-          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">03</span><h3 class="td-feature-title">Your Pipeline Engineer</h3><p class="td-feature-text">I build every pipeline stage to your spec so your quants get clean records, matched to the right ticker and kept with their full history.</p></li>
-          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">04</span><h3 class="td-feature-title">Your SRE</h3><p class="td-feature-text">Crawlers and pipelines run on hardened infrastructure, so your data keeps arriving. They&#39;re monitored around the clock by me.</p></li>
-          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">05</span><h3 class="td-feature-title">You Keep Everything</h3><p class="td-feature-text">Datasets, code and repos live in accounts your team creates, and you can remove me any time. When we stop, you keep it all.</p></li>
-          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">06</span><h3 class="td-feature-title">Not Tied In</h3><p class="td-feature-text">Monthly, with no minimum term or notice period. No hiring either: you get a senior data engineer without&nbsp;recruiting.</p></li>
-        </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="pricing" class="scene scene-services" aria-labelledby="pricing-title">
-      <div class="services-wrap">
-        <div class="services-chapter services-chapter--proof">
-        <h2 id="pricing-title" class="services-subtitle">Three Monthly Plans</h2>
-        <p class="td-lede">Pick the plan that fits. All of them are monthly, with no minimum term and no notice period, so you can stop whenever you want. It&#39;s a contract, not a&nbsp;hire.</p>
-        <ul class="proof-list td-plans">
-          <li class="proof-item"><h3 class="td-card-title"><span>Feed</span><span class="td-card-num">01</span></h3><p class="td-price">from $3,950 <span class="td-price-unit">/ month</span></p><p class="proof-text">For a fund that wants its sources scraped, cleaned and&nbsp;delivered.</p><ul class="td-plan-list"><li>One day a week, plus support when something breaks</li><li>Your sources, collected on schedule</li><li>Cleaned, checked and mapped to tickers</li><li>Delivered to S3, Snowflake, BigQuery, SFTP or your own system</li><li>A call every two weeks</li></ul></li>
-          <li class="proof-item"><h3 class="td-card-title"><span>Desk</span><span class="td-card-num">02</span></h3><p class="td-price">from $7,950 <span class="td-price-unit">/ month</span></p><p class="proof-text">For a quant team that wants a system to query and build&nbsp;on.</p><ul class="td-plan-list"><li>Two days a week, plus support when something breaks</li><li>Everything in Feed, with more sources</li><li>A point-in-time database with as-of queries</li><li>Custom APIs and UIs, and an MCP server for your AI tools</li><li>A weekly call</li></ul></li>
-          <li class="proof-item"><h3 class="td-card-title"><span>Exclusive</span><span class="td-card-num">03</span></h3><p class="td-price">$19,500 <span class="td-price-unit">/ month</span></p><p class="proof-text">For a fund that wants a full-time data engineer of its&nbsp;own.</p><ul class="td-plan-list"><li>My full working week, only for you, and I carry your pager 24/7</li><li>Everything in Desk, plus a data warehouse</li><li>An in-house AI that knows your data and enriches it privately</li><li>Low-latency, high-performance infrastructure and applications for research and trading</li><li>Always in touch, by chat or call</li></ul></li>
-        </ul>
-        <p class="td-plan-note">A senior data or site reliability engineer costs about $240k a year in salary alone, before benefits, recruiting and notice periods. Exclusive is $234k a year — a little less — with no hiring and no&nbsp;notice.</p>
-        <p class="td-plan-note">I&#39;m one engineer, so each plan is a real share of my week. That&#39;s why I take on at most four Feed clients, two Desk clients or one Exclusive client at a&nbsp;time.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="standard" class="scene scene-services" aria-labelledby="standard-title">
-      <div class="services-wrap">
-        <div class="services-chapter services-chapter--proof">
-        <h2 id="standard-title" class="services-subtitle">On Every Plan</h2>
-        <p class="td-lede">Whichever plan you pick, this comes as&nbsp;standard.</p>
-        <ul class="td-features td-features--six">
-          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">01</span><h3 class="td-feature-title">Clean, Checked Data</h3><p class="td-feature-text">Every row is cleaned, checked and matched to the company and ticker it&#39;s about, with its source attached.</p></li>
-          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">02</span><h3 class="td-feature-title">Full History</h3><p class="td-feature-text">Collected on schedule and never overwritten, so you can see what was known on any date you pick.</p></li>
-          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">03</span><h3 class="td-feature-title">Compliance Pack</h3><p class="td-feature-text">Your DDQ answered, a terms and robots.txt review for each source, and statements of no personal data and no MNPI.</p></li>
-          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">04</span><h3 class="td-feature-title">Problems Fixed First</h3><p class="td-feature-text">If a source changes or a run fails, I hear about it and fix it before the gap reaches your analysts.</p></li>
-          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">05</span><h3 class="td-feature-title">You Own It All</h3><p class="td-feature-text">Everything is built in accounts your team sets up. You give me admin access and can take it away any time.</p></li>
-          <li class="td-feature"><span class="td-feature-num" aria-hidden="true">06</span><h3 class="td-feature-title">Hosted Your Way</h3><p class="td-feature-text">I run it in your account, or we agree a price for me to host it. Either way, your team can take it over any time.</p></li>
-        </ul>
-        </div>
-      </div>
     </section>
 
     <section id="feeds" class="scene scene-services" aria-labelledby="feeds-title">
@@ -230,29 +211,55 @@
           <li class="proof-item"><h3 class="td-card-title"><span>Regulation and Enforcement</span><span class="td-card-num">05</span></h3><p class="proof-text">Actions, rule proposals and approvals from the SEC, CFTC, FCA and others, linked to the company and the source.</p></li>
           <li class="proof-item"><h3 class="td-card-title"><span>Digital Assets</span><span class="td-card-num">06</span></h3><p class="proof-text">Treasury-company holdings, tokenised funds and protocol disclosures, joined to on-chain data.</p></li>
         </ul>
+        <p class="td-plan-note">Already license vendor feeds or run scrapers nobody maintains? I can map what you buy, audit a dataset before renewal, or take over what you&nbsp;have.</p>
         </div>
       </div>
     </section>
 
-    <section id="beyond" class="scene scene-services" aria-labelledby="beyond-title">
+    <section id="pricing" class="scene scene-services" aria-labelledby="pricing-title">
       <div class="services-wrap">
         <div class="services-chapter services-chapter--proof">
-        <h2 id="beyond-title" class="services-subtitle">Beyond the Feed</h2>
-        <p class="td-lede">Not every fund needs a new feed. Most already pay for datasets that don&#39;t line up, and run scrapers nobody looks after. I can start&nbsp;there.</p>
-        <ul class="proof-list">
-          <li class="proof-item"><h3 class="td-card-title"><span>Join What You Already Buy</span><span class="td-card-num">01</span></h3><p class="proof-text">Your vendor feeds use different names, tickers and dates. I map them into one point-in-time table by company and day, so your analysts compare like with like.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Entity mapping</li><li class="td-tag">One table</li></ul></li>
-          <li class="proof-item"><h3 class="td-card-title"><span>Dataset Audits</span><span class="td-card-num">02</span></h3><p class="proof-text">Before you sign or renew, I test a dataset for look-ahead and survivorship bias, gaps in coverage and where it really came from, and write up what I&nbsp;find.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Before you renew</li><li class="td-tag">Written report</li></ul></li>
-          <li class="proof-item"><h3 class="td-card-title"><span>Health Checks and Repairs</span><span class="td-card-num">03</span></h3><p class="proof-text">I check your warehouse, pipelines, vendor feeds and scrapers, fix what&#39;s broken, then keep them running, with alerts coming to me rather than your&nbsp;analysts.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Health check</li><li class="td-tag">Kept running</li></ul></li>
+        <h2 id="pricing-title" class="services-subtitle">One Contract · Three Monthly Plans</h2>
+        <p class="td-lede">I find the sources, run the crawlers and pipeline, and deliver data end to end — on a monthly contract, not a hire, so your analysts stay on&nbsp;research.</p>
+        <ul class="proof-list td-contract">
+          <li class="proof-item"><h3 class="td-card-title"><span>Your Data Partner</span><span class="td-card-num">01</span></h3><p class="proof-text">Engineer and consultant in one: a regular call with your analysts, research questions turned into fields, views and&nbsp;alerts.</p></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Crawlers and Pipelines</span><span class="td-card-num">02</span></h3><p class="proof-text">Your sources collected on schedule, cleaned to your schema, matched to tickers and kept with full point-in-time&nbsp;history.</p></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Monitored · Yours to Keep</span><span class="td-card-num">03</span></h3><p class="proof-text">Hardened infrastructure I watch around the clock; code and data live in accounts your team creates and&nbsp;controls.</p></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Monthly, No Tie-In</span><span class="td-card-num">04</span></h3><p class="proof-text">No minimum term or notice period — a senior data engineer without recruiting fees or long&nbsp;notice.</p></li>
         </ul>
+        <ul class="proof-list td-plans">
+          <li class="proof-item"><h3 class="td-card-title"><span>Feed</span><span class="td-card-num">01</span></h3><p class="td-price">from $3,950 <span class="td-price-unit">/ month</span></p><p class="proof-text">For a fund that wants its sources scraped, cleaned and&nbsp;delivered.</p><ul class="td-plan-list"><li>One day a week, plus support when something breaks</li><li>Your sources, collected on schedule</li><li>Cleaned, checked and mapped to tickers</li><li>Delivered to S3, Snowflake, BigQuery, SFTP or your own system</li><li>A call every two weeks</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Desk</span><span class="td-card-num">02</span></h3><p class="td-price">from $7,950 <span class="td-price-unit">/ month</span></p><p class="proof-text">For a quant team that wants a system to query and build&nbsp;on.</p><ul class="td-plan-list"><li>Two days a week, plus support when something breaks</li><li>Everything in Feed, with more sources</li><li>A point-in-time database with as-of queries</li><li>Custom APIs and UIs, and an MCP server for your AI tools</li><li>A weekly call</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Exclusive</span><span class="td-card-num">03</span></h3><p class="td-price">$19,500 <span class="td-price-unit">/ month</span></p><p class="proof-text">For a fund that wants a full-time data engineer of its&nbsp;own.</p><ul class="td-plan-list"><li>My full working week, only for you, and I carry your pager 24/7</li><li>Everything in Desk, plus a data warehouse</li><li>An in-house AI that knows your data and enriches it privately</li><li>Low-latency, high-performance infrastructure and applications for research and trading</li><li>Always in touch, by chat or call</li></ul></li>
+        </ul>
+        <ul class="home-plan-standard td-plan-list" aria-label="On every plan">
+          <li>Clean, checked rows with tickers and source URLs on every field</li>
+          <li>Point-in-time history — first seen, never overwritten</li>
+          <li>Compliance pack: DDQ, robots.txt review, no PII or MNPI</li>
+          <li>Source breaks fixed before they reach your desk</li>
+          <li>Built in your accounts; you can revoke my access any time</li>
+          <li>Run in your cloud or hosted by agreement — you can take it over</li>
+        </ul>
+        <p class="td-plan-note">A senior data or site reliability engineer costs about $240k a year in salary alone, before benefits, recruiting and notice periods. Exclusive is $234k a year — a little less — with no hiring and no&nbsp;notice.</p>
+        <p class="td-plan-note">I&#39;m one engineer, so each plan is a real share of my week. That&#39;s why I take on at most four Feed clients, two Desk clients or one Exclusive client at a&nbsp;time.</p>
         </div>
       </div>
     </section>
 
-    <section id="crawler" class="scene scene-services" aria-labelledby="crawler-title">
+    <section id="how-it-works" class="scene scene-services" aria-labelledby="how-it-works-title">
       <div class="services-wrap">
         <div class="services-chapter services-chapter--proof">
-        <h2 id="crawler-title" class="services-subtitle">Crawler</h2>
-        <p class="td-lede">Crawlers written for your sources and run for you around the clock, so the data keeps coming and your analysts never touch a scraper.</p>
+        <h2 id="how-it-works-title" class="services-subtitle">How It Works</h2>
+        <p class="td-lede">Three steps from the pages your analysts care about to data they can backtest — with the source on every&nbsp;row.</p>
+        <ol class="td-flow td-flow--three" aria-label="End-to-end delivery">
+          <li class="td-step"><span class="td-step-name">Collect</span><ul class="td-step-tags"><li class="td-tag">Your sources</li><li class="td-tag">On schedule</li></ul></li>
+          <li class="td-step"><span class="td-step-name">Clean &amp; map</span><ul class="td-step-tags"><li class="td-tag">Your schema</li><li class="td-tag">Tickers &amp; CIKs</li></ul></li>
+          <li class="td-step"><span class="td-step-name">Deliver point-in-time</span><ul class="td-step-tags"><li class="td-tag">Snowflake or S3</li><li class="td-tag">API or Excel</li></ul></li>
+        </ol>
+        <details class="home-ops-detail">
+          <summary>See the full crawler, pipeline &amp; point-in-time detail</summary>
+          <div class="home-ops-detail-body">
+        <h3 class="home-ops-subtitle">Crawler</h3>
         <ol class="td-flow td-flow--six" aria-label="Crawler stages">
           <li class="td-step"><span class="td-step-name">Discover</span><ul class="td-step-tags"><li class="td-tag">Sitemaps</li><li class="td-tag">Seed lists</li></ul></li>
           <li class="td-step"><span class="td-step-name">Screen</span><ul class="td-step-tags"><li class="td-tag">Site rules</li><li class="td-tag">AI opt-outs</li></ul></li>
@@ -262,19 +269,11 @@
           <li class="td-step"><span class="td-step-name">Refresh</span><ul class="td-step-tags"><li class="td-tag">Weekly</li><li class="td-tag">Changes only</li></ul></li>
         </ol>
         <ul class="proof-list">
-          <li class="proof-item"><h3 class="td-card-title"><span>Find the right pages</span><span class="td-card-num">01</span></h3><p class="proof-text">Each crawl starts from your domains and follows only the links your product needs. Parallel workers keep it fast, and script-heavy pages render as in a browser.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Focused crawls</li><li class="td-tag">Parallel workers</li></ul></li>
-          <li class="proof-item"><h3 class="td-card-title"><span>Watched around the clock</span><span class="td-card-num">02</span></h3><p class="proof-text">Every run is logged and reported, and any failure pages me. When a site changes its layout, I fix the crawler, often before you notice anything has changed.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">24/7 alerts</li><li class="td-tag">Run reports</li></ul></li>
-          <li class="proof-item"><h3 class="td-card-title"><span>Fresh every week</span><span class="td-card-num">03</span></h3><p class="proof-text">A full crawl first, then a weekly run that fetches only what changed. Runs resume where they stopped, and adding a new source is a config change.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Weekly</li><li class="td-tag">Changes only</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Find the right pages</span><span class="td-card-num">01</span></h3><p class="proof-text">Each crawl starts from your domains and follows only the links your product needs. Parallel workers keep it fast, and script-heavy pages render as in a browser.</p></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Watched around the clock</span><span class="td-card-num">02</span></h3><p class="proof-text">Every run is logged and reported, and any failure pages me. When a site changes its layout, I fix the crawler, often before you notice anything has changed.</p></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Fresh every week</span><span class="td-card-num">03</span></h3><p class="proof-text">A full crawl first, then a weekly run that fetches only what changed. Runs resume where they stopped, and adding a new source is a config change.</p></li>
         </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="pipeline" class="scene scene-services" aria-labelledby="pipeline-title">
-      <div class="services-wrap">
-        <div class="services-chapter services-chapter--proof">
-        <h2 id="pipeline-title" class="services-subtitle">Pipeline</h2>
-        <p class="td-lede">Data you can check, not take on trust. Six stages turn raw pages into point-in-time records, delivered wherever your team works.</p>
+        <h3 class="home-ops-subtitle">Pipeline</h3>
         <ol class="td-flow td-flow--six" aria-label="Pipeline stages">
           <li class="td-step"><span class="td-step-name">Extract</span><ul class="td-step-tags"><li class="td-tag">Your schema</li><li class="td-tag">Clean fields</li></ul></li>
           <li class="td-step"><span class="td-step-name">Validate</span><ul class="td-step-tags"><li class="td-tag">Field checks</li><li class="td-tag">Flags, not guesses</li></ul></li>
@@ -284,29 +283,13 @@
           <li class="td-step"><span class="td-step-name">Deliver</span><ul class="td-step-tags"><li class="td-tag">Snowflake or S3</li><li class="td-tag">API or MCP</li></ul></li>
         </ol>
         <ul class="proof-list">
-          <li class="proof-item"><h3 class="td-card-title"><span>Checked, not guessed</span><span class="td-card-num">01</span></h3><p class="proof-text">Every page or filing is read into the fields of your schema, and every field is checked. Anything I can&#39;t verify is flagged rather than guessed, and every row links back to its source.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Your schema</li><li class="td-tag">Checked fields</li></ul></li>
-          <li class="proof-item"><h3 class="td-card-title"><span>Matched and dated</span><span class="td-card-num">02</span></h3><p class="proof-text">The same company is matched to its ticker on every source, then enriched from your connected sources by a local LLM. Each value keeps its first-seen time; your&nbsp;data&nbsp;never&nbsp;leaves.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Local LLM</li><li class="td-tag">Point-in-time history</li></ul></li>
-          <li class="proof-item"><h3 class="td-card-title"><span>Delivered your way</span><span class="td-card-num">03</span></h3><p class="proof-text">Raw history lands in your cloud or warehouse, with a data dictionary for every field. No data team? I host a database your analysts open in Excel, with a simple web view and alerts.</p><ul class="td-tags" aria-label="Keywords"><li class="td-tag">Weekly deltas</li><li class="td-tag">Excel and alerts</li></ul></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Checked, not guessed</span><span class="td-card-num">01</span></h3><p class="proof-text">Every page or filing is read into the fields of your schema, and every field is checked. Anything I can&#39;t verify is flagged rather than guessed, and every row links back to its source.</p></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Matched and dated</span><span class="td-card-num">02</span></h3><p class="proof-text">The same company is matched to its ticker on every source, then enriched from your connected sources by a local LLM. Each value keeps its first-seen time; your&nbsp;data&nbsp;never&nbsp;leaves.</p></li>
+          <li class="proof-item"><h3 class="td-card-title"><span>Delivered your way</span><span class="td-card-num">03</span></h3><p class="proof-text">Raw history lands in your cloud or warehouse, with a data dictionary for every field. No data team? I host a database your analysts open in Excel, with a simple web view and alerts.</p></li>
         </ul>
-        <aside class="home-case-study" id="case-study" aria-labelledby="home-case-study-title">
-          <a class="home-case-study-link" href="/case-studies/ai-datacentres/">
-            <img class="home-case-study-thumb" src="/img/capex/home-thumb.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
-            <span class="home-case-study-kicker meta">Case Study</span>
-            <span class="home-case-study-title" id="home-case-study-title">US AI Data Centre Capex Map</span>
-            <span class="home-case-study-dek">41 campuses, $328bn announced — how much is operating, with sources on every row.</span>
-          </a>
-        </aside>
-        </div>
-      </div>
-    </section>
-
-    <section id="point-in-time" class="scene scene-services" aria-labelledby="point-in-time-title">
-      <div class="services-wrap">
-        <div class="services-chapter services-chapter--proof">
-        <h2 id="point-in-time-title" class="services-subtitle">Point in Time · No Look-Ahead</h2>
-        <p class="td-lede">Sites revise their numbers without telling anyone. Most scraped data keeps only the latest value, so a backtest quietly sees the future. I keep every version, as first published, with the time I first saw it.</p>
+        <h3 class="home-ops-subtitle">Point in time</h3>
         <figure class="td-pit-figure">
-          <p class="visually-hidden">Monday 09:30, first seen, 412 open roles. Thursday 14:10, revised to 398. A backtest as of Tuesday reads 412.</p>
+          <p class="visually-hidden">Monday 09:30, first seen, 412 open roles. Tuesday backtest reads 412. Thursday 14:10, revised to 398.</p>
           <ol class="td-pit-line" aria-hidden="true">
             <li class="td-pit-stop"><span class="td-pit-time">Mon 09:30</span><span class="td-pit-kind">First Seen</span><span class="td-pit-value">412</span><code class="td-pit-field">open_roles</code></li>
             <li class="td-pit-stop td-pit-stop--asof"><span class="td-pit-time">Tue</span><span class="td-pit-kind">Backtest as Of</span><span class="td-pit-value">412</span><span class="td-pit-note">Sees what was public</span></li>
@@ -319,6 +302,8 @@
           <li class="proof-item"><h3 class="td-card-title"><span>Mapped to What You Trade</span><span class="td-card-num">02</span></h3><p class="proof-text">Companies are matched to tickers, CIKs, LEIs and FIGIs, and the mapping is dated too, so renames, mergers and delistings don&#39;t break your history or add survivorship bias.</p></li>
           <li class="proof-item"><h3 class="td-card-title"><span>Backfilled, and Labelled</span><span class="td-card-num">03</span></h3><p class="proof-text">Where an archive has older copies, I rebuild the history from them and mark every backfilled row, so you can test with it or leave it out.</p></li>
         </ul>
+          </div>
+        </details>
         </div>
       </div>
     </section>
@@ -401,5 +386,6 @@
   <script type="module" src="/js/tap.js?v=278bd7c9ef38"></script>
   <script type="module" src="/js/payments-tip.js?v=52908e40e4b7"></script>
   <script type="module" src="/js/training.js?v=84f262c970af"></script>
+  <script type="module" src="/js/home-capex-globe.js?v=c3e3c2e890b4"></script>
 </body>
 </html>

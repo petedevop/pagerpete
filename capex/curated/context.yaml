@@ -34,24 +34,6 @@
   url: https://www.reuters.com/business/oracle-cites-force-majeure-shield-itself-controversial-data-center-bloomberg-2026-09-24/
   confidence: press
 
-- id: social-loan-sales
-  group: money
-  label: Banks selling AI data-centre loan exposure
-  value: 1
-  unit: flag
-  date: "2025-11-25"
-  url: https://x.com/DeItaone/status/2125562424111596003
-  confidence: social
-
-- id: social-nscale-pause
-  group: money
-  label: Nscale pause / debt-access discussion
-  value: 1
-  unit: flag
-  date: "2025-12-10"
-  url: https://x.com/KobeissiLetter/status/2131009276743188762
-  confidence: social
-
 - id: epoch-sites-covered
   group: grid
   label: Epoch Frontier data centres (global count)

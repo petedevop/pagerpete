@@ -5,17 +5,17 @@
 			"required": [
 				"a[href='#main']",
 				"#hero-title",
-				"#point-in-time",
-				"#contract",
+				"#case-study",
+				"#why",
 				"#feeds",
-				"#crawler",
-				"#pipeline",
-				"#beyond",
+				"#pricing",
+				"#how-it-works",
 				"#compliance",
 				"#faq",
 				"#compose-form",
 				"#compose-service",
-				"a[href='/case-studies/ai-datacentres/']"
+				"a[href='/case-studies/ai-datacentres/']",
+				"#home-explore-map"
 			],
 			"inventory": {
 				"button button#any-data-tip-btn": "tooltips.spec.mjs",

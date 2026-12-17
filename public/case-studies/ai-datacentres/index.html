@@ -25,10 +25,11 @@
 <body class="page-docs page-shell page-capex">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" aria-label="Pager Pete">
+    <a href="/" class="site-brand" aria-label="Pager Pete, home">Pager Pete</a>
     <nav aria-label="Primary">
-      <a href="/sre/#page" aria-label="Page Pete — send me a message">Page Pete</a>
-      <a href="/sre/#cv" aria-label="CV — experience and download">CV</a>
-      <a href="/sre/#board" aria-label="Derby — Ethereum Server Derby race game">Derby</a>
+      <a href="/" aria-label="Alternative data for funds — home">Data for Funds</a>
+      <a href="/#pricing" aria-label="Monthly plans and pricing">Pricing</a>
+      <a href="/#page" aria-label="Message Pete — send me a message">Message Pete</a>
     </nav>
   </header>
   <main id="main" class="content-page" data-capex-root>
@@ -63,7 +64,7 @@
 
     <section class="capex-section" aria-labelledby="capex-money-h">
       <h2 id="capex-money-h">What The Money Says</h2>
-      <p class="capex-section-intro">Construction spend, announced initiatives and financing stress flags. Unverified social posts are labelled on the card.</p>
+      <p class="capex-section-intro">Construction spend and announced initiatives, with financing stress drawn from filings and trade press.</p>
       <!-- CAPEX:CONTEXT_MONEY -->
 <div class="capex-context-grid" data-group="money">
   <article class="capex-context-card">
@@ -85,16 +86,6 @@
     <h3 class="capex-context-title">Oracle Project Jupiter force majeure notice</h3>
     <p class="capex-context-metric">1 event</p>
     <p class="capex-context-body"><a href="https://www.reuters.com/business/oracle-cites-force-majeure-shield-itself-controversial-data-center-bloomberg-2026-09-24/">Source</a> · 2026-09-24 · press</p>
-  </article>
-  <article class="capex-context-card">
-    <h3 class="capex-context-title">Banks selling AI data-centre loan exposure</h3>
-    <p class="capex-context-metric">1 flag</p>
-    <p class="capex-context-body"><a href="https://x.com/DeItaone">Source</a> · 2025-11-25 · unverified social</p>
-  </article>
-  <article class="capex-context-card">
-    <h3 class="capex-context-title">Nscale pause / debt-access discussion</h3>
-    <p class="capex-context-metric">1 flag</p>
-    <p class="capex-context-body"><a href="https://x.com/KobeissiLetter">Source</a> · 2025-12-10 · unverified social</p>
   </article>
 </div>
 <!-- /CAPEX:CONTEXT_MONEY -->
@@ -202,16 +193,16 @@
       <td><button type="button" class="capex-globe-btn" data-capex-globe-site="us-ga-fayetteville-microsoft-fairwater-atlanta">Show on map</button></td>
     </tr>
     <tr data-site-id="us-nm-dona-ana-jupiter" data-name="Project Jupiter" data-state="NM" data-mw="2450" data-capex_bn="18">
-      <td>Project Jupiter<span class="capex-micro"> $7M/MW</span></td>
+      <td>Project Jupiter</td>
       <td>NM</td>
-      <td>2.5 GW</td>
+      <td>2.5 GW<span class="capex-micro"> facility MW</span></td>
       <td>$18.0B</td>
       <td><button type="button" class="capex-globe-btn" data-capex-globe-site="us-nm-dona-ana-jupiter">Show on map</button></td>
     </tr>
     <tr data-site-id="us-wi-mount-pleasant-fairwater" data-name="Microsoft Fairwater" data-state="WI" data-mw="1200" data-capex_bn="13.98">
-      <td>Microsoft Fairwater<span class="capex-micro"> $12M/MW</span></td>
+      <td>Microsoft Fairwater</td>
       <td>WI</td>
-      <td>1.2 GW</td>
+      <td>1.2 GW<span class="capex-micro"> facility MW</span></td>
       <td>$14.0B</td>
       <td><button type="button" class="capex-globe-btn" data-capex-globe-site="us-wi-mount-pleasant-fairwater">Show on map</button></td>
     </tr>
@@ -326,9 +317,6 @@
       <p class="capex-section-intro">Pauses, force majeure notices and state-level moratoria, newest first, with confidence on each line.</p>
       <!-- CAPEX:STRESS_EVENTS -->
 <ul class="capex-events">
-  <li><time datetime="2025-12-10">2025-12-10</time> <span class="capex-chip">pause</span> Musk commented on tighter debt access after Nscale pause headlines (unverified social). <span class="capex-micro">social</span></li>
-  <li><time datetime="2025-11-25">2025-11-25</time> <span class="capex-chip">financing</span> Headline that banks were selling AI data-centre loan exposure (unverified social). <span class="capex-micro">social</span></li>
-  <li><time datetime="2025-10-22">2025-10-22</time> <span class="capex-chip">financing</span> Discussion of neocloud debt versus equity funding (unverified social). <span class="capex-micro">social</span></li>
   <li><time datetime="2026-09-24">2026-09-24</time> <span class="capex-chip">force_majeure</span> Trade press coverage of Oracle force majeure notice on NM campus. <span class="capex-micro">press</span></li>
   <li><time datetime="2026-09-24">2026-09-24</time> <span class="capex-chip">other</span> Reuters summary of Bloomberg reporting on Oracle–Blue Owl Project Jupiter notice. <span class="capex-micro">press</span></li>
 </ul>
@@ -393,7 +381,7 @@
   <p>Point-in-time map as of 2026-12-14. Each site row links to at least one primary source; unknown MW or $ fields stay blank rather than estimated. Social posts appear only as dated flags marked unverified. IT MW totals use the IT basis where Epoch states it; mixed-basis sites are not summed silently.</p>
   <ul><li><a href="https://epoch.ai/data/data-centers">Epoch AI Frontier Data Centers</a> (CC-BY 4.0) · retrieved 2026-12-16</li><li><a href="https://www.eia.gov/electricity/data/eia860m/">EIA-860M Preliminary Monthly Electric Generator Inventory</a> (public domain) · retrieved 2026-12-16</li><li><a href="https://www.census.gov/construction/c30/xlsx/privsatime.xlsx">Census C30 Private Construction Spending (privsatime.xlsx)</a> (public domain) · retrieved 2026-12-16</li></ul>
   <p>Campus list and coordinates: Epoch AI Frontier Data Centers (CC-BY 4.0). Gas and nuclear layer: EIA-860M planned and under-construction units. Construction spend: Census C30 private data-centre series (SAAR). Curated pauses, nuclear deals and headline context stats are hand-entered with source URLs and confidence tags.</p>
-  <p class="capex-micro">Generated 2026-12-16. Analysis, not investment advice. Map imagery: NASA Black Marble night lights (NASA GIBS); state outlines from the US Census.</p>
+  <p class="capex-micro">Generated 2026-12-17. Analysis, not investment advice. Map imagery: NASA Black Marble night lights (NASA GIBS); state outlines from the US Census.</p>
 </div>
 <!-- /CAPEX:METHODOLOGY -->
     </section>

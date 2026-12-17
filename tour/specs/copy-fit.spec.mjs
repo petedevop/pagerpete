@@ -30,9 +30,16 @@ const GROUPS = [
 
 /** /: every three-up row of cards. */
 const TRAINING_GROUPS = [
-	{ label: "contract", sel: "#contract .td-feature-text", rows: 3 },
-	{ label: "crawler", sel: "#crawler .proof-text", rows: 3 },
-	{ label: "pipeline", sel: "#pipeline .proof-text", rows: 3 },
+	{
+		label: "pricing-contract",
+		sel: "#pricing .td-contract .proof-text",
+		rows: 3,
+	},
+	{
+		label: "how-it-works",
+		sel: "#how-it-works .home-ops-detail .proof-text",
+		rows: 3,
+	},
 ];
 
 /**
