@@ -1,282 +1,624 @@
 // @ts-check
-import Globe from "globe.gl";
-import { parseHash, serialiseHash, siteCapexBn, siteIsTroubled, sitePlannedMw, statusColor } from "./capex-render.js?v=f8e50f6ccd4d";
+/**
+ * 3D night-time map of the contiguous US: camera sweep, one light column per campus.
+ * (File name kept from the earlier globe so build, size and CSP wiring stay put.)
+ */
+import * as THREE from "three";
+import { MapControls } from "three/examples/jsm/controls/MapControls.js";
+import { formatBn, formatGw, formatMonth, parseHash, serialiseHash, siteCapexBn, siteIsTroubled, sitePlannedMw, statusColor } from "./capex-render.js?v=b3351bc520f9";
 import { prefersReducedMotion } from "./motion.js?v=439279e0bba4";
 
 /** @typedef {import("./capex-render.js").CapexSite} CapexSite */
 
-const TOKEN_KEYS = ["--status-ok", "--status-warn", "--status-crit", "--accent", "--text-muted", "--surface", "--text", "--hairline"];
-
-/** @returns {Record<string, string>} */
-function readTokens() {
-	const style = getComputedStyle(document.documentElement);
-	/** @type {Record<string, string>} */
-	const out = {};
-	for (const k of TOKEN_KEYS) out[k] = style.getPropertyValue(k).trim();
-	return out;
-}
-
-/** @param {string} cssKey e.g. --status-ok */
-function tokenColor(cssKey, tokens) {
-	return tokens[cssKey] || tokens["--text"] || "white";
-}
-
-/** @param {string} status @param {Record<string, string>} tokens */
-function siteColor(status, tokens) {
-	const key = statusColor(status);
-	const cssKey = key === "accent" ? "--accent" : key === "text-muted" ? "--text-muted" : `--${key}`;
-	return tokenColor(cssKey, tokens);
-}
-
-/**
- * @typedef {object} GlobePayload
+/** @typedef {object} MapPayload
  * @property {CapexSite[]} sites
  * @property {import("./capex-render.js").CapexGenerator[]} generators
  * @property {import("./capex-render.js").CapexNuclearDeal[]} nuclear_deals
- * @property {import("./capex-render.js").CapexLink[]} links
  * @property {{ month: string, usd_bn: number }[]} construction_spend
  */
 
-/** @type {GlobePayload | null} */
-let payload = null;
+// Must match BBOX in scripts/build-capex-usmap.mjs.
+const BOUNDS = { w: -126, s: 23, e: -65, n: 50.5 };
+const KX = Math.cos((38 * Math.PI) / 180);
+const MAP_W = (BOUNDS.e - BOUNDS.w) * KX;
+const MAP_H = BOUNDS.n - BOUNDS.s;
+const INTRO_MS = 5200;
+const TOUR_MS = 3600;
 
-/** @type {import('globe.gl').GlobeInstance | null} */
-let globe = null;
+/** @param {number} lat @param {number} lon */
+const project = (lat, lon) => new THREE.Vector3((lon - (BOUNDS.w + BOUNDS.e) / 2) * KX, 0, (BOUNDS.s + BOUNDS.n) / 2 - lat);
 
-/** @type {HTMLElement | null} */
-let panelEl = null;
+const ease = (/** @type {number} */ t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+const clamp01 = (/** @type {number} */ t) => Math.min(1, Math.max(0, t));
 
-function readFilters() {
-	const fromHash = parseHash(location.hash);
-	const statusSel = /** @type {HTMLSelectElement | null} */ (document.getElementById("capex-filter-status"));
-	const stateSel = /** @type {HTMLSelectElement | null} */ (document.getElementById("capex-filter-state"));
-	const tickerSel = /** @type {HTMLSelectElement | null} */ (document.getElementById("capex-filter-ticker"));
-	const troubled = /** @type {HTMLInputElement | null} */ (document.getElementById("capex-filter-troubled"));
+/** Fixed dark-theme tokens: the map is a night scene in both page themes. */
+function palette() {
+	const style = getComputedStyle(document.documentElement);
+	const read = (/** @type {string} */ k) => style.getPropertyValue(k).trim();
 	return {
-		status: statusSel?.value || fromHash.status,
-		state: stateSel?.value || fromHash.state,
-		ticker: tickerSel?.value || fromHash.ticker,
-		troubled: troubled?.checked || fromHash.troubled,
-		month: fromHash.month,
+		"status-ok": read("--ok-dark"),
+		"status-warn": read("--warn-dark"),
+		"status-crit": read("--crit-dark"),
+		accent: read("--accent-dark"),
+		"text-muted": read("--n-0"),
+		text: read("--n-0"),
 	};
 }
 
-function applyFilters() {
-	if (!payload || !globe) return;
-	const f = readFilters();
-	const colourBy = /** @type {HTMLSelectElement | null} */ (document.getElementById("capex-colour-by"))?.value || "status";
-	const spendIdx = /** @type {HTMLInputElement | null} */ (document.getElementById("capex-spend-month"));
-	const idx = spendIdx ? Number(spendIdx.value) : (payload.construction_spend?.length ?? 1) - 1;
-	const spend = payload.construction_spend?.[idx];
-	const sites = payload.sites.filter((s) => {
-		if (f.status && s.status !== f.status) return false;
-		if (f.state && s.state !== f.state) return false;
-		if (f.ticker && !(s.tickers || []).includes(f.ticker)) return false;
-		if (f.troubled && !siteIsTroubled(s)) return false;
-		return true;
-	});
-	const siteIds = new Set(sites.map((s) => s.id));
-	const tokens = readTokens();
-	const gas = (payload.generators || []).filter((g) => g.near_site && siteIds.has(g.near_site)).map((g) => ({ ...g, lat: g.lat, lon: g.lon, layer: "gas" }));
-	const nuclear = (payload.nuclear_deals || []).map((n) => ({
-		lat: n.lat,
-		lon: n.lon,
-		layer: "nuclear",
-		mw: n.mw,
-		name: n.name,
-	}));
-	const money = spend ? sites.map((s) => ({ lat: s.lat, lon: s.lon, layer: "money", weight: spend.usd_bn })) : [];
-	const pointCloud = [...sites.map((s) => ({ ...s, layer: "site" })), ...gas, ...nuclear];
-
-	globe
-		.pointsData(pointCloud)
-		.pointLat("lat")
-		.pointLng("lon")
-		.pointAltitude((/** @type {any} */ d) => {
-			if (d.layer === "gas") return 0.012;
-			if (d.layer === "nuclear") return 0.018;
-			const mw = d.mw_planned != null ? Number(d.mw_planned) : sitePlannedMw(d);
-			return Math.sqrt(mw || 1) * 0.002;
-		})
-		.pointRadius((/** @type {any} */ d) => (d.layer === "site" ? 0.35 : 0.2))
-		.pointColor((/** @type {any} */ d) => {
-			if (d.layer === "gas") return tokenColor("--status-warn", tokens);
-			if (d.layer === "nuclear") return tokenColor("--accent", tokens);
-			if (colourBy === "mw") {
-				const mw = d.mw_planned != null ? Number(d.mw_planned) : sitePlannedMw(d);
-				const t = Math.min(1, mw / 2000);
-				return t > 0.66 ? tokenColor("--status-crit", tokens) : t > 0.33 ? tokenColor("--status-warn", tokens) : tokenColor("--status-ok", tokens);
-			}
-			if (colourBy === "capex") {
-				const t = Math.min(1, siteCapexBn(d) / 20);
-				return t > 0.66 ? tokenColor("--status-crit", tokens) : t > 0.33 ? tokenColor("--status-warn", tokens) : tokenColor("--status-ok", tokens);
-			}
-			return siteColor(d.status, tokens);
-		})
-		.ringsData(sites.filter((s) => siteIsTroubled(s)))
-		.ringLat("lat")
-		.ringLng("lon")
-		.ringMaxRadius(3)
-		.ringPropagationSpeed(prefersReducedMotion() ? 0 : 0.8)
-		.ringRepeatPeriod(prefersReducedMotion() ? 0 : 1200)
-		.labelsData(sites.filter((s) => siteIsTroubled(s)).slice(0, 12))
-		.labelLat("lat")
-		.labelLng("lon")
-		.labelText("name")
-		.labelSize(0.7)
-		.labelColor(() => tokenColor("--status-crit", tokens));
-
-	void money;
-
-	const links = (payload.links || []).filter((l) => siteIds.has(l.from) && siteIds.has(l.to));
-	const arcs = links
-		.map((l) => {
-			const a = sites.find((s) => s.id === l.from);
-			const b = sites.find((s) => s.id === l.to);
-			if (!a || !b) return null;
-			return { startLat: a.lat, startLng: a.lon, endLat: b.lat, endLng: b.lon, label: l.label };
-		})
-		.filter(Boolean);
-	globe
-		.arcsData(arcs)
-		.arcStartLat("startLat")
-		.arcStartLng("startLng")
-		.arcEndLat("endLat")
-		.arcEndLng("endLng")
-		.arcColor(() => tokenColor("--accent", tokens))
-		.arcAltitude(0.12)
-		.arcStroke(0.4);
-
-	if (panelEl && spend) {
-		panelEl.querySelector("[data-capex-spend-label]")?.replaceChildren(document.createTextNode(`${spend.month}: $${spend.usd_bn}B`));
-	}
+/** @param {(ctx: CanvasRenderingContext2D, size: number) => void} draw */
+function canvasTexture(draw) {
+	const canvas = document.createElement("canvas");
+	canvas.width = canvas.height = 128;
+	const ctx = canvas.getContext("2d");
+	if (ctx) draw(ctx, 128);
+	return new THREE.CanvasTexture(canvas);
 }
 
-function renderPanel() {
-	const root = document.querySelector("[data-capex-root]");
-	if (!root) return;
-	panelEl = document.createElement("aside");
-	panelEl.className = "capex-globe-panel";
-	panelEl.innerHTML = `<form class="capex-globe-controls" aria-label="Globe filters">
-  <label>Colour by
-    <select id="capex-colour-by">
-      <option value="status">Status</option>
-      <option value="mw">Capacity</option>
-      <option value="capex">Capex</option>
-    </select>
-  </label>
+/** @param {string} tag @param {string} [cls] @param {string} [text] */
+function el(tag, cls, text) {
+	const node = document.createElement(tag);
+	if (cls) node.className = cls;
+	if (text != null) node.textContent = text;
+	return node;
+}
+
+/** @param {string} label @param {() => void} onClick */
+function button(label, onClick) {
+	const b = /** @type {HTMLButtonElement} */ (el("button", "capex-map-btn", label));
+	b.type = "button";
+	b.addEventListener("click", onClick);
+	return b;
+}
+
+/** @param {CapexSite} s */
+const summary = (s) => `${formatGw(sitePlannedMw(s))} · ${siteCapexBn(s) ? formatBn(siteCapexBn(s)) : "Capex not disclosed"} · ${s.status}`;
+
+/** @param {HTMLElement} mount @param {MapPayload} data */
+function createMap(mount, data) {
+	const colours = palette();
+	const reduce = prefersReducedMotion();
+	const box = /** @type {HTMLElement} */ (mount.parentElement);
+
+	const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+	renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+	mount.append(renderer.domElement);
+	const scene = new THREE.Scene();
+	const camera = new THREE.PerspectiveCamera(35, 16 / 9, 0.1, 400);
+
+	const controls = new MapControls(camera, renderer.domElement);
+	controls.enableDamping = true;
+	controls.enableZoom = false;
+	controls.minDistance = 6;
+	controls.maxDistance = 90;
+	controls.maxPolarAngle = 1.2;
+	// Vertical swipes keep scrolling the page on touch screens.
+	renderer.domElement.style.touchAction = "pan-y";
+	controls.touches = { ONE: /** @type {any} */ (null), TWO: THREE.TOUCH.DOLLY_PAN };
+
+	// --- ground -------------------------------------------------------------
+	const ground = new THREE.Mesh(new THREE.PlaneGeometry(MAP_W, MAP_H), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false }));
+	ground.rotation.x = -Math.PI / 2;
+	ground.renderOrder = -2;
+	scene.add(ground);
+
+	// --- shared light textures ----------------------------------------------
+	const glowTex = canvasTexture((ctx, n) => {
+		const g = ctx.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
+		g.addColorStop(0, "rgba(255,255,255,1)");
+		g.addColorStop(0.25, "rgba(255,255,255,0.45)");
+		g.addColorStop(1, "rgba(255,255,255,0)");
+		ctx.fillStyle = g;
+		ctx.fillRect(0, 0, n, n);
+	});
+	const fadeTex = canvasTexture((ctx, n) => {
+		const g = ctx.createLinearGradient(0, 0, 0, n);
+		g.addColorStop(0, "#000");
+		g.addColorStop(1, "#fff");
+		ctx.fillStyle = g;
+		ctx.fillRect(0, 0, n, n);
+	});
+	const unitColumn = (/** @type {number} */ r) => new THREE.CylinderGeometry(r, r, 1, 16, 1, true).translate(0, 0.5, 0);
+	const coreGeo = unitColumn(0.11);
+	const haloGeo = unitColumn(0.34);
+	const hitGeo = unitColumn(0.5);
+	const flatGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+	const ringGeo = new THREE.RingGeometry(0.86, 1, 48).rotateX(-Math.PI / 2);
+	const additive = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
+
+	// --- campuses -----------------------------------------------------------
+	const maxMw = Math.max(1, ...data.sites.map((s) => sitePlannedMw(s)));
+	const towers = data.sites.map((site) => {
+		const group = new THREE.Group();
+		group.position.copy(project(site.lat, site.lon));
+		const height = 0.8 + Math.sqrt(sitePlannedMw(site) / maxMw) * 5.2;
+		const core = new THREE.Mesh(coreGeo, new THREE.MeshBasicMaterial({ transparent: true }));
+		const halo = new THREE.Mesh(haloGeo, new THREE.MeshBasicMaterial({ ...additive, alphaMap: fadeTex, opacity: 0.55, side: THREE.DoubleSide }));
+		const pool = new THREE.Mesh(flatGeo, new THREE.MeshBasicMaterial({ ...additive, map: glowTex, opacity: 0.9 }));
+		pool.position.y = 0.02;
+		pool.scale.setScalar(1.2 + height * 0.45);
+		const cap = new THREE.Sprite(new THREE.SpriteMaterial({ ...additive, map: glowTex }));
+		const hit = new THREE.Mesh(hitGeo, new THREE.MeshBasicMaterial({ visible: false }));
+		hit.userData.site = site;
+		const ring = siteIsTroubled(site) ? new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ ...additive, color: colours["status-crit"] })) : null;
+		if (ring) {
+			ring.position.y = 0.04;
+			group.add(ring);
+		}
+		group.add(core, halo, pool, cap, hit);
+		scene.add(group);
+		// West-to-east stagger so columns rise as the camera sweeps across.
+		const delay = 0.12 + 0.55 * clamp01((site.lon - BOUNDS.w) / (BOUNDS.e - BOUNDS.w));
+		return { site, group, core, halo, pool, cap, hit, ring, height, delay, grow: 0, shown: true };
+	});
+
+	// --- power layers ---------------------------------------------------------
+	const layers = { gas: new THREE.Group(), nuclear: new THREE.Group() };
+	const gasGeo = new THREE.BoxGeometry(0.16, 0.16, 0.16);
+	const gas = (data.generators || [])
+		.filter((g) => g.near_site)
+		.map((g) => {
+			const m = new THREE.Mesh(gasGeo, new THREE.MeshBasicMaterial({ color: colours["status-warn"] }));
+			m.position.copy(project(g.lat, g.lon)).setY(0.12);
+			m.userData = { near: g.near_site, label: g.name, detail: `Gas generation · ${formatGw(g.mw)} · ${g.status}` };
+			layers.gas.add(m);
+			return m;
+		});
+	const nukeGeo = new THREE.OctahedronGeometry(0.34);
+	const nukes = (data.nuclear_deals || []).map((n) => {
+		const m = new THREE.Mesh(nukeGeo, new THREE.MeshBasicMaterial({ color: colours.accent, wireframe: true }));
+		m.position.copy(project(n.lat, n.lon)).setY(0.7);
+		m.userData = { label: n.name, detail: `Nuclear deal · ${formatGw(n.mw)} · ${n.buyer}` };
+		layers.nuclear.add(m);
+		return m;
+	});
+	scene.add(layers.gas, layers.nuclear);
+
+	// --- overlay --------------------------------------------------------------
+	const overlay = el("div", "capex-map-overlay");
+	const tip = el("div", "capex-map-tip");
+	tip.hidden = true;
+	const card = el("div", "capex-map-card");
+	card.hidden = true;
+	const headline = el("p", "capex-map-headline");
+	headline.setAttribute("aria-live", "polite");
+	const labels = [...towers]
+		.sort((a, b) => siteCapexBn(b.site) - siteCapexBn(a.site))
+		.slice(0, 8)
+		.map((t) => {
+			const node = el("button", "capex-map-label", `${t.site.name} ${formatBn(siteCapexBn(t.site))}`);
+			/** @type {HTMLButtonElement} */ (node).type = "button";
+			node.addEventListener("click", () => select(t));
+			overlay.append(node);
+			return { tower: t, node };
+		});
+	overlay.append(headline, tip, card);
+	box.append(overlay);
+
+	// --- camera ---------------------------------------------------------------
+	const homeTarget = new THREE.Vector3(0, 0, 1.2);
+	/** @typedef {{ target: THREE.Vector3, distance: number, polar: number, azimuth: number }} View */
+	/** @param {View} v */
+	function aim(v) {
+		controls.target.copy(v.target);
+		camera.position.setFromSphericalCoords(v.distance, v.polar, v.azimuth).add(v.target);
+		camera.lookAt(v.target);
+	}
+	const current = () => ({
+		target: controls.target.clone(),
+		distance: camera.position.distanceTo(controls.target),
+		polar: controls.getPolarAngle(),
+		azimuth: controls.getAzimuthalAngle(),
+	});
+	const home = () => {
+		const half = Math.tan((camera.fov * Math.PI) / 360);
+		return { target: homeTarget.clone(), distance: (MAP_W * 0.5) / (half * camera.aspect), polar: 0.66, azimuth: 0 };
+	};
+
+	/** @type {{ from: View, to: View, start: number, ms: number } | null} */
+	let flight = null;
+	/** @param {View} to @param {number} ms */
+	function fly(to, ms) {
+		if (reduce || !ms) {
+			flight = null;
+			aim(to);
+			return;
+		}
+		flight = { from: current(), to, start: performance.now(), ms };
+	}
+
+	let introStart = 0;
+	let idle = true;
+	let idleStart = 0;
+	/** @type {ReturnType<typeof setInterval> | undefined} */
+	let tour;
+	const stopTour = () => {
+		clearInterval(tour);
+		tour = undefined;
+	};
+	function takeOver() {
+		idle = false;
+		stopTour();
+		flight = null;
+		if (introStart && introStart !== Number.NEGATIVE_INFINITY) introStart = Number.NEGATIVE_INFINITY;
+	}
+
+	/** @param {(typeof towers)[number]} t */
+	function select(t, ms = 1400) {
+		idle = false;
+		introStart = Number.NEGATIVE_INFINITY;
+		const s = t.site;
+		fly({ target: t.group.position.clone(), distance: 14, polar: 0.95, azimuth: (s.lon + 96) * -0.006 }, ms);
+		card.replaceChildren();
+		card.append(el("p", "capex-map-card-title", s.name), el("p", "capex-map-card-meta", `${s.operator || "Operator not disclosed"} · ${s.state}`));
+		const list = el("dl", "capex-map-facts");
+		const facts = [
+			["Status", s.status],
+			["Planned", formatGw(sitePlannedMw(s))],
+			["Operating", s.mw_operating ? formatGw(Number(s.mw_operating)) : "None yet"],
+			["Capex", siteCapexBn(s) ? formatBn(siteCapexBn(s)) : "Not disclosed"],
+			["Announced", s.announced ? formatMonth(String(s.announced)) : "—"],
+			["Tenants", (s.tenants || []).join(", ") || "—"],
+		];
+		for (const [k, v] of facts) list.append(el("dt", "", k), el("dd", "", v));
+		const close = button("Close", () => {
+			stopTour();
+			card.hidden = true;
+			fly(home(), 1400);
+		});
+		card.append(list, close);
+		card.hidden = false;
+	}
+
+	// --- pointer --------------------------------------------------------------
+	const ray = new THREE.Raycaster();
+	const pointer = new THREE.Vector2();
+	/** @param {PointerEvent} ev */
+	function pick(ev) {
+		const r = renderer.domElement.getBoundingClientRect();
+		pointer.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+		ray.setFromCamera(pointer, camera);
+		const targets = [...towers.filter((t) => t.shown).map((t) => t.hit), ...(layers.gas.visible ? gas.filter((m) => m.visible) : []), ...(layers.nuclear.visible ? nukes : [])];
+		return { hit: ray.intersectObjects(targets, false)[0]?.object, x: ev.clientX - r.left, y: ev.clientY - r.top, width: r.width };
+	}
+	let downAt = { x: 0, y: 0 };
+	renderer.domElement.addEventListener("pointerdown", (ev) => {
+		downAt = { x: ev.clientX, y: ev.clientY };
+		takeOver();
+		// Wheel zoom only after a click, so scrolling past the map never traps the page.
+		controls.enableZoom = true;
+	});
+	renderer.domElement.addEventListener("pointerup", (ev) => {
+		if (Math.hypot(ev.clientX - downAt.x, ev.clientY - downAt.y) > 6) return;
+		const { hit } = pick(ev);
+		const tower = towers.find((t) => t.hit === hit);
+		if (tower) select(tower);
+	});
+	renderer.domElement.addEventListener("pointermove", (ev) => {
+		const { hit, x, y, width } = pick(ev);
+		renderer.domElement.style.cursor = hit ? "pointer" : "grab";
+		tip.hidden = !hit;
+		if (!hit) return;
+		const site = /** @type {CapexSite | undefined} */ (hit.userData.site);
+		tip.replaceChildren(el("strong", "", site ? site.name : hit.userData.label), el("span", "", site ? summary(site) : hit.userData.detail));
+		tip.style.left = `${Math.min(x + 14, width - 230)}px`;
+		tip.style.top = `${y + 14}px`;
+	});
+	renderer.domElement.addEventListener("pointerleave", () => {
+		tip.hidden = true;
+		controls.enableZoom = false;
+	});
+
+	// --- filters --------------------------------------------------------------
+	/** @param {{ filters: any, colourBy: string, month: string | null }} state */
+	function update({ filters, colourBy, month }) {
+		const visible = new Set();
+		let mw = 0;
+		let capex = 0;
+		for (const t of towers) {
+			const s = t.site;
+			t.shown = !((filters.status && s.status !== filters.status) || (filters.state && s.state !== filters.state) || (filters.ticker && !(s.tickers || []).includes(filters.ticker)) || (filters.troubled && !siteIsTroubled(s)) || (month && s.announced && String(s.announced).slice(0, 7) > month));
+			if (t.shown) {
+				visible.add(s.id);
+				mw += sitePlannedMw(s);
+				capex += siteCapexBn(s);
+			}
+			const scale = colourBy === "mw" ? sitePlannedMw(s) / 2000 : colourBy === "capex" ? siteCapexBn(s) / 20 : null;
+			const key = scale == null ? statusColor(s.status) : scale > 0.66 ? "status-crit" : scale > 0.33 ? "status-warn" : "status-ok";
+			for (const mesh of [t.core, t.halo, t.pool, t.cap]) /** @type {any} */ (mesh.material).color.set(colours[key]);
+		}
+		for (const m of gas) m.visible = visible.has(m.userData.near);
+		headline.textContent = `${visible.size} campuses · ${formatGw(mw)} planned · $${Math.round(capex)}B disclosed`;
+	}
+
+	// --- loop -----------------------------------------------------------------
+	const spot = new THREE.Vector3();
+	function placeLabels(/** @type {boolean} */ ready) {
+		/** @type {DOMRect[]} */
+		const taken = [];
+		const { clientWidth: w, clientHeight: h } = mount;
+		for (const { tower, node } of labels) {
+			spot
+				.copy(tower.group.position)
+				.setY(tower.height + 0.35)
+				.project(camera);
+			const x = ((spot.x + 1) / 2) * w;
+			const y = ((1 - spot.y) / 2) * h;
+			node.hidden = !(ready && tower.shown && card.hidden && spot.z < 1 && x > 40 && x < w - 40 && y > 34 && y < h - 8);
+			if (node.hidden) continue;
+			node.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
+			const r = node.getBoundingClientRect();
+			node.hidden = taken.some((o) => r.left < o.right && r.right > o.left && r.top < o.bottom && r.bottom > o.top);
+			if (!node.hidden) taken.push(r);
+		}
+	}
+
+	let last = performance.now();
+	function frame(/** @type {number} */ now) {
+		const dt = Math.min(0.05, (now - last) / 1000);
+		last = now;
+		const intro = introStart ? clamp01((now - introStart) / INTRO_MS) : 0;
+		if (introStart && intro < 1 && flight === null) {
+			// Sweep: low over the Pacific looking east, then up and out to the whole country.
+			const k = ease(intro);
+			const end = home();
+			const start = { target: project(37, -117), distance: end.distance * 0.3, polar: 1.34, azimuth: -1.2 };
+			const lift = Math.sin(Math.PI * k) * 0.12;
+			aim({
+				target: start.target.clone().lerp(end.target, k),
+				distance: THREE.MathUtils.lerp(start.distance, end.distance, k),
+				polar: THREE.MathUtils.lerp(start.polar, end.polar, k) + lift,
+				azimuth: THREE.MathUtils.lerp(start.azimuth, end.azimuth, k),
+			});
+		} else if (flight) {
+			const k = ease(clamp01((now - flight.start) / flight.ms));
+			const { from, to } = flight;
+			aim({
+				target: from.target.clone().lerp(to.target, k),
+				distance: THREE.MathUtils.lerp(from.distance, to.distance, k),
+				polar: THREE.MathUtils.lerp(from.polar, to.polar, k),
+				azimuth: THREE.MathUtils.lerp(from.azimuth, to.azimuth, k),
+			});
+			if (now - flight.start >= flight.ms) flight = null;
+		} else if (idle && intro === 1 && !reduce) {
+			idleStart ||= now;
+			aim({ ...home(), azimuth: Math.sin((now - idleStart) / 7000) * 0.14 });
+		} else {
+			controls.update(dt);
+		}
+
+		for (const t of towers) {
+			const goal = t.shown ? (reduce ? 1 : clamp01((intro - t.delay) / 0.3)) : 0;
+			t.grow = reduce ? goal : THREE.MathUtils.damp(t.grow, goal, 9, dt);
+			const h = Math.max(0.001, t.height * t.grow);
+			t.core.scale.y = h;
+			t.halo.scale.y = h * 1.04;
+			t.hit.scale.y = Math.max(0.5, h);
+			t.cap.position.y = h;
+			t.cap.scale.setScalar(0.9 * t.grow);
+			t.group.visible = t.grow > 0.01;
+			if (t.ring) {
+				const p = reduce ? 0.5 : (now / 1600 + t.delay) % 1;
+				t.ring.scale.setScalar(0.3 + p * 1.6);
+				/** @type {any} */ (t.ring.material).opacity = reduce ? 0.8 : 1 - p;
+			}
+		}
+		if (!reduce) for (const m of nukes) m.rotation.y += dt;
+		renderer.render(scene, camera);
+		placeLabels(intro === 1);
+	}
+
+	function resize() {
+		const { clientWidth: w, clientHeight: h } = mount;
+		if (!w || !h) return;
+		renderer.setSize(w, h);
+		camera.aspect = w / h;
+		camera.updateProjectionMatrix();
+		if (idle && (!introStart || now() - introStart >= INTRO_MS)) aim(home());
+	}
+	const now = () => performance.now();
+
+	return {
+		async start() {
+			const map = await new THREE.TextureLoader().loadAsync("/img/capex/us-night.webp");
+			map.colorSpace = THREE.SRGBColorSpace;
+			map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+			/** @type {any} */ (ground.material).map = map;
+			/** @type {any} */ (ground.material).needsUpdate = true;
+			new ResizeObserver(resize).observe(mount);
+			resize();
+			aim(reduce ? home() : { target: project(37, -117), distance: home().distance * 0.3, polar: 1.2, azimuth: -1.2 });
+			// Render only while on screen; the sweep starts the first time the map is properly in view.
+			new IntersectionObserver(
+				([entry]) => {
+					renderer.setAnimationLoop(entry.isIntersecting ? frame : null);
+					if (entry.intersectionRatio >= 0.4 && !introStart) introStart = reduce ? Number.NEGATIVE_INFINITY : performance.now();
+				},
+				{ threshold: [0, 0.4] },
+			).observe(box);
+			box.dataset.globeReady = "true";
+		},
+		update,
+		select(/** @type {string} */ id) {
+			const t = towers.find((x) => x.site.id === id);
+			if (!t) return;
+			stopTour();
+			select(t);
+			box.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+		},
+		tour() {
+			if (tour) {
+				stopTour();
+				return false;
+			}
+			const stops = [...towers]
+				.filter((t) => t.shown)
+				.sort((a, b) => siteCapexBn(b.site) - siteCapexBn(a.site))
+				.slice(0, 8);
+			if (!stops.length) return false;
+			let i = 0;
+			select(stops[0], 1800);
+			tour = setInterval(() => select(stops[++i % stops.length], 1800), TOUR_MS);
+			return true;
+		},
+		replay() {
+			stopTour();
+			flight = null;
+			card.hidden = true;
+			idle = true;
+			idleStart = 0;
+			controls.enableZoom = false;
+			for (const t of towers) t.grow = 0;
+			if (reduce) aim(home());
+			else introStart = performance.now();
+		},
+		takeOver,
+		setLayer(/** @type {"gas" | "nuclear"} */ name, /** @type {boolean} */ on) {
+			layers[name].visible = on;
+		},
+	};
+}
+
+/** @param {MapPayload} data @param {ReturnType<typeof createMap>} map @param {HTMLElement} root */
+function createControls(data, map, root) {
+	const panel = el("aside", "capex-globe-panel");
+	panel.innerHTML = `<div class="capex-map-actions"></div>
+<label class="capex-map-timeline">Build-Out Over Time <input type="range" id="capex-spend-month" min="0" max="0" value="0"><output data-capex-spend-label></output></label>
+<form class="capex-globe-controls" aria-label="Map filters">
+  <label>Colour by <select id="capex-colour-by"><option value="status">Status</option><option value="mw">Capacity</option><option value="capex">Capex</option></select></label>
   <label>Status <select id="capex-filter-status"><option value="">All</option></select></label>
   <label>State <select id="capex-filter-state"><option value="">All</option></select></label>
   <label>Ticker <select id="capex-filter-ticker"><option value="">All</option></select></label>
-  <label><input type="checkbox" id="capex-filter-troubled" /> Troubled only</label>
-  <label>Construction month <input type="range" id="capex-spend-month" min="0" max="0" value="0" /></label>
-  <p class="capex-micro" data-capex-spend-label></p>
-</form>`;
-	root.append(panelEl);
+  <label><input type="checkbox" id="capex-filter-troubled"> Troubled only</label>
+  <label><input type="checkbox" id="capex-layer-gas" checked> Gas plants nearby</label>
+  <label><input type="checkbox" id="capex-layer-nuclear" checked> Nuclear deals</label>
+</form>
+<ul class="capex-map-legend">
+  <li class="capex-tone-status-ok">Operating</li><li class="capex-tone-status-warn">Construction or gas</li>
+  <li class="capex-tone-status-crit">Paused</li><li class="capex-tone-accent">Announced or nuclear</li>
+</ul>`;
+	root.after(panel);
 
-	const statusSel = /** @type {HTMLSelectElement} */ (document.getElementById("capex-filter-status"));
-	const stateSel = /** @type {HTMLSelectElement} */ (document.getElementById("capex-filter-state"));
-	const tickerSel = /** @type {HTMLSelectElement} */ (document.getElementById("capex-filter-ticker"));
-	const troubled = /** @type {HTMLInputElement} */ (document.getElementById("capex-filter-troubled"));
-	const spendSlider = /** @type {HTMLInputElement} */ (document.getElementById("capex-spend-month"));
+	const byId = (/** @type {string} */ id) => /** @type {any} */ (panel.querySelector(`#${id}`));
+	const statusSel = byId("capex-filter-status");
+	const stateSel = byId("capex-filter-state");
+	const tickerSel = byId("capex-filter-ticker");
+	const troubled = byId("capex-filter-troubled");
+	const colourSel = byId("capex-colour-by");
+	const slider = byId("capex-spend-month");
+	const output = /** @type {HTMLOutputElement} */ (panel.querySelector("[data-capex-spend-label]"));
 
-	if (payload) {
-		for (const st of [...new Set(payload.sites.map((s) => s.status))].sort()) {
-			const o = document.createElement("option");
-			o.value = st;
-			o.textContent = st;
-			statusSel.append(o);
-		}
-		for (const st of [...new Set(payload.sites.map((s) => s.state))].sort()) {
-			const o = document.createElement("option");
-			o.value = st;
-			o.textContent = st;
-			stateSel.append(o);
-		}
-		const tickers = new Set();
-		for (const s of payload.sites) for (const t of s.tickers || []) tickers.add(t);
-		for (const t of [...tickers].sort()) {
-			const o = document.createElement("option");
-			o.value = t;
-			o.textContent = t;
-			tickerSel.append(o);
-		}
-		const max = Math.max(0, (payload.construction_spend?.length ?? 1) - 1);
-		spendSlider.max = String(max);
-		spendSlider.value = String(max);
-	}
-
-	const syncHash = () => {
-		const next = serialiseHash({
-			status: statusSel.value || undefined,
-			state: stateSel.value || undefined,
-			ticker: tickerSel.value || undefined,
-			troubled: troubled.checked || undefined,
-			month: payload?.construction_spend?.[Number(spendSlider.value)]?.month,
-		});
-		if (location.hash !== next) history.replaceState(null, "", next || location.pathname + location.search);
-		applyFilters();
+	const fill = (/** @type {HTMLSelectElement} */ select, /** @type {string[]} */ values) => {
+		for (const v of [...new Set(values)].sort()) select.append(new Option(v, v));
 	};
+	fill(
+		statusSel,
+		data.sites.map((s) => s.status),
+	);
+	fill(
+		stateSel,
+		data.sites.map((s) => s.state),
+	);
+	fill(
+		tickerSel,
+		data.sites.flatMap((s) => s.tickers || []),
+	);
+	const spend = data.construction_spend || [];
+	const max = Math.max(0, spend.length - 1);
+	slider.max = String(max);
+	slider.value = String(max);
 
-	const colourSel = /** @type {HTMLSelectElement | null} */ (document.getElementById("capex-colour-by"));
-	for (const el of [statusSel, stateSel, tickerSel, troubled, spendSlider, colourSel].filter(Boolean)) {
-		el.addEventListener("change", () => {
-			syncHash();
-		});
-		el.addEventListener("input", () => {
-			syncHash();
-		});
-	}
-	if (colourSel) {
-		colourSel.addEventListener("change", () => applyFilters());
+	function apply(writeHash = false) {
+		const index = Number(slider.value);
+		const row = spend[index];
+		const month = index < max ? (row?.month ?? null) : null;
+		const filters = { status: statusSel.value, state: stateSel.value, ticker: tickerSel.value, troubled: troubled.checked };
+		map.update({ filters, colourBy: colourSel.value, month });
+		output.textContent = row ? `${formatMonth(row.month)}: US private data centre construction, $${row.usd_bn}B annual rate` : "";
+		if (writeHash) {
+			const next = serialiseHash({ ...filters, troubled: troubled.checked || undefined, month: month ?? undefined });
+			history.replaceState(null, "", next || location.pathname + location.search);
+		}
 	}
 
-	const applyParsedHash = () => {
+	function readHash() {
 		const parsed = parseHash(location.hash);
-		if (parsed.status) statusSel.value = parsed.status;
-		if (parsed.state) stateSel.value = parsed.state;
-		if (parsed.ticker) tickerSel.value = parsed.ticker;
-		if (parsed.troubled) troubled.checked = true;
-		if (parsed.month && payload?.construction_spend) {
-			const i = payload.construction_spend.findIndex((r) => r.month === parsed.month);
-			if (i >= 0) spendSlider.value = String(i);
-		}
+		statusSel.value = parsed.status || "";
+		stateSel.value = parsed.state || "";
+		tickerSel.value = parsed.ticker || "";
+		troubled.checked = Boolean(parsed.troubled);
+		const i = spend.findIndex((r) => r.month === parsed.month);
+		slider.value = String(i >= 0 ? i : max);
+		apply();
+	}
+
+	for (const input of [statusSel, stateSel, tickerSel, troubled, colourSel]) input.addEventListener("change", () => apply(true));
+
+	/** @type {ReturnType<typeof setInterval> | undefined} */
+	let playing;
+	const stopPlay = () => {
+		clearInterval(playing);
+		playing = undefined;
+		timeline.textContent = "Play Build-Out";
 	};
-	applyParsedHash();
-	window.addEventListener("hashchange", applyParsedHash);
+	slider.addEventListener("input", () => {
+		stopPlay();
+		apply(true);
+	});
+	const timeline = button("Play Build-Out", () => {
+		if (playing) return stopPlay();
+		if (Number(slider.value) >= max) slider.value = "0";
+		apply();
+		timeline.textContent = "Pause";
+		playing = setInterval(() => {
+			slider.value = String(Number(slider.value) + 1);
+			apply();
+			if (Number(slider.value) >= max) stopPlay();
+		}, 180);
+	});
+	const tour = button("Tour the Biggest", () => {
+		tour.textContent = map.tour() ? "Stop Tour" : "Tour the Biggest";
+	});
+	panel.querySelector(".capex-map-actions")?.append(
+		tour,
+		timeline,
+		button("Replay Fly-In", () => {
+			stopPlay();
+			slider.value = String(max);
+			apply(true);
+			tour.textContent = "Tour the Biggest";
+			map.replay();
+		}),
+	);
+	for (const layer of /** @type {const} */ (["gas", "nuclear"])) {
+		byId(`capex-layer-${layer}`).addEventListener("change", (/** @type {Event} */ ev) => map.setLayer(layer, /** @type {HTMLInputElement} */ (ev.target).checked));
+	}
+
+	readHash();
+	window.addEventListener("hashchange", readHash);
 }
 
 async function boot() {
 	const mount = document.getElementById("capex-globe-mount");
-	if (!mount) return;
-	const dataUrl = mount.getAttribute("data-globe-json") || "data/capex-globe.json";
-	const res = await fetch(dataUrl);
-	payload = await res.json();
-	renderPanel();
-	const reduce = prefersReducedMotion();
-	globe = new Globe(mount)
-		.globeImageUrl("/img/capex/earth.webp")
-		.backgroundColor("rgba(0,0,0,0)")
-		.showAtmosphere(true)
-		.atmosphereColor(readTokens()["--hairline"] || "rgba(255,255,255,0.15)")
-		.enablePointerInteraction(true);
-	if (reduce) globe.controls().autoRotate = false;
-	else globe.controls().autoRotateSpeed = 0.35;
-
-	applyFilters();
-
-	if (/localhost|127\.0\.0\.1/.test(location.hostname)) {
-		/** @type {any} */ (window).__capexGlobeState = { globe, payload, applyFilters };
-	}
-
+	const box = mount?.parentElement;
+	if (!mount || !box) return;
+	// Listen before any await so a "Show on map" click that loaded this bundle is not lost.
+	let pending = "";
+	/** @type {ReturnType<typeof createMap> | null} */
+	let map = null;
 	document.addEventListener("capex:show-site", (ev) => {
-		const siteId = /** @type {CustomEvent<{ siteId?: string }>} */ (ev).detail?.siteId;
-		const site = payload?.sites.find((s) => s.id === siteId);
-		if (!site || !globe) return;
-		globe.pointOfView({ lat: site.lat, lng: site.lon, altitude: 1.6 }, reduce ? 0 : 1200);
+		const id = /** @type {CustomEvent<{ siteId?: string }>} */ (ev).detail?.siteId ?? "";
+		if (map) map.select(id);
+		else pending = id;
 	});
 
-	window.addEventListener("hashchange", () => applyFilters());
+	const res = await fetch(mount.getAttribute("data-globe-json") || "data/capex-globe.json");
+	const data = /** @type {MapPayload} */ (await res.json());
+	const created = createMap(mount, data);
+	await created.start();
+	createControls(data, created, box);
+	map = created;
+	if (pending) map.select(pending);
+	if (/localhost|127\.0\.0\.1/.test(location.hostname)) /** @type {any} */ (window).__capexMap = map;
 }
 
 boot();

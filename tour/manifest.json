@@ -46,6 +46,10 @@
 			"inventory": {
 				"button button.capex-globe-btn": "capex.spec.mjs",
 				"button button.capex-link-btn": "capex.spec.mjs",
+				"button button.capex-map-btn": "capex.spec.mjs",
+				"button button.capex-map-label": "capex.spec.mjs",
+				"field input#capex-layer-gas": "capex.spec.mjs",
+				"field input#capex-layer-nuclear": "capex.spec.mjs",
 				"field input#capex-filter-troubled": "capex.spec.mjs",
 				"field input#capex-spend-month": "capex.spec.mjs",
 				"field select#capex-colour-by": "capex.spec.mjs",

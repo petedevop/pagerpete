@@ -439,7 +439,7 @@ function buildFindingSentences(data) {
 		const flaggedBn = flagged.reduce((a, s) => a + siteCapexBn(s), 0);
 		const yoyText = yoy != null ? `${yoy.toFixed(0)}%` : "n/a";
 		out.push(
-			`Construction spend is up ${yoyText} year on year (Census C30, ${formatMonth(latest.month)}), whilst ${plural(flagged.length, "flagged site", "flagged sites")} on this map carry ${formatBn(flaggedBn)} in pause, force majeure, delay or cancel flags. That juxtaposition does not prove cause; it does show money and trouble moving on different clocks.`,
+			`Construction spend is up ${yoyText} year on year (Census C30, ${formatMonth(latest.month)}), whilst ${plural(flagged.length, "flagged site", "flagged sites")} on this map ${flagged.length === 1 ? "carries" : "carry"} ${formatBn(flaggedBn)} in pause, force majeure, delay or cancel flags. That juxtaposition does not prove cause; it does show money and trouble moving on different clocks.`,
 		);
 	}
 
@@ -644,7 +644,7 @@ export function top10Html(data) {
 	const rows = computeTop10(data);
 	return `<table class="capex-table" data-capex-sortable>
   <caption class="visually-hidden">Top campuses by capex</caption>
-  <thead><tr><th scope="col" data-sort="name">Campus</th><th scope="col" data-sort="state">State</th><th scope="col" data-sort="mw">MW</th><th scope="col" data-sort="capex_bn">Capex</th><th scope="col">Globe</th></tr></thead>
+  <thead><tr><th scope="col" data-sort="name">Campus</th><th scope="col" data-sort="state">State</th><th scope="col" data-sort="mw">MW</th><th scope="col" data-sort="capex_bn">Capex</th><th scope="col">Map</th></tr></thead>
   <tbody>
 ${rows
 	.map((s) => {
@@ -657,7 +657,7 @@ ${rows
       <td>${escapeHtml(s.state)}</td>
       <td>${escapeHtml(formatGw(mw))}</td>
       <td>${escapeHtml(formatBn(cbn))}</td>
-      <td><button type="button" class="capex-globe-btn" data-capex-globe-site="${escapeHtml(s.id)}">Show on globe</button></td>
+      <td><button type="button" class="capex-globe-btn" data-capex-globe-site="${escapeHtml(s.id)}">Show on map</button></td>
     </tr>`;
 	})
 	.join("\n")}
@@ -769,7 +769,7 @@ ${cards
     <h3>${escapeHtml(c.title)}</h3>
     <p>${escapeHtml(c.copy)}</p>
     ${lead ? `<p class="capex-micro">${escapeHtml(lead.name)} · ${escapeHtml(lead.state)} · ${escapeHtml(lead.status)}</p>` : ""}
-    <button type="button" class="capex-link-btn" data-capex-ticker="${escapeHtml(c.ticker)}">Show on globe</button>
+    <button type="button" class="capex-link-btn" data-capex-ticker="${escapeHtml(c.ticker)}">Show on map</button>
   </article>`;
 	})
 	.join("\n")}
@@ -857,6 +857,6 @@ export function methodologyHtml(data) {
   <p>Point-in-time map as of ${escapeHtml(asOf)}. Each site row links to at least one primary source; unknown MW or $ fields stay blank rather than estimated. Social posts appear only as dated flags marked unverified. IT MW totals use the IT basis where Epoch states it; mixed-basis sites are not summed silently.</p>
   <ul>${sources.map((s) => `<li><a href="${escapeHtml(s.url)}">${escapeHtml(s.name)}</a> (${escapeHtml(s.licence)}) · retrieved ${escapeHtml(s.retrieved)}</li>`).join("")}</ul>
   <p>Campus list and coordinates: Epoch AI Frontier Data Centers (CC-BY 4.0). Gas and nuclear layer: EIA-860M planned and under-construction units. Construction spend: Census C30 private data-centre series (SAAR). Curated pauses, nuclear deals and headline context stats are hand-entered with source URLs and confidence tags.</p>
-  <p class="capex-micro">Generated ${escapeHtml(formatDate(generated))}. Analysis, not investment advice. Globe imagery: site-hosted earth texture; credit NASA Blue Marble where used.</p>
+  <p class="capex-micro">Generated ${escapeHtml(formatDate(generated))}. Analysis, not investment advice. Map imagery: NASA Black Marble night lights (NASA GIBS); state outlines from the US Census.</p>
 </div>`;
 }

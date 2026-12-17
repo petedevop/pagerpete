@@ -119,6 +119,9 @@ capex-import:
 	node scripts/bundle-capex-globe.mjs
 	node scripts/stamp-assets.mjs
 
+capex-map-image:
+	node scripts/build-capex-usmap.mjs
+
 capex-poster:
 	node scripts/capex-poster.mjs
 	node scripts/capex-home-thumb.mjs

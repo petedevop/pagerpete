@@ -40,7 +40,7 @@ export const JS_BUNDLED_SOURCES = new Set([
 	"capex-globe.js",
 	"capex-render.js",
 ]);
-/** Lazy globe.gl bundle + capex imagery (gzip, separate from page graph). */
+/** Lazy 3D map bundle + capex imagery (gzip, separate from page graph). */
 export const CAPEX_GLOBE_GZIP_BUDGET = 620 * 1024;
 export const CAPEX_GLOBE_IMAGE_BUDGET = 500 * 1024;
 
@@ -58,7 +58,10 @@ export async function capexGlobeGzipTotal(opts = {}) {
 	} catch {
 		return 0;
 	}
-	for (const rel of ["img/capex/earth.webp", "img/capex/globe-poster.webp"]) {
+	for (const rel of [
+		"img/capex/us-night.webp",
+		"img/capex/globe-poster.webp",
+	]) {
 		try {
 			total += gzSize(await readPublic(publicDir, rel));
 		} catch {

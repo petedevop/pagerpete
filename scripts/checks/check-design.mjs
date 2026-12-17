@@ -102,11 +102,15 @@ export async function checkDesignAssets(ctx) {
 			if (!/\.(svg|png|webp)$/i.test(f)) continue;
 			const rel = path.relative(PUBLIC, f);
 			const n = (await readFile(f)).length;
-			const cap = /^img\/portrait-\d+\.v\d+\.webp$/i.test(
-				rel.replace(/\\/g, "/"),
-			)
-				? 24 * 1024
-				: 20 * 1024;
+			const posix = rel.replace(/\\/g, "/");
+			// The capex map texture only loads with the lazy 3D bundle and has its
+			// own combined budget (CAPEX_GLOBE_GZIP_BUDGET).
+			const cap =
+				posix === "img/capex/us-night.webp"
+					? 200 * 1024
+					: /^img\/portrait-\d+\.v\d+\.webp$/i.test(posix)
+						? 24 * 1024
+						: 20 * 1024;
 			if (n > cap) ctx.fail(`${rel} ${n} B > ${cap / 1024}KB`);
 			else ctx.ok(`${rel} ${n} B (≤ ${cap / 1024}KB)`);
 		}
