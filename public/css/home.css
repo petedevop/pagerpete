@@ -386,15 +386,22 @@ html:has(.page-home) {
   /* End pad so background-clip doesn’t shave the last glyph. */
   padding-inline: 0.08em;
   box-sizing: border-box;
-  background: linear-gradient(
-    180deg,
-    var(--text-grad-from) 40%,
-    var(--text-grad-to)
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+}
+
+/* Gradient ink in light mode only. Dark-mode extensions and forced-dark tools
+   darken background gradients, which turned the clipped title near-black. */
+@media (prefers-color-scheme: light) {
+  .page-home .hero-title-line {
+    background: linear-gradient(
+      180deg,
+      var(--text-grad-from) 40%,
+      var(--text-grad-to)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 .page-home .hero-lede {

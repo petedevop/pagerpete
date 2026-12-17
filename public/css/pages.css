@@ -131,15 +131,8 @@
   line-height: 1.05;
   letter-spacing: var(--tracking-display);
   text-wrap: balance;
-  background: linear-gradient(
-    180deg,
-    var(--text-grad-from) 40%,
-    var(--text-grad-to)
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+  /* Solid ink: forced-dark tools turn gradient titles near-black. */
+  color: var(--text);
 }
 
 .page-recruiters .rec-lede {
