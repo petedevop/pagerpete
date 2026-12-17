@@ -108,7 +108,6 @@ incidents:
 	node scripts/stamp-assets.mjs
 
 capex:
-	node scripts/generate-capex-fixture.mjs
 	node scripts/prerender-capex.mjs
 	node scripts/bundle-capex-globe.mjs
 	node scripts/stamp-assets.mjs
