@@ -15,7 +15,7 @@
 				"#faq",
 				"#compose-form",
 				"#compose-service",
-				"a[href='/ai/sample/kubernetes-concepts-sample.jsonl']"
+				"a[href='/case-studies/ai-datacentres/']"
 			],
 			"inventory": {
 				"button button#any-data-tip-btn": "tooltips.spec.mjs",
