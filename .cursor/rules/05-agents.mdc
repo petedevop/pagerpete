@@ -1,0 +1,17 @@
+---
+description: Which playbook to read: one file per task
+alwaysApply: true
+---
+
+# Agent entry
+
+Read one doc. Don't load the rest.
+
+| Task | File |
+|---|---|
+| Which doc answers what | `docs/ai/INDEX.md` |
+| Plan or review | `docs/ai/CLAUDE.md` |
+| Plans run order | `docs/ai/plans/README.md` |
+| Gate | `GATE.md` |
+
+Entry: root `AGENTS.md`.
