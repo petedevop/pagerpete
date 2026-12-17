@@ -549,6 +549,7 @@ export function globeTrimData(data) {
 			status: s.status,
 			mw_planned: sitePlannedMw(s),
 			mw_operating: s.mw_operating,
+			mw_basis: s.mw_basis,
 			capex_usd_bn: siteCapexBn(s) || null,
 			announced: siteAnnounced(s),
 			financing: s.financing || [],

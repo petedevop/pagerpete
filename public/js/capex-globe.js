@@ -5,7 +5,7 @@
  */
 import * as THREE from "three";
 import { MapControls } from "three/examples/jsm/controls/MapControls.js";
-import { formatBn, formatGw, formatMonth, parseHash, serialiseHash, siteCapexBn, siteIsTroubled, sitePlannedMw, statusColor } from "./capex-render.js?v=b3351bc520f9";
+import { formatBn, formatGw, formatMonth, parseHash, serialiseHash, siteCapexBn, siteIsTroubled, siteItPlannedMw, sitePlannedMw, statusColor } from "./capex-render.js?v=cf96e55b312c";
 import { prefersReducedMotion } from "./motion.js?v=439279e0bba4";
 
 /** @typedef {import("./capex-render.js").CapexSite} CapexSite */
@@ -319,7 +319,7 @@ function createMap(mount, data) {
 			t.shown = !((filters.status && s.status !== filters.status) || (filters.state && s.state !== filters.state) || (filters.ticker && !(s.tickers || []).includes(filters.ticker)) || (filters.troubled && !siteIsTroubled(s)) || (month && s.announced && String(s.announced).slice(0, 7) > month));
 			if (t.shown) {
 				visible.add(s.id);
-				mw += sitePlannedMw(s);
+				mw += siteItPlannedMw(s);
 				capex += siteCapexBn(s);
 			}
 			const scale = colourBy === "mw" ? sitePlannedMw(s) / 2000 : colourBy === "capex" ? siteCapexBn(s) / 20 : null;
@@ -327,7 +327,7 @@ function createMap(mount, data) {
 			for (const mesh of [t.core, t.halo, t.pool, t.cap]) /** @type {any} */ (mesh.material).color.set(colours[key]);
 		}
 		for (const m of gas) m.visible = visible.has(m.userData.near);
-		headline.textContent = `${visible.size} campuses · ${formatGw(mw)} planned · $${Math.round(capex)}B disclosed`;
+		headline.textContent = `${visible.size} campuses · ${formatGw(mw)} IT planned · $${Math.round(capex)}B disclosed`;
 	}
 
 	// --- loop -----------------------------------------------------------------
