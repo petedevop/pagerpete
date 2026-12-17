@@ -1,4 +1,4 @@
-# as_of=2026-12-16; Epoch AI data-centers CC-BY 4.0 https://epoch.ai/data/data-centers
+# as_of=2026-12-14; Epoch AI data-centers CC-BY 4.0 https://epoch.ai/data/data-centers
 id,name,state,lat,lon,operator,tenants,tickers,status,mw_planned,mw_operating,mw_basis,capex_usd_bn,first_power,announced,power,water_stress,financing,flag_count,latest_flag_date,first_source_url,first_seen
 us-az-goodyear-microsoft-goodyear,Microsoft Goodyear,AZ,33.41,-112.36,Microsoft,OpenAI;Microsoft,MSFT,construction,202,,it,7.65,2023-04,2021-06,grid,,unknown,0,,https://gis.maricopa.gov/aqd/recordsviewer/#,2026-12-16
 us-ga-atlanta-xai-qts-atlanta,xAI QTS Atlanta,GA,33.78,-84.42,SpaceXAI,SpaceXAI,,construction,17,,it,0.66,2025-02,2024-01,grid,,unknown,0,,https://www.developfultoncounty.com/meetings-and-minutes_239_547601452.pdf,2026-12-16

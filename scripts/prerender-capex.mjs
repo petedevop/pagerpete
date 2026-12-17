@@ -34,7 +34,6 @@ const SECTIONS = [
 	["HEADLINE_TILES", headlineTiles],
 	["CONTEXT_MONEY", (d) => contextCards(d, "money")],
 	["CONTEXT_GRID", (d) => contextCards(d, "grid")],
-	["CONTEXT_MARKET", (d) => contextCards(d, "market")],
 	["FUNNEL", funnelHtml],
 	["TOP10", top10Html],
 	["TICKER_EXPOSURE", tickerExposureHtml],

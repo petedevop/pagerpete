@@ -15,10 +15,15 @@
   --content-max: 60rem;
 }
 
+/* No single word left dangling on the last line of a card or list item. */
+.page-training :is(p, li) {
+  text-wrap: pretty;
+}
+
 /* One frame for every panel on the page. */
 .page-training :is(.td-stats, .td-features) {
   border: var(--border-w) solid var(--hairline-strong);
-  border-radius: var(--radius-s);
+  border-radius: var(--radius-m);
   background: var(--td-panel-fill);
   box-shadow: var(--shadow-card);
 }
@@ -196,12 +201,12 @@
 }
 
 .page-training .td-stat-value {
-  font-family: var(--font-meta);
-  font-size: clamp(1.25rem, 0.95rem + 1.3vw, 1.875rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1rem + 1.4vw, 2rem);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-meta);
+  letter-spacing: var(--tracking-display);
   color: var(--text);
 }
 
@@ -1006,6 +1011,8 @@
     #faq,
     .td-cta
   ) {
+  /* Breathing room so the panel above never sits on the divider. */
+  margin-top: var(--space-4);
   border-top: var(--border-w) solid var(--hairline);
 }
 

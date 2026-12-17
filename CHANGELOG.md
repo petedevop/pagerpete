@@ -6,6 +6,8 @@ Notable public-facing changes for [pagerpete.com](https://pagerpete.com). Format
 
 - New case study at `/case-studies/ai-datacentres/`: interactive globe plus prerendered tables for 41 US AI mega-campuses (Epoch, EIA, Census, curated events), with CSV/JSON download.
 - Linked from the homepage with a static thumbnail; added to `sitemap.xml`.
+- Polish: story-order section titles, `$bn` metric formatting, drop empty ticker/market clutter, money before globe.
+- Homepage: case study replaces the sample-record picker (nav "Case Study"); compliance trimmed to three cards; serif stat blocks, rounder panels, space above section dividers; no one-word last lines.
 
 ## 2026-12-16 — Fractional data engineer for funds
 

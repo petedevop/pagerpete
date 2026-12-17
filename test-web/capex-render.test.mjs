@@ -17,6 +17,7 @@ import {
 	filterSites,
 	financingColor,
 	formatBn,
+	formatContextValue,
 	formatDate,
 	formatGw,
 	formatMonth,
@@ -78,6 +79,9 @@ describe("capex-render fixtures", () => {
 		assert.equal(formatGw(1500), "1.5 GW");
 		assert.equal(formatGw(400), "400 MW");
 		assert.equal(formatBn(2.35), "$2.4B");
+		assert.equal(formatContextValue(105.19, "$bn"), "$105.2B");
+		assert.equal(formatContextValue(1, "event"), "1 event");
+		assert.equal(formatContextValue(2, "sites"), "2 sites");
 		assert.match(formatDate("2026-01-05"), /2026-01-05/);
 		assert.match(formatMonth("2025-03"), /Mar/);
 		assert.equal(dollarsPerMw(2, 200), 1e7);

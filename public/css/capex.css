@@ -68,6 +68,8 @@
   background: var(--surface);
   border: 1px solid var(--hairline);
   margin-block: var(--space-3);
+  border-radius: 2px;
+  overflow: hidden;
 }
 
 .capex-globe-poster {
@@ -111,9 +113,11 @@
 }
 
 .capex-tile-v {
-  font-family: var(--font-body);
-  font-size: var(--text-body);
+  font-family: var(--font-meta);
+  font-size: var(--text-l);
+  font-variant-numeric: tabular-nums;
   color: var(--text);
+  line-height: var(--leading-tight);
 }
 
 .capex-context-grid,
@@ -132,7 +136,22 @@
 
 .capex-context-metric {
   font-family: var(--font-meta);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-body);
   color: var(--accent);
+}
+
+.capex-context-title {
+  font-size: var(--text-meta);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  margin-block-end: var(--space-1);
+}
+
+.capex-leaderboard-mw,
+.capex-funnel-meta,
+.capex-secured-meta {
+  font-variant-numeric: tabular-nums;
 }
 
 .capex-micro {

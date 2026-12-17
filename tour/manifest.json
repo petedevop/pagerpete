@@ -27,7 +27,6 @@
 				"details details.faq-item": "disclosure.spec.mjs",
 				"field input#compose-contact": "messages.spec.mjs",
 				"field input#compose-website": "messages.spec.mjs",
-				"field select#td-industry": "samples.spec.mjs",
 				"field textarea#compose-need": "messages.spec.mjs",
 				"form form#compose-form": "messages.spec.mjs",
 				"tooltip button#any-data-tip-btn": "tooltips.spec.mjs",

@@ -1,24 +1,6 @@
-- id: epoch-sites-covered
-  group: grid
-  label: AI data centres covered in Epoch Frontier dataset (global count; US subset in map)
-  value: 101
-  unit: sites
-  date: "2026-12-14"
-  url: https://epoch.ai/data/data-centers
-  confidence: primary
-
-- id: epoch-it-power
-  group: grid
-  label: Combined IT power capacity across Epoch-covered sites globally
-  value: 16.4
-  unit: GW
-  date: "2026-12-14"
-  url: https://epoch.ai/data/data-centers
-  confidence: primary
-
 - id: census-dc-spend-oct26
   group: money
-  label: US private data-centre construction put in place (SAAR, Census C30 Table private)
+  label: US private data-centre construction (SAAR)
   value: 105.19
   unit: $bn
   date: "2026-10-01"
@@ -27,7 +9,7 @@
 
 - id: census-dc-spend-sep26
   group: money
-  label: Prior month data-centre construction SAAR for month-over-month comparison
+  label: Prior month (for month-over-month)
   value: 97.39
   unit: $bn
   date: "2026-09-01"
@@ -36,7 +18,7 @@
 
 - id: stargate-announcement
   group: money
-  label: Stargate AI infrastructure initiative announced investment scale (headline)
+  label: Stargate initiative announced investment
   value: 500
   unit: $bn
   date: "2025-01-21"
@@ -45,7 +27,7 @@
 
 - id: oracle-jupiter-notice
   group: money
-  label: Oracle Project Jupiter force majeure notice (event flag, not a $ total)
+  label: Oracle Project Jupiter force majeure notice
   value: 1
   unit: event
   date: "2026-09-24"
@@ -54,7 +36,7 @@
 
 - id: social-loan-sales
   group: money
-  label: Banks selling AI DC loan exposure (unverified social headline)
+  label: Banks selling AI data-centre loan exposure
   value: 1
   unit: flag
   date: "2025-11-25"
@@ -63,27 +45,36 @@
 
 - id: social-nscale-pause
   group: money
-  label: Nscale pause / debt access discussion (unverified social)
+  label: Nscale pause / debt-access discussion
   value: 1
   unit: flag
   date: "2025-12-10"
   url: https://x.com/KobeissiLetter/status/2131009276743188762
   confidence: social
 
+- id: epoch-sites-covered
+  group: grid
+  label: Epoch Frontier data centres (global count)
+  value: 101
+  unit: sites
+  date: "2026-12-14"
+  url: https://epoch.ai/data/data-centers
+  confidence: primary
+
+- id: epoch-it-power
+  group: grid
+  label: Combined IT power across Epoch sites (global)
+  value: 16.4
+  unit: GW
+  date: "2026-12-14"
+  url: https://epoch.ai/data/data-centers
+  confidence: primary
+
 - id: eia-generators
   group: grid
-  label: EIA-860M monthly generator inventory used for gas/nuclear layer (source series)
+  label: EIA-860M generator inventory (source series)
   value: 1
   unit: series
   date: "2025-12-01"
   url: https://www.eia.gov/electricity/data/eia860m/
-  confidence: primary
-
-- id: sec-capex-api
-  group: market
-  label: SEC XBRL capex facts feed (quarterly PPE purchases when SEC_USER_AGENT set)
-  value: 1
-  unit: feed
-  date: "2026-12-16"
-  url: https://www.sec.gov/edgar/sec-api-documentation
   confidence: primary

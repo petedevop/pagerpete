@@ -186,15 +186,14 @@ describe("training-data page", () => {
 		assert.doesNotMatch(html, /high-frequency/i);
 	});
 
-	it("uses section-title treatment for Sample Data and the contract line", () => {
-		assert.match(
-			html,
-			/<h3 class="services-subtitle" id="td-sample-heading">Sample Data<\/h3>/,
-		);
+	it("uses section-title treatment for the contract line and links the case study", () => {
 		assert.match(
 			html,
 			/<h2 id="contract-title" class="services-subtitle">One Contract · Data Delivered End to End<\/h2>/,
 		);
+		assert.match(html, /<a href="#case-study"[^>]*>Case Study<\/a>/);
+		assert.match(html, /href="\/case-studies\/ai-datacentres\/"/);
+		assert.doesNotMatch(html, /td-sample-pick|id="td-industry"/);
 	});
 });
 
@@ -248,124 +247,5 @@ describe("training-data sample dataset", () => {
 		assert.equal(report.funnel_documents.delivered, rows.length);
 		const card = readFileSync(path.join(dir, "DATACARD.md"), "utf8");
 		assert.ok(card.includes(sha), "data card names the file checksum");
-	});
-
-	it("the page links every sample file", () => {
-		for (const f of [
-			file,
-			"DATACARD.md",
-			"funnel-report.jsonl",
-			"croissant.jsonld",
-		])
-			assert.ok(html.includes(`href="/ai/sample/${f}"`), f);
-	});
-});
-
-describe("training-data industry samples", async () => {
-	const { recordHtml } = await import("../public/js/td-samples.js");
-	const data = JSON.parse(
-		readFileSync(path.join(ROOT, "public/ai/sample/industries.json"), "utf8"),
-	);
-	const items = data.industries;
-
-	it("lists only real industries, each an option in the picker", () => {
-		assert.ok(items.length >= 5 && items.length <= 12, `${items.length}`);
-		assert.ok(
-			items.every((i) => i.real),
-			"no illustrative examples",
-		);
-		assert.equal(new Set(items.map((i) => i.id)).size, items.length);
-		for (const i of items) {
-			const label = i.label.replace(/&/g, "&amp;");
-			assert.ok(
-				html.includes(`<option value="${i.id}">${label}</option>`),
-				i.id,
-			);
-		}
-	});
-
-	it("real records come from their own sample files, with downloads that exist", () => {
-		const real = items.filter((i) => i.real);
-		assert.deepEqual(
-			real.map((i) => i.id),
-			["software", "security", "research", "education", "public-sector"],
-		);
-		assert.ok(items[0].real, "the baked first record is real");
-		for (const i of real) {
-			const jsonl = readFileSync(path.join(ROOT, "public/ai", i.file), "utf8");
-			assert.ok(
-				jsonl.includes(`"id": "${i.record.id}"`) ||
-					jsonl.includes(`"id":"${i.record.id}"`),
-				i.id,
-			);
-			assert.ok(i.downloads.length >= 4, i.id);
-			for (const d of i.downloads)
-				assert.ok(
-					existsSync(path.join(ROOT, "public/ai/sample", d.href)),
-					d.href,
-				);
-			assert.doesNotMatch(i.caption, /illustrative/, i.id);
-		}
-	});
-
-	it("each real sample ships a gzip of the full set and a manifest that counts it", async () => {
-		const { gunzipSync } = await import("node:zlib");
-		for (const i of items.filter((x) => x.real && x.id !== "software")) {
-			const dir = path.dirname(path.join(ROOT, "public/ai", i.file));
-			const ind = path.basename(dir);
-			const full = gunzipSync(
-				readFileSync(path.join(dir, `${ind}-full.jsonl.gz`)),
-			)
-				.toString("utf8")
-				.trimEnd()
-				.split("\n");
-			const man = JSON.parse(
-				readFileSync(path.join(dir, `${ind}-manifest.json`), "utf8"),
-			);
-			assert.equal(full.length, man.documents_full, ind);
-			for (const r of full.map((l) => JSON.parse(l)))
-				for (const k of [
-					"id",
-					"text",
-					"url",
-					"license",
-					"ai_opt_out",
-					"quality_score",
-				])
-					assert.ok(
-						r[k] !== undefined && r[k] !== "",
-						`${ind} ${r.id} lacks ${k}`,
-					);
-		}
-	});
-
-	it("the page has the picker order and first record baked in (make td-samples)", async () => {
-		const { bake } = await import("../scripts/prerender-td-samples.mjs");
-		assert.equal(bake(html, items), html);
-	});
-
-	it("the real row shows the enrichment fields the data card documents", () => {
-		const real = items.find((i) => i.id === "software").record;
-		for (const k of [
-			"docs_version",
-			"upstream_commit",
-			"feature_states",
-			"split",
-		])
-			assert.ok(real[k] !== undefined, k);
-	});
-
-	it("renders each record as highlighted JSON that parses back", () => {
-		for (const i of items) {
-			const out = recordHtml(i.record)
-				.replace(/<[^>]+>/g, "")
-				.replace(/&quot;/g, '"')
-				.replace(/&#39;/g, "'")
-				.replace(/&lt;/g, "<")
-				.replace(/&gt;/g, ">")
-				.replace(/&amp;/g, "&");
-			assert.deepEqual(JSON.parse(out), i.record, i.id);
-		}
-		assert.match(recordHtml({ x: "<b>" }), /&lt;b&gt;/);
 	});
 });

@@ -275,6 +275,37 @@ export function formatBn(bn) {
 }
 
 /**
+ * Format a context card value + unit for display ($ before the number, tidy plurals).
+ * @param {number|string|null|undefined} value
+ * @param {string|null|undefined} unit
+ */
+export function formatContextValue(value, unit) {
+	if (value == null || value === "") return "";
+	const u = String(unit || "").trim();
+	const n = typeof value === "number" ? value : Number(value);
+	const numOk = Number.isFinite(n);
+	if (u === "$bn" || u === "$B") {
+		return numOk ? formatBn(n) : String(value);
+	}
+	if (u === "GW" && numOk) return `${n} GW`;
+	if (u === "MW" && numOk) return formatGw(n);
+	if (u === "sites" && numOk) return `${n} ${n === 1 ? "site" : "sites"}`;
+	if (u === "event" || u === "events") {
+		return numOk ? `${n} ${n === 1 ? "event" : "events"}` : String(value);
+	}
+	if (u === "flag" || u === "flags") {
+		return numOk ? `${n} ${n === 1 ? "flag" : "flags"}` : String(value);
+	}
+	if (!u) return String(value);
+	return numOk ? `${n} ${u}` : `${value} ${u}`.trim();
+}
+
+/** @param {number} n @param {string} one @param {string} many */
+function plural(n, one, many) {
+	return `${n} ${n === 1 ? one : many}`;
+}
+
+/**
  * @param {number} capexBn
  * @param {number} mw
  */
@@ -404,10 +435,12 @@ function buildFindingSentences(data) {
 		const latest = spend[spend.length - 1];
 		const prevYear = spend.find((r) => r.month === `${Number(latest.month.slice(0, 4)) - 1}-${latest.month.slice(5, 7)}`);
 		const yoy = prevYear && prevYear.usd_bn ? (100 * (latest.usd_bn - prevYear.usd_bn)) / prevYear.usd_bn : null;
-		const flagged = sites.filter((s) => (s.flags || []).some((f) => TROUBLE_KINDS.has(f.kind) && (f.date || "") >= "2026-10-01"));
+		const flagged = sites.filter((s) => siteHasTroubleFlag(s));
 		const flaggedBn = flagged.reduce((a, s) => a + siteCapexBn(s), 0);
 		const yoyText = yoy != null ? `${yoy.toFixed(0)}%` : "n/a";
-		out.push(`Construction spend is up ${yoyText} year on year (Census C30, ${formatMonth(latest.month)}), whilst ${flagged.length} flagged site(s) on this map carry ${formatBn(flaggedBn)} since October 2026. That juxtaposition does not prove cause; it does show money and trouble moving on different clocks.`);
+		out.push(
+			`Construction spend is up ${yoyText} year on year (Census C30, ${formatMonth(latest.month)}), whilst ${plural(flagged.length, "flagged site", "flagged sites")} on this map carry ${formatBn(flaggedBn)} in pause, force majeure, delay or cancel flags. That juxtaposition does not prove cause; it does show money and trouble moving on different clocks.`,
+		);
 	}
 
 	const gasSites = sites.filter((s) => (s.power || []).includes("gas_onsite") || (s.power || []).includes("fuel_cell"));
@@ -574,7 +607,7 @@ export function contextCards(data, group) {
 ${cards
 	.map((c) => {
 		const label = c.label || c.title || c.id;
-		const val = c.value != null ? `${c.value} ${c.unit || ""}`.trim() : c.metric || "";
+		const val = c.value != null ? formatContextValue(c.value, c.unit) : c.metric || "";
 		const conf = c.confidence === "social" ? "unverified social" : escapeHtml(c.confidence || "");
 		return `  <article class="capex-context-card">
     <h3 class="capex-context-title">${escapeHtml(label)}</h3>
@@ -634,7 +667,10 @@ ${rows
 
 /** @param {CapexMapData} data */
 export function securedBarsHtml(data) {
-	const rows = computeTickerExposure(data);
+	const rows = computeTickerExposure(data).filter((r) => (Number(r.secured_mw) || 0) + (Number(r.contracted_mw) || 0) + (Number(r.live_mw) || 0) > 0);
+	if (!rows.length) {
+		return `<p class="capex-empty">No secured / contracted / live MW figures published for the tickers in this cut.</p>`;
+	}
 	const scale = heightScale(rows.flatMap((r) => [Number(r.secured_mw) || 0, Number(r.contracted_mw) || 0, Number(r.live_mw) || 0]));
 	return `<div class="capex-secured">
 ${rows
@@ -665,7 +701,7 @@ export function tickerExposureHtml(data) {
 export function stateLeaderboardHtml(data) {
 	const rows = computeStateLeaderboard(data).slice(0, 10);
 	return `<ol class="capex-leaderboard">
-${rows.map((r) => `  <li><span class="capex-leaderboard-st">${escapeHtml(r.state)}</span> <span class="capex-leaderboard-mw">${escapeHtml(formatGw(r.mw))}</span> <span class="capex-leaderboard-meta">${escapeHtml(String(r.sites))} sites · ${escapeHtml(formatBn(r.capex_bn))}</span></li>`).join("\n")}
+${rows.map((r) => `  <li><span class="capex-leaderboard-st">${escapeHtml(r.state)}</span> <span class="capex-leaderboard-mw">${escapeHtml(formatGw(r.mw))}</span> <span class="capex-leaderboard-meta">${escapeHtml(plural(r.sites, "site", "sites"))} · ${escapeHtml(formatBn(r.capex_bn))}</span></li>`).join("\n")}
 </ol>`;
 }
 
@@ -697,29 +733,29 @@ export function spotlightsHtml(data) {
 			copy: (() => {
 				const jupiter = orcl.sites.find((s) => s.id.includes("jupiter"));
 				const jBn = jupiter ? formatBn(siteCapexBn(jupiter)) : "a stated $ figure";
-				return `Oracle links to ${orcl.sites.length} mapped campus(es) with ${formatGw(orcl.mwA)} announced and ${formatGw(orcl.mwO)} operating (${orcl.pct}% of announced IT MW). Project Jupiter (NM) still shows ${jBn} announced, with a September 2026 force majeure notice on the record alongside a later press interview saying the schedule holds.`;
+				return `Oracle links to ${plural(orcl.sites.length, "mapped campus", "mapped campuses")} with ${formatGw(orcl.mwA)} announced and ${formatGw(orcl.mwO)} operating (${orcl.pct}% of announced IT MW). Project Jupiter (NM) still shows ${jBn} announced, with a September 2026 force majeure notice on the record alongside a later press interview saying the schedule holds.`;
 			})(),
 			lead: orcl.lead,
 		},
 		{
-			title: "CoreWeave & neoclouds",
+			title: "CoreWeave & Neoclouds",
 			ticker: "CRWV",
 			show: crwv.sites.length > 0,
-			copy: `CoreWeave appears on ${crwv.sites.length} sites here, ${formatGw(crwv.mwA)} announced and ${formatGw(crwv.mwO)} operating (${crwv.pct}% operating). Neocloud equity stories run ahead of filed MW; this map keeps to what Epoch and EIA tie to coordinates.`,
+			copy: `CoreWeave appears on ${plural(crwv.sites.length, "site", "sites")} here, ${formatGw(crwv.mwA)} announced and ${formatGw(crwv.mwO)} operating (${crwv.pct}% operating). Neocloud equity stories run ahead of filed MW; this map keeps to what Epoch and EIA tie to coordinates.`,
 			lead: crwv.lead,
 		},
 		{
-			title: "Miner-hosts",
+			title: "Miner-Hosts",
 			ticker: "IREN",
 			show: minerSites.length > 0,
 			copy: `Miner-host names on the map (IREN, APLD, WULF and others) sum to ${formatGw(minerMwA)} announced IT MW and ${formatGw(minerMwO)} operating. Where SEC filings state secured capacity, the secured-versus-live bars above show how much is still on paper.`,
 			lead: minerSites.sort((a, b) => sitePlannedMw(b) - sitePlannedMw(a))[0],
 		},
 		{
-			title: "Google (hyperscaler)",
+			title: "Google (Hyperscaler)",
 			ticker: "GOOGL",
 			show: goog.sites.length > 0,
-			copy: `Alphabet has the widest footprint in this cut: ${goog.sites.length} sites, ${formatGw(goog.mwA)} announced, ${formatGw(goog.mwO)} operating (${goog.pct}% operating), ${formatBn(goog.capex)} on campuses with a stated $ figure. Ohio and Oklahoma clusters dominate the state leaderboard.`,
+			copy: `Alphabet has the widest footprint in this cut: ${plural(goog.sites.length, "site", "sites")}, ${formatGw(goog.mwA)} announced, ${formatGw(goog.mwO)} operating (${goog.pct}% operating), ${formatBn(goog.capex)} on campuses with a stated $ figure. Ohio and Oklahoma clusters dominate the state leaderboard.`,
 			lead: goog.lead,
 		},
 	];
@@ -751,6 +787,9 @@ ${events.map((e) => `  <li><time datetime="${escapeHtml(e.date)}">${escapeHtml(f
 /** @param {CapexMapData} data */
 export function changesHtml(data) {
 	const changes = data.changes || [];
+	if (!changes.length) {
+		return `<p class="capex-empty">No field moves since the last published run.</p>`;
+	}
 	const siteById = new Map((data.sites || []).map((s) => [s.id, s]));
 	return `<ul class="capex-changes">
 ${changes
