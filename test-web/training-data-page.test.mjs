@@ -158,7 +158,7 @@ describe("training-data page", () => {
 		assert.deepEqual(labels, [
 			"Nothing to hire, nothing to host",
 			"Built for you, never resold",
-			"Data and alerts tuned weekly",
+			"Data and alerts tuned together",
 			"DDQ and sourcing statements",
 			"Tickers, CIKs, LEIs and FIGIs",
 			"As published, revisions kept",
@@ -181,8 +181,9 @@ describe("training-data page", () => {
 
 	it("has no inline styles and publishes the three monthly plans", () => {
 		assert.doesNotMatch(html, /\sstyle="/i);
-		assert.match(html, /from \$3,950 <span class="td-price-unit">/);
-		assert.match(html, /from \$7,950 <span class="td-price-unit">/);
+		assert.match(html, />\$3,950 <span class="td-price-unit">/);
+		assert.match(html, />\$7,950 <span class="td-price-unit">/);
+		assert.match(html, /prices are negotiable/i);
 		assert.match(html, /\$19,500 <span class="td-price-unit">/);
 		assert.doesNotMatch(
 			html,
