@@ -325,6 +325,15 @@ capex-build: capex-install
 capex-check:
 	$(MAKE) -C capex check
 
+leads-install:
+	$(MAKE) -C leads install
+
+leads-check:
+	$(MAKE) -C leads check
+
+leads-fetch-sample:
+	$(MAKE) -C leads fetch-sample
+
 # Git gate runs first (fail fast) and last (catch anything the checks regenerated).
 predeploy:
 	node scripts/deploy-git-check.mjs

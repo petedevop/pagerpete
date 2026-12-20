@@ -18,6 +18,9 @@ coverage/
 docs/ai/plans/
 capex/data/
 capex/.venv/
+leads/data/
+leads/.venv/
+leads/**/*.egg-info/
 capex/capex.egg-info/
 capex/**/*.egg-info/
 wrangler.deploy.jsonc*

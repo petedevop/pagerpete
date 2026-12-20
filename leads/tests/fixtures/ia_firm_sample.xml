@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<IAPDFirmCompilations>
+<Firm>
+<Rgstn FirmType="Registered"/>
+<Item2B Q2B1="N" Q2B2="N"/>
+<Item7B Q7B="Y"/>
+<Info FirmCrdNb="123456" BusNm="ACME QUANT ADVISORS LLC" LegalNm="ACME QUANT ADVISORS LLC"/>
+<MainAddr City="NEW YORK" State="NY"/>
+<Item5A TtlEmp="12"/>
+<Item5F Q5F2C="850000000"/>
+<Item5D Q5DF3="600000000"/>
+<WebAddr>https://www.acmequant.example/</WebAddr>
+</Firm>
+<Firm>
+<Rgstn FirmType="ERA"/>
+<Item2B Q2B1="N" Q2B2="Y"/>
+<Info FirmCrdNb="654321" BusNm="SMALL CREDIT ERA LP" LegalNm="SMALL CREDIT ERA LP"/>
+<MainAddr City="GREENWICH" State="CT"/>
+<WebAddr>https://smallcredit.example.com</WebAddr>
+</Firm>
+<Firm>
+<Rgstn FirmType="Registered"/>
+<Item7B Q7B="N"/>
+<Info FirmCrdNb="999" BusNm="NOT A FUND" LegalNm="NOT A FUND"/>
+<MainAddr City="BOSTON" State="MA"/>
+<WebAddr>https://wealth.example.com</WebAddr>
+</Firm>
+</IAPDFirmCompilations>
