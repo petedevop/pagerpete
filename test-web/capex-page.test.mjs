@@ -39,6 +39,8 @@ describe("capex case study page", () => {
 		assert.match(html, /class="capex-table-scroll"[^>]*tabindex="0"/);
 		assert.match(html, /capex-sites-index/);
 		assert.match(html, /class="capex-funnel"[^>]*role="group"/);
+		assert.match(html, /id="capex-desk-h"/);
+		assert.match(html, /The Desk Lens/);
 	});
 
 	it("prerender bake fills markers", () => {

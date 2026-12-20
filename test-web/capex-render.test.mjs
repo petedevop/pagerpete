@@ -26,6 +26,7 @@ import {
 	heightScale,
 	parseHash,
 	powerColor,
+	quantEstateHtml,
 	serialiseHash,
 	spotlightsHtml,
 	statusColor,
@@ -197,5 +198,17 @@ describe("capex-render HTML", () => {
 		assert.match(stressEventsHtml(data), /Fixture lender|fixture pause/i);
 		assert.match(changesHtml(data), /status/);
 		assert.match(spotlightsHtml(data), /Oracle/);
+	});
+
+	it("renders modelled desk lens when present", async () => {
+		const data = await load();
+		if (!data.quant_estate) {
+			assert.match(quantEstateHtml(data), /No modelled desk overlay/);
+			return;
+		}
+		const html = quantEstateHtml(data);
+		assert.match(html, /Chargeback/);
+		assert.match(html, /backtest-hour/);
+		assert.doesNotMatch(html, /<img\b[^>]*\bonerror/i);
 	});
 });

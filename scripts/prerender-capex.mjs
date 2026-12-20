@@ -17,6 +17,7 @@ import {
 	globeTrimData,
 	headlineTiles,
 	methodologyHtml,
+	quantEstateHtml,
 	secCapexHtml,
 	sitesIndexHtml,
 	spotlightsHtml,
@@ -36,6 +37,7 @@ const OUT_DATA = path.join(ROOT, "public/case-studies/ai-datacentres/data");
 /** @type {[string, (data: import("../public/js/capex-render.js").CapexMapData) => string][]} */
 const SECTIONS = [
 	["HEADLINE_TILES", headlineTiles],
+	["QUANT_ESTATE", quantEstateHtml],
 	["CONTEXT_MONEY", (d) => contextCards(d, "money")],
 	["SEC_CAPEX", secCapexHtml],
 	["CONTEXT_GRID", (d) => contextCards(d, "grid")],

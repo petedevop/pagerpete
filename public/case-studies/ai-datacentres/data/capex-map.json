@@ -5827,5 +5827,249 @@
       "known_at": "2013-04-26T00:00:00Z",
       "usd_bn": 1.899
     }
-  ]
+  ],
+  "quant_estate": {
+    "label": "modelled",
+    "as_of": "2026-12-16",
+    "note": "Illustrative eight-pod systematic desk. Public list prices cited; pod shares, utilisation, message count and Sharpe figures are assumptions.",
+    "benchmarks": [
+      {
+        "id": "aws_p5_ondemand",
+        "item": "AWS p5.48xlarge on-demand, Linux, us-east-1",
+        "usd": 55.04,
+        "unit": "USD/hour",
+        "url": "https://aws.amazon.com/ec2/pricing/on-demand/",
+        "read": "2026-12-19"
+      },
+      {
+        "id": "aws_p5_csp_1y",
+        "item": "AWS Compute Savings Plan, 1 year, no upfront, p5.48xlarge",
+        "usd": 43.344,
+        "unit": "USD/hour",
+        "url": "https://aws.amazon.com/savingsplans/compute-pricing/",
+        "read": "2026-12-18"
+      },
+      {
+        "id": "aws_p5_csp_3y",
+        "item": "AWS Compute Savings Plan, 3 year, no upfront, p5.48xlarge",
+        "usd": 40.42138,
+        "unit": "USD/hour",
+        "url": "https://aws.amazon.com/savingsplans/compute-pricing/",
+        "read": "2026-12-18"
+      },
+      {
+        "id": "eqx_ny4_cabinet",
+        "item": "Equinix NY4 secure cabinet up to 4.99 kVA (GSA GS-35F-401BA)",
+        "usd": 1329.95,
+        "unit": "USD/month",
+        "url": "https://www.gsaelibrary.gsa.gov/",
+        "read": "2025-11-07"
+      },
+      {
+        "id": "cme_econnect_10g",
+        "item": "CME EConnect Secaucus 10 Gbps",
+        "usd": 6000.0,
+        "unit": "USD/month",
+        "url": "https://www.cmegroup.com/solutions/market-access/globex/connectivity-options.html",
+        "read": "2026-12-20"
+      },
+      {
+        "id": "cta_sip",
+        "item": "CTA Network A+B direct access plus Category 1 non-display",
+        "usd": 11000.0,
+        "unit": "USD/month",
+        "url": "https://www.ctaplan.com/publicdocs/ctaplan/Schedule_of_Market_Data_Charges.pdf",
+        "read": "2026-12-20"
+      },
+      {
+        "id": "databento_plus",
+        "item": "Databento Plus licence (CME coverage on the public plan card)",
+        "usd": 1750.0,
+        "unit": "USD/month",
+        "url": "https://databento.com/pricing",
+        "read": "2026-12-20"
+      },
+      {
+        "id": "s3_standard",
+        "item": "Amazon S3 Standard, first 50 TB, us-east-1",
+        "usd": 0.023,
+        "unit": "USD/GB-month",
+        "url": "https://aws.amazon.com/s3/pricing/",
+        "read": "2026-12-14"
+      }
+    ],
+    "assumptions": {
+      "pods": 8,
+      "reserved_p5_instances": 4,
+      "h100_count": 32,
+      "hours_per_month": 730,
+      "target_utilisation": 0.7,
+      "burst_fraction": 0.08,
+      "cabinets_ny4": 2,
+      "modelled_messages_per_month": 12000000000,
+      "l3_replay_tb": 18.0,
+      "nasdaq_mbo_usd_per_gb": 1.2,
+      "nasdaq_mbp10_usd_per_gb": 0.4
+    },
+    "supply": {
+      "campus_count": 41,
+      "it_mw_planned": 9188,
+      "it_mw_operating": 5764,
+      "operating_share": 0.6273,
+      "troubled_sites": 5,
+      "median_usd_m_per_it_mw": 37.9,
+      "research_kw_modelled": 22.4
+    },
+    "research": {
+      "reserved_usd": 126564.48,
+      "burst_usd": 12857.34,
+      "compute_usd": 139421.82,
+      "data_usd": 2173.94,
+      "utilised_instance_hours": 2044.0,
+      "burst_instance_hours": 233.6,
+      "cost_per_backtest_hour_usd": 61.21,
+      "cost_per_gpu_hour_usd": 7.65,
+      "ondemand_same_hours_usd": 125359.1,
+      "l3_storage_usd": 423.94,
+      "l3_pull_usd_once": 22118.4
+    },
+    "production": {
+      "cabinet_usd": 5374.96,
+      "cross_connect_usd": 1128.48,
+      "cme_econnect_usd": 6000.0,
+      "colo_usd": 12503.44,
+      "sip_usd": 12200.0,
+      "total_usd": 24703.44,
+      "usd_per_million_messages": 2.0586
+    },
+    "reservation": {
+      "csp_1y_breakeven_util": 0.7875,
+      "csp_3y_breakeven_util": 0.7344,
+      "queue_wait_factor_70": 2.33,
+      "queue_wait_factor_85": 5.67,
+      "csp_1y_wins_at_target_util": false
+    },
+    "totals": {
+      "monthly_usd": 166299.2,
+      "chargeback_usd": 166299.2
+    },
+    "pods": [
+      {
+        "id": "eq_statarb",
+        "name": "Equity Stat Arb",
+        "book": "L3",
+        "gpu_share": 0.22,
+        "msg_share": 0.2,
+        "illustrative_sharpe": 1.6,
+        "research_usd": 31151.07,
+        "production_usd": 4940.69,
+        "chargeback_usd": 36091.76,
+        "sharpe_per_10k_usd": 0.443
+      },
+      {
+        "id": "fut_cta",
+        "name": "Futures CTA",
+        "book": "L2",
+        "gpu_share": 0.1,
+        "msg_share": 0.16,
+        "illustrative_sharpe": 0.9,
+        "research_usd": 14159.58,
+        "production_usd": 3952.55,
+        "chargeback_usd": 18112.13,
+        "sharpe_per_10k_usd": 0.497
+      },
+      {
+        "id": "opt_mm",
+        "name": "Options Market Making",
+        "book": "L3",
+        "gpu_share": 0.08,
+        "msg_share": 0.22,
+        "illustrative_sharpe": 1.8,
+        "research_usd": 11327.66,
+        "production_usd": 5434.76,
+        "chargeback_usd": 16762.42,
+        "sharpe_per_10k_usd": 1.074
+      },
+      {
+        "id": "eq_ls",
+        "name": "Equity Long/Short",
+        "book": "L2",
+        "gpu_share": 0.12,
+        "msg_share": 0.1,
+        "illustrative_sharpe": 1.1,
+        "research_usd": 16991.49,
+        "production_usd": 2470.34,
+        "chargeback_usd": 19461.84,
+        "sharpe_per_10k_usd": 0.565
+      },
+      {
+        "id": "fx",
+        "name": "FX",
+        "book": "L1",
+        "gpu_share": 0.08,
+        "msg_share": 0.1,
+        "illustrative_sharpe": 0.8,
+        "research_usd": 11327.66,
+        "production_usd": 2470.34,
+        "chargeback_usd": 13798.0,
+        "sharpe_per_10k_usd": 0.58
+      },
+      {
+        "id": "credit",
+        "name": "Credit",
+        "book": "L1",
+        "gpu_share": 0.08,
+        "msg_share": 0.06,
+        "illustrative_sharpe": 0.7,
+        "research_usd": 11327.66,
+        "production_usd": 1482.21,
+        "chargeback_usd": 12809.87,
+        "sharpe_per_10k_usd": 0.546
+      },
+      {
+        "id": "cmdty",
+        "name": "Commodities",
+        "book": "L2",
+        "gpu_share": 0.1,
+        "msg_share": 0.1,
+        "illustrative_sharpe": 1.0,
+        "research_usd": 14159.58,
+        "production_usd": 2470.34,
+        "chargeback_usd": 16629.92,
+        "sharpe_per_10k_usd": 0.601
+      },
+      {
+        "id": "ml_overlay",
+        "name": "ML Overlay",
+        "book": "L2",
+        "gpu_share": 0.22,
+        "msg_share": 0.06,
+        "illustrative_sharpe": 1.3,
+        "research_usd": 31151.07,
+        "production_usd": 1482.21,
+        "chargeback_usd": 32633.26,
+        "sharpe_per_10k_usd": 0.398
+      }
+    ],
+    "storage_tiers": [
+      {
+        "tier": "L1",
+        "schema": "MBP-1 / SIP top of book",
+        "use": "Production risk and research screens",
+        "usd_month": 12200.0
+      },
+      {
+        "tier": "L2",
+        "schema": "MBP-10 depth",
+        "use": "Replay and queue-position research",
+        "usd_month": 1750.0
+      },
+      {
+        "tier": "L3",
+        "schema": "MBO order-by-order",
+        "use": "Tick replay on object storage",
+        "usd_month": 423.94
+      }
+    ]
+  }
 }

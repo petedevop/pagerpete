@@ -6,6 +6,7 @@ from pathlib import Path
 import jsonschema
 
 from capex.geo import in_us
+from capex.quant_estate import assert_quant_estate
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = ROOT / "schema" / "capex-map.v2.json"
@@ -33,6 +34,10 @@ def validate_payload(data: dict) -> None:
             raise ValueError(f"site {sid} missing coordinates")
         if not in_us(float(lat), float(lon)):
             raise ValueError(f"site {sid} coordinates outside US bounds")
+    estate = data.get("quant_estate")
+    if not estate:
+        raise ValueError("quant_estate missing")
+    assert_quant_estate(estate)
     raw = json.dumps(data, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     if len(raw) > MAX_BYTES:
         raise ValueError(f"JSON size {len(raw)} exceeds {MAX_BYTES} bytes")

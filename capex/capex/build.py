@@ -21,6 +21,7 @@ from capex.epoch_map import epoch_to_sites
 from capex.fetch.census_c30 import load_construction_spend
 from capex.fetch.common import latest_cached_file
 from capex.outputs import write_csv, write_dictionary, write_summary
+from capex.quant_estate import build_quant_estate
 from capex.resolve import apply_flags, iter_changes, merge_sites, tickers_for_site
 from capex.sec_load import load_sec_capex_quarters
 from capex.validate import validate_payload
@@ -31,25 +32,19 @@ NOTES = ROOT / "NOTES.md"
 
 
 def _previous_map() -> dict | None:
-    candidates: list[Path] = []
     try:
         raw_prev = subprocess.check_output(
             ["git", "show", "HEAD:content/capex/capex-map.json"],
             cwd=ROOT.parent,
             stderr=subprocess.DEVNULL,
         )
-        prev_path = ROOT / "site-data" / ".git-prev-capex-map.json"
-        prev_path.write_bytes(raw_prev)
-        candidates.append(prev_path)
-    except (subprocess.CalledProcessError, FileNotFoundError, OSError):
+        return json.loads(raw_prev.decode("utf-8"))
+    except (subprocess.CalledProcessError, FileNotFoundError, json.JSONDecodeError, OSError):
         pass
-    candidates.extend(
-        [
-            ROOT / "site-data" / "capex-map.json.prev",
-            ROOT.parent / "content" / "capex" / "capex-map.json",
-        ]
-    )
-    for path in candidates:
+    for path in (
+        ROOT / "site-data" / "capex-map.json.prev",
+        ROOT.parent / "content" / "capex" / "capex-map.json",
+    ):
         if path.is_file():
             try:
                 return json.loads(path.read_text(encoding="utf-8"))
@@ -220,6 +215,7 @@ def run_build() -> Path:
         "construction_spend": construction_spend,
         "capex": sorted(capex_rows, key=lambda r: (r["ticker"], r["period_end"]), reverse=True),
     }
+    payload["quant_estate"] = build_quant_estate(payload)
 
     validate_payload(payload)
 

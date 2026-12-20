@@ -19,6 +19,7 @@ Schema version **2**. JSON root: `content/capex/capex-map.json` (mirrored from `
 | context | array | no | Headline context cards |
 | construction_spend | array | no | Census C30 data-centre SAAR series |
 | capex | array | no | SEC quarterly cash CapEx |
+| quant_estate | object | no | Modelled eight-pod systematic desk overlay |
 
 ## Site
 
@@ -86,6 +87,10 @@ Legacy `from` / `to` duplicate `prev` / `next` for older consumers.
 | confidence | string | `primary`, `press`, `social` |
 
 Null means not disclosed in the cited source — not zero.
+
+## quant_estate
+
+Labelled `modelled`. Public list prices (AWS p5.48xlarge, Compute Savings Plans, Equinix NY4 GSA cabinet rates, CME EConnect, CTA SIP, Databento, S3 Standard) plus stated assumptions for pod shares, 70% research utilisation, burst hours, 12 billion production messages and an 18 TB L3 replay corpus. Chargeback rows sum to `totals.monthly_usd`. Illustrative Sharpe is a ranking weight, not a performance claim. Proprietary equity direct-feed licence fees are omitted.
 
 ## Licences
 

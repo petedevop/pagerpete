@@ -15,7 +15,8 @@
     "ticker_power",
     "context",
     "construction_spend",
-    "capex"
+    "capex",
+    "quant_estate"
   ],
   "additionalProperties": false,
   "properties": {
@@ -87,7 +88,8 @@
           "usd_bn": { "type": "number" }
         }
       }
-    }
+    },
+    "quant_estate": { "$ref": "#/$defs/quant_estate" }
   },
   "$defs": {
     "site": {
@@ -289,6 +291,37 @@
         "body": { "type": ["string", "null"] },
         "title": { "type": "string" },
         "metric": { "type": "string" }
+      }
+    },
+    "quant_estate": {
+      "type": "object",
+      "required": [
+        "label",
+        "as_of",
+        "note",
+        "benchmarks",
+        "assumptions",
+        "supply",
+        "research",
+        "production",
+        "reservation",
+        "totals",
+        "pods",
+        "storage_tiers"
+      ],
+      "properties": {
+        "label": { "const": "modelled" },
+        "as_of": { "type": ["string", "null"] },
+        "note": { "type": "string" },
+        "benchmarks": { "type": "array", "minItems": 1 },
+        "assumptions": { "type": "object" },
+        "supply": { "type": "object" },
+        "research": { "type": "object" },
+        "production": { "type": "object" },
+        "reservation": { "type": "object" },
+        "totals": { "type": "object" },
+        "pods": { "type": "array", "minItems": 8, "maxItems": 8 },
+        "storage_tiers": { "type": "array", "minItems": 3 }
       }
     }
   }

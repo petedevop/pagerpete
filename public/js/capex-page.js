@@ -51,7 +51,7 @@ function bindTableSort(table) {
 		const key = th.getAttribute("data-sort");
 		if (!key) return;
 		const rows = [...tbody.querySelectorAll("tr")];
-		const num = key === "mw" || key === "capex_bn";
+		const num = key === "mw" || key === "capex_bn" || key === "research" || key === "prod" || key === "charge" || key === "eff";
 		const dir = th.getAttribute("aria-sort") === "ascending" ? -1 : 1;
 		rows.sort((a, b) => {
 			const av = getVal(a, key);

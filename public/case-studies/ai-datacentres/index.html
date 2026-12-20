@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-  <meta name="description" content="US AI data centre map: $328bn announced, 9.19 GW IT MW, and how much is operating — sourced site by site.">
+  <meta name="description" content="US AI data centre map for systematic desks: $328bn announced, 9.19 GW IT MW, operating share, and a modelled research vs production cost lens.">
   <title>US AI data centre capex map | Pager Pete</title>
   <link rel="canonical" href="https://pagerpete.com/case-studies/ai-datacentres/">
   <meta property="og:type" content="website">
@@ -40,7 +40,7 @@
     <p class="capex-as-of meta">As of 16 December 2026 · 41 US campuses</p>
     <h1>US AI data centre capex map</h1>
     <p class="capex-hook">Announced, financed, permitted, powered: four stages, one gap.</p>
-    <p class="capex-lede">Wall Street has priced trillions of AI commitments. On the ground in the United States, how much mega-campus capacity is announced, under construction, and drawing power today? Each column of light is one sourced site; height is MW and colour is status.</p>
+    <p class="capex-lede">A systematic desk does not buy a campus. It rents research GPU hours, colo cabinets and feed licences against capacity that is actually operating. Each column of light is one sourced US site; height is MW and colour is status.</p>
 
     <section class="capex-section" aria-labelledby="capex-headline-h">
       <h2 id="capex-headline-h">The Question</h2>
@@ -64,6 +64,116 @@
   </div>
 </div>
 <!-- /CAPEX:HEADLINE_TILES -->
+    </section>
+
+    <section class="capex-section" aria-labelledby="capex-desk-h">
+      <h2 id="capex-desk-h">The Desk Lens</h2>
+      <p class="capex-section-intro">Modelled eight-pod book: research compute on reserved H100 capacity, production alpha and execution in NY4 colo. Public list prices; labelled assumptions. Not a live fund book.</p>
+      <!-- CAPEX:QUANT_ESTATE -->
+<div class="capex-tiles" aria-label="Modelled desk metrics">
+  <div class="capex-tile">
+    <span class="capex-tile-k">Modelled monthly desk cost</span>
+    <span class="capex-tile-v">$166,299</span>
+  </div>
+  <div class="capex-tile">
+    <span class="capex-tile-k">Cost per backtest-hour</span>
+    <span class="capex-tile-v">$61.21</span>
+  </div>
+  <div class="capex-tile">
+    <span class="capex-tile-k">$ per million messages</span>
+    <span class="capex-tile-v">$2.06</span>
+  </div>
+  <div class="capex-tile">
+    <span class="capex-tile-k">1y CSP break-even util.</span>
+    <span class="capex-tile-v">79%</span>
+  </div>
+</div>
+<p class="capex-section-intro">Illustrative eight-pod systematic desk. Public list prices cited; pod shares, utilisation, message count and Sharpe figures are assumptions. Mapped operating IT MW is 5,764 (63% of announced IT MW). The modelled 32-GPU research reservation draws about 22.4 kW, so the fund constraint is reservable hours and colo, not national campus MW. Same utilised hours on demand would cost $125,359 against $139,422 reserved-plus-burst. Queueing sketch: mean wait factor 2.33 at 70% utilisation, 5.67 at 85%.</p>
+<div class="capex-table-scroll" tabindex="0" role="region" aria-label="Modelled monthly chargeback by pod">
+<table class="capex-table" data-capex-sortable>
+  <caption class="visually-hidden">Modelled monthly chargeback by pod</caption>
+  <thead><tr><th scope="col" data-sort="name">Pod</th><th scope="col">Book</th><th scope="col" data-sort="research">Research</th><th scope="col" data-sort="prod">Production</th><th scope="col" data-sort="charge">Chargeback</th><th scope="col" data-sort="eff">Sharpe / $10k</th></tr></thead>
+  <tbody>
+    <tr data-name="Equity Stat Arb" data-research="31151.07" data-prod="4940.69" data-charge="36091.76" data-eff="0.443">
+      <td>Equity Stat Arb</td>
+      <td>L3</td>
+      <td>$31,151</td>
+      <td>$4,941</td>
+      <td>$36,092</td>
+      <td>0.443</td>
+    </tr>
+    <tr data-name="Futures CTA" data-research="14159.58" data-prod="3952.55" data-charge="18112.13" data-eff="0.497">
+      <td>Futures CTA</td>
+      <td>L2</td>
+      <td>$14,160</td>
+      <td>$3,953</td>
+      <td>$18,112</td>
+      <td>0.497</td>
+    </tr>
+    <tr data-name="Options Market Making" data-research="11327.66" data-prod="5434.76" data-charge="16762.42" data-eff="1.074">
+      <td>Options Market Making</td>
+      <td>L3</td>
+      <td>$11,328</td>
+      <td>$5,435</td>
+      <td>$16,762</td>
+      <td>1.074</td>
+    </tr>
+    <tr data-name="Equity Long/Short" data-research="16991.49" data-prod="2470.34" data-charge="19461.84" data-eff="0.565">
+      <td>Equity Long/Short</td>
+      <td>L2</td>
+      <td>$16,991</td>
+      <td>$2,470</td>
+      <td>$19,462</td>
+      <td>0.565</td>
+    </tr>
+    <tr data-name="FX" data-research="11327.66" data-prod="2470.34" data-charge="13798" data-eff="0.58">
+      <td>FX</td>
+      <td>L1</td>
+      <td>$11,328</td>
+      <td>$2,470</td>
+      <td>$13,798</td>
+      <td>0.580</td>
+    </tr>
+    <tr data-name="Credit" data-research="11327.66" data-prod="1482.21" data-charge="12809.87" data-eff="0.546">
+      <td>Credit</td>
+      <td>L1</td>
+      <td>$11,328</td>
+      <td>$1,482</td>
+      <td>$12,810</td>
+      <td>0.546</td>
+    </tr>
+    <tr data-name="Commodities" data-research="14159.58" data-prod="2470.34" data-charge="16629.92" data-eff="0.601">
+      <td>Commodities</td>
+      <td>L2</td>
+      <td>$14,160</td>
+      <td>$2,470</td>
+      <td>$16,630</td>
+      <td>0.601</td>
+    </tr>
+    <tr data-name="ML Overlay" data-research="31151.07" data-prod="1482.21" data-charge="32633.26" data-eff="0.398">
+      <td>ML Overlay</td>
+      <td>L2</td>
+      <td>$31,151</td>
+      <td>$1,482</td>
+      <td>$32,633</td>
+      <td>0.398</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div class="capex-table-scroll" tabindex="0" role="region" aria-label="Market-data storage and licence tiers">
+<table class="capex-table">
+  <caption class="visually-hidden">Market-data storage and licence tiers</caption>
+  <thead><tr><th scope="col">Tier</th><th scope="col">Schema</th><th scope="col">Use</th><th scope="col">$/month</th></tr></thead>
+  <tbody>
+    <tr><td>L1</td><td>MBP-1 / SIP top of book</td><td>Production risk and research screens</td><td>$12,200</td></tr>
+    <tr><td>L2</td><td>MBP-10 depth</td><td>Replay and queue-position research</td><td>$1,750</td></tr>
+    <tr><td>L3</td><td>MBO order-by-order</td><td>Tick replay on object storage</td><td>$423.94</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="capex-micro">L3 replay corpus modelled at 18 TB Nasdaq MBO: one-off pull $22,118 at $1.20/GB. Production colo $12,503; SIP and display $12,200. Illustrative Sharpe is a ranking weight, not a track record. Proprietary equity direct-feed licence fees are venue-specific and left out.</p>
+<!-- /CAPEX:QUANT_ESTATE -->
     </section>
 
     <section class="capex-section" aria-labelledby="capex-money-h">
@@ -524,11 +634,7 @@
   <li><strong>Google Cedar Rapids</strong> (IA) · high</li>
   <li><strong>Google Fort Wayne</strong> (IN) · high</li>
   <li><strong>Anthropic-Amazon New Carlisle</strong> (IN) · high</li>
-  <li><strong>Meta Hyperion</strong> (LA) · high</li>
-  <li><strong>Google Columbus</strong> (OH) · high</li>
-  <li><strong>Google Lancaster</strong> (OH) · high</li>
-  <li><strong>Google New Albany</strong> (OH) · high</li>
-  <li><strong>Meta Prometheus</strong> (OH) · high</li></ul><p class="capex-micro">29 more high-stress campuses in the JSON.</p>
+  <li><strong>Meta Hyperion</strong> (LA) · high</li></ul><p class="capex-micro">33 more high-stress campuses in the JSON.</p>
 <!-- /CAPEX:WATER_RISK -->
     </section>
 
@@ -872,27 +978,9 @@
       <td>full_stack_it</td>
       <td><a href="https://drive.google.com/file/d/1p7aY9syz319IcEuyukgIIvzmhTNKRS6p/view?usp=sharing">link</a></td>
     </tr>
-    <tr>
-      <td>2026-12-16</td>
-      <td>2026-12-20T00:21:46Z</td>
-      <td>Google Council Bluffs (East)</td>
-      <td>water_stress</td>
-      <td>—</td>
-      <td>high</td>
-      <td><a href="https://programs.iowadnr.gov/easyair/Public/EnSuite/Shared/Pages/Util/ServerRptViewer.aspx?sr=/IDNR/Reports/EASY/RPT_Construction_Application_A_GEN&amp;SUBMISSION_RID=67330&amp;SUB_FORM_RID=148293">link</a></td>
-    </tr>
-    <tr>
-      <td>2026-12-16</td>
-      <td>2026-12-20T00:21:46Z</td>
-      <td>Google Council Bluffs (East)</td>
-      <td>capex_scope</td>
-      <td>—</td>
-      <td>full_stack_it</td>
-      <td><a href="https://programs.iowadnr.gov/easyair/Public/EnSuite/Shared/Pages/Util/ServerRptViewer.aspx?sr=/IDNR/Reports/EASY/RPT_Construction_Application_A_GEN&amp;SUBMISSION_RID=67330&amp;SUB_FORM_RID=148293">link</a></td>
-    </tr>
   </tbody>
 </table>
-</div><p class="capex-micro">74 older revisions in capex-map.json.</p>
+</div><p class="capex-micro">76 older revisions in capex-map.json.</p>
 <!-- /CAPEX:CHANGES -->
     </section>
 
@@ -967,6 +1055,7 @@
   <li>Announced $ per IT MW clusters around $38m/MW on this sample (IT MW basis). The spread is wide; treat outliers as a prompt to read the footnotes, not as fair value.</li>
   <li>EIA-860M shows 49.7 GW of planned or under-construction gas within 50 km of a mapped campus; 24% of that capacity names a listed owner in our ticker map. The rest is still useful geography, not a clean trade.</li>
   <li>Few miner-host and neocloud filers in this cut publish secured, contracted and live MW in one table. Site MW on the map still shows dispersion; the secured-versus-live bars stay sparse until filings fill in.</li>
+  <li>On AWS list prices, a p5.48xlarge is $55.04 an hour on demand and $43.34 on a one-year no-upfront Compute Savings Plan. The plan only wins above 79% utilisation. The modelled research cluster is held at 70% so the backtest queue still moves.</li>
 </ul>
 <!-- /CAPEX:FINDINGS -->
     </section>
@@ -992,7 +1081,7 @@
 
     <section class="capex-section" aria-labelledby="capex-domain-h">
       <h2 id="capex-domain-h">Data Architecture, Standards &amp; Pitfalls</h2>
-      <p class="capex-section-intro">How this map is built, what the units mean, and where naive joins break — for quant and data buyers reviewing the feed.</p>
+      <p class="capex-section-intro">How this map is built, what the units mean, and where naive joins break for a quant PM, CTO or COO reviewing the feed.</p>
       <!-- CAPEX:DOMAIN_ARCH -->
 <div class="capex-domain-grid">
   <article class="capex-domain-card">
@@ -1045,6 +1134,21 @@
     <h3 class="capex-domain-title">Quant delivery</h3>
     <p class="capex-domain-body">Bitemporal <code>as_of_date</code> vs <code>known_at</code>; symbols: SEC CIK, OpenFIGI, ISO 17442 LEI, EIA plant code.</p>
   </article>
+  <article class="capex-domain-card">
+    <p class="capex-domain-k">Desk estates</p>
+    <h3 class="capex-domain-title">Research vs production</h3>
+    <p class="capex-domain-body">Research GPU hours and tick replay sit apart from the production alpha and execution estate in colo.</p>
+  </article>
+  <article class="capex-domain-card">
+    <p class="capex-domain-k">Market data</p>
+    <h3 class="capex-domain-title">L1 / L2 / L3 books</h3>
+    <p class="capex-domain-body">SIP consolidated top of book for risk; proprietary L2 depth and L3 order-by-order for replay. Direct feeds need colo cross-connects.</p>
+  </article>
+  <article class="capex-domain-card">
+    <p class="capex-domain-k">Governance</p>
+    <h3 class="capex-domain-title">Chargeback</h3>
+    <p class="capex-domain-body">Cost per pod: reserved GPU hours, burst, feed licences and colo, so a desk can see dollar-per-million-messages.</p>
+  </article>
 </div>
 <!-- /CAPEX:DOMAIN_ARCH -->
     </section>
@@ -1055,7 +1159,7 @@
 <div class="capex-methodology">
   <p>Point-in-time map as of 2026-12-16. Each site row links to at least one primary source; unknown MW or $ fields stay blank rather than estimated. Social posts appear only as dated flags marked unverified. IT MW totals use the IT basis where Epoch states it; mixed-basis sites are not summed silently.</p>
   <ul><li><a href="https://epoch.ai/data/data-centers">Epoch AI Frontier Data Centers</a> (CC-BY 4.0) · retrieved 2026-12-19</li><li><a href="https://www.eia.gov/electricity/data/eia860m/">EIA-860M Preliminary Monthly Electric Generator Inventory</a> (public domain) · retrieved 2026-12-19</li><li><a href="https://www.census.gov/construction/c30/xlsx/privsatime.xlsx">Census C30 Private Construction Spending (privsatime.xlsx)</a> (public domain) · retrieved 2026-12-19</li><li><a href="https://www.sec.gov/edgar/sec-api-documentation">SEC XBRL company facts API</a> (public domain) · retrieved 2026-12-19</li><li><a href="https://www.wri.org/data/aqueduct-global-maps-40-data">WRI Aqueduct 4.0 baseline water stress</a> (CC-BY 4.0) · retrieved 2026-12-19</li></ul>
-  <p>Campus list and coordinates: Epoch AI Frontier Data Centers (CC-BY 4.0). Gas and nuclear layer: EIA-860M planned and under-construction units (EIA status and plant_id preserved). Construction spend: Census C30 private data-centre series (SAAR). Quarterly issuer CapEx: SEC XBRL company facts. Baseline water stress: WRI Aqueduct 4.0 (max bws_score among watersheds in the site's US state). Curated pauses, nuclear deals and headline context stats are hand-entered with source URLs and confidence tags.</p>
+  <p>Campus list and coordinates: Epoch AI Frontier Data Centers (CC-BY 4.0). Gas and nuclear layer: EIA-860M planned and under-construction units (EIA status and plant_id preserved). Construction spend: Census C30 private data-centre series (SAAR). Quarterly issuer CapEx: SEC XBRL company facts. Baseline water stress: WRI Aqueduct 4.0 (max bws_score among watersheds in the site's US state). Curated pauses, nuclear deals and headline context stats are hand-entered with source URLs and confidence tags. The desk lens is a modelled eight-pod overlay: public list prices for GPU hours, NY4 colo, CME connectivity and CTA SIP, with labelled assumptions for utilisation, message count and pod shares.</p>
   <p class="capex-micro">Generated 2026-12-20. Analysis, not investment advice. Map imagery: NASA Black Marble night lights (NASA GIBS); state outlines from the US Census.</p>
 </div>
 <!-- /CAPEX:METHODOLOGY -->
@@ -1064,6 +1168,6 @@
   <footer class="site-footer">
     <p class="micro">Analysis, not investment advice · <a href="/">Pager Pete</a></p>
   </footer>
-  <script type="module" src="/js/capex-page.js?v=acb47ff09bef"></script>
+  <script type="module" src="/js/capex-page.js?v=8ad080e0e60a"></script>
 </body>
 </html>

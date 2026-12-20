@@ -2,6 +2,10 @@
 
 Notable public-facing changes for [pagerpete.com](https://pagerpete.com). Format inspired by Keep a Changelog.
 
+## 2026-12-20 — CapEx case study desk lens
+
+- The US AI data centre map now carries a modelled systematic-desk overlay: research GPU hours versus production colo, L1/L2/L3 feed tiers, pod chargeback, reservation break-even and dollar-per-million-messages, with public list prices and labelled assumptions.
+
 ## 2026-12-16 — US AI data centre case study
 
 - New case study at `/case-studies/ai-datacentres/`: interactive 3D night-lights map of the US plus prerendered tables for 41 US AI mega-campuses (Epoch, EIA, Census, curated events), with CSV/JSON download.
