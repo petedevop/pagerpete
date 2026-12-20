@@ -25,7 +25,20 @@ describe("capex case study page", () => {
 	it("has globe poster before WebGL", () => {
 		assert.match(html, /class="capex-globe-poster"/);
 		assert.match(html, /globe-poster\.webp/);
-		assert.match(html, /id="capex-globe-mount"/);
+		assert.match(
+			html,
+			/id="capex-globe-mount"[^>]*aria-describedby="capex-globe-desc"/,
+		);
+	});
+
+	it("meets visibility and accessibility hooks", () => {
+		assert.match(html, /<a class="skip-link" href="#main">/);
+		assert.match(html, /<main id="main"/);
+		assert.match(html, /name="twitter:title"/);
+		assert.match(html, /aria-current="page">CapEx Map</);
+		assert.match(html, /class="capex-table-scroll"[^>]*tabindex="0"/);
+		assert.match(html, /capex-sites-index/);
+		assert.match(html, /class="capex-funnel"[^>]*role="group"/);
 	});
 
 	it("prerender bake fills markers", () => {

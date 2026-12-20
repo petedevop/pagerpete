@@ -47,21 +47,30 @@ function bindTableSort(table) {
 	if (!tbody) return;
 	/** @param {string} key */
 	const getVal = (row, key) => row.dataset[key] ?? row.querySelector(`[data-${key}]`)?.textContent ?? "";
+	const sort = (/** @type {HTMLTableCellElement} */ th) => {
+		const key = th.getAttribute("data-sort");
+		if (!key) return;
+		const rows = [...tbody.querySelectorAll("tr")];
+		const num = key === "mw" || key === "capex_bn";
+		const dir = th.getAttribute("aria-sort") === "ascending" ? -1 : 1;
+		rows.sort((a, b) => {
+			const av = getVal(a, key);
+			const bv = getVal(b, key);
+			if (num) return (Number(av) - Number(bv)) * dir;
+			return String(av).localeCompare(String(bv)) * dir;
+		});
+		th.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending");
+		for (const r of rows) tbody.appendChild(r);
+	};
 	table.querySelectorAll("th[data-sort]").forEach((th) => {
-		th.addEventListener("click", () => {
-			const key = th.getAttribute("data-sort");
-			if (!key) return;
-			const rows = [...tbody.querySelectorAll("tr")];
-			const num = key === "mw" || key === "capex_bn";
-			const dir = th.getAttribute("aria-sort") === "ascending" ? -1 : 1;
-			rows.sort((a, b) => {
-				const av = getVal(a, key);
-				const bv = getVal(b, key);
-				if (num) return (Number(av) - Number(bv)) * dir;
-				return String(av).localeCompare(String(bv)) * dir;
-			});
-			th.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending");
-			for (const r of rows) tbody.appendChild(r);
+		if (!(th instanceof HTMLTableCellElement)) return;
+		th.setAttribute("tabindex", "0");
+		th.addEventListener("click", () => sort(th));
+		th.addEventListener("keydown", (ev) => {
+			if (ev.key === "Enter" || ev.key === " ") {
+				ev.preventDefault();
+				sort(th);
+			}
 		});
 	});
 }

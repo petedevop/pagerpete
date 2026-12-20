@@ -197,9 +197,20 @@ describe("training-data page", () => {
 			html,
 			/<h2 id="pricing-title" class="services-subtitle">One Contract · Three Monthly Plans<\/h2>/,
 		);
-		assert.match(html, /<a href="#case-study"[^>]*>Case Study<\/a>/);
+		assert.match(
+			html,
+			/<a href="\/case-studies\/ai-datacentres\/"[^>]*>Case Study<\/a>/,
+		);
 		assert.match(html, /id="case-study"[\s\S]*globe-poster\.webp/);
-		assert.match(html, /href="\/case-studies\/ai-datacentres\/"/);
+		assert.match(html, /home-proof-stat-v">9\.19 GW<\/span> IT tracked/);
+		assert.match(
+			html,
+			/home-proof-stat-v">132<\/span> SEC quarterly CapEx rows/,
+		);
+		assert.match(
+			html,
+			/footer class="site-footer"[\s\S]*\/case-studies\/ai-datacentres\//,
+		);
 		assert.doesNotMatch(html, /id="point-in-time"|id="contract"|id="beyond"/);
 		assert.doesNotMatch(html, /td-sample-pick|id="td-industry"/);
 	});

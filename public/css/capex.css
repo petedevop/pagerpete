@@ -1,4 +1,24 @@
-/* AI datacentre capex map — dark institutional layout (tokens only). */
+/* AI data centre capex map — dark institutional layout (tokens only). */
+
+.page-capex {
+  color-scheme: dark;
+}
+
+/* Keep contrast when the OS prefers light: map and HUD stay on dark tokens. */
+@media (prefers-color-scheme: light) {
+  .page-capex.page-shell {
+    --bg: var(--n-1000);
+    --surface: var(--n-800);
+    --text: var(--n-0);
+    --text-muted: var(--n-300);
+    --hairline: rgba(255, 255, 255, 0.12);
+    --accent: var(--accent-dark);
+    --status-ok: var(--ok-dark);
+    --status-warn: var(--warn-dark);
+    --status-crit: var(--crit-dark);
+    --focus-ring: 2px solid var(--accent-dark);
+  }
+}
 
 .page-capex.page-shell .content-page {
   max-width: 52rem;
@@ -165,7 +185,7 @@
 
 .capex-map-card-meta {
   margin: 0 0 var(--space-1);
-  opacity: 0.7;
+  color: var(--n-300);
 }
 
 .capex-map-facts {
@@ -175,7 +195,7 @@
   margin: 0 0 var(--space-1);
 }
 
-.capex-map-facts dt { opacity: 0.7; }
+.capex-map-facts dt { color: var(--n-300); }
 .capex-map-facts dd { margin: 0; }
 
 .capex-map-btn {
@@ -380,9 +400,62 @@ rect.capex-funnel-bar.capex-tone-accent {
   padding: var(--space-0_5) var(--space-1);
 }
 
-.capex-globe-btn:focus-visible {
+.capex-globe-btn:focus-visible,
+.capex-link-btn:focus-visible,
+.capex-downloads a:focus-visible,
+.capex-table th[data-sort]:focus-visible,
+.capex-globe-controls :is(select, input, button):focus-visible {
   outline: var(--focus-ring);
   outline-offset: 2px;
+}
+
+.capex-link-btn {
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--hairline);
+  padding: var(--space-0_5) var(--space-1);
+  cursor: pointer;
+}
+
+.capex-chip {
+  display: inline-block;
+  font-family: var(--font-meta);
+  font-size: var(--text-micro);
+  padding: 2px var(--space-1);
+  border: 1px solid color-mix(in srgb, currentColor 35%, var(--hairline));
+  border-radius: 2px;
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface) 88%, var(--text) 12%);
+  text-transform: lowercase;
+}
+
+.capex-table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  margin-block: var(--space-2);
+  -webkit-overflow-scrolling: touch;
+}
+
+.capex-table-scroll:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.capex-table th[data-sort] {
+  cursor: pointer;
+}
+
+.capex-subsection-title {
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  margin-block: var(--space-3) var(--space-1);
+  color: var(--text);
+}
+
+.capex-spend-figure {
+  margin: 0;
 }
 
 .capex-spend-chart {

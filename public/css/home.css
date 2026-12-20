@@ -2271,9 +2271,22 @@ html:has(.page-home) {
 
 /* Case study proof band (funds homepage). */
 .home-proof-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1) var(--space-2);
   margin: 0 0 var(--space-2);
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
   text-align: center;
   letter-spacing: var(--tracking-meta);
+}
+
+.home-proof-stat-v {
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
 }
 
 .home-proof-figure {

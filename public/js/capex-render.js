@@ -1,6 +1,11 @@
 // @ts-check
 import { escapeHtml } from "./escape.js?v=83de26f862d2";
 
+/** @param {string} tableHtml @param {string} label */
+function tableScrollWrap(tableHtml, label) {
+	return `<div class="capex-table-scroll" tabindex="0" role="region" aria-label="${escapeHtml(label)}">\n${tableHtml}\n</div>`;
+}
+
 /**
  * @typedef {object} CapexSiteFlag
  * @property {string} date
@@ -645,19 +650,28 @@ ${cards
 export function funnelHtml(data) {
 	const rows = computeFunnel(data);
 	const scale = heightScale(rows.map((r) => r.mw));
-	return `<div class="capex-funnel">
-${rows
-	.map((r) => {
-		const h = scale(r.mw);
-		const col = statusColor(r.status);
-		const y = 120 - h;
-		return `  <div class="capex-funnel-row">
+	const visual = rows
+		.map((r) => {
+			const h = scale(r.mw);
+			const col = statusColor(r.status);
+			const y = 120 - h;
+			return `  <div class="capex-funnel-row">
     <span class="capex-funnel-label capex-tone-${escapeHtml(col)}">${escapeHtml(r.status)}</span>
-    <svg class="capex-funnel-bar-svg" width="24" height="120" aria-hidden="true"><rect class="capex-funnel-bar capex-tone-${escapeHtml(col)}" x="0" y="${y}" width="24" height="${h}" rx="2"/></svg>
+    <svg class="capex-funnel-bar-svg" width="24" height="120" aria-hidden="true" focusable="false"><rect class="capex-funnel-bar capex-tone-${escapeHtml(col)}" x="0" y="${y}" width="24" height="${h}" rx="2"/></svg>
     <span class="capex-funnel-meta">${escapeHtml(String(r.count))} · ${escapeHtml(formatGw(r.mw))}</span>
   </div>`;
-	})
-	.join("\n")}
+		})
+		.join("\n");
+	const srTable = `<table class="visually-hidden">
+  <caption>Campus count and IT MW by build status</caption>
+  <thead><tr><th scope="col">Status</th><th scope="col">Sites</th><th scope="col">IT MW</th></tr></thead>
+  <tbody>
+${rows.map((r) => `    <tr><th scope="row">${escapeHtml(r.status)}</th><td>${escapeHtml(String(r.count))}</td><td>${escapeHtml(formatGw(r.mw))}</td></tr>`).join("\n")}
+  </tbody>
+</table>`;
+	return `<div class="capex-funnel" role="group" aria-label="Build status funnel">
+${visual}
+${srTable}
 </div>`;
 }
 
@@ -675,7 +689,7 @@ function scopeBadge(scope) {
 /** @param {CapexMapData} data */
 export function top10Html(data) {
 	const rows = computeTop10(data);
-	return `<table class="capex-table" data-capex-sortable>
+	const table = `<table class="capex-table" data-capex-sortable>
   <caption class="visually-hidden">Top campuses by capex</caption>
   <thead><tr><th scope="col" data-sort="name">Campus</th><th scope="col" data-sort="state">State</th><th scope="col" data-sort="mw">MW</th><th scope="col" data-sort="capex_bn">Capex</th><th scope="col">Scope</th><th scope="col">Map</th></tr></thead>
   <tbody>
@@ -699,6 +713,7 @@ ${rows
 	.join("\n")}
   </tbody>
 </table>`;
+	return tableScrollWrap(table, "Top ten campuses by announced capex");
 }
 
 /** @param {CapexMapData} data */
@@ -713,23 +728,26 @@ export function securedBarsHtml(data) {
 		return `<p class="capex-empty">No issuer published secured, contracted and live MW in one table for this cut.</p>`;
 	}
 	const scale = heightScale(rows.flatMap((r) => [Number(r.secured_mw) || 0, Number(r.contracted_mw) || 0, Number(r.live_mw) || 0]));
-	return `<div class="capex-secured">
-${rows
-	.map((r) => {
-		const a = scale(r.secured_mw);
-		const b = scale(r.contracted_mw);
-		const c = scale(r.live_mw);
-		const bar = (/** @type {number} */ ht, /** @type {string} */ cls) => {
-			const y = 80 - ht;
-			return `<svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar ${cls}" x="0" y="${y}" width="12" height="${ht}" rx="1"/></svg>`;
-		};
-		return `  <div class="capex-secured-row">
+	const body = rows
+		.map((r) => {
+			const a = scale(r.secured_mw);
+			const b = scale(r.contracted_mw);
+			const c = scale(r.live_mw);
+			const bar = (/** @type {number} */ ht, /** @type {string} */ cls) => {
+				const y = 80 - ht;
+				return `<svg class="capex-secured-bar-svg" width="12" height="80" aria-hidden="true"><rect class="capex-bar ${cls}" x="0" y="${y}" width="12" height="${ht}" rx="1"/></svg>`;
+			};
+			return `  <div class="capex-secured-row">
     <span class="capex-secured-ticker">${escapeHtml(r.ticker)}</span>
     <span class="capex-secured-bars">${bar(a, "secured")}${bar(b, "pipeline")}${bar(c, "live")}</span>
     <span class="capex-secured-meta">${escapeHtml(formatGw(r.secured_mw))} / ${escapeHtml(formatGw(r.contracted_mw))} / ${escapeHtml(formatGw(r.live_mw))}</span>
   </div>`;
-	})
-	.join("\n")}
+		})
+		.join("\n");
+	const srList = `<ul class="visually-hidden">${rows.map((r) => `<li>${escapeHtml(r.ticker)}: secured ${escapeHtml(formatGw(r.secured_mw))}, contracted ${escapeHtml(formatGw(r.contracted_mw))}, live ${escapeHtml(formatGw(r.live_mw))}</li>`).join("")}</ul>`;
+	return `<div class="capex-secured" role="group" aria-label="Secured, contracted and live MW by ticker">
+${body}
+${srList}
 </div>${undisclosed.length ? `<p class="capex-micro">Undisclosed in filings (map MW only): ${escapeHtml(undisclosed.map((r) => r.ticker).join(", "))}</p>` : ""}`;
 }
 
@@ -744,6 +762,36 @@ export function stateLeaderboardHtml(data) {
 	return `<ol class="capex-leaderboard">
 ${rows.map((r) => `  <li><span class="capex-leaderboard-st">${escapeHtml(r.state)}</span> <span class="capex-leaderboard-mw">${escapeHtml(formatGw(r.mw))}</span> <span class="capex-leaderboard-meta">${escapeHtml(plural(r.sites, "site", "sites"))} · ${escapeHtml(formatBn(r.capex_bn))}</span></li>`).join("\n")}
 </ol>`;
+}
+
+/** @param {CapexMapData} data */
+export function sitesIndexHtml(data) {
+	const sites = [...(data.sites || [])].sort((a, b) => siteCapexBn(b) - siteCapexBn(a));
+	if (!sites.length) return `<p class="capex-empty">No campuses in this cut.</p>`;
+	const table = `<table class="capex-table capex-sites-index">
+  <caption>All ${sites.length} mapped US AI data centre campuses</caption>
+  <thead><tr><th scope="col">Campus</th><th scope="col">State</th><th scope="col">Status</th><th scope="col">MW</th><th scope="col">Capex</th><th scope="col">Tickers</th><th scope="col">Water stress</th></tr></thead>
+  <tbody>
+${sites
+	.map((s) => {
+		const mw = s.mw_basis === "facility" ? sitePlannedMw(s) : siteItPlannedMw(s) || sitePlannedMw(s);
+		const cbn = siteCapexBn(s);
+		const tickers = (s.tickers || []).join(", ") || "—";
+		const stress = s.water_stress ? String(s.water_stress).replace("_", " ") : "—";
+		return `    <tr>
+      <td>${escapeHtml(s.name)}</td>
+      <td>${escapeHtml(s.state)}</td>
+      <td>${escapeHtml(s.status)}</td>
+      <td>${escapeHtml(formatGw(mw))}${s.mw_basis === "facility" ? " facility" : ""}</td>
+      <td>${cbn ? escapeHtml(formatBn(cbn)) : "—"}</td>
+      <td>${escapeHtml(tickers)}</td>
+      <td>${escapeHtml(stress)}</td>
+    </tr>`;
+	})
+	.join("\n")}
+  </tbody>
+</table>`;
+	return tableScrollWrap(table, "All mapped campuses");
 }
 
 /** @param {string} ticker @param {CapexMapData} data */
@@ -859,7 +907,7 @@ export function stressFlagsHtml(data) {
 	rows = [...rows, ...events];
 	rows.sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 8);
 	if (!rows.length) return `<p class="capex-empty">No paused or flagged campuses in this cut.</p>`;
-	return `<table class="capex-table capex-stress-table">
+	const table = `<table class="capex-table capex-stress-table">
   <caption class="visually-hidden">Stress and financing flags</caption>
   <thead><tr><th scope="col">Date</th><th scope="col">Campus</th><th scope="col">Kind</th><th scope="col">Detail</th><th scope="col">Confidence</th></tr></thead>
   <tbody>
@@ -878,6 +926,7 @@ ${rows
 	.join("\n")}
   </tbody>
 </table>`;
+	return tableScrollWrap(table, "Stalled, paused and cancelled campuses");
 }
 
 /** @param {CapexMapData} data */
@@ -893,7 +942,7 @@ export function changesHtml(data) {
 	}
 	const more = (data.changes || []).length - changes.length;
 	const siteById = new Map((data.sites || []).map((s) => [s.id, s]));
-	return `<table class="capex-table capex-changes-table">
+	const table = `<table class="capex-table capex-changes-table">
   <caption class="visually-hidden">Point-in-time field revisions</caption>
   <thead><tr><th scope="col">As-of</th><th scope="col">Known at (UTC)</th><th scope="col">Campus</th><th scope="col">Field</th><th scope="col">Prev</th><th scope="col">Next</th><th scope="col">Source</th></tr></thead>
   <tbody>
@@ -916,7 +965,8 @@ ${changes
 	})
 	.join("\n")}
   </tbody>
-</table>${more > 0 ? `<p class="capex-micro">${more} older revisions in capex-map.json.</p>` : ""}`;
+</table>`;
+	return `${tableScrollWrap(table, "Point-in-time field revisions")}${more > 0 ? `<p class="capex-micro">${more} older revisions in capex-map.json.</p>` : ""}`;
 }
 
 /** @param {CapexMapData} data */
@@ -931,14 +981,16 @@ export function secCapexHtml(data) {
 	const c30 = spend ? `${formatBn(spend.usd_bn)} SAAR (${formatMonth(spend.month)})` : "n/a";
 	const focus = new Set(["MSFT", "GOOGL", "AMZN", "META", "ORCL", "DLR", "EQIX", "APLD", "CORZ", "IREN", "WULF"]);
 	const tableRows = [...latestByTicker.values()].filter((r) => focus.has(r.ticker) && r.usd_bn > 0 && r.usd_bn < 40).sort((a, b) => b.usd_bn - a.usd_bn);
-	return `<p class="capex-section-intro">Discrete quarterly cash CapEx from SEC XBRL <code>PaymentsToAcquirePropertyPlantAndEquipment</code> (hyperscalers and listed hosts), against Census C30 physical construction at ${escapeHtml(c30)}.</p>
-<table class="capex-table">
+	const totalRows = (data.capex || []).length;
+	const table = `<table class="capex-table">
   <caption class="visually-hidden">Latest reported quarterly CapEx</caption>
   <thead><tr><th scope="col">Ticker</th><th scope="col">Period end</th><th scope="col">Filed</th><th scope="col">CapEx ($bn)</th><th scope="col">Known at</th></tr></thead>
   <tbody>
 ${tableRows.map((r) => `    <tr><td>${escapeHtml(r.ticker)}</td><td>${escapeHtml(r.period_end || "")}</td><td>${escapeHtml(r.filed || "")}</td><td>${escapeHtml(formatBn(r.usd_bn))}</td><td>${escapeHtml(r.known_at || "")}</td></tr>`).join("\n")}
   </tbody>
 </table>`;
+	return `<p class="capex-section-intro">${totalRows} quarterly CapEx rows in capex-map.json. Sample below: latest filing per focus ticker from SEC XBRL <code>PaymentsToAcquirePropertyPlantAndEquipment</code>, against Census C30 physical construction at ${escapeHtml(c30)}.</p>
+${tableScrollWrap(table, "Latest quarterly cash CapEx by ticker")}`;
 }
 
 /** @param {CapexMapData} data */
@@ -1005,9 +1057,20 @@ export function constructionChartSvg(data) {
 			return `<rect class="capex-spend-bar" x="${x.toFixed(1)}" y="${y}" width="${Math.max(2, step - 1).toFixed(1)}" height="${bh}" data-month="${escapeHtml(r.month)}"><title>${escapeHtml(formatMonth(r.month))}: ${escapeHtml(formatBn(r.usd_bn))}</title></rect>`;
 		})
 		.join("");
-	return `<svg class="capex-spend-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Monthly datacentre construction spend">
+	const latest = rows.slice(-1)[0];
+	const srTable = `<table class="visually-hidden">
+  <caption>US private data centre construction put in place, monthly SAAR ($bn)</caption>
+  <thead><tr><th scope="col">Month</th><th scope="col">$bn SAAR</th></tr></thead>
+  <tbody>
+${rows.map((r) => `    <tr><th scope="row">${escapeHtml(formatMonth(r.month))}</th><td>${escapeHtml(formatBn(r.usd_bn))}</td></tr>`).join("\n")}
+  </tbody>
+</table>`;
+	return `<figure class="capex-spend-figure">
+<svg class="capex-spend-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Monthly US private data centre construction spend, latest ${escapeHtml(formatMonth(latest?.month || ""))} at ${escapeHtml(formatBn(latest?.usd_bn || 0))}">
 ${bars}
-</svg>`;
+</svg>
+${srTable}
+</figure>`;
 }
 
 /** @param {CapexMapData} data @param {CapexSite[]} [filtered] */

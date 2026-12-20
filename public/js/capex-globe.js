@@ -5,7 +5,7 @@
  */
 import * as THREE from "three";
 import { MapControls } from "three/examples/jsm/controls/MapControls.js";
-import { formatBn, formatGw, formatMonth, parseHash, serialiseHash, siteCapexBn, siteIsTroubled, siteItPlannedMw, sitePlannedMw, statusColor } from "./capex-render.js?v=875a952d1c55";
+import { formatBn, formatGw, formatMonth, parseHash, serialiseHash, siteCapexBn, siteIsTroubled, siteItPlannedMw, sitePlannedMw, statusColor } from "./capex-render.js?v=f1537cbe46a6";
 import { prefersReducedMotion } from "./motion.js?v=439279e0bba4";
 
 /** @typedef {import("./capex-render.js").CapexSite} CapexSite */
@@ -564,10 +564,16 @@ function createControls(data, map, root) {
 		stopPlay();
 		apply(true);
 	});
-	const timeline = button("Play Build-Out", () => {
+	const motionOff = prefersReducedMotion();
+	const timeline = button(motionOff ? "Step Build-Out" : "Play Build-Out", () => {
 		if (playing) return stopPlay();
 		if (Number(slider.value) >= max) slider.value = "0";
 		apply();
+		if (motionOff) {
+			slider.value = String(Math.min(max, Number(slider.value) + 1));
+			apply(true);
+			return;
+		}
 		timeline.textContent = "Pause";
 		playing = setInterval(() => {
 			slider.value = String(Number(slider.value) + 1);
@@ -576,6 +582,10 @@ function createControls(data, map, root) {
 		}, 180);
 	});
 	const tour = button("Tour the Biggest", () => {
+		if (motionOff) {
+			tour.textContent = "Tour the Biggest";
+			return;
+		}
 		tour.textContent = map.tour() ? "Stop Tour" : "Tour the Biggest";
 	});
 	panel.querySelector(".capex-map-actions")?.append(
