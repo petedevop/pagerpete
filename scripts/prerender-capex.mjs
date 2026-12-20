@@ -10,17 +10,20 @@ import {
 	changesHtml,
 	constructionChartSvg,
 	contextCards,
+	domainArchitectureHtml,
 	downloadsHtml,
 	findingsHtml,
 	funnelHtml,
 	globeTrimData,
 	headlineTiles,
 	methodologyHtml,
+	secCapexHtml,
 	spotlightsHtml,
 	stateLeaderboardHtml,
 	stressEventsHtml,
 	tickerExposureHtml,
 	top10Html,
+	waterRiskHtml,
 } from "../public/js/capex-render.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -33,7 +36,9 @@ const OUT_DATA = path.join(ROOT, "public/case-studies/ai-datacentres/data");
 const SECTIONS = [
 	["HEADLINE_TILES", headlineTiles],
 	["CONTEXT_MONEY", (d) => contextCards(d, "money")],
+	["SEC_CAPEX", secCapexHtml],
 	["CONTEXT_GRID", (d) => contextCards(d, "grid")],
+	["WATER_RISK", waterRiskHtml],
 	["FUNNEL", funnelHtml],
 	["TOP10", top10Html],
 	["TICKER_EXPOSURE", tickerExposureHtml],
@@ -44,6 +49,7 @@ const SECTIONS = [
 	["CONSTRUCTION_CHART", constructionChartSvg],
 	["FINDINGS", findingsHtml],
 	["DOWNLOADS", downloadsHtml],
+	["DOMAIN_ARCH", () => domainArchitectureHtml()],
 	["METHODOLOGY", methodologyHtml],
 ];
 

@@ -1,7 +1,7 @@
 # Capex map build summary
 
-Generated: 2026-12-17T03:34:04Z
-as_of: 2026-12-14
+Generated: 2026-12-20T00:20:02Z
+as_of: 2026-12-16
 Sites: 41 ({'construction': 17, 'operating': 19, 'paused': 4, 'announced': 1})
 
 ## Totals (IT MW basis where mw_basis=it)

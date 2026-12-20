@@ -6,6 +6,10 @@ install:
 	@test -d .venv || uv venv .venv
 	uv pip install -e ".[dev]"
 
+SEC_USER_AGENT ?= PagerPete pete@pagerpete.com
+
+export SEC_USER_AGENT
+
 fetch:
 	$(PY) -m capex fetch
 

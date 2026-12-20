@@ -6,6 +6,8 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 
 from capex.aqueduct_join import attach_water_stress
+from capex.capex_scope import infer_capex_scope
+from capex.context_build import merge_context
 from capex.curated_load import (
     load_context,
     load_flags,
@@ -18,9 +20,9 @@ from capex.eia_parse import parse_generators
 from capex.epoch_map import epoch_to_sites
 from capex.fetch.census_c30 import load_construction_spend
 from capex.fetch.common import latest_cached_file
-from capex.fetch.sec_xbrl import quarters_from_companyfacts
 from capex.outputs import write_csv, write_dictionary, write_summary
 from capex.resolve import apply_flags, iter_changes, merge_sites, tickers_for_site
+from capex.sec_load import load_sec_capex_quarters
 from capex.validate import validate_payload
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,6 +31,30 @@ NOTES = ROOT / "NOTES.md"
 
 
 def _previous_map() -> dict | None:
+    candidates: list[Path] = []
+    try:
+        raw_prev = subprocess.check_output(
+            ["git", "show", "HEAD:content/capex/capex-map.json"],
+            cwd=ROOT.parent,
+            stderr=subprocess.DEVNULL,
+        )
+        prev_path = ROOT / "site-data" / ".git-prev-capex-map.json"
+        prev_path.write_bytes(raw_prev)
+        candidates.append(prev_path)
+    except (subprocess.CalledProcessError, FileNotFoundError, OSError):
+        pass
+    candidates.extend(
+        [
+            ROOT / "site-data" / "capex-map.json.prev",
+            ROOT.parent / "content" / "capex" / "capex-map.json",
+        ]
+    )
+    for path in candidates:
+        if path.is_file():
+            try:
+                return json.loads(path.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                continue
     try:
         raw = subprocess.check_output(
             ["git", "show", "HEAD:capex/site-data/capex-map.json"],
@@ -79,6 +105,7 @@ def run_build() -> Path:
         site.setdefault("mw_operating", None)
         site.setdefault("mw_planned", None)
         site.setdefault("mw_basis", site.get("mw_basis"))
+        site.setdefault("capex_scope", infer_capex_scope(site))
         site.setdefault("capex_usd_bn", None)
         site.setdefault("first_power", None)
         site.setdefault("announced", None)
@@ -86,7 +113,6 @@ def run_build() -> Path:
     ticker_map = load_tickers()
     for site in sites:
         site["tickers"] = tickers_for_site(site, ticker_map)
-
     aqueduct_dir = ROOT / "data" / "raw" / "aqueduct" / run_date
     if not aqueduct_dir.is_dir():
         ad = latest_cached_file("aqueduct", "SKIPPED")
@@ -105,14 +131,15 @@ def run_build() -> Path:
     c30_file = latest_cached_file("census_c30", "privsatime.xlsx")
     construction_spend = load_construction_spend(c30_file.parent) if c30_file else []
 
-    capex_rows: list[dict] = []
-    sec_dir = ROOT / "data" / "raw" / "sec_xbrl"
-    if sec_dir.is_dir():
-        for jf in sorted(sec_dir.glob("*.json")):
-            if jf.stem.endswith(".missing"):
-                continue
-            payload = json.loads(jf.read_text(encoding="utf-8"))
-            capex_rows.extend(quarters_from_companyfacts(payload, jf.stem.upper()))
+    capex_rows = load_sec_capex_quarters(ROOT / "data" / "raw" / "sec_xbrl")
+
+    eia_retrieved = eia_x.parent.name if eia_x else run_date
+    context = merge_context(
+        load_context(),
+        construction_spend=construction_spend,
+        generators=generators,
+        eia_retrieved=eia_retrieved,
+    )
 
     prev = _previous_map()
     old_by_id = {s["id"]: s for s in (prev or {}).get("sites", [])}
@@ -124,7 +151,9 @@ def run_build() -> Path:
 
     sites.sort(key=lambda s: (s["state"], s["id"]))
     new_by_id = {s["id"]: s for s in sites}
-    changes = list(iter_changes(old_by_id, new_by_id)) if prev else []
+    changes = (
+        list(iter_changes(old_by_id, new_by_id, as_of=run_date, generated_at=now)) if prev else []
+    )
 
     sources = [
         {
@@ -165,11 +194,21 @@ def run_build() -> Path:
                 "retrieved": run_date,
             }
         )
+    if any(s.get("water_stress") for s in sites):
+        sources.append(
+            {
+                "id": "wri_aqueduct40",
+                "name": "WRI Aqueduct 4.0 baseline water stress",
+                "url": "https://www.wri.org/data/aqueduct-global-maps-40-data",
+                "licence": "CC-BY 4.0",
+                "retrieved": run_date,
+            }
+        )
 
     payload = {
-        "schema": 1,
+        "schema": 2,
         "generated_at": now,
-        "as_of": _as_of([sites, construction_spend, capex_rows, load_context()]),
+        "as_of": _as_of([sites, construction_spend, capex_rows, context]),
         "sources": sources,
         "sites": sites,
         "events": extra_events,
@@ -177,7 +216,7 @@ def run_build() -> Path:
         "generators": generators,
         "nuclear_deals": load_nuclear(),
         "ticker_power": load_ticker_power(),
-        "context": load_context(),
+        "context": context,
         "construction_spend": construction_spend,
         "capex": sorted(capex_rows, key=lambda r: (r["ticker"], r["period_end"]), reverse=True),
     }

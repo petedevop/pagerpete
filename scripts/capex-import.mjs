@@ -19,8 +19,8 @@ for (const f of FILES) {
 const data = JSON.parse(
 	readFileSync(path.join(DEST, "capex-map.json"), "utf8"),
 );
-if (data.schema !== 1) {
-	console.error("capex-import: expected schema 1");
+if (data.schema !== 2) {
+	console.error("capex-import: expected schema 2");
 	process.exit(1);
 }
 if (Object.hasOwn(data, "fixture")) {

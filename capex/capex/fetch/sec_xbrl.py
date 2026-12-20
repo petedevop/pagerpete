@@ -8,12 +8,16 @@ import httpx
 
 from capex.fetch.common import cache_dir
 
+DEFAULT_USER_AGENT = "PagerPete pete@pagerpete.com"
+
 CIKS = {
     "MSFT": "0000789019",
     "GOOGL": "0001652044",
     "AMZN": "0001018724",
     "META": "0001326801",
     "ORCL": "0001341439",
+    "DLR": "0001297996",
+    "EQIX": "0001101239",
     "CRWV": "0001769628",
     "NBIS": "0001995807",
     "IREN": "0001878848",
@@ -32,13 +36,9 @@ CONCEPTS = [
 
 def fetch(*, refresh: bool = False) -> Path:
     dest_dir = cache_dir("sec_xbrl")
-    ua = os.environ.get("SEC_USER_AGENT", "").strip()
-    if not ua:
-        print("sec_xbrl: skipped — set SEC_USER_AGENT per SEC fair access policy")
-        (dest_dir / "SKIPPED").write_text("SEC_USER_AGENT unset\n", encoding="utf-8")
-        return dest_dir
-
+    ua = os.environ.get("SEC_USER_AGENT", "").strip() or DEFAULT_USER_AGENT
     headers = {"User-Agent": ua, "Accept-Encoding": "gzip, deflate"}
+    (dest_dir / "SKIPPED").unlink(missing_ok=True)
     for ticker, cik in CIKS.items():
         out = dest_dir / f"{ticker}.json"
         if out.is_file() and not refresh:
@@ -87,8 +87,14 @@ def quarters_from_companyfacts(payload: dict, ticker: str) -> list[dict]:
             )
         break
 
-    by_fy: dict[int, list[dict]] = {}
+    deduped: dict[tuple[int, str], dict] = {}
     for r in rows:
+        key = (r["fy"], r["fp"])
+        if key not in deduped or r["filed"] > deduped[key]["filed"]:
+            deduped[key] = r
+
+    by_fy: dict[int, list[dict]] = {}
+    for r in deduped.values():
         by_fy.setdefault(r["fy"], []).append(r)
 
     quarters: list[dict] = []
@@ -101,13 +107,24 @@ def quarters_from_companyfacts(payload: dict, ticker: str) -> list[dict]:
             else:
                 q_val = r["ytd_usd"] - prev
                 prev = r["ytd_usd"]
+            if q_val < 0:
+                continue
+            filed = r["filed"]
+            known_at = f"{filed}T00:00:00Z" if filed and "T" not in filed else filed
             quarters.append(
                 {
                     "ticker": ticker,
                     "period_end": r["end"],
-                    "filed": r["filed"],
+                    "filed": filed,
+                    "known_at": known_at,
                     "usd_bn": round(q_val / 1e9, 3),
                 }
             )
-    quarters.sort(key=lambda q: (q["period_end"], q["filed"]), reverse=True)
+
+    by_end: dict[str, dict] = {}
+    for q in quarters:
+        pe = q["period_end"]
+        if pe not in by_end or q["filed"] > by_end[pe]["filed"]:
+            by_end[pe] = q
+    quarters = sorted(by_end.values(), key=lambda q: (q["period_end"], q["filed"]), reverse=True)
     return quarters[:12]

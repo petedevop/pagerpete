@@ -422,3 +422,38 @@ rect.capex-funnel-bar.capex-tone-accent {
 .capex-empty {
   color: var(--text-muted);
 }
+
+.capex-domain-grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+}
+
+.capex-domain-card {
+  padding: var(--space-2);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+}
+
+.capex-domain-k {
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  color: var(--text-muted);
+  margin: 0 0 var(--space-1);
+}
+
+.capex-domain-title {
+  font-size: 1rem;
+  margin: 0 0 var(--space-1);
+}
+
+.capex-domain-body {
+  margin: 0;
+  font-size: var(--text-small);
+}
+
+.capex-context-note {
+  font-size: var(--text-small);
+  color: var(--text-muted);
+  margin: 0 0 var(--space-1);
+}

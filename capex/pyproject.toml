@@ -9,6 +9,7 @@ dependencies = [
     "pyyaml==6.0.2",
     "jsonschema==4.23.0",
     "shapely>=2.2.0",
+    "pyshp>=2.3.7",
 ]
 
 [project.optional-dependencies]

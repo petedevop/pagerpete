@@ -22,6 +22,7 @@ def write_csv(path: Path, sites: list[dict], as_of: str) -> None:
         "mw_planned",
         "mw_operating",
         "mw_basis",
+        "capex_scope",
         "capex_usd_bn",
         "first_power",
         "announced",
@@ -57,6 +58,7 @@ def write_csv(path: Path, sites: list[dict], as_of: str) -> None:
                     "mw_planned": s.get("mw_planned"),
                     "mw_operating": s.get("mw_operating"),
                     "mw_basis": s.get("mw_basis"),
+                    "capex_scope": s.get("capex_scope"),
                     "capex_usd_bn": s.get("capex_usd_bn"),
                     "first_power": s.get("first_power"),
                     "announced": s.get("announced"),
@@ -72,27 +74,11 @@ def write_csv(path: Path, sites: list[dict], as_of: str) -> None:
 
 
 def write_dictionary(path: Path) -> None:
-    path.write_text(
-        """# Capex map data dictionary (schema v1)
-
-| Field | Meaning | Unit / values | Source |
-|-------|---------|---------------|--------|
-| id | Stable site slug | `us-<st>-<place>-<name>` | Pipeline |
-| mw_planned | Announced or estimated capacity | MW (IT or facility; see mw_basis) | Epoch AI, company filings |
-| mw_operating | Capacity treated as live | MW | Epoch timelines, company filings |
-| mw_basis | Capacity type | `it`, `facility`, or null | Documented per site |
-| capex_usd_bn | Announced investment | USD billions | Epoch cost model, press/filings |
-| status | Build stage | announced, permitted, construction, operating, paused, cancelled | Epoch + curated events |
-| power | On-site sources | grid, gas_onsite, nuclear_ppa, … | Permits, Epoch, curated |
-| financing | Funding mix | balance_sheet, project_debt, … | Press, filings (curated) |
-| water_stress | WRI Aqueduct baseline | low … extremely_high or null | WRI Aqueduct 4.0 (when joined) |
-| flags | Dated trouble/financing events | see schema | Primary, press, or social (unverified) |
-| sources | Provenance | source id or URL | — |
-
-Known gaps: SEC capex omitted when `SEC_USER_AGENT` unset; water stress null when Aqueduct shapefile not cached; EIA gas list trimmed to ≥100 MW plants for JSON size.
-""",
-        encoding="utf-8",
-    )
+    repo_dict = path.resolve().parents[2] / "content" / "capex" / "DATA-DICTIONARY.md"
+    if repo_dict.is_file():
+        path.write_text(repo_dict.read_text(encoding="utf-8"), encoding="utf-8")
+    else:
+        path.write_text("# Capex map data dictionary — see content/capex/DATA-DICTIONARY.md\n", encoding="utf-8")
 
 
 def write_summary(

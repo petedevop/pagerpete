@@ -31,7 +31,7 @@ export function pageGzipBudget(pageRel) {
 /** Total gzip of shipped scripts under public/js/ (see check-site.mjs). */
 export const JS_GZIP_BUDGET = 41 * 1024;
 /** Prerendered research pages (heavy static tables, still noindex). */
-export const RESEARCH_PAGE_GZIP_BUDGET = 52 * 1024;
+export const RESEARCH_PAGE_GZIP_BUDGET = 53 * 1024;
 export const RESEARCH_LAYOUT_PAGES = new Set([
 	"case-studies/ai-datacentres/index.html",
 ]);

@@ -87,9 +87,12 @@ def parse_generators(xlsx: Path, sites: list[dict], tickers_map: dict) -> list[d
             for name, meta in tickers_map.items():
                 if name.lower() in owner.lower():
                     tickers.append(meta["ticker"])
+            eia_status = str(status_code or "").strip().upper()
             records.append(
                 {
                     "id": gid,
+                    "plant_id": str(plant_id or ""),
+                    "eia_status": eia_status,
                     "name": str(col(row, "Plant Name") or ""),
                     "state": str(state or ""),
                     "lat": round_coord(float(lat)),
@@ -119,6 +122,9 @@ def parse_generators(xlsx: Path, sites: list[dict], tickers_map: dict) -> list[d
         else:
             agg[key]["mw"] += g["mw"]
             agg[key]["id"] = f"eia-{g['state']}-{key[2]}-{agg[key]['mw']}"[:40]
+            if g.get("plant_id") and g["plant_id"] not in str(agg[key].get("plant_id", "")):
+                prev = str(agg[key].get("plant_id") or "")
+                agg[key]["plant_id"] = f"{prev},{g['plant_id']}".strip(",")[:60]
 
     out = list(agg.values())
     for g in out:

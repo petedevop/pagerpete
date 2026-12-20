@@ -1,6 +1,6 @@
 {
 	"fixture": true,
-	"schema": 1,
+	"schema": 2,
 	"generated_at": "2026-12-16T18:00:00Z",
 	"as_of": "2026-12-16",
 	"sources": [
@@ -42,7 +42,8 @@
 				}
 			],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-va-sample-01",
@@ -72,7 +73,8 @@
 				}
 			],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-oh-sample-02",
@@ -95,7 +97,8 @@
 			"financing": ["private_credit", "lease"],
 			"flags": [],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-az-sample-03",
@@ -118,7 +121,8 @@
 			"financing": ["unknown"],
 			"flags": [],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-nv-sample-04",
@@ -148,7 +152,8 @@
 				}
 			],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-or-sample-05",
@@ -178,7 +183,8 @@
 				}
 			],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-ga-sample-06",
@@ -201,7 +207,8 @@
 			"financing": ["private_credit", "lease"],
 			"flags": [],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-pa-sample-07",
@@ -224,7 +231,8 @@
 			"financing": ["unknown"],
 			"flags": [],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-wa-sample-08",
@@ -247,7 +255,8 @@
 			"financing": ["project_debt", "lease"],
 			"flags": [],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-il-sample-09",
@@ -270,7 +279,8 @@
 			"financing": ["balance_sheet"],
 			"flags": [],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-nm-sample-10",
@@ -300,7 +310,8 @@
 				}
 			],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-nc-sample-11",
@@ -330,7 +341,8 @@
 				}
 			],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-tx-sample-12",
@@ -353,7 +365,8 @@
 			"financing": ["project_debt", "lease"],
 			"flags": [],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-va-sample-13",
@@ -376,7 +389,8 @@
 			"financing": ["balance_sheet"],
 			"flags": [],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-oh-sample-14",
@@ -399,7 +413,8 @@
 			"financing": ["private_credit", "lease"],
 			"flags": [],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-az-sample-15",
@@ -422,7 +437,8 @@
 			"financing": ["unknown"],
 			"flags": [],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-nv-sample-16",
@@ -452,7 +468,8 @@
 				}
 			],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-or-sample-17",
@@ -482,7 +499,8 @@
 				}
 			],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-ga-sample-18",
@@ -505,7 +523,8 @@
 			"financing": ["private_credit", "lease"],
 			"flags": [],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-pa-sample-19",
@@ -528,7 +547,8 @@
 			"financing": ["unknown"],
 			"flags": [],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-wa-sample-20",
@@ -551,7 +571,8 @@
 			"financing": ["project_debt", "lease"],
 			"flags": [],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-il-sample-21",
@@ -574,7 +595,8 @@
 			"financing": ["balance_sheet"],
 			"flags": [],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-nm-sample-22",
@@ -604,7 +626,8 @@
 				}
 			],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-nc-sample-23",
@@ -634,7 +657,8 @@
 				}
 			],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		},
 		{
 			"id": "us-tx-sample-24",
@@ -657,7 +681,8 @@
 			"financing": ["project_debt", "lease"],
 			"flags": [],
 			"sources": ["epoch", "https://example.com/fixture/site"],
-			"first_seen": "2026-12-16"
+			"first_seen": "2026-12-16",
+			"capex_scope": "powered_shell"
 		}
 	],
 	"events": [
@@ -692,25 +717,45 @@
 			"site": "us-tx-abilene-stargate",
 			"field": "status",
 			"from": "announced",
-			"to": "construction"
+			"to": "construction",
+			"prev": "announced",
+			"next": "construction",
+			"as_of_date": "2026-12-16",
+			"known_at": "2026-12-16T18:00:00Z",
+			"source_url": null
 		},
 		{
 			"site": "us-va-sample-01",
 			"field": "mw_planned",
 			"from": "400",
-			"to": "450"
+			"to": "450",
+			"prev": "400",
+			"next": "450",
+			"as_of_date": "2026-12-16",
+			"known_at": "2026-12-16T18:00:00Z",
+			"source_url": null
 		},
 		{
 			"site": "us-oh-sample-02",
 			"field": "capex_usd_bn",
 			"from": "1.2",
-			"to": "1.4"
+			"to": "1.4",
+			"prev": "1.2",
+			"next": "1.4",
+			"as_of_date": "2026-12-16",
+			"known_at": "2026-12-16T18:00:00Z",
+			"source_url": null
 		},
 		{
 			"site": "us-tx-abilene-stargate",
 			"field": "flags",
 			"from": null,
-			"to": "added"
+			"to": "added",
+			"prev": null,
+			"next": "added",
+			"as_of_date": "2026-12-16",
+			"known_at": "2026-12-16T18:00:00Z",
+			"source_url": null
 		}
 	],
 	"generators": [
@@ -726,7 +771,9 @@
 			"online": "2027-01",
 			"near_site": "us-tx-abilene-stargate",
 			"owner": "Fixture Power Co",
-			"tickers": ["VST"]
+			"tickers": ["VST"],
+			"plant_id": "0",
+			"eia_status": "P"
 		},
 		{
 			"id": "eia-fixture-1",
@@ -740,7 +787,9 @@
 			"online": "2027-02",
 			"near_site": "us-va-sample-01",
 			"owner": "Fixture Power Co",
-			"tickers": []
+			"tickers": [],
+			"plant_id": "0",
+			"eia_status": "P"
 		},
 		{
 			"id": "eia-fixture-2",
@@ -754,7 +803,9 @@
 			"online": "2027-03",
 			"near_site": "us-oh-sample-02",
 			"owner": "Fixture Power Co",
-			"tickers": []
+			"tickers": [],
+			"plant_id": "0",
+			"eia_status": "P"
 		},
 		{
 			"id": "eia-fixture-3",
@@ -768,7 +819,9 @@
 			"online": "2027-04",
 			"near_site": "us-az-sample-03",
 			"owner": "Fixture Power Co",
-			"tickers": ["VST"]
+			"tickers": ["VST"],
+			"plant_id": "0",
+			"eia_status": "P"
 		},
 		{
 			"id": "eia-fixture-4",
@@ -782,7 +835,9 @@
 			"online": "2027-05",
 			"near_site": "us-nv-sample-04",
 			"owner": "Fixture Power Co",
-			"tickers": []
+			"tickers": [],
+			"plant_id": "0",
+			"eia_status": "P"
 		},
 		{
 			"id": "eia-fixture-5",
@@ -796,7 +851,9 @@
 			"online": "2027-06",
 			"near_site": "us-or-sample-05",
 			"owner": "Fixture Power Co",
-			"tickers": []
+			"tickers": [],
+			"plant_id": "0",
+			"eia_status": "P"
 		},
 		{
 			"id": "eia-fixture-6",
@@ -810,7 +867,9 @@
 			"online": "2027-07",
 			"near_site": "us-ga-sample-06",
 			"owner": "Fixture Power Co",
-			"tickers": ["VST"]
+			"tickers": ["VST"],
+			"plant_id": "0",
+			"eia_status": "P"
 		},
 		{
 			"id": "eia-fixture-7",
@@ -824,7 +883,9 @@
 			"online": "2027-08",
 			"near_site": "us-pa-sample-07",
 			"owner": "Fixture Power Co",
-			"tickers": []
+			"tickers": [],
+			"plant_id": "0",
+			"eia_status": "P"
 		},
 		{
 			"id": "eia-fixture-8",
@@ -838,7 +899,9 @@
 			"online": "2027-09",
 			"near_site": "us-wa-sample-08",
 			"owner": "Fixture Power Co",
-			"tickers": []
+			"tickers": [],
+			"plant_id": "0",
+			"eia_status": "P"
 		},
 		{
 			"id": "eia-fixture-9",
@@ -852,7 +915,9 @@
 			"online": "2027-10",
 			"near_site": "us-il-sample-09",
 			"owner": "Fixture Power Co",
-			"tickers": ["VST"]
+			"tickers": ["VST"],
+			"plant_id": "0",
+			"eia_status": "P"
 		}
 	],
 	"nuclear_deals": [
@@ -1146,13 +1211,15 @@
 			"ticker": "MSFT",
 			"period_end": "2026-09-30",
 			"filed": "2026-10-29",
-			"usd_bn": 19.4
+			"usd_bn": 19.4,
+			"known_at": "2026-10-29T00:00:00Z"
 		},
 		{
 			"ticker": "ORCL",
 			"period_end": "2026-08-31",
 			"filed": "2026-09-12",
-			"usd_bn": 4.2
+			"usd_bn": 4.2,
+			"known_at": "2026-09-12T00:00:00Z"
 		}
 	]
 }

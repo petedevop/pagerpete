@@ -104,22 +104,76 @@ def tickers_for_site(site: dict, ticker_map: dict) -> list[str]:
     return sorted(set(tickers))
 
 
+def _source_url(site: dict) -> str | None:
+    for u in site.get("sources") or []:
+        if isinstance(u, str) and u.startswith("http"):
+            return u
+    return None
+
+
 def iter_changes(
     old_sites: dict[str, dict],
     new_sites: dict[str, dict],
+    *,
+    as_of: str,
+    generated_at: str,
 ) -> Iterable[dict]:
     old_ids = set(old_sites)
     new_ids = set(new_sites)
     for sid in sorted(new_ids - old_ids):
-        yield {"site": sid, "field": "site", "from": None, "to": "added"}
+        n = new_sites[sid]
+        yield {
+            "site": sid,
+            "field": "site",
+            "prev": None,
+            "next": "added",
+            "from": None,
+            "to": "added",
+            "as_of_date": as_of,
+            "known_at": generated_at,
+            "source_url": _source_url(n),
+        }
     for sid in sorted(old_ids - new_ids):
-        yield {"site": sid, "field": "site", "from": "present", "to": "removed"}
+        yield {
+            "site": sid,
+            "field": "site",
+            "prev": "present",
+            "next": "removed",
+            "from": "present",
+            "to": "removed",
+            "as_of_date": as_of,
+            "known_at": generated_at,
+            "source_url": None,
+        }
+    track = ("status", "mw_planned", "mw_operating", "capex_usd_bn", "water_stress", "capex_scope")
     for sid in sorted(old_ids & new_ids):
         o, n = old_sites[sid], new_sites[sid]
-        for field in ("status", "mw_planned", "mw_operating", "capex_usd_bn"):
+        src = _source_url(n)
+        for field in track:
             if o.get(field) != n.get(field):
-                yield {"site": sid, "field": field, "from": o.get(field), "to": n.get(field)}
+                prev, nxt = o.get(field), n.get(field)
+                yield {
+                    "site": sid,
+                    "field": field,
+                    "prev": prev,
+                    "next": nxt,
+                    "from": prev,
+                    "to": nxt,
+                    "as_of_date": as_of,
+                    "known_at": generated_at,
+                    "source_url": src,
+                }
         old_flags = {(f.get("date"), f.get("kind")) for f in o.get("flags") or []}
         new_flags = {(f.get("date"), f.get("kind")) for f in n.get("flags") or []}
         if new_flags - old_flags:
-            yield {"site": sid, "field": "flags", "from": len(old_flags), "to": len(new_flags)}
+            yield {
+                "site": sid,
+                "field": "flags",
+                "prev": len(old_flags),
+                "next": len(new_flags),
+                "from": len(old_flags),
+                "to": len(new_flags),
+                "as_of_date": as_of,
+                "known_at": generated_at,
+                "source_url": src,
+            }

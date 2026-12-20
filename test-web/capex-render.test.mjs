@@ -50,7 +50,7 @@ describe("capex-render fixtures", () => {
 	it("fixture metadata and coverage", async () => {
 		const data = await load();
 		assert.equal(data.fixture, true);
-		assert.equal(data.schema, 1);
+		assert.equal(data.schema, 2);
 		assert.ok(data.sites.length >= 25);
 		const states = new Set(data.sites.map((s) => s.state));
 		assert.ok(states.size >= 10);
@@ -101,6 +101,13 @@ describe("capex-render fixtures", () => {
 		const data = await load();
 		const rows = computeFunnel(data);
 		assert.ok(rows.some((r) => r.status === "construction" && r.count > 0));
+	});
+
+	it("computeFunnel MW matches IT headline total", async () => {
+		const data = await load();
+		const tiles = computeHeadlineTiles(data);
+		const funnelMw = computeFunnel(data).reduce((a, r) => a + r.mw, 0);
+		assert.ok(Math.abs(funnelMw - tiles.plannedMw) < 1);
 	});
 
 	it("computeTop10 orders by capex", async () => {
@@ -187,7 +194,7 @@ describe("capex-render HTML", () => {
 		assert.match(headlineTiles(data), /capex-tiles/);
 		assert.match(contextCards(data, "money"), /data-group="money"/);
 		assert.match(constructionChartSvg(data), /<svg/);
-		assert.match(stressEventsHtml(data), /Fixture lender/);
+		assert.match(stressEventsHtml(data), /Fixture lender|fixture pause/i);
 		assert.match(changesHtml(data), /status/);
 		assert.match(spotlightsHtml(data), /Oracle/);
 	});

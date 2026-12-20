@@ -21,6 +21,7 @@ import { escapeHtml } from "./escape.js?v=83de26f862d2";
  * @property {number} [mw_planned]
  * @property {number|null} [mw_operating]
  * @property {string|null} [mw_basis]
+ * @property {string} [capex_scope]
  * @property {number|null} [capex_usd_bn]
  * @property {number} [mw]
  * @property {number} [capex_bn]
@@ -33,6 +34,7 @@ import { escapeHtml } from "./escape.js?v=83de26f862d2";
  * @property {string|null} [announced]
  * @property {string|null} [first_power]
  * @property {CapexSiteFlag[]} [flags]
+ * @property {string[]} [sources]
  * @property {boolean} [flagged]
  * @property {boolean} [troubled]
  * @property {string} [online_month]
@@ -56,6 +58,12 @@ export function siteOperatingMw(s) {
 /** @param {CapexSite} s */
 export function siteItPlannedMw(s) {
 	if (s.mw_basis === "facility") return 0;
+	return sitePlannedMw(s);
+}
+
+/** @param {CapexSite} s */
+export function siteFacilityPlannedMw(s) {
+	if (s.mw_basis !== "facility") return 0;
 	return sitePlannedMw(s);
 }
 
@@ -121,6 +129,11 @@ export function siteHasTroubleFlag(s) {
  * @property {string} field
  * @property {string|null} from
  * @property {string} to
+ * @property {*} [prev]
+ * @property {*} [next]
+ * @property {string} [as_of_date]
+ * @property {string} [known_at]
+ * @property {string|null} [source_url]
  * @property {string} [date]
  */
 
@@ -194,7 +207,7 @@ export function siteHasTroubleFlag(s) {
  * @property {TickerPowerRow[]} [ticker_power]
  * @property {CapexContextCard[]} [context]
  * @property {{ month: string, usd_bn: number }[]} [construction_spend]
- * @property {{ ticker: string, period_end: string, filed: string, usd_bn: number }[]} [capex]
+ * @property {{ ticker: string, period_end: string, filed: string, known_at?: string, usd_bn: number }[]} [capex]
  * @property {{ id: string, name: string, url: string, licence: string, retrieved: string }[]} [sources]
  * @property {string} [as_of]
  * @property {CapexLink[]} [links]
@@ -334,6 +347,7 @@ export function heightScale(values, maxPx = 120) {
 export function computeHeadlineTiles(data) {
 	const sites = data.sites || [];
 	const plannedMw = sites.reduce((a, s) => a + siteItPlannedMw(s), 0);
+	const facilityMw = sites.reduce((a, s) => a + siteFacilityPlannedMw(s), 0);
 	const operatingMw = sites.reduce((a, s) => a + siteItOperatingMw(s), 0);
 	const capex = sites.reduce((a, s) => a + siteCapexBn(s), 0);
 	const troubledCapex = sites.filter((s) => siteHasTroubleFlag(s)).reduce((a, s) => a + siteCapexBn(s), 0);
@@ -343,6 +357,8 @@ export function computeHeadlineTiles(data) {
 	return {
 		siteCount: sites.length,
 		plannedMw,
+		facilityMw,
+		facilitySiteCount: sites.filter((s) => s.mw_basis === "facility").length,
 		operatingMw,
 		pctOperating,
 		totalCapexBn: capex,
@@ -363,7 +379,7 @@ export function computeFunnel(data) {
 	for (const s of sites) {
 		const key = order.includes(s.status) ? s.status : "announced";
 		buckets[key].count += 1;
-		buckets[key].mw += sitePlannedMw(s);
+		buckets[key].mw += siteItPlannedMw(s);
 		buckets[key].capex_bn += siteCapexBn(s);
 	}
 	return order.map((status) => ({ status, ...buckets[status] }));
@@ -383,7 +399,7 @@ export function computeTickerExposure(data) {
 			if (!byTicker.has(t)) byTicker.set(t, { ticker: t, sites: 0, mw: 0 });
 			const row = byTicker.get(t);
 			row.sites += 1;
-			row.mw += sitePlannedMw(s);
+			row.mw += siteItPlannedMw(s);
 		}
 	}
 	return rows.map((r) => ({
@@ -401,7 +417,7 @@ export function computeStateLeaderboard(data) {
 		const st = s.state || "??";
 		if (!map[st]) map[st] = { state: st, sites: 0, mw: 0, capex_bn: 0 };
 		map[st].sites += 1;
-		map[st].mw += sitePlannedMw(s);
+		map[st].mw += siteItPlannedMw(s);
 		map[st].capex_bn += siteCapexBn(s);
 	}
 	return Object.values(map).sort((a, b) => b.mw - a.mw);
@@ -446,8 +462,8 @@ function buildFindingSentences(data) {
 	const gasSites = sites.filter((s) => (s.power || []).includes("gas_onsite") || (s.power || []).includes("fuel_cell"));
 	const gridOnly = sites.filter((s) => !gasSites.includes(s));
 	const opPct = (/** @type {CapexSite[]} */ group) => {
-		const ann = group.reduce((a, s) => a + sitePlannedMw(s), 0);
-		const op = group.reduce((a, s) => a + siteOperatingMw(s), 0);
+		const ann = group.reduce((a, s) => a + siteItPlannedMw(s), 0);
+		const op = group.reduce((a, s) => a + siteItOperatingMw(s), 0);
 		return ann > 0 ? (100 * op) / ann : 0;
 	};
 	if (gasSites.length >= 3 && gridOnly.length >= 3) {
@@ -551,6 +567,7 @@ export function globeTrimData(data) {
 			mw_planned: sitePlannedMw(s),
 			mw_operating: s.mw_operating,
 			mw_basis: s.mw_basis,
+			capex_scope: s.capex_scope,
 			capex_usd_bn: siteCapexBn(s) || null,
 			announced: siteAnnounced(s),
 			financing: s.financing || [],
@@ -573,9 +590,10 @@ export function globeTrimData(data) {
 export function headlineTiles(data) {
 	const t = computeHeadlineTiles(data);
 	const pct = t.pctOperating != null && Number.isFinite(t.pctOperating) ? `${t.pctOperating.toFixed(0)}% operating` : "—";
+	const facilityNote = t.facilityMw > 0 ? ` + ${formatGw(t.facilityMw)} facility (${t.facilitySiteCount} campuses)` : "";
 	const cells = [
 		{ k: "$bn announced", v: formatBn(t.totalCapexBn) },
-		{ k: "GW announced (IT)", v: formatGw(t.plannedMw) },
+		{ k: "GW announced (IT)", v: `${formatGw(t.plannedMw)}${facilityNote}` },
 		{ k: "IT MW operating share", v: pct },
 		{ k: "$bn at troubled sites", v: formatBn(t.troubledCapexBn) },
 	];
@@ -611,9 +629,11 @@ ${cards
 		const label = c.label || c.title || c.id;
 		const val = c.value != null ? formatContextValue(c.value, c.unit) : c.metric || "";
 		const conf = c.confidence === "social" ? "unverified social" : escapeHtml(c.confidence || "");
+		const body = c.body ? `<p class="capex-context-note">${escapeHtml(c.body)}</p>` : "";
 		return `  <article class="capex-context-card">
     <h3 class="capex-context-title">${escapeHtml(label)}</h3>
     <p class="capex-context-metric">${escapeHtml(val)}</p>
+    ${body}
     <p class="capex-context-body"><a href="${escapeHtml(contextSourceHref(c))}">Source</a> · ${escapeHtml(formatDate(c.date))} · ${conf}</p>
   </article>`;
 	})
@@ -641,26 +661,38 @@ ${rows
 </div>`;
 }
 
+/** @param {string} [scope] */
+function scopeBadge(scope) {
+	if (!scope) return "";
+	const labels = {
+		powered_shell: "powered shell",
+		turnkey_facility: "turnkey facility",
+		full_stack_it: "full-stack IT",
+	};
+	return `<span class="capex-chip capex-scope-${escapeHtml(scope)}">${escapeHtml(labels[scope] || scope)}</span>`;
+}
+
 /** @param {CapexMapData} data */
 export function top10Html(data) {
 	const rows = computeTop10(data);
 	return `<table class="capex-table" data-capex-sortable>
   <caption class="visually-hidden">Top campuses by capex</caption>
-  <thead><tr><th scope="col" data-sort="name">Campus</th><th scope="col" data-sort="state">State</th><th scope="col" data-sort="mw">MW</th><th scope="col" data-sort="capex_bn">Capex</th><th scope="col">Map</th></tr></thead>
+  <thead><tr><th scope="col" data-sort="name">Campus</th><th scope="col" data-sort="state">State</th><th scope="col" data-sort="mw">MW</th><th scope="col" data-sort="capex_bn">Capex</th><th scope="col">Scope</th><th scope="col">Map</th></tr></thead>
   <tbody>
 ${rows
 	.map((s) => {
-		const mw = sitePlannedMw(s);
+		const mw = s.mw_basis === "facility" ? sitePlannedMw(s) : siteItPlannedMw(s) || sitePlannedMw(s);
 		const cbn = siteCapexBn(s);
 		const facility = s.mw_basis === "facility";
 		const dpm = facility ? null : dollarsPerMw(cbn, mw);
-		const hint = dpm != null ? `$${Math.round(dpm / 1e6)}M/MW` : "";
+		const hint = dpm != null ? `$${Math.round(dpm / 1e6)}M/IT MW` : "";
 		const basis = facility ? `<span class="capex-micro"> facility MW</span>` : "";
 		return `    <tr data-site-id="${escapeHtml(s.id)}" data-name="${escapeHtml(s.name)}" data-state="${escapeHtml(s.state)}" data-mw="${mw}" data-capex_bn="${cbn}">
       <td>${escapeHtml(s.name)}${hint ? `<span class="capex-micro"> ${escapeHtml(hint)}</span>` : ""}</td>
       <td>${escapeHtml(s.state)}</td>
       <td>${escapeHtml(formatGw(mw))}${basis}</td>
       <td>${escapeHtml(formatBn(cbn))}</td>
+      <td>${scopeBadge(s.capex_scope)}</td>
       <td><button type="button" class="capex-globe-btn" data-capex-globe-site="${escapeHtml(s.id)}">Show on map</button></td>
     </tr>`;
 	})
@@ -671,9 +703,14 @@ ${rows
 
 /** @param {CapexMapData} data */
 export function securedBarsHtml(data) {
-	const rows = computeTickerExposure(data).filter((r) => (Number(r.secured_mw) || 0) + (Number(r.contracted_mw) || 0) + (Number(r.live_mw) || 0) > 0);
-	if (!rows.length) {
+	const all = computeTickerExposure(data);
+	const rows = all.filter((r) => (Number(r.secured_mw) || 0) + (Number(r.contracted_mw) || 0) + (Number(r.live_mw) || 0) > 0);
+	const undisclosed = all.filter((r) => !rows.includes(r));
+	if (!rows.length && !undisclosed.length) {
 		return `<p class="capex-empty">No secured / contracted / live MW figures published for the tickers in this cut.</p>`;
+	}
+	if (!rows.length) {
+		return `<p class="capex-empty">No issuer published secured, contracted and live MW in one table for this cut.</p>`;
 	}
 	const scale = heightScale(rows.flatMap((r) => [Number(r.secured_mw) || 0, Number(r.contracted_mw) || 0, Number(r.live_mw) || 0]));
 	return `<div class="capex-secured">
@@ -693,7 +730,7 @@ ${rows
   </div>`;
 	})
 	.join("\n")}
-</div>`;
+</div>${undisclosed.length ? `<p class="capex-micro">Undisclosed in filings (map MW only): ${escapeHtml(undisclosed.map((r) => r.ticker).join(", "))}</p>` : ""}`;
 }
 
 /** @param {CapexMapData} data */
@@ -712,8 +749,8 @@ ${rows.map((r) => `  <li><span class="capex-leaderboard-st">${escapeHtml(r.state
 /** @param {string} ticker @param {CapexMapData} data */
 function tickerSiteStats(ticker, data) {
 	const sites = (data.sites || []).filter((s) => (s.tickers || []).includes(ticker));
-	const mwA = sites.reduce((a, s) => a + sitePlannedMw(s), 0);
-	const mwO = sites.reduce((a, s) => a + siteOperatingMw(s), 0);
+	const mwA = sites.reduce((a, s) => a + siteItPlannedMw(s), 0);
+	const mwO = sites.reduce((a, s) => a + siteItOperatingMw(s), 0);
 	const capex = sites.reduce((a, s) => a + siteCapexBn(s), 0);
 	const pct = mwA > 0 ? ((100 * mwO) / mwA).toFixed(0) : "—";
 	return { sites, mwA, mwO, capex, pct, lead: sites.sort((a, b) => siteCapexBn(b) - siteCapexBn(a))[0] };
@@ -781,29 +818,171 @@ ${cards
 }
 
 /** @param {CapexMapData} data */
+export function stressFlagsHtml(data) {
+	/** @type {Array<{ date: string, kind: string, text: string, url: string, confidence: string, site: CapexSite }>} */
+	const events = (data.events || []).map((e) => ({
+		date: e.date,
+		kind: e.kind,
+		text: e.text,
+		url: e.url,
+		confidence: e.confidence,
+		site: /** @type {CapexSite} */ ({
+			name: e.state ? `State: ${e.state}` : "Map event",
+			state: e.state || "",
+		}),
+	}));
+	const sites = (data.sites || []).filter((s) => siteIsTroubled(s));
+	/** @type {Array<{ date: string, kind: string, text: string, url: string, confidence: string, site: CapexSite }>} */
+	let rows = sites.flatMap((s) => {
+		const flags = (s.flags || []).filter((f) => TROUBLE_KINDS.has(f.kind) || f.kind === "financing");
+		if (!flags.length && (s.status === "paused" || s.status === "cancelled")) {
+			return [
+				{
+					date: s.announced || "",
+					kind: s.status,
+					text: `${s.name} marked ${s.status} on the map.`,
+					url: (s.sources || []).find((u) => u.startsWith("http")) || "",
+					confidence: "primary",
+					site: s,
+				},
+			];
+		}
+		return flags.map((f) => ({
+			date: f.date,
+			kind: f.kind,
+			text: f.text,
+			url: f.url || "",
+			confidence: f.confidence || "press",
+			site: s,
+		}));
+	});
+	rows = [...rows, ...events];
+	rows.sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 8);
+	if (!rows.length) return `<p class="capex-empty">No paused or flagged campuses in this cut.</p>`;
+	return `<table class="capex-table capex-stress-table">
+  <caption class="visually-hidden">Stress and financing flags</caption>
+  <thead><tr><th scope="col">Date</th><th scope="col">Campus</th><th scope="col">Kind</th><th scope="col">Detail</th><th scope="col">Confidence</th></tr></thead>
+  <tbody>
+${rows
+	.map((r) => {
+		const site = r.site;
+		const href = r.url ? `<a href="${escapeHtml(r.url)}">${escapeHtml(r.text)}</a>` : escapeHtml(r.text);
+		return `    <tr>
+      <td><time datetime="${escapeHtml(r.date)}">${escapeHtml(formatDate(r.date))}</time></td>
+      <td>${escapeHtml(site.name)} <span class="capex-micro">${escapeHtml(site.state)}</span></td>
+      <td><span class="capex-chip">${escapeHtml(r.kind)}</span></td>
+      <td>${href}</td>
+      <td>${escapeHtml(r.confidence)}</td>
+    </tr>`;
+	})
+	.join("\n")}
+  </tbody>
+</table>`;
+}
+
+/** @param {CapexMapData} data */
 export function stressEventsHtml(data) {
-	const events = data.events || [];
-	return `<ul class="capex-events">
-${events.map((e) => `  <li><time datetime="${escapeHtml(e.date)}">${escapeHtml(formatDate(e.date))}</time> <span class="capex-chip">${escapeHtml(e.kind)}</span> ${escapeHtml(e.text)} <span class="capex-micro">${escapeHtml(e.confidence)}</span></li>`).join("\n")}
-</ul>`;
+	return stressFlagsHtml(data);
 }
 
 /** @param {CapexMapData} data */
 export function changesHtml(data) {
-	const changes = data.changes || [];
+	const changes = (data.changes || []).slice(0, 8);
 	if (!changes.length) {
 		return `<p class="capex-empty">No field moves since the last published run.</p>`;
 	}
+	const more = (data.changes || []).length - changes.length;
 	const siteById = new Map((data.sites || []).map((s) => [s.id, s]));
-	return `<ul class="capex-changes">
+	return `<table class="capex-table capex-changes-table">
+  <caption class="visually-hidden">Point-in-time field revisions</caption>
+  <thead><tr><th scope="col">As-of</th><th scope="col">Known at (UTC)</th><th scope="col">Campus</th><th scope="col">Field</th><th scope="col">Prev</th><th scope="col">Next</th><th scope="col">Source</th></tr></thead>
+  <tbody>
 ${changes
 	.map((c) => {
 		const site = siteById.get(c.site);
 		const label = site?.name || c.site;
-		return `  <li>${escapeHtml(label)}: ${escapeHtml(c.field)} ${escapeHtml(String(c.from ?? "—"))} → ${escapeHtml(c.to)}</li>`;
+		const prev = c.prev ?? c.from;
+		const next = c.next ?? c.to;
+		const src = c.source_url ? `<a href="${escapeHtml(c.source_url)}">link</a>` : "—";
+		return `    <tr>
+      <td>${escapeHtml(c.as_of_date || data.as_of || "")}</td>
+      <td>${escapeHtml(c.known_at || data.generated_at || "")}</td>
+      <td>${escapeHtml(label)}</td>
+      <td>${escapeHtml(c.field)}</td>
+      <td>${escapeHtml(String(prev ?? "—"))}</td>
+      <td>${escapeHtml(String(next ?? "—"))}</td>
+      <td>${src}</td>
+    </tr>`;
 	})
 	.join("\n")}
-</ul>`;
+  </tbody>
+</table>${more > 0 ? `<p class="capex-micro">${more} older revisions in capex-map.json.</p>` : ""}`;
+}
+
+/** @param {CapexMapData} data */
+export function secCapexHtml(data) {
+	const rows = (data.capex || []).slice(0, 36);
+	if (!rows.length) return `<p class="capex-empty">No SEC quarterly cash CapEx in this cut.</p>`;
+	const latestByTicker = new Map();
+	for (const r of rows) {
+		if (!latestByTicker.has(r.ticker)) latestByTicker.set(r.ticker, r);
+	}
+	const spend = (data.construction_spend || []).slice(-1)[0];
+	const c30 = spend ? `${formatBn(spend.usd_bn)} SAAR (${formatMonth(spend.month)})` : "n/a";
+	const focus = new Set(["MSFT", "GOOGL", "AMZN", "META", "ORCL", "DLR", "EQIX", "APLD", "CORZ", "IREN", "WULF"]);
+	const tableRows = [...latestByTicker.values()].filter((r) => focus.has(r.ticker) && r.usd_bn > 0 && r.usd_bn < 40).sort((a, b) => b.usd_bn - a.usd_bn);
+	return `<p class="capex-section-intro">Discrete quarterly cash CapEx from SEC XBRL <code>PaymentsToAcquirePropertyPlantAndEquipment</code> (hyperscalers and listed hosts), against Census C30 physical construction at ${escapeHtml(c30)}.</p>
+<table class="capex-table">
+  <caption class="visually-hidden">Latest reported quarterly CapEx</caption>
+  <thead><tr><th scope="col">Ticker</th><th scope="col">Period end</th><th scope="col">Filed</th><th scope="col">CapEx ($bn)</th><th scope="col">Known at</th></tr></thead>
+  <tbody>
+${tableRows.map((r) => `    <tr><td>${escapeHtml(r.ticker)}</td><td>${escapeHtml(r.period_end || "")}</td><td>${escapeHtml(r.filed || "")}</td><td>${escapeHtml(formatBn(r.usd_bn))}</td><td>${escapeHtml(r.known_at || "")}</td></tr>`).join("\n")}
+  </tbody>
+</table>`;
+}
+
+/** @param {CapexMapData} data */
+export function waterRiskHtml(data) {
+	const high = (data.sites || [])
+		.filter((s) => ["high", "extremely_high"].includes(String(s.water_stress || "")))
+		.sort((a, b) => String(b.water_stress).localeCompare(String(a.water_stress)))
+		.slice(0, 12);
+	const missing = (data.sites || []).filter((s) => !s.water_stress).length;
+	if (!high.length && missing === (data.sites || []).length) {
+		return `<p class="capex-empty">WRI Aqueduct 4.0 baseline water stress not joined in this run.</p>`;
+	}
+	const totalHigh = (data.sites || []).filter((s) => ["high", "extremely_high"].includes(String(s.water_stress || ""))).length;
+	const list = high.length
+		? `<ul class="capex-water-list">${high.map((s) => `  <li><strong>${escapeHtml(s.name)}</strong> (${escapeHtml(s.state)}) · ${escapeHtml(String(s.water_stress).replace("_", " "))}</li>`).join("\n")}</ul>`
+		: `<p class="capex-micro">No high or extremely-high baseline stress among mapped campuses.</p>`;
+	const tail = totalHigh > high.length ? `<p class="capex-micro">${totalHigh - high.length} more high-stress campuses in the JSON.</p>` : "";
+	return `<p class="capex-section-intro">WRI Aqueduct 4.0 baseline water stress (max bws_score by US state). ${missing ? `${missing} campuses lack a join in this build.` : "All 41 campuses joined."} ${totalHigh} high or extremely high.</p>${list}${tail}`;
+}
+
+export function domainArchitectureHtml() {
+	const rows = [
+		["Critical IT load vs gross facility", "ISO/IEC 30134-2:2026 PUE ties IT MW to facility MW; WUE in 30134-9 for liquid-heavy sites.", "Power & cooling"],
+		["Liquid cooling classes", "ASHRAE TC 9.9 5th Ed. W-classes (W17–W+) and cold-plate S-classes for 120–140 kW GB200/GB300 racks.", "Power & cooling"],
+		["Tier labels", "Uptime Institute Tier I–IV vs ANSI/TIA-942 Rated 1–4 — not interchangeable in contracts.", "Power & cooling"],
+		["Bridge power", "FTM vs BTM, bridge power and LPT (48–58 mo) / HDGT supply-chain bottlenecks shape energisation dates.", "Power & cooling"],
+		["Cluster studies", "FERC Order 2023 cluster studies; FERC Docket EL25-49 (PJM co-location); NERC LLTF / LLWG large-load reliability.", "Grid verification"],
+		["EIA-860M codes", "Status <code>V</code>/<code>TS</code>/<code>U</code> under construction vs <code>P</code>/<code>L</code>/<code>T</code> planned; keep <code>plant_id</code> for PiT joins.", "Grid verification"],
+		["EPA / FAA filings", "EPA ECHO / ICIS-Air (Title V, PSD); FAA OE/AAA Form 7460-1 (14 CFR Part 77) for stacks and cranes.", "Grid verification"],
+		["Night lights", "NASA Black Marble VIIRS <code>VNP46A2</code> — useful trend lens, not a substitute for filed MW.", "Grid verification"],
+		["GAAP / XBRL", "ASC 360 PP&amp;E / CIP; ASC 842 uncommenced leases; ASC 810 SPV/VIE — segment tags often omit CapEx.", "Accounting"],
+		["Quant delivery", "Bitemporal <code>as_of_date</code> vs <code>known_at</code>; symbols: SEC CIK, OpenFIGI, ISO 17442 LEI, EIA plant code.", "Schema hygiene"],
+	];
+	return `<div class="capex-domain-grid">
+${rows
+	.map(
+		([title, body, group]) => `  <article class="capex-domain-card">
+    <p class="capex-domain-k">${escapeHtml(group)}</p>
+    <h3 class="capex-domain-title">${escapeHtml(title)}</h3>
+    <p class="capex-domain-body">${body}</p>
+  </article>`,
+	)
+	.join("\n")}
+</div>`;
 }
 
 /** @param {CapexMapData} data */
@@ -860,7 +1039,7 @@ export function methodologyHtml(data) {
 	return `<div class="capex-methodology">
   <p>Point-in-time map as of ${escapeHtml(asOf)}. Each site row links to at least one primary source; unknown MW or $ fields stay blank rather than estimated. Social posts appear only as dated flags marked unverified. IT MW totals use the IT basis where Epoch states it; mixed-basis sites are not summed silently.</p>
   <ul>${sources.map((s) => `<li><a href="${escapeHtml(s.url)}">${escapeHtml(s.name)}</a> (${escapeHtml(s.licence)}) · retrieved ${escapeHtml(s.retrieved)}</li>`).join("")}</ul>
-  <p>Campus list and coordinates: Epoch AI Frontier Data Centers (CC-BY 4.0). Gas and nuclear layer: EIA-860M planned and under-construction units. Construction spend: Census C30 private data-centre series (SAAR). Curated pauses, nuclear deals and headline context stats are hand-entered with source URLs and confidence tags.</p>
+  <p>Campus list and coordinates: Epoch AI Frontier Data Centers (CC-BY 4.0). Gas and nuclear layer: EIA-860M planned and under-construction units (EIA status and plant_id preserved). Construction spend: Census C30 private data-centre series (SAAR). Quarterly issuer CapEx: SEC XBRL company facts. Baseline water stress: WRI Aqueduct 4.0 (max bws_score among watersheds in the site's US state). Curated pauses, nuclear deals and headline context stats are hand-entered with source URLs and confidence tags.</p>
   <p class="capex-micro">Generated ${escapeHtml(formatDate(generated))}. Analysis, not investment advice. Map imagery: NASA Black Marble night lights (NASA GIBS); state outlines from the US Census.</p>
 </div>`;
 }

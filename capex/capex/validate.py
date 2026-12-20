@@ -8,7 +8,7 @@ import jsonschema
 from capex.geo import in_us
 
 ROOT = Path(__file__).resolve().parents[1]
-SCHEMA_PATH = ROOT / "schema" / "capex-map.v1.json"
+SCHEMA_PATH = ROOT / "schema" / "capex-map.v2.json"
 MAX_BYTES = 150 * 1024
 
 TRACKED_CHANGE_FIELDS = {"status", "mw_planned", "mw_operating", "capex_usd_bn", "flags"}
