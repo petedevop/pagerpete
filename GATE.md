@@ -2,12 +2,12 @@
 
 Ordered checks before a production deploy or a **`main`** release merge. Each step must finish with **exit code 0** unless noted.
 
-GitHub Actions runs **three jobs** on **pushes to `main`** and on **pull requests** (Dependabot / rare arranged PRs — see `.github/workflows/ci.yml` and `workflow-lint.yml`). Normal work does **not** use feature or “integration” branches; push **`main`** only:
+GitHub Actions **CI** runs on **pushes to `main`** and **`workflow_dispatch`** (docs-only `docs/**/*.md` pushes are skipped — run `make check` locally). Normal work does **not** use feature branches; commit straight to **`main`** (see `.github/workflows/ci.yml` and `workflow-lint.yml`):
 
 | Job | Environment | What it runs |
 |-----|-------------|--------------|
 | **`gates`** | `ubuntu-24.04` | Docs scan through size report, hook smoke tests, history scan, security.txt expiry (no Playwright) |
-| **`browser`** | `ubuntu-24.04` + **`mcr.microsoft.com/playwright:v1.65.1-noble`** (digest-pinned) | `make tour-gate` (desktop Chromium), **in parallel with `gates`**, on every push to `main` and every PR that touches site paths. Deploy waits for it. |
+| **`browser`** | `ubuntu-24.04` + **`mcr.microsoft.com/playwright:v1.65.1-noble`** (digest-pinned) | `make tour-gate` (desktop Chromium), **in parallel with `gates`**, on site-touching pushes to `main`. Deploy waits for it. |
 
 **Kept out of CI (16 Dec 2026):** the iPhone project and the macOS line-break checks (`copy-fit`, `cv-widows`) were slow and often stuck waiting for a macOS runner. Run them locally with **`make slow`** now and then, and before big copy changes.
 | **`workflow-lint`** | `ubuntu-24.04` | actionlint, zizmor; dependency review on public-repo PRs only |
@@ -59,7 +59,7 @@ TZ=America/Mexico_City make check
 node scripts/check-site.mjs --strict
 ```
 
-**Proves:** Stricter copy rules, asset budgets (page gzip ≤ **46,080 B**, home ≤ **83,968 B**, JS total ≤ **32,768 B** — see `scripts/site-weight.mjs`), link/script checks, legacy trail absent, keyframe policy.
+**Proves:** Stricter copy rules, asset budgets (page gzip ≤ **46,080 B**, home ≤ **84,992 B**, research layout ≤ **58,368 B**, JS total ≤ **40,960 B** — see `scripts/site-weight.mjs`), link/script checks, legacy trail absent, keyframe policy.
 
 **Pass:** Exit 0; no `FAIL:` output.
 

@@ -67,7 +67,7 @@ Baseline for Cloudflare zone, DNS, GitHub, and account hygiene. **Automated** me
 | `production` environment | Deploy branches **main** only; **no required reviewers** while auto-deploy is on (reviewers would block the workflow) | Manual | Settings → Environments |
 | Actions `GITHUB_TOKEN` | Read-only default | Manual | Settings → Actions |
 | Tag ruleset `v*` | Block delete/update (when repo is public and rulesets are available) | Manual | Settings → Rules |
-| CI gates | `gates`, `browser`, `workflow-lint` on **push to `main`** and on PRs (`.github/workflows/ci.yml`) | **Automated** | Green checks on the commit |
+| CI gates | `gates`, `browser` on **push to `main`**; `workflow-lint` on `.github/**` pushes (`.github/workflows/ci.yml`) | **Automated** | Green checks on the commit |
 | CI deploy | `.github/workflows/deploy.yml` after green CI on **main** push; skips docs/tests-only | **Automated** | Actions → Deploy |
 | Scheduled workflow activity | GitHub disables schedules after ~60 days repo idle | Manual | Quarterly review |
 

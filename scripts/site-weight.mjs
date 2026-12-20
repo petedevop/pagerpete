@@ -29,9 +29,9 @@ export function pageGzipBudget(pageRel) {
 	return PAGE_GZIP_BUDGET;
 }
 /** Total gzip of shipped scripts under public/js/ (see check-site.mjs). */
-export const JS_GZIP_BUDGET = 41 * 1024;
+export const JS_GZIP_BUDGET = 40 * 1024;
 /** Prerendered research pages (full campus index + SEC tables for SR access). */
-export const RESEARCH_PAGE_GZIP_BUDGET = 58 * 1024;
+export const RESEARCH_PAGE_GZIP_BUDGET = 57 * 1024;
 export const RESEARCH_LAYOUT_PAGES = new Set([
 	"case-studies/ai-datacentres/index.html",
 ]);
@@ -41,7 +41,7 @@ export const JS_BUNDLED_SOURCES = new Set([
 	"capex-render.js",
 ]);
 /** Lazy 3D map bundle + capex imagery (gzip, separate from page graph). */
-export const CAPEX_GLOBE_GZIP_BUDGET = 620 * 1024;
+export const CAPEX_GLOBE_GZIP_BUDGET = 380 * 1024;
 export const CAPEX_GLOBE_IMAGE_BUDGET = 500 * 1024;
 
 /**

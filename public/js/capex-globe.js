@@ -343,7 +343,8 @@ function createMap(mount, data) {
 				.project(camera);
 			const x = ((spot.x + 1) / 2) * w;
 			const y = ((1 - spot.y) / 2) * h;
-			node.hidden = !(ready && tower.shown && card.hidden && spot.z < 1 && x > 40 && x < w - 40 && y > 34 && y < h - 8);
+			const inView = reduce || (spot.z < 1 && x > 40 && x < w - 40 && y > 34 && y < h - 8);
+			node.hidden = !(ready && tower.shown && card.hidden && inView);
 			if (node.hidden) continue;
 			node.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
 			const r = node.getBoundingClientRect();
@@ -582,10 +583,6 @@ function createControls(data, map, root) {
 		}, 180);
 	});
 	const tour = button("Tour the Biggest", () => {
-		if (motionOff) {
-			tour.textContent = "Tour the Biggest";
-			return;
-		}
 		tour.textContent = map.tour() ? "Stop Tour" : "Tour the Biggest";
 	});
 	panel.querySelector(".capex-map-actions")?.append(

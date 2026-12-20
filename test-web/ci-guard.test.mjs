@@ -209,9 +209,10 @@ describe("ci guardrails", () => {
 		assert.deepEqual(auditWorkflow("deploy.yml", deploy), []);
 	});
 
-	it("ci.yml has no paths-ignore and runs the tour gate (no old sweep)", () => {
+	it("ci.yml is push-to-main (+ dispatch), skips docs-only paths, runs tour gate", () => {
 		const wf = readRepo(".github/workflows/ci.yml");
-		assert.doesNotMatch(wf, /paths-ignore:/);
+		assert.match(wf, /paths-ignore:\s*\["docs\/\*\*\/\*\.md"\]/);
+		assert.doesNotMatch(wf, /^\s*pull_request:/m);
 		assert.match(wf, /make tour-gate/);
 		// Heavy runs (iPhone, macOS line breaks) live in `make slow`, not CI.
 		assert.doesNotMatch(wf, /tour-gate-full|runs-on: macos/);

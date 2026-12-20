@@ -1,16 +1,21 @@
 name: CI
+
+# Minutes budget: docs-only changes (docs/**/*.md) skip CI — scan-docs still
+# runs in local `make check` / `make gates`. Push to main and manual dispatch
+# only; no pull_request (single developer commits straight to main).
 on:
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-    branches: [main]
   push:
     branches: [main]
+    paths-ignore: ["docs/**/*.md"]
   workflow_dispatch:
+
 permissions:
   contents: read
+
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
+
 jobs:
   site-changed:
     name: site-changed
@@ -22,10 +27,8 @@ jobs:
       browser: ${{ steps.detect.outputs.browser }}
     env:
       EVENT_NAME: ${{ github.event_name }}
-      PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-      PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -38,17 +41,11 @@ jobs:
             exit 0
           fi
           re='^(public/|src/|test-web/|tour/|scripts/|\.githooks/|\.github/workflows/|Makefile|package\.json|package-lock\.json)'
-          if [ "${EVENT_NAME}" = "pull_request" ]; then
-            base="${PR_BASE_SHA}"
-            head="${PR_HEAD_SHA}"
-            files="$(git diff --name-only "$base" "$head")"
-          else
-            if [ "$(git rev-list --count HEAD)" -lt 2 ]; then
-              echo "browser=true" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-            files="$(git diff --name-only HEAD^ HEAD)"
+          if [ "$(git rev-list --count HEAD)" -lt 2 ]; then
+            echo "browser=true" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          files="$(git diff --name-only HEAD^ HEAD)"
           if grep -qE "$re" <<<"$files"; then
             echo "browser=true" >> "$GITHUB_OUTPUT"
           else
@@ -65,7 +62,7 @@ jobs:
       WRANGLER_SEND_METRICS: "false"
       BANNED_WORD_HASHES: ${{ secrets.BANNED_WORD_HASHES }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -100,12 +97,9 @@ jobs:
   browser:
     name: browser
     needs: [site-changed]
-    # Runs on every site-touching push to main as well as PRs, in parallel with
-    # `gates`. Deploy waits for the whole CI run, so a red browser gate blocks
-    # production instead of relying on a local pre-push hook.
-    if: >-
-      needs.site-changed.outputs.browser == 'true' &&
-      !(github.event_name == 'pull_request' && github.event.pull_request.draft)
+    # Runs on every site-touching push to main, in parallel with `gates`. Deploy
+    # waits for the whole CI run, so a red browser gate blocks production.
+    if: needs.site-changed.outputs.browser == 'true'
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579 # v1.65.1
@@ -118,7 +112,7 @@ jobs:
       CI: "true"
       PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7

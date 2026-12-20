@@ -15,9 +15,10 @@
 				"#compose-form",
 				"#compose-service",
 				"a[href='/case-studies/ai-datacentres/']",
-				"#home-explore-map"
+				".home-proof-actions :is(#home-explore-map, a.btn-primary[href='/case-studies/ai-datacentres/'])"
 			],
 			"inventory": {
+				"button button#home-explore-map": "home-capex.spec.mjs",
 				"button button#any-data-tip-btn": "tooltips.spec.mjs",
 				"button button#compose-send": "messages.spec.mjs",
 				"button button#delivery-tip-btn": "tooltips.spec.mjs",
@@ -25,6 +26,7 @@
 				"button button#prev-tip-btn": "tooltips.spec.mjs",
 				"button button[data-copy-email]": "gestures.spec.mjs",
 				"details details.faq-item": "disclosure.spec.mjs",
+				"details details.home-ops-detail": "disclosure.spec.mjs",
 				"field input#compose-contact": "messages.spec.mjs",
 				"field input#compose-website": "messages.spec.mjs",
 				"field textarea#compose-need": "messages.spec.mjs",
@@ -56,7 +58,8 @@
 				"field select#capex-filter-state": "capex.spec.mjs",
 				"field select#capex-filter-status": "capex.spec.mjs",
 				"field select#capex-filter-ticker": "capex.spec.mjs",
-				"form form.capex-globe-controls": "capex.spec.mjs"
+				"form form.capex-globe-controls": "capex.spec.mjs",
+				"tooltip div#capex-globe-mount": "capex.spec.mjs"
 			}
 		},
 		"/security/": {

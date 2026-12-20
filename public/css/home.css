@@ -1425,7 +1425,8 @@ html:has(.page-home) {
 }
 
 /* Home track record: even lines at every width, so no card ends on a stub. */
-.page-home #services .proof-text {
+.page-home #services .proof-text,
+.page-home #how-it-works .home-ops-detail .proof-text {
   text-wrap: balance;
 }
 

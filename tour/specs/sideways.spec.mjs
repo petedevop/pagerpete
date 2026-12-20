@@ -18,8 +18,8 @@ test("no sideways scroll from phone to wide desktop @gate", async ({
 	for (const route of ROUTES) {
 		for (const width of WIDTHS) {
 			await page.setViewportSize({ width, height: 1000 });
-			await page.goto(`${route}?fixtures=ok`);
-			await page.waitForLoadState("networkidle");
+			await page.goto(`${route}?fixtures=ok`, { waitUntil: "load" });
+			await page.evaluate(() => document.fonts.ready);
 			// Scroll the page through so reveal animations have run.
 			await page.evaluate(async () => {
 				for (let y = 0; y < document.body.scrollHeight; y += innerHeight) {

@@ -28,4 +28,4 @@ Rebase on latest `main`, commit straight to `main`, run the gate before every pu
 
 ## Voice rule (canonical)
 
-Before writing prose in Pete's voice (site copy, CV, case studies, outreach), read `/Volumes/Ext/voice/voice.md` (British English). It is private: never copy it into the repo. The local Cursor rule `.cursor/rules/voice.local.mdc` is git-excluded and must stay untracked.
+Before writing prose in Pete's voice (site copy, CV, case studies, outreach), read the private voice guide on your machine (British English; path only in the git-excluded Cursor rule `.cursor/rules/voice.local.mdc`). Never copy it into the repo.
