@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-20T00:20:02Z",
+  "generated_at": "2026-12-20T16:22:39Z",
   "as_of": "2026-12-16",
   "sources": [
     {
@@ -8,35 +8,35 @@
       "name": "Epoch AI Frontier Data Centers",
       "url": "https://epoch.ai/data/data-centers",
       "licence": "CC-BY 4.0",
-      "retrieved": "2026-12-19"
+      "retrieved": "2026-12-20"
     },
     {
       "id": "eia860m",
       "name": "EIA-860M Preliminary Monthly Electric Generator Inventory",
       "url": "https://www.eia.gov/electricity/data/eia860m/",
       "licence": "public domain",
-      "retrieved": "2026-12-19"
+      "retrieved": "2026-12-20"
     },
     {
       "id": "census_c30",
       "name": "Census C30 Private Construction Spending (privsatime.xlsx)",
       "url": "https://www.census.gov/construction/c30/xlsx/privsatime.xlsx",
       "licence": "public domain",
-      "retrieved": "2026-12-19"
+      "retrieved": "2026-12-20"
     },
     {
       "id": "sec_xbrl",
       "name": "SEC XBRL company facts API",
       "url": "https://www.sec.gov/edgar/sec-api-documentation",
       "licence": "public domain",
-      "retrieved": "2026-12-19"
+      "retrieved": "2026-12-20"
     },
     {
       "id": "wri_aqueduct40",
       "name": "WRI Aqueduct 4.0 baseline water stress",
       "url": "https://www.wri.org/data/aqueduct-global-maps-40-data",
       "licence": "CC-BY 4.0",
-      "retrieved": "2026-12-19"
+      "retrieved": "2026-12-20"
     }
   ],
   "sites": [
@@ -71,8 +71,8 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://gis.maricopa.gov/aqd/recordsviewer/#",
-        "https://edms.maricopa.gov/aq/api/Document/AQizTh7Ek3Odb1UYnAFQc%C3%81Z0k59aCsu4%C3%890gw6xcPqnhTfYtG7scD%C3%89BewWyX4qdzXFk%C3%81xL9%C3%89VthN71ODAxZuKKeU%3D/",
+        "https://edms.maricopa.gov/aq/api/Document/AQizTh7Ek3Odb1UYnAFQc%C3%81Z0k59aCsu4%C3%890gw6xcPqnhTfYtG7scD%C3%89BewWyX4qdzXFk%C3%81xL9%C3%89VthN71ODAxZuKKeU%3D",
+        "https://gis.maricopa.gov/aqd/recordsviewer",
         "https://newsletter.semianalysis.com/p/microsofts-ai-strategy-deconstructed"
       ],
       "first_seen": "2026-12-16",
@@ -106,9 +106,9 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://www.developfultoncounty.com/meetings-and-minutes_239_547601452.pdf",
+        "https://fortune.com/2025/01/24/elon-musk-xai-sharing-x-equipment-gpus-datacenter-georgia-tax-breaks-documents",
         "https://www.businessinsider.com/xai-elon-musk-x-new-atlanta-data-center-2025-2",
-        "https://fortune.com/2025/01/24/elon-musk-xai-sharing-x-equipment-gpus-datacenter-georgia-tax-breaks-documents/"
+        "https://www.developfultoncounty.com/meetings-and-minutes_239_547601452.pdf"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "full_stack_it"
@@ -144,10 +144,10 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://drive.google.com/file/d/1p7aY9syz319IcEuyukgIIvzmhTNKRS6p/view?usp=sharing",
-        "https://www.youtube.com/watch?v=44eWesI-174",
-        "https://openai.com/index/mrc-supercomputer-networking/",
-        "https://www.bloomberg.com/news/features/2024-12-08/georgia-s-blackstone-backed-qts-data-center-hits-resistance-over-ai-power-needs"
+        "https://www.bloomberg.com/news/features/2024-12-08/georgia-s-blackstone-backed-qts-data-center-hits-resistance-over-ai-power-needs",
+        "https://drive.google.com/file/d/1p7aY9syz319IcEuyukgIIvzmhTNKRS6p/view",
+        "https://openai.com/index/mrc-supercomputer-networking",
+        "https://www.youtube.com/watch?v=44eWesI-174"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "full_stack_it"
@@ -182,8 +182,8 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://programs.iowadnr.gov/easyair/Public/EnSuite/Shared/Pages/Util/ServerRptViewer.aspx?sr=/IDNR/Reports/EASY/RPT_Construction_Application_A_GEN&SUBMISSION_RID=67330&SUB_FORM_RID=148293",
-        "https://programs.iowadnr.gov/easyair/Public/EnSuite/Shared/Pages/Util/ServerRptViewer.aspx?sr=/IDNR/Reports/EASY/RPT_Construction_Application_E_EU&SUBMISSION_RID=67330&SUB_FORM_RID=148297"
+        "https://programs.iowadnr.gov/easyair/Public/EnSuite/Shared/Pages/Util/ServerRptViewer.aspx?sr=%2FIDNR%2FReports%2FEASY%2FRPT_Construction_Application_A_GEN&SUBMISSION_RID=67330&SUB_FORM_RID=148293",
+        "https://programs.iowadnr.gov/easyair/Public/EnSuite/Shared/Pages/Util/ServerRptViewer.aspx?sr=%2FIDNR%2FReports%2FEASY%2FRPT_Construction_Application_E_EU&SUBMISSION_RID=67330&SUB_FORM_RID=148297"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "full_stack_it"
@@ -201,11 +201,11 @@
       "tickers": [
         "META"
       ],
-      "status": "construction",
-      "mw_planned": null,
-      "mw_operating": null,
+      "status": "operating",
+      "mw_planned": 448,
+      "mw_operating": 448,
       "mw_basis": "it",
-      "capex_usd_bn": null,
+      "capex_usd_bn": 16.97,
       "first_power": "2026-12",
       "announced": "2024-12",
       "power": [
@@ -219,13 +219,13 @@
       "sources": [
         "epoch",
         "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf",
-        "https://www.thegazette.com/business/fast-start-to-cedar-rapids-data-center-projects/",
-        "https://corridorbusiness.com/scope-of-qts-data-project-in-cedar-rapids-continuing-to-grow/",
-        "https://www.gldcommercial.com/google-and-qts-data/",
-        "https://newsletter.semianalysis.com/p/meta-compute-everyone-wants-to-be"
+        "https://corridorbusiness.com/scope-of-qts-data-project-in-cedar-rapids-continuing-to-grow",
+        "https://newsletter.semianalysis.com/p/meta-compute-everyone-wants-to-be",
+        "https://www.gldcommercial.com/google-and-qts-data",
+        "https://www.thegazette.com/business/fast-start-to-cedar-rapids-data-center-projects"
       ],
       "first_seen": "2026-12-16",
-      "capex_scope": "turnkey_facility"
+      "capex_scope": "full_stack_it"
     },
     {
       "id": "us-ia-ia-google-cedar-rapids",
@@ -240,11 +240,11 @@
       "tickers": [
         "GOOGL"
       ],
-      "status": "construction",
-      "mw_planned": null,
-      "mw_operating": null,
+      "status": "operating",
+      "mw_planned": 145,
+      "mw_operating": 145,
       "mw_basis": "it",
-      "capex_usd_bn": null,
+      "capex_usd_bn": 5.49,
       "first_power": "2026-12",
       "announced": "2024-05",
       "power": [
@@ -261,7 +261,7 @@
         "https://www.govonlinesaas.com/LCPH/EasyAir/Public/EnSuite/Shared/Pages/util/StreamDoc.ashx?id=260&type=attachment"
       ],
       "first_seen": "2026-12-16",
-      "capex_scope": "turnkey_facility"
+      "capex_scope": "full_stack_it"
     },
     {
       "id": "us-in-fort-wayne-google-fort-wayne",
@@ -293,10 +293,10 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://www.thelocalfw.com/what-to-know-about-googles-plans-for-wetlands-in-fort-wayne/",
-        "https://www.thelocalfw.com/data-center-diesel-generators/",
-        "https://www.thelocalfw.com/data-centers-secrecy-and-tax-abatements/",
-        "https://citycouncildocuments.acfw.net/documents/download/2023-12-19/R-23-12-02.pdf"
+        "https://citycouncildocuments.acfw.net/documents/download/2023-12-19/R-23-12-02.pdf",
+        "https://www.thelocalfw.com/data-center-diesel-generators",
+        "https://www.thelocalfw.com/data-centers-secrecy-and-tax-abatements",
+        "https://www.thelocalfw.com/what-to-know-about-googles-plans-for-wetlands-in-fort-wayne"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "full_stack_it"
@@ -311,29 +311,33 @@
       "tenants": [
         "Anthropic"
       ],
-      "status": "construction",
-      "mw_planned": 1037,
-      "mw_basis": "it",
-      "power": [
-        "grid"
-      ],
-      "financing": [
-        "balance_sheet"
-      ],
-      "sources": [
-        "epoch"
-      ],
       "tickers": [
         "AMZN"
       ],
-      "flags": [],
+      "status": "construction",
+      "mw_planned": 1037,
+      "mw_operating": 1037,
+      "mw_basis": "it",
+      "capex_usd_bn": 39.28,
+      "first_power": "2025-06",
+      "announced": "2024-02",
+      "power": [
+        "grid"
+      ],
       "water_stress": "high",
-      "mw_operating": null,
-      "capex_scope": "turnkey_facility",
-      "capex_usd_bn": null,
-      "first_power": null,
-      "announced": null,
-      "first_seen": "2026-12-16"
+      "financing": [
+        "balance_sheet"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://drive.google.com/file/d/1BKiTFNUk2KDaUaiHG7fz0KlkNSBTHzbb/view",
+        "https://t.co/HsAO7oyKa2",
+        "https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster",
+        "https://www.cat.com/en_US/products/new/power-systems/electric-power/diesel-generator-sets/117341.html"
+      ],
+      "first_seen": "2026-12-16",
+      "capex_scope": "full_stack_it"
     },
     {
       "id": "us-la-richland-meta-hyperion",
@@ -352,7 +356,7 @@
       "mw_planned": 2200,
       "mw_operating": null,
       "mw_basis": "facility",
-      "capex_usd_bn": null,
+      "capex_usd_bn": 42.31,
       "first_power": "2028-12",
       "announced": "2024-12",
       "power": [
@@ -366,11 +370,10 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://datacenters.atmeta.com/richland-parish-data-center/",
-        "https://drive.google.com/file/d/1FLY13apaHy4hI8RNVk9n_nlJpwFHtBrB/view?usp=sharing",
-        "https://drive.google.com/file/d/1D4eUHwEuirNi0g3IU_xGOti3PcC8fcXi/view?usp=sharing",
-        "https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101653176",
-        "https://epoch.ai/data/data-centers"
+        "https://drive.google.com/file/d/1D4eUHwEuirNi0g3IU_xGOti3PcC8fcXi/view",
+        "https://drive.google.com/file/d/1FLY13apaHy4hI8RNVk9n_nlJpwFHtBrB/view",
+        "https://datacenters.atmeta.com/richland-parish-data-center",
+        "https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101653176"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "powered_shell"
@@ -405,10 +408,10 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001628280-26-031246/q1fy26earningsdeck.htm",
-        "https://corescientific.com/high-density-data-centers/marble-nc/",
+        "https://www.sec.gov/Archives/edgar/data/1839341/000162828024027821/corescientificinvestorda.htm",
         "https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001628280-25-023161/exhibit992-q12025earning.htm",
-        "https://www.sec.gov/Archives/edgar/data/1839341/000162828024027821/corescientificinvestorda.htm"
+        "https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001628280-26-031246/q1fy26earningsdeck.htm",
+        "https://corescientific.com/high-density-data-centers/marble-nc"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "full_stack_it"
@@ -444,8 +447,8 @@
       "sources": [
         "epoch",
         "https://ir.applieddigital.com/news-events/press-releases/detail/123/applied-digital-announces-250mw-ai-data-center-lease-with",
-        "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001641172-25-013199/form8-k.htm",
-        "https://ir.applieddigital.com/news-events/press-releases/detail/157/applied-digital-delivers-second-building-at-polaris-forge-1"
+        "https://ir.applieddigital.com/news-events/press-releases/detail/157/applied-digital-delivers-second-building-at-polaris-forge-1",
+        "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001641172-25-013199/form8-k.htm"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "powered_shell"
@@ -478,9 +481,9 @@
       "flags": [],
       "sources": [
         "epoch",
+        "https://lnklan.granicus.com/DocumentViewer.php?file=lnklan_bfe1e3023d49404348f26355e113cb22.pdf&view=1",
         "https://upload.wikimedia.org/wikipedia/commons/2/25/Application_no-_NWO-2019-00110-WEH_-_USACE-p16021coll15-1525.pdf",
-        "https://www.datacenterdynamics.com/en/news/work-on-data-center-in-lincoln-nebraska-finally-starting/",
-        "https://lnklan.granicus.com/DocumentViewer.php?file=lnklan_bfe1e3023d49404348f26355e113cb22.pdf&view=1"
+        "https://www.datacenterdynamics.com/en/news/work-on-data-center-in-lincoln-nebraska-finally-starting"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "full_stack_it"
@@ -515,8 +518,8 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://drive.google.com/file/d/1KN7o-wQOyt1UEud8wpM8PymXJF479r0n/view?usp=sharing",
-        "https://sustainability.google/reports/google-2025-environmental-report/"
+        "https://drive.google.com/file/d/1KN7o-wQOyt1UEud8wpM8PymXJF479r0n/view",
+        "https://sustainability.google/reports/google-2025-environmental-report"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "full_stack_it"
@@ -547,7 +550,7 @@
         "private_credit"
       ],
       "sources": [
-        "https://www.reuters.com/business/oracle-cites-force-majeure-shield-itself-controversial-data-center-bloomberg-2026-09-24/"
+        "https://www.reuters.com/business/oracle-cites-force-majeure-shield-itself-controversial-data-center-bloomberg-2026-09-24"
       ],
       "flags": [
         {
@@ -602,9 +605,9 @@
       "flags": [],
       "sources": [
         "epoch",
+        "https://drive.google.com/file/d/1TxuazhSkiaHCd5FGKh_Syc_RsrzfV7Wd/view",
         "https://datacenters.atmeta.com/wp-content/uploads/2025/02/Meta_s-Los-Lunas-Data-Center.pdf",
-        "https://drive.google.com/file/d/1TxuazhSkiaHCd5FGKh_Syc_RsrzfV7Wd/view?usp=drive_link",
-        "https://fortisconstruction.com/project/meta-los-lunas-campus/"
+        "https://fortisconstruction.com/project/meta-los-lunas-campus"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "full_stack_it"
@@ -637,10 +640,10 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://investors.terawulf.com/news-events/press-releases/detail/99/terawulf-to-deliver-over-70-mw-of-data-center",
         "https://investors.terawulf.com/news-events/press-releases/detail/132/terawulf-reports-fourth-quarter-and-full-year-2025-results",
-        "https://www.datacenterdynamics.com/en/news/google-offers-its-tpus-to-ai-cloud-providers-report/",
-        "https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure"
+        "https://investors.terawulf.com/news-events/press-releases/detail/99/terawulf-to-deliver-over-70-mw-of-data-center",
+        "https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure",
+        "https://www.datacenterdynamics.com/en/news/google-offers-its-tpus-to-ai-cloud-providers-report"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "turnkey_facility"
@@ -677,8 +680,8 @@
       "sources": [
         "epoch",
         "https://investors.terawulf.com/news-events/press-releases/detail/132/terawulf-reports-fourth-quarter-and-full-year-2025-results",
-        "https://www.datacenterdynamics.com/en/news/google-offers-its-tpus-to-ai-cloud-providers-report/",
-        "https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure"
+        "https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure",
+        "https://www.datacenterdynamics.com/en/news/google-offers-its-tpus-to-ai-cloud-providers-report"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "full_stack_it"
@@ -713,8 +716,8 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://www.datacenterdynamics.com/en/news/google-breaks-ground-on-columbus-ohio-data-center/",
-        "https://www.aeptransmission.com/ohio/docs/Hartman%20Farms%20Extension%20No.%202%20138%20kV%20Transmission%20Line%20Project%20Construction%20Notice.pdf"
+        "https://www.aeptransmission.com/ohio/docs/Hartman%20Farms%20Extension%20No.%202%20138%20kV%20Transmission%20Line%20Project%20Construction%20Notice.pdf",
+        "https://www.datacenterdynamics.com/en/news/google-breaks-ground-on-columbus-ohio-data-center"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "full_stack_it"
@@ -747,7 +750,7 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://www.datacenterdynamics.com/en/news/google-to-build-two-more-data-centers-in-columbus-ohio/"
+        "https://www.datacenterdynamics.com/en/news/google-to-build-two-more-data-centers-in-columbus-ohio"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "full_stack_it"
@@ -782,8 +785,8 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://drive.google.com/file/d/1KN7o-wQOyt1UEud8wpM8PymXJF479r0n/view?usp=sharing",
-        "https://sustainability.google/reports/google-2025-environmental-report/"
+        "https://drive.google.com/file/d/1KN7o-wQOyt1UEud8wpM8PymXJF479r0n/view",
+        "https://sustainability.google/reports/google-2025-environmental-report"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "full_stack_it"
@@ -795,30 +798,35 @@
       "lat": 40.08,
       "lon": -82.81,
       "operator": "Meta",
-      "status": "construction",
-      "mw_planned": 833,
-      "mw_basis": "it",
-      "capex_usd_bn": 12.6,
-      "power": [
-        "grid"
+      "tenants": [
+        "Meta"
       ],
-      "financing": [
-        "balance_sheet"
-      ],
-      "sources": [
-        "epoch"
-      ],
-      "tenants": [],
       "tickers": [
         "META"
       ],
-      "flags": [],
+      "status": "construction",
+      "mw_planned": 833,
+      "mw_operating": 833,
+      "mw_basis": "it",
+      "capex_usd_bn": 12.6,
+      "first_power": "2025-07",
+      "announced": "2022-04",
+      "power": [
+        "grid"
+      ],
       "water_stress": "high",
-      "mw_operating": null,
-      "capex_scope": "turnkey_facility",
-      "first_power": null,
-      "announced": null,
-      "first_seen": "2026-12-16"
+      "financing": [
+        "balance_sheet"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://drive.google.com/file/d/1OMbFbdNGPmfSkwVWqOAK-5pOufiKQBu1/view",
+        "https://drive.google.com/file/d/1Wb_BBVOnhu5UCQ8Q5d6iRIG9K_vigD8A/view",
+        "https://engineering.fb.com/2025/09/29/data-infrastructure/metas-infrastructure-evolution-and-the-advent-of-ai"
+      ],
+      "first_seen": "2026-12-16",
+      "capex_scope": "turnkey_facility"
     },
     {
       "id": "us-ok-pryor-google-pryor-north",
@@ -850,9 +858,9 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://blog.google/inside-google/company-announcements/google-american-innovation-oklahoma/",
-        "https://sustainability.google/reports/google-2025-environmental-report/",
-        "https://techcrunch.com/2022/05/11/google-launches-a-9-exaflop-cluster-of-cloud-tpu-v4-pods-into-public-preview/"
+        "https://blog.google/inside-google/company-announcements/google-american-innovation-oklahoma",
+        "https://sustainability.google/reports/google-2025-environmental-report",
+        "https://techcrunch.com/2022/05/11/google-launches-a-9-exaflop-cluster-of-cloud-tpu-v4-pods-into-public-preview"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "full_stack_it"
@@ -887,8 +895,8 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://q.com/data-centers/hillsboro-2/",
-        "https://q.com/news/avangrid-and-portland-general-electric-collaborate-with-qts-and-meta-to-build-120-mwac-solar-project-in-oregon/"
+        "https://q.com/data-centers/hillsboro-2",
+        "https://q.com/news/avangrid-and-portland-general-electric-collaborate-with-qts-and-meta-to-build-120-mwac-solar-project-in-oregon"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "full_stack_it"
@@ -921,8 +929,8 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://static1.squarespace.com/static/5e9a1686f716835e61268f2a/t/63659cb153e00407c9cd0bc9/1667603634454/SPR%2B512-22%2C%2BNOD%2C%2B10-31-22%2B%281%29.pdf",
-        "https://datacenters.google/efficiency/"
+        "https://datacenters.google/efficiency",
+        "https://static1.squarespace.com/static/5e9a1686f716835e61268f2a/t/63659cb153e00407c9cd0bc9/1667603634454/SPR%2B512-22%2C%2BNOD%2C%2B10-31-22%2B%281%29.pdf"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "full_stack_it"
@@ -957,10 +965,10 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://www.nytimes.com/2025/06/24/technology/amazon-ai-data-centers.html",
-        "https://www.sec.gov/Archives/edgar/data/1622536/000162828024036935/tln-20240630.htm",
         "https://www.puc.pa.gov/pcdocs/1861638.pdf",
-        "https://www.srbc.gov/about/news/docs/2025-159-final-public-comment-responses-20260128.pdf"
+        "https://www.sec.gov/Archives/edgar/data/1622536/000162828024036935/tln-20240630.htm",
+        "https://www.srbc.gov/about/news/docs/2025-159-final-public-comment-responses-20260128.pdf",
+        "https://www.nytimes.com/2025/06/24/technology/amazon-ai-data-centers.html"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "full_stack_it"
@@ -979,10 +987,10 @@
         "CRWV"
       ],
       "status": "construction",
-      "mw_planned": null,
+      "mw_planned": 92,
       "mw_operating": null,
       "mw_basis": "it",
-      "capex_usd_bn": null,
+      "capex_usd_bn": 6,
       "first_power": "2027-06",
       "announced": "2025-07",
       "power": [
@@ -996,10 +1004,10 @@
       "sources": [
         "epoch",
         "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Multi-Billion-Dollar-Commitment-to-AI-Infrastructure-in-Pennsylvania/default.aspx",
-        "https://www.datacenterdynamics.com/en/news/machine-investment-acquires-two-printing-press-sites-in-pennsylvania-plans-data-center-redevelopment/?utm_source=datacentermap.com"
+        "https://www.datacenterdynamics.com/en/news/machine-investment-acquires-two-printing-press-sites-in-pennsylvania-plans-data-center-redevelopment"
       ],
       "first_seen": "2026-12-16",
-      "capex_scope": "turnkey_facility"
+      "capex_scope": "full_stack_it"
     },
     {
       "id": "us-tn-memphis-colossus-1",
@@ -1029,11 +1037,11 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://drive.google.com/file/d/17WAFThn95X85ebzA_e19R1zYycwFzAl2/view?usp=sharing",
-        "https://www.scribd.com/document/883601734/01156-01PC-070225-Permit",
-        "https://cdn.arstechnica.net/wp-content/uploads/2025/07/NAACP-and-YGGs-xAI-Air-Permit-Appeal-7-15-2025.pdf",
+        "https://drive.google.com/file/d/17WAFThn95X85ebzA_e19R1zYycwFzAl2/view",
         "https://archive.is/oHQSA",
-        "https://www.anthropic.com/news/higher-limits-spacex"
+        "https://cdn.arstechnica.net/wp-content/uploads/2025/07/NAACP-and-YGGs-xAI-Air-Permit-Appeal-7-15-2025.pdf",
+        "https://www.anthropic.com/news/higher-limits-spacex",
+        "https://www.scribd.com/document/883601734/01156-01PC-070225-Permit"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "full_stack_it"
@@ -1071,10 +1079,12 @@
       "flags": [],
       "sources": [
         "epoch",
+        "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm",
         "https://www.wsj.com/tech/elon-musk-xai-memphis-tennessee-power-dec4c70d",
-        "https://x.com/elonmusk/status/1947701807389515912",
-        "https://www.mlgw.com/images/content/files/pdf/new/5-5-25%20xAI%20Update.pdf#page=4",
+        "https://lnkd.in/p/eKekjxXm",
+        "https://www.mlgw.com/images/content/files/pdf/new/5-5-25%20xAI%20Update.pdf",
         "https://x.com/SpaceX/status/2046713419978453374",
+        "https://x.com/elonmusk/status/1947701807389515912",
         "https://x.com/nottombrown/status/2057194829986300375"
       ],
       "first_seen": "2026-12-16",
@@ -1086,7 +1096,7 @@
       "state": "TX",
       "lat": 32.49,
       "lon": -99.8,
-      "operator": "Microsoft",
+      "operator": "Crusoe",
       "tenants": [
         "Microsoft"
       ],
@@ -1094,10 +1104,10 @@
         "MSFT"
       ],
       "status": "construction",
-      "mw_planned": null,
+      "mw_planned": 336,
       "mw_operating": null,
       "mw_basis": "it",
-      "capex_usd_bn": null,
+      "capex_usd_bn": 12.73,
       "first_power": "2027-09",
       "announced": "2025-11",
       "power": [
@@ -1110,8 +1120,9 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://www.bloomberg.com/news/articles/2026-03-06/oracle-and-openai-end-plans-to-expand-flagship-data-center",
         "https://www.tceq.texas.gov/assets/public/permitting/air/reports/applications/400428-ac.pdf",
+        "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026008308",
+        "https://www.bloomberg.com/news/articles/2026-03-06/oracle-and-openai-end-plans-to-expand-flagship-data-center",
         "https://www.aterio.io/blog/stargate-files-for-phase-3-expansion-in-abilene",
         "https://x.com/mustafasuleyman/status/2037547756320141587"
       ],
@@ -1150,13 +1161,52 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://drive.google.com/file/d/1oHWA9vmpvFOh-LvDy5fgq_wq5ITuxd1r/view?usp=sharing",
-        "https://drive.google.com/file/d/1FgfX6hqojlBtqNXJHjzJmnwWAMx4_M0b/view?usp=sharing",
-        "https://www.mortenson.com/projects/abilene-data-center-development",
-        "https://epoch.ai/data/data-centers"
+        "https://epoch.ai/data/data-centers",
+        "https://drive.google.com/file/d/1FgfX6hqojlBtqNXJHjzJmnwWAMx4_M0b/view",
+        "https://drive.google.com/file/d/1oHWA9vmpvFOh-LvDy5fgq_wq5ITuxd1r/view",
+        "https://www.mortenson.com/projects/abilene-data-center-development"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "full_stack_it"
+    },
+    {
+      "id": "us-tx-claude-goodnight",
+      "name": "Goodnight",
+      "state": "TX",
+      "lat": 32.49,
+      "lon": -99.8,
+      "operator": "Google",
+      "tenants": [
+        "Google DeepMind"
+      ],
+      "tickers": [
+        "GOOGL"
+      ],
+      "status": "construction",
+      "mw_planned": null,
+      "mw_operating": null,
+      "mw_basis": "it",
+      "capex_usd_bn": null,
+      "first_power": "2027-03",
+      "announced": "2025-05",
+      "power": [
+        "grid"
+      ],
+      "water_stress": "extremely_high",
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://www.tdlr.texas.gov/TABS/Search",
+        "https://www.reuters.com/business/google-invest-40-billion-new-data-centers-texas-bloomberg-news-reports-2025-11-14",
+        "https://drive.google.com/file/d/1ky5HhuhU8_JADNB2GziWa4WDRbTU4qtO/view",
+        "https://drive.google.com/file/d/1sI8t1MzjDTAEnn-yY4zv3SiiTCpruzSQ/view",
+        "https://www.co.armstrong.tx.us/upload/page/5361/Amended_Restated_Consolidated%20Second%20Property%20Tax%20Abatement%20Agreement%20%20GNDC1_ArmstrongCounty.pdf"
+      ],
+      "first_seen": "2026-12-20",
+      "capex_scope": "turnkey_facility"
     },
     {
       "id": "us-tx-denton-coreweave-denton-tx",
@@ -1189,9 +1239,9 @@
       "sources": [
         "epoch",
         "https://investors.corescientific.com/news-events/press-releases/detail/110/core-scientific-and-coreweave-announce-1-2-billion-expansion-at-denton-tx-site",
-        "https://corescientific.com/high-density-data-centers/denton-texas/",
-        "https://www.fool.com/earnings/call-transcripts/2026/03/02/core-scientific-corz-q4-2025-earnings-transcript/",
-        "https://www.wsj.com/tech/ai/coreweave-stock-market-ai-bubble-a3c8c321"
+        "https://www.wsj.com/tech/ai/coreweave-stock-market-ai-bubble-a3c8c321",
+        "https://corescientific.com/high-density-data-centers/denton-texas",
+        "https://www.fool.com/earnings/call-transcripts/2026/03/02/core-scientific-corz-q4-2025-earnings-transcript"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "full_stack_it"
@@ -1203,30 +1253,36 @@
       "lat": 29.55,
       "lon": -95.45,
       "operator": "CoreWeave",
-      "status": "construction",
-      "mw_planned": 132,
-      "mw_basis": "it",
-      "power": [
-        "grid"
+      "tenants": [
+        "OpenAI"
       ],
-      "financing": [
-        "project_debt"
-      ],
-      "sources": [
-        "https://investor.galaxy.com/news/news-details/2025/Galaxy-Announces-Third-Quarter-2025-Financial-Results/default.aspx"
-      ],
-      "tenants": [],
       "tickers": [
         "CRWV"
       ],
-      "flags": [],
+      "status": "construction",
+      "mw_planned": 132,
+      "mw_operating": 132,
+      "mw_basis": "it",
+      "capex_usd_bn": 5.0,
+      "first_power": "2026-08",
+      "announced": "2025-05",
+      "power": [
+        "grid"
+      ],
       "water_stress": "extremely_high",
-      "mw_operating": null,
-      "capex_scope": "turnkey_facility",
-      "capex_usd_bn": null,
-      "first_power": null,
-      "announced": null,
-      "first_seen": "2026-12-16"
+      "financing": [
+        "project_debt"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_GET_FILE&dID=8711478&Rendition=Web",
+        "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2025012175",
+        "https://investor.galaxy.com/news/news-details/2025/Galaxy-Announces-Third-Quarter-2025-Financial-Results/default.aspx",
+        "https://www.galaxy.com/data-centers"
+      ],
+      "first_seen": "2026-12-16",
+      "capex_scope": "full_stack_it"
     },
     {
       "id": "us-tx-midlothian-google-midlothian",
@@ -1256,8 +1312,8 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://ecode360.com/MI6405/laws/LF1665983.pdf",
-        "https://archive-stream.granicus.com/OnDemand/_definst_/mp4:swagitVideo/midlothiantx/eefcd9e0-4c12-41ba-986a-165a20124c72.mp4/playlist.m3u8"
+        "https://archive-stream.granicus.com/OnDemand/_definst_/mp4:swagitVideo/midlothiantx/eefcd9e0-4c12-41ba-986a-165a20124c72.mp4/playlist.m3u8",
+        "https://ecode360.com/MI6405/laws/LF1665983.pdf"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "full_stack_it"
@@ -1290,8 +1346,8 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://www.mysanantonio.com/business/article/google-texas-data-center-21236627.php",
-        "https://datacenters.google/efficiency/"
+        "https://datacenters.google/efficiency",
+        "https://www.mysanantonio.com/business/article/google-texas-data-center-21236627.php"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "full_stack_it"
@@ -1338,7 +1394,7 @@
       "state": "TX",
       "lat": 29.42,
       "lon": -98.79,
-      "operator": null,
+      "operator": "Vantage Data Centers",
       "tenants": [],
       "tickers": [],
       "status": "construction",
@@ -1360,7 +1416,7 @@
         "epoch",
         "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2024007561",
         "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026001234",
-        "https://drive.google.com/file/d/1rbF-RT5Sq-iZ26hK5cKzbM2K4Vq2vObY/view?usp=sharing"
+        "https://drive.google.com/file/d/1rbF-RT5Sq-iZ26hK5cKzbM2K4Vq2vObY/view"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "turnkey_facility"
@@ -1395,11 +1451,47 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://jedunn.com/projects/meta-temple-data-center/",
         "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2022017728",
-        "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026008019"
+        "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026008019",
+        "https://jedunn.com/projects/meta-temple-data-center"
       ],
       "first_seen": "2026-12-16",
+      "capex_scope": "full_stack_it"
+    },
+    {
+      "id": "us-ut-eagle-mountain-meta-eagle-mountain",
+      "name": "Meta Eagle Mountain",
+      "state": "UT",
+      "lat": 40.27,
+      "lon": -112.03,
+      "operator": "Meta",
+      "tenants": [
+        "Meta"
+      ],
+      "tickers": [
+        "META"
+      ],
+      "status": "operating",
+      "mw_planned": 133,
+      "mw_operating": 133,
+      "mw_basis": "it",
+      "capex_usd_bn": 5.04,
+      "first_power": "2025-12",
+      "announced": "2023-08",
+      "power": [
+        "grid"
+      ],
+      "water_stress": "extremely_high",
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://ukozvhzgrcnkcatjqfoo.supabase.co/storage/v1/object/public/03-00-air-construction/2026.02.05_Eagle%20Mountain%20Power%20Plant_Application_32a5238b.pdf",
+        "https://www.facebook.com/EagleMountainDataCenter/posts/517902967007646"
+      ],
+      "first_seen": "2026-12-20",
       "capex_scope": "full_stack_it"
     },
     {
@@ -1415,11 +1507,11 @@
       "tickers": [
         "META"
       ],
-      "status": "construction",
-      "mw_planned": null,
-      "mw_operating": null,
+      "status": "operating",
+      "mw_planned": 203,
+      "mw_operating": 203,
       "mw_basis": "it",
-      "capex_usd_bn": null,
+      "capex_usd_bn": 7.69,
       "first_power": "2026-12",
       "announced": "2024-04",
       "power": [
@@ -1432,11 +1524,11 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://q.com/data-centers/eagle-mountain/",
-        "https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application/pdf"
+        "https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application%2Fpdf",
+        "https://q.com/data-centers/eagle-mountain"
       ],
       "first_seen": "2026-12-16",
-      "capex_scope": "turnkey_facility"
+      "capex_scope": "full_stack_it"
     },
     {
       "id": "us-va-manassas-stack-infrastructure-nva02",
@@ -1444,7 +1536,7 @@
       "state": "VA",
       "lat": 38.75,
       "lon": -77.54,
-      "operator": null,
+      "operator": "STACK Infrastructure",
       "tenants": [],
       "tickers": [],
       "status": "operating",
@@ -1464,9 +1556,9 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://www.stackinfra.com/locations/americas/northern-virginia/nva02/",
-        "https://www.stackinfra.com/about/news-press/press-releases/stack-infrastructure-expands-northern-virginia-data-center-campus/",
-        "https://www.deq.virginia.gov/home/showpublisheddocument/25966/638633868679100000"
+        "https://www.deq.virginia.gov/home/showpublisheddocument/25966/638633868679100000",
+        "https://www.stackinfra.com/about/news-press/press-releases/stack-infrastructure-expands-northern-virginia-data-center-campus",
+        "https://www.stackinfra.com/locations/americas/northern-virginia/nva02"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "turnkey_facility"
@@ -1477,7 +1569,7 @@
       "state": "VA",
       "lat": 37.49,
       "lon": -77.25,
-      "operator": null,
+      "operator": "QTS Realty Trust",
       "tenants": [],
       "tickers": [],
       "status": "operating",
@@ -1497,8 +1589,8 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://qtsdatacenters.com/data-centers/richmond-1/",
-        "https://www.deq.virginia.gov/home/showpublisheddocument/25650/638627871515730000"
+        "https://www.deq.virginia.gov/home/showpublisheddocument/25650/638627871515730000",
+        "https://qtsdatacenters.com/data-centers/richmond-1"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "turnkey_facility"
@@ -1534,11 +1626,11 @@
       "flags": [],
       "sources": [
         "epoch",
-        "https://blogs.microsoft.com/blog/2025/09/18/inside-the-worlds-most-powerful-ai-datacenter/",
-        "https://blogs.microsoft.com/on-the-issues/2025/09/18/made-in-wisconsin-the-worlds-most-powerful-ai-datacenter/",
+        "https://blogs.microsoft.com/blog/2025/09/18/inside-the-worlds-most-powerful-ai-datacenter",
+        "https://blogs.microsoft.com/on-the-issues/2025/07/01/fairwater-ai-datacenter-wisconsin",
+        "https://blogs.microsoft.com/on-the-issues/2025/09/18/made-in-wisconsin-the-worlds-most-powerful-ai-datacenter",
         "https://local.microsoft.com/wp-content/uploads/2026/06/Boards-Mount-Pleasant-6.2.pdf",
-        "https://openai.com/index/mrc-supercomputer-networking/",
-        "https://blogs.microsoft.com/on-the-issues/2025/07/01/fairwater-ai-datacenter-wisconsin/"
+        "https://openai.com/index/mrc-supercomputer-networking"
       ],
       "first_seen": "2026-12-16",
       "capex_scope": "powered_shell"
@@ -1571,906 +1663,334 @@
   ],
   "changes": [
     {
-      "site": "us-az-goodyear-microsoft-goodyear",
-      "field": "water_stress",
+      "site": "us-tx-claude-goodnight",
+      "field": "site",
       "prev": null,
-      "next": "extremely_high",
+      "next": "added",
       "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://gis.maricopa.gov/aqd/recordsviewer/#"
+      "to": "added",
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://www.tdlr.texas.gov/TABS/Search"
     },
     {
-      "site": "us-az-goodyear-microsoft-goodyear",
-      "field": "capex_scope",
+      "site": "us-ut-eagle-mountain-meta-eagle-mountain",
+      "field": "site",
       "prev": null,
-      "next": "full_stack_it",
+      "next": "added",
       "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://gis.maricopa.gov/aqd/recordsviewer/#"
-    },
-    {
-      "site": "us-ga-atlanta-xai-qts-atlanta",
-      "field": "water_stress",
-      "prev": null,
-      "next": "high",
-      "from": null,
-      "to": "high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.developfultoncounty.com/meetings-and-minutes_239_547601452.pdf"
-    },
-    {
-      "site": "us-ga-atlanta-xai-qts-atlanta",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "full_stack_it",
-      "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.developfultoncounty.com/meetings-and-minutes_239_547601452.pdf"
-    },
-    {
-      "site": "us-ga-fayetteville-microsoft-fairwater-atlanta",
-      "field": "water_stress",
-      "prev": null,
-      "next": "high",
-      "from": null,
-      "to": "high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://drive.google.com/file/d/1p7aY9syz319IcEuyukgIIvzmhTNKRS6p/view?usp=sharing"
-    },
-    {
-      "site": "us-ga-fayetteville-microsoft-fairwater-atlanta",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "full_stack_it",
-      "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://drive.google.com/file/d/1p7aY9syz319IcEuyukgIIvzmhTNKRS6p/view?usp=sharing"
-    },
-    {
-      "site": "us-ia-council-bluffs-google-council-bluffs-east",
-      "field": "water_stress",
-      "prev": null,
-      "next": "high",
-      "from": null,
-      "to": "high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://programs.iowadnr.gov/easyair/Public/EnSuite/Shared/Pages/Util/ServerRptViewer.aspx?sr=/IDNR/Reports/EASY/RPT_Construction_Application_A_GEN&SUBMISSION_RID=67330&SUB_FORM_RID=148293"
-    },
-    {
-      "site": "us-ia-council-bluffs-google-council-bluffs-east",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "full_stack_it",
-      "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://programs.iowadnr.gov/easyair/Public/EnSuite/Shared/Pages/Util/ServerRptViewer.aspx?sr=/IDNR/Reports/EASY/RPT_Construction_Application_A_GEN&SUBMISSION_RID=67330&SUB_FORM_RID=148293"
+      "to": "added",
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://ukozvhzgrcnkcatjqfoo.supabase.co/storage/v1/object/public/03-00-air-construction/2026.02.05_Eagle%20Mountain%20Power%20Plant_Application_32a5238b.pdf"
     },
     {
       "site": "us-ia-fairfax-qts-cedar-rapids",
-      "field": "water_stress",
+      "field": "status",
+      "prev": "construction",
+      "next": "operating",
+      "from": "construction",
+      "to": "operating",
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
+    },
+    {
+      "site": "us-ia-fairfax-qts-cedar-rapids",
+      "field": "mw_planned",
       "prev": null,
-      "next": "high",
+      "next": 448,
       "from": null,
-      "to": "high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
+      "to": 448,
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
+    },
+    {
+      "site": "us-ia-fairfax-qts-cedar-rapids",
+      "field": "mw_operating",
+      "prev": null,
+      "next": 448,
+      "from": null,
+      "to": 448,
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
+    },
+    {
+      "site": "us-ia-fairfax-qts-cedar-rapids",
+      "field": "capex_usd_bn",
+      "prev": null,
+      "next": 16.97,
+      "from": null,
+      "to": 16.97,
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
       "source_url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
     },
     {
       "site": "us-ia-fairfax-qts-cedar-rapids",
       "field": "capex_scope",
-      "prev": null,
-      "next": "turnkey_facility",
-      "from": null,
-      "to": "turnkey_facility",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
+      "prev": "turnkey_facility",
+      "next": "full_stack_it",
+      "from": "turnkey_facility",
+      "to": "full_stack_it",
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
       "source_url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
     },
     {
       "site": "us-ia-ia-google-cedar-rapids",
-      "field": "water_stress",
+      "field": "status",
+      "prev": "construction",
+      "next": "operating",
+      "from": "construction",
+      "to": "operating",
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
+    },
+    {
+      "site": "us-ia-ia-google-cedar-rapids",
+      "field": "mw_planned",
       "prev": null,
-      "next": "high",
+      "next": 145,
       "from": null,
-      "to": "high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
+      "to": 145,
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
+    },
+    {
+      "site": "us-ia-ia-google-cedar-rapids",
+      "field": "mw_operating",
+      "prev": null,
+      "next": 145,
+      "from": null,
+      "to": 145,
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
+    },
+    {
+      "site": "us-ia-ia-google-cedar-rapids",
+      "field": "capex_usd_bn",
+      "prev": null,
+      "next": 5.49,
+      "from": null,
+      "to": 5.49,
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
       "source_url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
     },
     {
       "site": "us-ia-ia-google-cedar-rapids",
       "field": "capex_scope",
-      "prev": null,
-      "next": "turnkey_facility",
-      "from": null,
-      "to": "turnkey_facility",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
+      "prev": "turnkey_facility",
+      "next": "full_stack_it",
+      "from": "turnkey_facility",
+      "to": "full_stack_it",
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
       "source_url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
     },
     {
-      "site": "us-in-fort-wayne-google-fort-wayne",
-      "field": "water_stress",
+      "site": "us-in-new-carlisle-rainier",
+      "field": "mw_operating",
       "prev": null,
-      "next": "high",
+      "next": 1037,
       "from": null,
-      "to": "high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.thelocalfw.com/what-to-know-about-googles-plans-for-wetlands-in-fort-wayne/"
-    },
-    {
-      "site": "us-in-fort-wayne-google-fort-wayne",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "full_stack_it",
-      "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.thelocalfw.com/what-to-know-about-googles-plans-for-wetlands-in-fort-wayne/"
+      "to": 1037,
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://drive.google.com/file/d/1BKiTFNUk2KDaUaiHG7fz0KlkNSBTHzbb/view"
     },
     {
       "site": "us-in-new-carlisle-rainier",
-      "field": "water_stress",
+      "field": "capex_usd_bn",
       "prev": null,
-      "next": "high",
+      "next": 39.28,
       "from": null,
-      "to": "high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": null
+      "to": 39.28,
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://drive.google.com/file/d/1BKiTFNUk2KDaUaiHG7fz0KlkNSBTHzbb/view"
     },
     {
       "site": "us-in-new-carlisle-rainier",
       "field": "capex_scope",
-      "prev": null,
-      "next": "turnkey_facility",
-      "from": null,
-      "to": "turnkey_facility",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": null
+      "prev": "turnkey_facility",
+      "next": "full_stack_it",
+      "from": "turnkey_facility",
+      "to": "full_stack_it",
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://drive.google.com/file/d/1BKiTFNUk2KDaUaiHG7fz0KlkNSBTHzbb/view"
     },
     {
       "site": "us-la-richland-meta-hyperion",
-      "field": "water_stress",
+      "field": "capex_usd_bn",
       "prev": null,
-      "next": "high",
+      "next": 42.31,
       "from": null,
-      "to": "high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://datacenters.atmeta.com/richland-parish-data-center/"
-    },
-    {
-      "site": "us-la-richland-meta-hyperion",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "powered_shell",
-      "from": null,
-      "to": "powered_shell",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://datacenters.atmeta.com/richland-parish-data-center/"
-    },
-    {
-      "site": "us-nc-marble-coreweave-marble-nc",
-      "field": "water_stress",
-      "prev": null,
-      "next": "extremely_high",
-      "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001628280-26-031246/q1fy26earningsdeck.htm"
-    },
-    {
-      "site": "us-nc-marble-coreweave-marble-nc",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "full_stack_it",
-      "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001628280-26-031246/q1fy26earningsdeck.htm"
-    },
-    {
-      "site": "us-nd-ellendale-coreweave",
-      "field": "water_stress",
-      "prev": null,
-      "next": "extremely_high",
-      "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://ir.applieddigital.com/news-events/press-releases/detail/123/applied-digital-announces-250mw-ai-data-center-lease-with"
-    },
-    {
-      "site": "us-nd-ellendale-coreweave",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "powered_shell",
-      "from": null,
-      "to": "powered_shell",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://ir.applieddigital.com/news-events/press-releases/detail/123/applied-digital-announces-250mw-ai-data-center-lease-with"
-    },
-    {
-      "site": "us-ne-lincoln-google-lincoln",
-      "field": "water_stress",
-      "prev": null,
-      "next": "extremely_high",
-      "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Application_no-_NWO-2019-00110-WEH_-_USACE-p16021coll15-1525.pdf"
-    },
-    {
-      "site": "us-ne-lincoln-google-lincoln",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "full_stack_it",
-      "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Application_no-_NWO-2019-00110-WEH_-_USACE-p16021coll15-1525.pdf"
-    },
-    {
-      "site": "us-ne-omaha-google-omaha",
-      "field": "water_stress",
-      "prev": null,
-      "next": "extremely_high",
-      "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://drive.google.com/file/d/1KN7o-wQOyt1UEud8wpM8PymXJF479r0n/view?usp=sharing"
-    },
-    {
-      "site": "us-ne-omaha-google-omaha",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "full_stack_it",
-      "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://drive.google.com/file/d/1KN7o-wQOyt1UEud8wpM8PymXJF479r0n/view?usp=sharing"
-    },
-    {
-      "site": "us-nm-dona-ana-jupiter",
-      "field": "water_stress",
-      "prev": null,
-      "next": "extremely_high",
-      "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.reuters.com/business/oracle-cites-force-majeure-shield-itself-controversial-data-center-bloomberg-2026-09-24/"
-    },
-    {
-      "site": "us-nm-dona-ana-jupiter",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "powered_shell",
-      "from": null,
-      "to": "powered_shell",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.reuters.com/business/oracle-cites-force-majeure-shield-itself-controversial-data-center-bloomberg-2026-09-24/"
-    },
-    {
-      "site": "us-nm-los-lunas-meta-los-lunas",
-      "field": "water_stress",
-      "prev": null,
-      "next": "extremely_high",
-      "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://datacenters.atmeta.com/wp-content/uploads/2025/02/Meta_s-Los-Lunas-Data-Center.pdf"
-    },
-    {
-      "site": "us-nm-los-lunas-meta-los-lunas",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "full_stack_it",
-      "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://datacenters.atmeta.com/wp-content/uploads/2025/02/Meta_s-Los-Lunas-Data-Center.pdf"
-    },
-    {
-      "site": "us-ny-barker-core42-lake-mariner",
-      "field": "water_stress",
-      "prev": null,
-      "next": "extremely_high",
-      "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://investors.terawulf.com/news-events/press-releases/detail/99/terawulf-to-deliver-over-70-mw-of-data-center"
-    },
-    {
-      "site": "us-ny-barker-core42-lake-mariner",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "turnkey_facility",
-      "from": null,
-      "to": "turnkey_facility",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://investors.terawulf.com/news-events/press-releases/detail/99/terawulf-to-deliver-over-70-mw-of-data-center"
-    },
-    {
-      "site": "us-ny-lake-mariner-terawulf",
-      "field": "water_stress",
-      "prev": null,
-      "next": "extremely_high",
-      "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://investors.terawulf.com/news-events/press-releases/detail/132/terawulf-reports-fourth-quarter-and-full-year-2025-results"
-    },
-    {
-      "site": "us-ny-lake-mariner-terawulf",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "full_stack_it",
-      "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://investors.terawulf.com/news-events/press-releases/detail/132/terawulf-reports-fourth-quarter-and-full-year-2025-results"
-    },
-    {
-      "site": "us-oh-columbus-google-columbus",
-      "field": "water_stress",
-      "prev": null,
-      "next": "high",
-      "from": null,
-      "to": "high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.datacenterdynamics.com/en/news/google-breaks-ground-on-columbus-ohio-data-center/"
-    },
-    {
-      "site": "us-oh-columbus-google-columbus",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "full_stack_it",
-      "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.datacenterdynamics.com/en/news/google-breaks-ground-on-columbus-ohio-data-center/"
-    },
-    {
-      "site": "us-oh-lancaster-google-lancaster",
-      "field": "water_stress",
-      "prev": null,
-      "next": "high",
-      "from": null,
-      "to": "high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.datacenterdynamics.com/en/news/google-to-build-two-more-data-centers-in-columbus-ohio/"
-    },
-    {
-      "site": "us-oh-lancaster-google-lancaster",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "full_stack_it",
-      "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.datacenterdynamics.com/en/news/google-to-build-two-more-data-centers-in-columbus-ohio/"
-    },
-    {
-      "site": "us-oh-new-albany-google-new-albany",
-      "field": "water_stress",
-      "prev": null,
-      "next": "high",
-      "from": null,
-      "to": "high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://drive.google.com/file/d/1KN7o-wQOyt1UEud8wpM8PymXJF479r0n/view?usp=sharing"
-    },
-    {
-      "site": "us-oh-new-albany-google-new-albany",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "full_stack_it",
-      "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://drive.google.com/file/d/1KN7o-wQOyt1UEud8wpM8PymXJF479r0n/view?usp=sharing"
+      "to": 42.31,
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://drive.google.com/file/d/1D4eUHwEuirNi0g3IU_xGOti3PcC8fcXi/view"
     },
     {
       "site": "us-oh-new-albany-prometheus",
-      "field": "water_stress",
+      "field": "mw_operating",
       "prev": null,
-      "next": "high",
+      "next": 833,
       "from": null,
-      "to": "high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": null
-    },
-    {
-      "site": "us-oh-new-albany-prometheus",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "turnkey_facility",
-      "from": null,
-      "to": "turnkey_facility",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": null
-    },
-    {
-      "site": "us-ok-pryor-google-pryor-north",
-      "field": "water_stress",
-      "prev": null,
-      "next": "extremely_high",
-      "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://blog.google/inside-google/company-announcements/google-american-innovation-oklahoma/"
-    },
-    {
-      "site": "us-ok-pryor-google-pryor-north",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "full_stack_it",
-      "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://blog.google/inside-google/company-announcements/google-american-innovation-oklahoma/"
-    },
-    {
-      "site": "us-or-hillsboro-meta-qts-hillsboro-2",
-      "field": "water_stress",
-      "prev": null,
-      "next": "extremely_high",
-      "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://q.com/data-centers/hillsboro-2/"
-    },
-    {
-      "site": "us-or-hillsboro-meta-qts-hillsboro-2",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "full_stack_it",
-      "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://q.com/data-centers/hillsboro-2/"
-    },
-    {
-      "site": "us-or-the-dalles-google-the-dalles",
-      "field": "water_stress",
-      "prev": null,
-      "next": "extremely_high",
-      "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://static1.squarespace.com/static/5e9a1686f716835e61268f2a/t/63659cb153e00407c9cd0bc9/1667603634454/SPR%2B512-22%2C%2BNOD%2C%2B10-31-22%2B%281%29.pdf"
-    },
-    {
-      "site": "us-or-the-dalles-google-the-dalles",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "full_stack_it",
-      "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://static1.squarespace.com/static/5e9a1686f716835e61268f2a/t/63659cb153e00407c9cd0bc9/1667603634454/SPR%2B512-22%2C%2BNOD%2C%2B10-31-22%2B%281%29.pdf"
-    },
-    {
-      "site": "us-pa-berwick-aws-berwick",
-      "field": "water_stress",
-      "prev": null,
-      "next": "high",
-      "from": null,
-      "to": "high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.nytimes.com/2025/06/24/technology/amazon-ai-data-centers.html"
-    },
-    {
-      "site": "us-pa-berwick-aws-berwick",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "full_stack_it",
-      "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.nytimes.com/2025/06/24/technology/amazon-ai-data-centers.html"
+      "to": 833,
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://drive.google.com/file/d/1OMbFbdNGPmfSkwVWqOAK-5pOufiKQBu1/view"
     },
     {
       "site": "us-pa-lancaster-coreweave-lancaster-greenfield-site",
-      "field": "water_stress",
+      "field": "mw_planned",
       "prev": null,
-      "next": "high",
+      "next": 92,
       "from": null,
-      "to": "high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
+      "to": 92,
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Multi-Billion-Dollar-Commitment-to-AI-Infrastructure-in-Pennsylvania/default.aspx"
+    },
+    {
+      "site": "us-pa-lancaster-coreweave-lancaster-greenfield-site",
+      "field": "capex_usd_bn",
+      "prev": null,
+      "next": 6,
+      "from": null,
+      "to": 6,
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
       "source_url": "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Multi-Billion-Dollar-Commitment-to-AI-Infrastructure-in-Pennsylvania/default.aspx"
     },
     {
       "site": "us-pa-lancaster-coreweave-lancaster-greenfield-site",
       "field": "capex_scope",
-      "prev": null,
-      "next": "turnkey_facility",
-      "from": null,
-      "to": "turnkey_facility",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
+      "prev": "turnkey_facility",
+      "next": "full_stack_it",
+      "from": "turnkey_facility",
+      "to": "full_stack_it",
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
       "source_url": "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Multi-Billion-Dollar-Commitment-to-AI-Infrastructure-in-Pennsylvania/default.aspx"
     },
     {
-      "site": "us-tn-memphis-colossus-1",
-      "field": "water_stress",
+      "site": "us-tx-abilene-crusoe-abilene-expansion",
+      "field": "mw_planned",
       "prev": null,
-      "next": "extremely_high",
+      "next": 336,
       "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://drive.google.com/file/d/17WAFThn95X85ebzA_e19R1zYycwFzAl2/view?usp=sharing"
-    },
-    {
-      "site": "us-tn-memphis-colossus-1",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "full_stack_it",
-      "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://drive.google.com/file/d/17WAFThn95X85ebzA_e19R1zYycwFzAl2/view?usp=sharing"
-    },
-    {
-      "site": "us-tn-memphis-colossus-2",
-      "field": "water_stress",
-      "prev": null,
-      "next": "extremely_high",
-      "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.wsj.com/tech/elon-musk-xai-memphis-tennessee-power-dec4c70d"
-    },
-    {
-      "site": "us-tn-memphis-colossus-2",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "full_stack_it",
-      "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.wsj.com/tech/elon-musk-xai-memphis-tennessee-power-dec4c70d"
+      "to": 336,
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://www.tceq.texas.gov/assets/public/permitting/air/reports/applications/400428-ac.pdf"
     },
     {
       "site": "us-tx-abilene-crusoe-abilene-expansion",
-      "field": "water_stress",
+      "field": "capex_usd_bn",
       "prev": null,
-      "next": "extremely_high",
+      "next": 12.73,
       "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-03-06/oracle-and-openai-end-plans-to-expand-flagship-data-center"
-    },
-    {
-      "site": "us-tx-abilene-crusoe-abilene-expansion",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "turnkey_facility",
-      "from": null,
-      "to": "turnkey_facility",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-03-06/oracle-and-openai-end-plans-to-expand-flagship-data-center"
-    },
-    {
-      "site": "us-tx-abilene-stargate",
-      "field": "water_stress",
-      "prev": null,
-      "next": "extremely_high",
-      "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://drive.google.com/file/d/1oHWA9vmpvFOh-LvDy5fgq_wq5ITuxd1r/view?usp=sharing"
-    },
-    {
-      "site": "us-tx-abilene-stargate",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "full_stack_it",
-      "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://drive.google.com/file/d/1oHWA9vmpvFOh-LvDy5fgq_wq5ITuxd1r/view?usp=sharing"
-    },
-    {
-      "site": "us-tx-denton-coreweave-denton-tx",
-      "field": "water_stress",
-      "prev": null,
-      "next": "extremely_high",
-      "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://investors.corescientific.com/news-events/press-releases/detail/110/core-scientific-and-coreweave-announce-1-2-billion-expansion-at-denton-tx-site"
-    },
-    {
-      "site": "us-tx-denton-coreweave-denton-tx",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "full_stack_it",
-      "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://investors.corescientific.com/news-events/press-releases/detail/110/core-scientific-and-coreweave-announce-1-2-billion-expansion-at-denton-tx-site"
+      "to": 12.73,
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://www.tceq.texas.gov/assets/public/permitting/air/reports/applications/400428-ac.pdf"
     },
     {
       "site": "us-tx-helios-galaxy",
-      "field": "water_stress",
+      "field": "mw_operating",
       "prev": null,
-      "next": "extremely_high",
+      "next": 132,
       "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://investor.galaxy.com/news/news-details/2025/Galaxy-Announces-Third-Quarter-2025-Financial-Results/default.aspx"
+      "to": 132,
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_GET_FILE&dID=8711478&Rendition=Web"
+    },
+    {
+      "site": "us-tx-helios-galaxy",
+      "field": "capex_usd_bn",
+      "prev": null,
+      "next": 5.0,
+      "from": null,
+      "to": 5.0,
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_GET_FILE&dID=8711478&Rendition=Web"
     },
     {
       "site": "us-tx-helios-galaxy",
       "field": "capex_scope",
-      "prev": null,
-      "next": "turnkey_facility",
-      "from": null,
-      "to": "turnkey_facility",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://investor.galaxy.com/news/news-details/2025/Galaxy-Announces-Third-Quarter-2025-Financial-Results/default.aspx"
-    },
-    {
-      "site": "us-tx-midlothian-google-midlothian",
-      "field": "water_stress",
-      "prev": null,
-      "next": "extremely_high",
-      "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://ecode360.com/MI6405/laws/LF1665983.pdf"
-    },
-    {
-      "site": "us-tx-midlothian-google-midlothian",
-      "field": "capex_scope",
-      "prev": null,
+      "prev": "turnkey_facility",
       "next": "full_stack_it",
-      "from": null,
+      "from": "turnkey_facility",
       "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://ecode360.com/MI6405/laws/LF1665983.pdf"
-    },
-    {
-      "site": "us-tx-red-oak-google-red-oak",
-      "field": "water_stress",
-      "prev": null,
-      "next": "extremely_high",
-      "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.mysanantonio.com/business/article/google-texas-data-center-21236627.php"
-    },
-    {
-      "site": "us-tx-red-oak-google-red-oak",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "full_stack_it",
-      "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.mysanantonio.com/business/article/google-texas-data-center-21236627.php"
-    },
-    {
-      "site": "us-tx-san-antonio-microsoft-sat14",
-      "field": "water_stress",
-      "prev": null,
-      "next": "extremely_high",
-      "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2021019142"
-    },
-    {
-      "site": "us-tx-san-antonio-microsoft-sat14",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "full_stack_it",
-      "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2021019142"
-    },
-    {
-      "site": "us-tx-san-antonio-vantage-tx1",
-      "field": "water_stress",
-      "prev": null,
-      "next": "extremely_high",
-      "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2024007561"
-    },
-    {
-      "site": "us-tx-san-antonio-vantage-tx1",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "turnkey_facility",
-      "from": null,
-      "to": "turnkey_facility",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2024007561"
-    },
-    {
-      "site": "us-tx-temple-meta-temple",
-      "field": "water_stress",
-      "prev": null,
-      "next": "extremely_high",
-      "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://jedunn.com/projects/meta-temple-data-center/"
-    },
-    {
-      "site": "us-tx-temple-meta-temple",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "full_stack_it",
-      "from": null,
-      "to": "full_stack_it",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://jedunn.com/projects/meta-temple-data-center/"
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_GET_FILE&dID=8711478&Rendition=Web"
     },
     {
       "site": "us-ut-eagle-mountain-qts-eagle-mountain",
-      "field": "water_stress",
+      "field": "status",
+      "prev": "construction",
+      "next": "operating",
+      "from": "construction",
+      "to": "operating",
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application%2Fpdf"
+    },
+    {
+      "site": "us-ut-eagle-mountain-qts-eagle-mountain",
+      "field": "mw_planned",
       "prev": null,
-      "next": "extremely_high",
+      "next": 203,
       "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://q.com/data-centers/eagle-mountain/"
+      "to": 203,
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application%2Fpdf"
+    },
+    {
+      "site": "us-ut-eagle-mountain-qts-eagle-mountain",
+      "field": "mw_operating",
+      "prev": null,
+      "next": 203,
+      "from": null,
+      "to": 203,
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application%2Fpdf"
+    },
+    {
+      "site": "us-ut-eagle-mountain-qts-eagle-mountain",
+      "field": "capex_usd_bn",
+      "prev": null,
+      "next": 7.69,
+      "from": null,
+      "to": 7.69,
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application%2Fpdf"
     },
     {
       "site": "us-ut-eagle-mountain-qts-eagle-mountain",
       "field": "capex_scope",
-      "prev": null,
-      "next": "turnkey_facility",
-      "from": null,
-      "to": "turnkey_facility",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://q.com/data-centers/eagle-mountain/"
-    },
-    {
-      "site": "us-va-manassas-stack-infrastructure-nva02",
-      "field": "water_stress",
-      "prev": null,
-      "next": "high",
-      "from": null,
-      "to": "high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.stackinfra.com/locations/americas/northern-virginia/nva02/"
-    },
-    {
-      "site": "us-va-manassas-stack-infrastructure-nva02",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "turnkey_facility",
-      "from": null,
-      "to": "turnkey_facility",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://www.stackinfra.com/locations/americas/northern-virginia/nva02/"
-    },
-    {
-      "site": "us-va-sandston-qts-richmond-1",
-      "field": "water_stress",
-      "prev": null,
-      "next": "high",
-      "from": null,
-      "to": "high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://qtsdatacenters.com/data-centers/richmond-1/"
-    },
-    {
-      "site": "us-va-sandston-qts-richmond-1",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "turnkey_facility",
-      "from": null,
-      "to": "turnkey_facility",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://qtsdatacenters.com/data-centers/richmond-1/"
-    },
-    {
-      "site": "us-wi-mount-pleasant-fairwater",
-      "field": "water_stress",
-      "prev": null,
-      "next": "extremely_high",
-      "from": null,
-      "to": "extremely_high",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://blogs.microsoft.com/blog/2025/09/18/inside-the-worlds-most-powerful-ai-datacenter/"
-    },
-    {
-      "site": "us-wi-mount-pleasant-fairwater",
-      "field": "capex_scope",
-      "prev": null,
-      "next": "powered_shell",
-      "from": null,
-      "to": "powered_shell",
-      "as_of_date": "2026-12-16",
-      "known_at": "2026-12-20T00:21:46Z",
-      "source_url": "https://blogs.microsoft.com/blog/2025/09/18/inside-the-worlds-most-powerful-ai-datacenter/"
+      "prev": "turnkey_facility",
+      "next": "full_stack_it",
+      "from": "turnkey_facility",
+      "to": "full_stack_it",
+      "as_of_date": "2026-12-20",
+      "known_at": "2026-12-20T16:22:39Z",
+      "source_url": "https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application%2Fpdf"
     }
   ],
   "generators": [
@@ -5912,10 +5432,10 @@
       "nasdaq_mbp10_usd_per_gb": 0.4
     },
     "supply": {
-      "campus_count": 41,
-      "it_mw_planned": 9188,
-      "it_mw_operating": 5764,
-      "operating_share": 0.6273,
+      "campus_count": 43,
+      "it_mw_planned": 10545,
+      "it_mw_operating": 8695,
+      "operating_share": 0.8246,
       "troubled_sites": 5,
       "median_usd_m_per_it_mw": 37.9,
       "research_kw_modelled": 22.4

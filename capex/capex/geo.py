@@ -8,9 +8,11 @@ import time
 from pathlib import Path
 
 import httpx
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 GEOCODE_CACHE = ROOT / "data" / "cache" / "geocode.json"
+GEOCODE_OVERRIDES = ROOT / "curated" / "geocode_overrides.yaml"
 
 # CONUS, Alaska, Hawaii rough bounding boxes (WGS84).
 US_REGIONS = [
@@ -63,14 +65,30 @@ def _save_geocode_cache(cache: dict[str, dict]) -> None:
     GEOCODE_CACHE.write_text(json.dumps(cache, indent=2), encoding="utf-8")
 
 
+def _geocode_override(key: str) -> tuple[float, float] | None:
+    if not GEOCODE_OVERRIDES.is_file():
+        return None
+    raw = yaml.safe_load(GEOCODE_OVERRIDES.read_text(encoding="utf-8")) or {}
+    entry = raw.get(key)
+    if not entry or entry.get("lat") is None:
+        return None
+    return float(entry["lat"]), float(entry["lon"])
+
+
 def geocode_address(address: str, *, refresh: bool = False) -> tuple[float, float] | None:
     """Campus centroid via Nominatim; cache by normalised address. Source: OSM."""
     key = re.sub(r"\s+", " ", address.strip().lower())
+    override = _geocode_override(key)
+    if override:
+        return override
     cache = _load_geocode_cache()
     if not refresh and key in cache:
         entry = cache[key]
         if entry.get("lat") is not None:
             return float(entry["lat"]), float(entry["lon"])
+        retry = _geocode_override(key)
+        if retry:
+            return retry
         return None
 
     time.sleep(1.1)

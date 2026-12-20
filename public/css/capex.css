@@ -48,6 +48,48 @@
   margin-block: var(--space-2) var(--space-3);
 }
 
+.capex-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin-block-end: var(--space-3);
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+}
+
+.capex-jump a {
+  padding: var(--space-0_5) var(--space-1);
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  text-decoration: none;
+  color: var(--text-muted);
+}
+
+.capex-jump a:hover,
+.capex-jump a:focus-visible {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--hairline));
+}
+
+.capex-tile--lead {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--hairline));
+  background: color-mix(in srgb, var(--surface) 78%, var(--accent) 22%);
+}
+
+.capex-tile-link {
+  display: inline-block;
+  margin-block-start: var(--space-1);
+  font-family: var(--font-meta);
+  font-size: var(--text-micro);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.capex-tile-link:hover,
+.capex-tile-link:focus-visible {
+  text-decoration: underline;
+}
+
 .capex-section-intro {
   color: var(--text-muted);
   font-size: var(--text-body);
@@ -332,6 +374,46 @@
   margin-block-end: var(--space-1);
 }
 
+button.capex-funnel-label {
+  font: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  text-transform: lowercase;
+}
+
+button.capex-funnel-label:hover,
+button.capex-funnel-label:focus-visible {
+  text-decoration: underline;
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (min-width: 42rem) {
+  .capex-funnel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    gap: var(--space-2);
+    align-items: end;
+  }
+
+  .capex-funnel-row {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .capex-funnel-meta {
+    font-size: var(--text-micro);
+  }
+}
+
+.capex-spotlight {
+  border-inline-start: 3px solid color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
 .capex-funnel-bar-wrap {
   display: flex;
   align-items: flex-end;
@@ -465,6 +547,11 @@ rect.capex-funnel-bar.capex-tone-accent {
 }
 
 .capex-spend-bar {
+  fill: color-mix(in srgb, var(--accent) 65%, var(--n-1000));
+  transition: fill 120ms ease;
+}
+
+.capex-spend-bar.is-active {
   fill: var(--accent);
 }
 

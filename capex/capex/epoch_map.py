@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import calendar
 import csv
 import re
 from pathlib import Path
 
 from capex.geo import geocode_address, round_coord
+from capex.source_norm import normalize_site_sources
 
 STATUS_CONSTRUCTION = (
     "construction",
@@ -77,6 +79,44 @@ def load_timelines(path: Path) -> dict[str, list[dict]]:
     return by_name
 
 
+def _month_end(iso_date: str) -> str:
+    y, m, _ = iso_date.split("-")[:3]
+    last = calendar.monthrange(int(y), int(m))[1]
+    return f"{y}-{m}-{last:02d}"
+
+
+def _timeline_planned_metrics(rows: list[dict], *, cutoff: str) -> tuple[int | None, float | None, int | None]:
+    """Epoch timeline backfill when the main CSV row has zero current MW/$ (cutoff YYYY-MM-DD)."""
+    ceiling = _month_end(cutoff[:10])
+    eligible = [r for r in rows if (r.get("Date") or "")[:10] <= ceiling] or rows
+    best_mw = 0.0
+    best_capex: float | None = None
+    best_operating = 0.0
+    for row in eligible:
+        try:
+            mw = float(row.get("IT power (MW)") or 0)
+        except ValueError:
+            mw = 0.0
+        try:
+            bld = float(row.get("Buildings operational") or 0)
+        except ValueError:
+            bld = 0.0
+        if mw >= best_mw:
+            best_mw = mw
+            try:
+                cap = float(row.get("Total capital cost (2025 USD billions)") or 0)
+                best_capex = round(cap, 2) if cap else None
+            except ValueError:
+                pass
+        if bld > 0 and mw > best_operating:
+            best_operating = mw
+    return (
+        int(best_mw) if best_mw > 0 else None,
+        best_capex,
+        int(best_operating) if best_operating > 0 else None,
+    )
+
+
 def _timeline_announce_operate(rows: list[dict]) -> tuple[str | None, str | None]:
     announced: str | None = None
     first_power: str | None = None
@@ -131,12 +171,24 @@ def epoch_to_sites(
             tl = timelines.get(name, [])
             latest_status = tl[-1].get("Construction status") if tl else None
             announced, first_power = _timeline_announce_operate(tl)
+            tl_mw, tl_capex, tl_operating = _timeline_planned_metrics(tl, cutoff=run_date)
+            if not power and tl_mw:
+                power = float(tl_mw)
+            if not capex and tl_capex:
+                capex = tl_capex
             owner = _strip_confidence(row.get("Owner") or "")
             users = _parse_list_field(row.get("Users") or "")
             sources = ["epoch"]
             sel = row.get("Selected Sources") or ""
             for link in re.findall(r"https?://[^\s\])>]+", sel):
                 sources.append(link.rstrip(".,)"))
+            status = _map_status(power, latest_status)
+            mw_operating: int | None = None
+            if power and status == "operating":
+                mw_operating = int(power)
+            elif tl_operating and status == "operating":
+                mw_operating = tl_operating
+            sources_norm = normalize_site_sources(list(dict.fromkeys(sources))[:12])
             sites.append(
                 {
                     "id": slugify(name, state, address),
@@ -147,13 +199,9 @@ def epoch_to_sites(
                     "operator": owner or None,
                     "tenants": users,
                     "tickers": [],
-                    "status": _map_status(power, latest_status),
+                    "status": status,
                     "mw_planned": int(power) if power else None,
-                    "mw_operating": (
-                        int(power)
-                        if power and _map_status(power, latest_status) == "operating"
-                        else None
-                    ),
+                    "mw_operating": mw_operating,
                     "mw_basis": "it",
                     "capex_usd_bn": capex,
                     "first_power": first_power,
@@ -162,7 +210,7 @@ def epoch_to_sites(
                     "water_stress": None,
                     "financing": ["unknown"],
                     "flags": [],
-                    "sources": list(dict.fromkeys(sources))[:6],
+                    "sources": sources_norm,
                     "first_seen": run_date,
                 }
             )

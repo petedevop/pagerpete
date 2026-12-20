@@ -75,6 +75,24 @@ function bindTableSort(table) {
 	});
 }
 
+function bindMapHashLinks() {
+	document.addEventListener("click", (ev) => {
+		const t = ev.target;
+		if (!(t instanceof Element)) return;
+		const hashBtn = t.closest("[data-capex-map-hash]");
+		if (hashBtn) {
+			const hash = hashBtn.getAttribute("data-capex-map-hash");
+			if (!hash) return;
+			ev.preventDefault();
+			const globe = document.getElementById("capex-globe-mount");
+			location.hash = hash.slice(1);
+			void loadGlobeBundle().then(() => {
+				globe?.closest(".capex-globe-box")?.scrollIntoView({ behavior: "smooth", block: "center" });
+			});
+		}
+	});
+}
+
 function bindGlobeButtons() {
 	document.addEventListener("click", (ev) => {
 		const t = ev.target;
@@ -100,9 +118,25 @@ function bindGlobeButtons() {
 	});
 }
 
+function bindSpendChartHover() {
+	const bars = document.querySelectorAll(".capex-spend-bar");
+	if (!bars.length) return;
+	let active = /** @type {SVGRectElement | null} */ (null);
+	for (const bar of bars) {
+		if (!(bar instanceof SVGRectElement)) continue;
+		bar.addEventListener("mouseenter", () => {
+			if (active) active.classList.remove("is-active");
+			bar.classList.add("is-active");
+			active = bar;
+		});
+	}
+}
+
 function boot() {
 	scheduleGlobe();
+	bindMapHashLinks();
 	bindGlobeButtons();
+	bindSpendChartHover();
 	for (const table of document.querySelectorAll("table[data-capex-sortable]")) {
 		if (table instanceof HTMLTableElement) bindTableSort(table);
 	}

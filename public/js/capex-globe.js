@@ -5,7 +5,7 @@
  */
 import * as THREE from "three";
 import { MapControls } from "three/examples/jsm/controls/MapControls.js";
-import { formatBn, formatGw, formatMonth, parseHash, serialiseHash, siteCapexBn, siteIsTroubled, siteItPlannedMw, sitePlannedMw, statusColor } from "./capex-render.js?v=f5e0e41c08e5";
+import { formatBn, formatGw, formatMonth, parseHash, serialiseHash, siteCapexBn, siteIsTroubled, siteItPlannedMw, sitePlannedMw, statusColor } from "./capex-render.js?v=8a930c2081b2";
 import { prefersReducedMotion } from "./motion.js?v=439279e0bba4";
 
 /** @typedef {import("./capex-render.js").CapexSite} CapexSite */

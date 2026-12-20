@@ -44,11 +44,12 @@
   status: construction
   mw_planned: 2200
   mw_basis: facility
+  capex_usd_bn: 42.31
   power: [grid, solar_storage]
   financing: [balance_sheet]
   sources:
     - epoch
-    - https://epoch.ai/data/data-centers
+    - https://datacenters.atmeta.com/richland-parish-data-center/
 
 - id: us-oh-new-albany-prometheus
   name: Meta Prometheus
@@ -89,11 +90,14 @@
   tenants: [Anthropic]
   status: construction
   mw_planned: 1037
+  mw_operating: 1037
   mw_basis: it
+  capex_usd_bn: 39.28
   power: [grid]
   financing: [balance_sheet]
   sources:
     - epoch
+    - https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster
 
 - id: us-wi-mount-pleasant-fairwater
   name: Microsoft Fairwater
@@ -138,6 +142,28 @@
   financing: [lease]
   sources:
     - https://investors.terawulf.com/news-events/press-releases/detail/132/terawulf-reports-fourth-quarter-and-full-year-2025-results
+
+- id: us-tx-abilene-crusoe-abilene-expansion
+  name: Crusoe Abilene Expansion
+  operator: Crusoe
+  tenants: [Microsoft]
+  status: construction
+  mw_planned: 336
+  mw_basis: it
+  capex_usd_bn: 12.73
+  sources:
+    - https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026008308
+
+- id: us-pa-lancaster-coreweave-lancaster-greenfield-site
+  name: CoreWeave Lancaster Greenfield site
+  operator: CoreWeave
+  tenants: [OpenAI]
+  status: construction
+  mw_planned: 92
+  mw_basis: it
+  capex_usd_bn: 6
+  sources:
+    - https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Multi-Billion-Dollar-Commitment-to-AI-Infrastructure-in-Pennsylvania/default.aspx
 
 - id: us-tx-helios-galaxy
   name: Coreweave Helios

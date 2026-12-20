@@ -21,8 +21,10 @@ from capex.epoch_map import epoch_to_sites
 from capex.fetch.census_c30 import load_construction_spend
 from capex.fetch.common import latest_cached_file
 from capex.outputs import write_csv, write_dictionary, write_summary
+from capex.operators import infer_operator
 from capex.quant_estate import build_quant_estate
 from capex.resolve import apply_flags, iter_changes, merge_sites, tickers_for_site
+from capex.source_norm import normalize_site_sources
 from capex.sec_load import load_sec_capex_quarters
 from capex.validate import validate_payload
 
@@ -91,6 +93,8 @@ def run_build() -> Path:
     apply_flags(sites, flags_by_site)
 
     for site in sites:
+        infer_operator(site)
+        site["sources"] = normalize_site_sources(site.get("sources") or [])
         site.setdefault("tenants", [])
         site.setdefault("tickers", [])
         site.setdefault("flags", [])

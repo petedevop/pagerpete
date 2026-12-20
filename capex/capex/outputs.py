@@ -4,6 +4,8 @@ import csv
 import statistics
 from pathlib import Path
 
+from capex.source_norm import primary_source_url
+
 
 def write_csv(path: Path, sites: list[dict], as_of: str) -> None:
     header = (
@@ -43,7 +45,7 @@ def write_csv(path: Path, sites: list[dict], as_of: str) -> None:
             flags = s.get("flags") or []
             latest = max((fl.get("date") or "") for fl in flags) if flags else ""
             srcs = s.get("sources") or []
-            first_url = next((u for u in srcs if u.startswith("http")), srcs[0] if srcs else "")
+            first_url = primary_source_url(srcs)
             w.writerow(
                 {
                     "id": s["id"],

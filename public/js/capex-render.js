@@ -618,17 +618,17 @@ export function headlineTiles(data) {
 	const pct = t.pctOperating != null && Number.isFinite(t.pctOperating) ? `${t.pctOperating.toFixed(0)}% operating` : "—";
 	const facilityNote = t.facilityMw > 0 ? ` + ${formatGw(t.facilityMw)} facility (${t.facilitySiteCount} campuses)` : "";
 	const cells = [
-		{ k: "$bn announced", v: formatBn(t.totalCapexBn) },
+		{ k: "$bn announced", v: formatBn(t.totalCapexBn), cls: "capex-tile--lead" },
 		{ k: "GW announced (IT)", v: `${formatGw(t.plannedMw)}${facilityNote}` },
-		{ k: "IT MW operating share", v: pct },
-		{ k: "$bn at troubled sites", v: formatBn(t.troubledCapexBn) },
+		{ k: "IT MW operating share", v: pct, hash: "#status=operating" },
+		{ k: "$bn at troubled sites", v: formatBn(t.troubledCapexBn), hash: "#troubled=1" },
 	];
 	return `<div class="capex-tiles" aria-label="Headline metrics">
 ${cells
 	.map(
-		(c) => `  <div class="capex-tile">
+		(c) => `  <div class="capex-tile${c.cls ? ` ${escapeHtml(c.cls)}` : ""}">
     <span class="capex-tile-k">${escapeHtml(c.k)}</span>
-    <span class="capex-tile-v">${escapeHtml(c.v)}</span>
+    <span class="capex-tile-v">${escapeHtml(c.v)}</span>${c.hash ? `\n    <a class="capex-tile-link" href="${escapeHtml(c.hash)}">View on map</a>` : ""}
   </div>`,
 	)
 	.join("\n")}
@@ -676,8 +676,9 @@ export function funnelHtml(data) {
 			const h = scale(r.mw);
 			const col = statusColor(r.status);
 			const y = 120 - h;
+			const filter = r.status === "paused" || r.status === "cancelled" ? "#troubled=1" : `#status=${encodeURIComponent(r.status)}`;
 			return `  <div class="capex-funnel-row">
-    <span class="capex-funnel-label capex-tone-${escapeHtml(col)}">${escapeHtml(r.status)}</span>
+    <button type="button" class="capex-funnel-label capex-tone-${escapeHtml(col)}" data-capex-map-hash="${escapeHtml(filter)}">${escapeHtml(r.status)}</button>
     <svg class="capex-funnel-bar-svg" width="24" height="120" aria-hidden="true" focusable="false"><rect class="capex-funnel-bar capex-tone-${escapeHtml(col)}" x="0" y="${y}" width="24" height="${h}" rx="2"/></svg>
     <span class="capex-funnel-meta">${escapeHtml(String(r.count))} · ${escapeHtml(formatGw(r.mw))}</span>
   </div>`;
@@ -1029,7 +1030,8 @@ export function waterRiskHtml(data) {
 		? `<ul class="capex-water-list">${high.map((s) => `  <li><strong>${escapeHtml(s.name)}</strong> (${escapeHtml(s.state)}) · ${escapeHtml(String(s.water_stress).replace("_", " "))}</li>`).join("\n")}</ul>`
 		: `<p class="capex-micro">No high or extremely-high baseline stress among mapped campuses.</p>`;
 	const tail = totalHigh > high.length ? `<p class="capex-micro">${totalHigh - high.length} more high-stress campuses in the JSON.</p>` : "";
-	return `<p class="capex-section-intro">WRI Aqueduct 4.0 baseline water stress (max bws_score by US state). ${missing ? `${missing} campuses lack a join in this build.` : "All 41 campuses joined."} ${totalHigh} high or extremely high.</p>${list}${tail}`;
+	const joined = data.sites?.length ?? 0;
+	return `<p class="capex-section-intro">WRI Aqueduct 4.0 baseline water stress (max bws_score by US state). ${missing ? `${missing} campuses lack a join in this build.` : `All ${joined} campuses joined.`} ${totalHigh} high or extremely high.</p>${list}${tail}`;
 }
 
 export function domainArchitectureHtml() {
