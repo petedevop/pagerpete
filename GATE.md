@@ -6,13 +6,14 @@ GitHub Actions **CI** runs on **pushes to `main`** and **`workflow_dispatch`** (
 
 | Job | Environment | What it runs |
 |-----|-------------|--------------|
-| **`gates`** | `ubuntu-24.04` | Docs scan through size report, hook smoke tests, history scan, security.txt expiry (no Playwright) |
+| **`gates`** | `ubuntu-24.04` | Docs scan through size report, coverage thresholds, hook smoke tests, history scan, security.txt expiry (no Playwright) |
 | **`browser`** | `ubuntu-24.04` + **`mcr.microsoft.com/playwright:v1.65.1-noble`** (digest-pinned) | `make tour-gate` (desktop Chromium), **in parallel with `gates`**, on site-touching pushes to `main`. Deploy waits for it. |
 
-**Kept out of CI (16 Dec 2026):** the iPhone project and the macOS line-break checks (`copy-fit`, `cv-widows`) were slow and often stuck waiting for a macOS runner. Run them locally with **`make slow`** now and then, and before big copy changes.
 | **`workflow-lint`** | `ubuntu-24.04` | actionlint, zizmor; dependency review on public-repo PRs only |
 | **`live-checks`** (`.github/workflows/live-checks.yml`) | `ubuntu-24.04` | Scheduled / manual read-only `scripts/live-posture.mjs` against production (no secrets) |
 | **`Deploy`** (`.github/workflows/deploy.yml`) | `ubuntu-24.04` | After the whole **CI** run is green on a **`main`** push (or `workflow_dispatch`); skips docs/tests-only; then `/api/health` and `scripts/smoke.sh` against production |
+
+**Kept out of CI (16 Dec 2026):** the iPhone project and the macOS line-break checks (`copy-fit`, `cv-widows`) were slow and often stuck waiting for a macOS runner. Run them locally with **`make slow`** now and then, and before big copy changes.
 
 The **`browser`** job sets `SKIP_PW_INSTALL=1` (Chromium from the image). **`make tour-gate`** and **`scan-docs-ai`** tests run as container user **`pwuser`** via `su`; on failure CI uploads **`.browser-verify/`** as the `browser-verify` artifact.
 
@@ -172,4 +173,4 @@ Routine changes ship as **push to `main`**. CI must be green on that commit; fol
 
 ## Live checks (GitHub Actions)
 
-Workflow **`.github/workflows/live-checks.yml`**: cron **daily at 13:11 UTC** (`11 13 * * *`), plus **`workflow_dispatch`**. No repository secrets; retries once after **2 minutes**; opens or updates a single issue labelled **`live-check-failed`** only after **two consecutive failures** in the same run; closes that issue when a run recovers.
+Workflow **`.github/workflows/live-checks.yml`**: cron **Mondays at 13:11 UTC** (`11 13 * * 1`), plus **`workflow_dispatch`**. No repository secrets; retries once after **2 minutes**; opens or updates a single issue labelled **`live-check-failed`** only after **two consecutive failures** in the same run; closes that issue when a run recovers.

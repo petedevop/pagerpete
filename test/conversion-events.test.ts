@@ -4,9 +4,9 @@ import {
 	waitOnExecutionContext,
 } from "cloudflare:test";
 import { env } from "cloudflare:workers";
-import { beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { recordEvent, recordPageView, sanitizeUtm } from "../src/analytics.ts";
-import { parseEventBody } from "../src/api/event.ts";
+import { handleEventRequest, parseEventBody } from "../src/api/event.ts";
 import { parseLead } from "../src/api/lead.ts";
 import { VISITOR_WRITES } from "../src/budget.ts";
 import worker from "../src/index.ts";
@@ -117,6 +117,56 @@ describe("POST /api/event", () => {
 			n: number;
 		}>();
 		expect(Number(rows?.n)).toBe(0);
+	});
+
+	it("rejects cross-origin, non-JSON, oversized and malformed bodies", async () => {
+		const ua = { "user-agent": BROWSER_UA };
+		const cases: [unknown, Record<string, string>, number][] = [
+			[
+				{ name: "book_click" },
+				{ ...ua, Origin: "https://elsewhere.example" },
+				403,
+			],
+			[{ name: "book_click" }, { ...ua, "Content-Type": "text/plain" }, 415],
+			[{ name: "book_click" }, { ...ua, "content-length": "513" }, 413],
+			["x".repeat(513), ua, 413],
+			["{not json", ua, 400],
+			[{ name: "lead_ok" }, ua, 204],
+		];
+		for (const [body, headers, status] of cases) {
+			expect((await postEvent(body, headers)).status).toBe(status);
+		}
+		const rows = await env.DB.prepare("SELECT * FROM events").all();
+		expect(rows.results).toHaveLength(0);
+	});
+
+	it("still answers 204 and logs when the write fails", async () => {
+		const log = vi.spyOn(console, "error").mockImplementation(() => {});
+		const db = {
+			prepare: () => {
+				throw new TypeError("no database");
+			},
+		} as unknown as D1Database;
+		const ctx = createExecutionContext();
+		const res = await handleEventRequest(
+			new Request(`${SITE}/api/event`, {
+				method: "POST",
+				headers: {
+					Origin: SITE,
+					"Content-Type": "application/json",
+					"user-agent": BROWSER_UA,
+				},
+				body: JSON.stringify({ name: "book_click" }),
+			}),
+			{ ...env, DB: db },
+			ctx,
+		);
+		await waitOnExecutionContext(ctx);
+		expect(res.status).toBe(204);
+		expect(log).toHaveBeenCalledWith(
+			JSON.stringify({ event: "conversion_event_error", name: "TypeError" }),
+		);
+		log.mockRestore();
 	});
 
 	it("shares the daily visitor write cap with page views", async () => {

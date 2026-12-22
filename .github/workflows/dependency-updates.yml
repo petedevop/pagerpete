@@ -41,7 +41,8 @@ jobs:
         id: check
         run: |
           set +e
-          make check
+          # Format first: a formatter upgrade must not block security updates.
+          make format && make check
           echo "exit=$?" >> "$GITHUB_OUTPUT"
       - name: Close failure issue on green check
         if: steps.check.outputs.exit == '0'

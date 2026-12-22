@@ -125,6 +125,45 @@ describe("scan-history reporting", () => {
 		);
 	});
 
+	it("allows a UUID in a source URL only in data files, context lines included", () => {
+		// Built at run time so this file holds no UUID literal.
+		const uuid = ["1".repeat(8), "2222", "3333", "4444", "5".repeat(12)].join(
+			"-",
+		);
+		const row = `    "https://video.example.org/mp4:${uuid}.mp4"`;
+		const scan = (file, message = "add") => {
+			const dir = mkdtempSync(path.join(os.tmpdir(), "scan-uuid-"));
+			seedMinimalRepo(dir);
+			const target = path.join(dir, file);
+			mkdirSync(path.dirname(target), { recursive: true });
+			// The second commit puts the unchanged row in a diff context line.
+			for (const tail of ["a", "b"]) {
+				writeFileSync(target, `[\n${row},\n    "${tail}"\n]\n`);
+				git(dir, ["add", "."]);
+				git(dir, ["commit", "-m", message]);
+			}
+			return runScanHistory(dir);
+		};
+
+		const ok = scan("content/capex/data.json");
+		assert.equal(ok.status, 0, ok.stderr || ok.stdout);
+
+		const elsewhere = scan("notes/data.json");
+		assert.notEqual(elsewhere.status, 0);
+		assert.match(
+			elsewhere.stderr,
+			/FAIL: category=uuid-leak commit=[0-9a-f]{40} file=notes\/data\.json/,
+		);
+		assert.doesNotMatch(elsewhere.stderr, new RegExp(uuid));
+
+		const inMessage = scan("content/capex/data.json", `see ${uuid}`);
+		assert.notEqual(inMessage.status, 0);
+		assert.match(
+			inMessage.stderr,
+			/FAIL: category=uuid-leak commit=[0-9a-f]{40} file=commit-message/,
+		);
+	});
+
 	it("scanner crash fails the script (does not print ok)", () => {
 		const dir = mkdtempSync(path.join(os.tmpdir(), "scan-crash-"));
 		seedMinimalRepo(dir);

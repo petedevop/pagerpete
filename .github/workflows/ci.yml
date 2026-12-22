@@ -73,6 +73,7 @@ jobs:
       - run: npm ci
       - run: node scripts/scan-docs-ai.mjs
       - run: make check
+      - run: make coverage
       # Date-sensitive suites again in Pete's zone (the rest of make check is
       # zone-free; running all of it twice only cost time).
       - run: TZ=America/Mexico_City make test test-web test-scripts

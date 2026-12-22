@@ -44,14 +44,6 @@ function commitForLine(lineNo) {
 	return h;
 }
 
-function fileForLine(lineNo) {
-	for (let i = lineNo - 1; i >= 0; i--) {
-		const m = lines[i].match(/^\+\+\+ b\/(.+)$/);
-		if (m) return m[1];
-	}
-	return "unknown";
-}
-
 const SKIP_LINE =
 	/^(commit [0-9a-f]{40}|Author:|Date:|Merge:|diff --git |index [0-9a-f]|--- a\/|\+\+\+ b\/|@@ |\\ No newline|\\|\*\*\* |---$|\+{3}$)/;
 
@@ -98,7 +90,7 @@ const isSourceUrlData = (f) => SOURCE_URL_DIRS.some((d) => f.startsWith(d));
 const hits = [];
 const MAX = 20;
 
-function pushHit(cat, lineNo, file = fileForLine(lineNo)) {
+function pushHit(cat, lineNo, file) {
 	if (hits.length >= MAX) return;
 	hits.push(`${cat}\t${commitForLine(lineNo)}\t${file}`);
 }
@@ -130,9 +122,25 @@ function scanText(_cat, lineNo, text, file) {
 	}
 }
 
+/**
+ * Path of the diff being read; null while in a commit header or message.
+ * Position decides, not indentation: a diff context line in an indented file
+ * also starts with four spaces, like a commit message line.
+ */
+let diffFile = null;
+
 for (let i = 0; i < lines.length; i++) {
 	const line = lines[i];
 	const lineNo = i + 1;
+
+	if (/^commit [0-9a-f]{40}$/.test(line)) {
+		diffFile = null;
+		continue;
+	}
+	if (line.startsWith("diff --git ")) {
+		diffFile = line.match(/ b\/(.+)$/)?.[1] ?? "unknown";
+		continue;
+	}
 
 	if (line.startsWith("+++ b/")) {
 		const m = line.match(/^\+\+\+ b\/(.+)$/);
@@ -142,32 +150,15 @@ for (let i = 0; i < lines.length; i++) {
 		continue;
 	}
 
-	if (line.startsWith("+++ b/")) continue;
-	if (SKIP_LINE.test(line)) continue;
+	if (SKIP_LINE.test(line) || line.length === 0) continue;
 
-	let body = null;
-	let file = "commit-message";
-
-	if (line.startsWith("+") && !line.startsWith("+++ b/")) {
+	const file = diffFile ?? "commit-message";
+	let body = line;
+	if (diffFile === null) {
+		if (line.startsWith("    ")) body = line.slice(4);
+	} else if (/^[+\- ]/.test(line)) {
 		body = line.slice(1);
-		file = fileForLine(lineNo);
-	} else if (line.startsWith("-") && !line.startsWith("--- a/")) {
-		body = line.slice(1);
-		file = fileForLine(lineNo);
-	} else if (line.startsWith("    ")) {
-		body = line.slice(4);
-		file = "commit-message";
-	} else if (line.startsWith(" ")) {
-		body = line.slice(1);
-		file = fileForLine(lineNo);
-	} else if (line.length > 0) {
-		body = line;
-		file = "commit-message";
-	} else {
-		continue;
 	}
-
-	if (body === null) continue;
 
 	scanText("secret-pattern", lineNo, body, file);
 

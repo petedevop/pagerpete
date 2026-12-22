@@ -170,7 +170,11 @@ describe("ci guardrails", () => {
 		assert.match(wf, /npm-minor-patch/);
 		assert.match(wf, /github-actions/);
 		assert.match(wf, /scripts\/dependency-updates\.mjs/);
-		assert.match(wf, /make check/);
+		// Bumps, then format, then check, so a formatter upgrade cannot block them.
+		assert.match(
+			wf,
+			/dependency-updates\.mjs[\s\S]*make format && make check\n\s+echo "exit=\$\?"/,
+		);
 		assert.match(wf, /deps: weekly minor and patch updates/);
 		assert.doesNotMatch(wf, /secrets\./);
 		assert.doesNotMatch(wf, /pull-requests:/);
