@@ -82,13 +82,17 @@ test.describe("links", () => {
 			await page.goto(target);
 			await page.waitForLoadState("load");
 			for (const f of frags) {
+				const isCapexFilter =
+					target === "/case-studies/ai-datacentres/" &&
+					/^(status|troubled|tier|state|owner|region)=[a-z0-9_-]+$/i.test(f);
+				const lookupId = isCapexFilter ? "capex-globe-mount" : f;
 				const found = await page.evaluate(
 					(id) =>
 						!!(
 							document.getElementById(id) ||
 							document.getElementsByName(id).length
 						),
-					f,
+					lookupId,
 				);
 				if (!found) bad.push(`${target}#${f} → no element with that id`);
 			}
