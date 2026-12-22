@@ -33,11 +33,11 @@ const TRAINING_GROUPS = [
 	{
 		label: "pricing-contract",
 		sel: "#pricing .td-contract .proof-text",
-		rows: 3,
+		rows: 2,
 	},
 	{
 		label: "how-it-works",
-		sel: "#how-it-works .home-ops-detail .proof-text",
+		sel: "#how-it-works .proof-text",
 		rows: 3,
 	},
 ];

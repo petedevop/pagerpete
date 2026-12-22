@@ -361,19 +361,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---- Feeds I Build: example cards in a centred 3-up wrap (six = two rows) ---- */
-@media (min-width: 900px) {
-  .page-training .td-feeds {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .page-training .td-feeds > li {
-    flex: 0 0 calc((100% - 2 * var(--section-gap)) / 3);
-  }
-}
-
 /* ---- Feature panel (the contract): one framed panel split
    into three columns by hairlines, numbered like the pipeline rail ---- */
 .page-training .td-features {
@@ -432,8 +419,7 @@
   }
 }
 
-/* ---- Crawler and pipeline flows: numbered stations on one rail; --td-n
-   is the station count (td-flow--six for six) ---- */
+/* ---- Delivery flow: numbered stations on one rail; --td-n is the station count ---- */
 .page-training .td-flow {
   --td-n: 7;
   position: relative;
@@ -446,12 +432,8 @@
   counter-reset: td-step;
 }
 
-.page-training .td-flow--six {
-  --td-n: 6;
-}
-
-.page-training .td-flow--three {
-  --td-n: 3;
+.page-training .td-flow--four {
+  --td-n: 4;
 }
 
 /* Vertical rail on phones. */
@@ -733,9 +715,9 @@
   position: relative;
   isolation: isolate;
   /* Narrower than the content column, so the card hugs its two lines. */
-  width: min(100% - 2 * var(--grid-margin), 46rem);
+  width: min(100% - 2 * var(--grid-margin), 40rem);
   margin: var(--td-rhythm) auto;
-  padding: var(--space-5) var(--space-3);
+  padding: var(--space-4) var(--space-3);
   border: var(--border-w) solid var(--hairline-strong);
   border-radius: var(--radius-s);
   background: var(--td-panel-fill);
@@ -754,7 +736,7 @@
 
 .page-training .td-cta-text {
   margin: 0 auto var(--space-3);
-  max-width: 34rem;
+  max-width: 32rem;
   font-size: var(--type-lead);
   line-height: var(--leading-body);
   color: var(--text-muted);
@@ -806,178 +788,11 @@
   }
 }
 
-/* ---- Point in time: three stops on one axis; the as-of stop carries the accent ---- */
-.page-training .td-pit-figure {
-  margin: var(--space-3) 0 var(--space-4);
-}
-
-.page-training .td-pit-line {
-  --pit-dot: 0.625rem;
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 0 0 var(--space-2);
-  padding: 0;
-  list-style: none;
-  border: var(--border-w) solid var(--hairline);
-  background: var(--td-panel-fill);
-}
-
-/* The axis runs through every stop's marker. */
-.page-training .td-pit-line::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  top: calc(var(--space-3) + var(--pit-dot) / 2);
-  border-top: var(--border-w) solid var(--hairline-strong);
-}
-
-.page-training .td-pit-stop {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-0_5);
-  padding: calc(var(--space-3) + var(--pit-dot) + var(--space-2)) var(--space-2) var(--space-3);
-  text-align: center;
-}
-
-.page-training .td-pit-stop::before {
-  content: "";
-  position: absolute;
-  top: var(--space-3);
-  left: 50%;
-  width: var(--pit-dot);
-  height: var(--pit-dot);
-  background: var(--text);
-  transform: translateX(-50%);
-}
-
-.page-training .td-pit-stop + .td-pit-stop {
-  border-left: var(--border-w) solid var(--hairline);
-}
-
-.page-training .td-pit-time,
-.page-training .td-pit-kind,
-.page-training .td-pit-value,
-.page-training .td-pit-field {
-  font-family: var(--font-meta);
-  font-variant-numeric: tabular-nums;
-}
-
-.page-training .td-pit-time {
-  font-size: var(--type-text);
-  color: var(--text);
-}
-
-.page-training .td-pit-kind {
-  font-size: var(--text-meta);
-  letter-spacing: var(--tracking-button);
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.page-training .td-pit-value {
-  margin-top: var(--space-1);
-  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
-  line-height: var(--leading-tight);
-  color: var(--text);
-}
-
-.page-training .td-pit-field,
-.page-training .td-pit-note {
-  font-size: var(--text-meta);
-  color: var(--text-muted);
-}
-
-.page-training .td-pit-stop--asof {
-  background: var(--accent-soft);
-  box-shadow: inset 0 2px 0 var(--accent);
-}
-
-.page-training .td-pit-stop--asof::before {
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-a22);
-}
-
-.page-training .td-pit-stop--asof :is(.td-pit-kind, .td-pit-value) {
-  color: var(--accent);
-}
-
-.page-training .td-pit-stop--later::before {
-  background: transparent;
-  border: var(--border-w) solid var(--text-muted);
-}
-
-.page-training .td-pit-stop--later .td-pit-value {
-  color: var(--text-muted);
-  text-decoration: line-through;
-  text-decoration-thickness: 2px;
-}
-
-.page-training .td-pit-caption {
-  max-width: 60ch;
-  margin: 0 auto;
-  font-size: var(--text-meta);
-  line-height: 1.5;
-  text-align: center;
-  text-wrap: pretty;
-  color: var(--text-muted);
-}
-
-.page-training .td-pit-caption code {
-  font-family: var(--font-meta);
-  color: var(--text);
-}
-
-/* Phones: stack the stops; the axis turns vertical down the left. */
-@media (max-width: 599px) {
-  .page-training .td-pit-line {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .page-training .td-pit-line::before {
-    inset-inline: auto;
-    left: calc(var(--space-3) + var(--pit-dot) / 2);
-    top: 0;
-    bottom: 0;
-    border-top: 0;
-    border-left: var(--border-w) solid var(--hairline-strong);
-  }
-
-  .page-training .td-pit-stop {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    grid-template-areas: "time value" "kind value" "note value";
-    align-items: center;
-    column-gap: var(--space-2);
-    padding: var(--space-2) var(--space-3) var(--space-2) calc(var(--space-3) * 2 + var(--pit-dot));
-    text-align: left;
-  }
-
-  .page-training .td-pit-stop::before {
-    top: 50%;
-    left: var(--space-3);
-    transform: translateY(-50%);
-  }
-
-  .page-training .td-pit-stop + .td-pit-stop {
-    border-left: 0;
-    border-top: var(--border-w) solid var(--hairline);
-  }
-
-  .page-training .td-pit-stop--asof {
-    box-shadow: inset 2px 0 0 var(--accent);
-  }
-
-  .page-training .td-pit-time { grid-area: time; }
-  .page-training .td-pit-kind { grid-area: kind; }
-  .page-training :is(.td-pit-field, .td-pit-note) { grid-area: note; }
-
-  .page-training .td-pit-value {
-    grid-area: value;
-    justify-self: end;
-    margin-top: 0;
+@media (min-width: 900px) {
+  .page-home .proof-list.td-contract {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 52rem;
+    margin-inline: auto;
   }
 }
 

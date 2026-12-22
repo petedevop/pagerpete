@@ -111,44 +111,46 @@ describe("training-data page", () => {
 		assert.doesNotMatch(html, /Your SRE<\/h3>/);
 	});
 
-	it("sells Feeds I Build with category range and six example cards", () => {
+	it("sells Feeds I Build with example categories, not a fixed card catalogue", () => {
 		assert.match(html, /id="feeds-title"[^>]*>Feeds I Build</);
 		assert.match(
 			html,
-			/aria-label="Data categories"[\s\S]*?>Filings<[\s\S]*?>Fund Documents<[\s\S]*?>Digital Assets</,
+			/aria-label="Example data categories"[\s\S]*?>Filings<[\s\S]*?>Fund Documents<[\s\S]*?>Digital Assets</,
 		);
-		const feedsBlock = html.match(/id="feeds"[\s\S]*?id="pricing"/)[0];
-		const cards = [
-			...feedsBlock.matchAll(
-				/<span>([^<]+)<\/span><span class="td-card-num">0([1-6])<\/span><\/h3><p class="proof-text">([^<]+)<\/p>/g,
-			),
-		].map((m) => [m[1], m[3]]);
-		assert.deepEqual(cards, [
-			[
-				"Filings and Fund Documents",
-				"SEC and global filings, factsheets and investor letters, parsed to your schema and dated as first published.",
-			],
-			[
-				"Hiring and Headcount",
-				"Job ads from company career pages, by role and city, each dated when it appears and when it&#39;s gone.",
-			],
-			[
-				"Private Markets",
-				"Portfolio pages, funding rounds, Form D filings and launches, matched to one record per company.",
-			],
-			[
-				"Prices and Stock",
-				"Prices, discounts and stock levels from retailers&#39; own pages, SKU by SKU.",
-			],
-			[
-				"Regulation and Enforcement",
-				"Actions, rule proposals and approvals from the SEC, CFTC, FCA and others, linked to the company and the source.",
-			],
-			[
-				"Digital Assets",
-				"Treasury-company holdings, tokenised funds and protocol disclosures, joined to on-chain data.",
-			],
-		]);
+		const feedsBlock = html.match(/id="feeds"[\s\S]*?id="how-it-works"/)[0];
+		assert.doesNotMatch(feedsBlock, /proof-item/);
+		assert.match(feedsBlock, /If the data exists/);
+	});
+
+	it("fixed prices, flexible hosting, no salary figures, accurate compliance", () => {
+		assert.doesNotMatch(html, /\bfrom \$\d/);
+		assert.doesNotMatch(html, /minPrice/);
+		assert.doesNotMatch(html, /\$2\d\dk/i);
+		assert.doesNotMatch(
+			html,
+			/Public Pages Only|home-plan-standard|home-ops-detail|td-pit-/,
+		);
+		assert.match(html, /on my infrastructure/);
+		assert.match(html, /Public, Licensed or Yours/);
+	});
+
+	it("orders homepage sections hero through FAQ", () => {
+		const ids = [
+			"screen-hero",
+			"why",
+			"feeds",
+			"how-it-works",
+			"case-study",
+			"pricing",
+			"compliance",
+			"faq",
+		];
+		let last = -1;
+		for (const id of ids) {
+			const i = html.indexOf(`id="${id}"`);
+			assert.ok(i > last, `${id} should follow previous section`);
+			last = i;
+		}
 	});
 
 	it("keeps the six value-box subtexts to one line each", () => {
@@ -192,7 +194,7 @@ describe("training-data page", () => {
 		assert.doesNotMatch(html, /high-frequency/i);
 	});
 
-	it("links the case study in nav and shows the proof band above pricing", () => {
+	it("links the case study in nav and shows the proof band before pricing", () => {
 		assert.match(
 			html,
 			/<h2 id="pricing-title" class="services-subtitle">One Contract · Three Monthly Plans<\/h2>/,

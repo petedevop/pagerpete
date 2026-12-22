@@ -1426,7 +1426,7 @@ html:has(.page-home) {
 
 /* Home track record: even lines at every width, so no card ends on a stub. */
 .page-home #services .proof-text,
-.page-home #how-it-works .home-ops-detail .proof-text {
+.page-home #how-it-works .proof-text {
   text-wrap: balance;
 }
 
@@ -2324,40 +2324,6 @@ html:has(.page-home) {
 .home-proof-map-links {
   text-align: center;
   margin-top: var(--space-2);
-}
-
-.home-plan-standard {
-  margin: var(--space-3) auto var(--space-2);
-  max-width: 42rem;
-  columns: 2;
-  column-gap: var(--space-3);
-}
-
-@media (max-width: 599px) {
-  .home-plan-standard {
-    columns: 1;
-  }
-}
-
-.page-training .home-ops-detail {
-  margin-top: var(--space-3);
-  border: var(--border-w) solid var(--hairline-strong);
-  border-radius: var(--radius-m);
-  padding: var(--space-2) var(--space-3);
-  background: var(--td-panel-fill, color-mix(in srgb, var(--surface) 94%, var(--text) 6%));
-}
-
-.page-training .home-ops-detail > summary {
-  cursor: pointer;
-  font-family: var(--font-display);
-  font-size: var(--type-title, var(--text-body));
-  list-style-position: outside;
-}
-
-.page-training .home-ops-subtitle {
-  margin: var(--space-3) 0 var(--space-1);
-  font-family: var(--font-display);
-  font-size: var(--text-l);
 }
 
 .page-training .proof-list.td-contract {
