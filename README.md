@@ -37,7 +37,7 @@ make dev            # http://localhost:8787
 | `migrations/` | Forward-only D1 schema |
 | `config/` | Probed RPC list, lead blocklist |
 | `scripts/` | Build, checks, smoke tests, backups |
-| `test/`, `test-web/`, `test-scripts/`, `tour/` | Unit, policy, script and browser tests |
+| `test/`, `test-web/`, `test-scripts/`, `tour/` | Unit, policy, script and browser tests. Unit tests fail on any unmocked request |
 | `docs/` | Architecture, runbook, deploy, backup and restore |
 
 ## Design

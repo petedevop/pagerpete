@@ -6,6 +6,7 @@ import {
 	estimatePercentileFromBuckets,
 	estimatePercentilesFromBuckets,
 	healthyProbeCountFromHourly,
+	latencyBucket,
 	pipelineHourKeys,
 	retentionCutoffs,
 } from "../src/slo.ts";
@@ -162,5 +163,39 @@ describe("uptime and pipeline math", () => {
 		const c = retentionCutoffs(new Date("2026-11-01T12:00:00.000Z"));
 		expect(c.hourlyBefore).toBe("2026-10-24T12");
 		expect(c.dailyBefore).toBe("2026-08-03");
+	});
+});
+
+describe("latency buckets", () => {
+	it.each([
+		[50, 0],
+		[51, 1],
+		[200, 2],
+		[300, 3],
+		[500, 4],
+		[750, 5],
+		[1000, 6],
+		[1500, 7],
+		[3000, 8],
+		[3001, 9],
+	])("puts %i ms in bucket %i", (ms, bucket) => {
+		expect(latencyBucket(ms)).toBe(bucket);
+	});
+
+	const row = {
+		hour: "2026-11-02T10",
+		endpoint_id: "a",
+		n: 10,
+		ok_n: 7,
+		sum_ms: 0,
+		max_lag: 0,
+	};
+
+	it("falls back to ok_n for rows written without bucket counts", () => {
+		expect(healthyProbeCountFromHourly(row)).toBe(7);
+	});
+
+	it("counts nothing as healthy in an hour that lagged", () => {
+		expect(healthyProbeCountFromHourly({ ...row, max_lag: 3, b0: 9 })).toBe(0);
 	});
 });

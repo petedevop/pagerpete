@@ -461,6 +461,44 @@ test("phone header brand does not collide with nav @gate", async ({
 	expect(bad, bad.join("\n")).toEqual([]);
 });
 
+test("header links stay apart on phones @gate", async ({
+	page,
+	browserName,
+}) => {
+	test.skip(browserName !== "chromium", "geometry check on Chromium");
+	/** @type {string[]} */
+	const bad = [];
+	for (const route of [...ROUTES, "/recruiters/"]) {
+		await page.goto(`${route}?fixtures=ok`);
+		for (const width of [320, 375, 430]) {
+			await page.setViewportSize({ width, height: 844 });
+			const found = await page.evaluate(() => {
+				const links = [...document.querySelectorAll(".site-header a")]
+					.filter((a) => a.getClientRects().length)
+					.map((a) => ({
+						a,
+						r: a.getBoundingClientRect(),
+						text: a.textContent?.trim(),
+					}))
+					.sort((x, y) => x.r.left - y.r.left);
+				return links.flatMap(({ a, r, text }, i) => {
+					const out = [];
+					const prev = links[i - 1]?.r;
+					if (prev && r.left - prev.right < 7.5)
+						out.push(`"${text}" is within 8px of the link before it`);
+					if (a.scrollWidth > a.clientWidth + 1)
+						out.push(`"${text}" text overflows its link`);
+					if (r.left < 0 || r.right > innerWidth + 0.5)
+						out.push(`"${text}" is off screen`);
+					return out;
+				});
+			});
+			bad.push(...found.map((f) => `${route} ${width}px: ${f}`));
+		}
+	}
+	expect(bad, bad.join("\n")).toEqual([]);
+});
+
 test("hero pills: foot row centred under meta row", async ({
 	page,
 	browserName,

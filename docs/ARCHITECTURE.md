@@ -53,12 +53,14 @@ sequenceDiagram
 | GET, HEAD | `/api/live` | `handleLiveRequest` | JSON snapshot `v: 2`; `Cache-Control: public, max-age=60, must-revalidate`; ETag / 304 |
 | GET, HEAD | `/api/health` | `handleHealthRequest` | Cron freshness; `no-store` |
 | GET, HEAD | `/api/*` (other) | `routes.ts` | `404` JSON `{ error: "not found" }` |
+| POST | `/api/lead` | `src/api/lead.ts` | Contact form; `403` on preview hosts |
+| POST | `/api/event` | `src/api/event.ts` | Cookie-free conversion tallies; `403` on preview hosts |
 | GET, HEAD | `/`, `/index.html` | `ASSETS` | Static HTML; `_headers` on asset responses |
 | GET, HEAD | `/security/` | `ASSETS` | Static HTML; `_headers` on asset responses |
 | GET, HEAD | `/css/*`, `/js/*`, `/img/*`, `/fonts/*` | Asset binding (Worker skipped) | Content-hash `?v=` stamps |
 | GET, HEAD | Legacy paths (`/cv`, `/status`, `/runbook`, `/postmortems`, `/ai`, `/SRE`) | `lookupLegacyRedirect` | 301 to `/sre/#cv`, `/sre/`, or `/` |
 | GET, HEAD | `mta-sts.pagerpete.com/.well-known/mta-sts.txt` | `handleMtaStsRequest` | Plain policy; not on apex |
-| * | Other methods | `methodNotAllowed` | `405` `Allow: GET, HEAD` |
+| * | Other methods | `methodNotAllowed` | `405` `Allow: GET, HEAD` (`Allow: POST` on the two POST routes) |
 
 Production hostnames block `/dev/*` with Worker-generated `404` plain text. Localhost serves `/dev/fixtures/*` for UI work.
 
@@ -69,16 +71,19 @@ Production hostnames block `/dev/*` with Worker-generated `404` plain text. Loca
 | Entry | `src/index.ts` | Fetch + scheduled; HTTPS/www redirects; asset passthrough |
 | API router | `src/api/routes.ts` | `/api/*` dispatch |
 | Live / health | `src/api/live.ts`, `health.ts` | Public JSON contracts |
+| Leads / analytics | `src/api/lead.ts`, `lead-guard.ts`, `event.ts`, `src/analytics.ts`, `src/telegram.ts` | Form messages, per-IP limits, page-view and event tallies, optional Telegram note |
 | Jobs | `src/jobs/probe.ts`, `daily.ts`, `probe-logic.ts`, `run.ts` | Cron orchestration + logging |
 | D1 access | `src/db/*.ts` | All `prepare()` calls; rollups, snapshots, meta, job SQL |
 | Uptime / budget | `src/slo.ts`, `budget.ts` | 30-day uptime, pipeline health, retention, free-tier projections |
-| Collectors | `src/collectors/*` | RPC/head probes |
+| Collectors | `src/collectors/*`, `src/upstreams.ts` | RPC/head probes; upstream config loading |
 | Security | `src/security-headers.ts` | Worker response headers (paired with `public/_headers`) |
 | MTA-STS | `src/mta-sts.ts` | Dedicated host policy text |
 | Redirects | `src/redirects.ts` | Retired page URLs |
 | Types | `src/contract.ts` | `Env`, `LiveSnapshot`, API shapes |
 | Static | `public/` | HTML/CSS/JS; gates in `scripts/check-site.mjs` |
-| RPC Game (browser) | `public/js/race-*.js`, `public/css/race.css` | Virtual-credit race on home `#board`; wallet key `pp-race-v1` in `localStorage` only; input from `/api/live` via `pp-live` events (`api.js` polls with 8s fetch timeout + backoff; cache on failure). Pure logic: `race-engine.js`; DOM: `race-view.js`; stage machine: `race-game.js`. On home, `main.js` lazy-loads `board.js` and starts polling when `#board` is near or ~3 s after load (not under Save-Data). Betting rules: [public-example.md](public-example.md). Lane markers: game-icons.net “horse-head” (Delapouite, CC BY 3.0) — galloping profile, no rider; see `race-view.js` |
+| RPC Game (browser) | `public/js/race-*.js`, `public/css/race.css` | Virtual-credit race on the `/sre/` `#board`; wallet key `pp-race-v1` in `localStorage` only; input from `/api/live` via `pp-live` events (`api.js` polls with 8s fetch timeout + backoff; cache on failure). Pure logic: `race-engine.js`; DOM: `race-view.js` (shell, lanes, paint), `race-card.js` (form card, minute clock, settle board), `race-pointer.js` (credits, stakes, coin flight, PICK pill); stage machine: `race-game.js`. On `/sre/`, `main.js` lazy-loads `board.js` and starts polling when `#board` is near or ~3 s after load (not under Save-Data). Betting rules: [public-example.md](public-example.md). Lane markers: game-icons.net “horse-head” (Delapouite, CC BY 3.0) — galloping profile, no rider; see `race-view.js` |
+| Capex case study (browser) | `public/js/capex-*.js`, `public/css/capex.css` | `capex-model.js` (types, measures, formatting), `capex-compute.js` (aggregates, filters, URL hash), `capex-sections.js` and `capex-render.js` (HTML; `capex-render.js` re-exports the rest). `scripts/prerender-capex.mjs` bakes the page from `content/capex/`; `capex-globe.js` is bundled into `public/js/vendor/` and loaded by `capex-page.js` |
+| Page-specific CSS | `public/css/recruiters.css`, `dev.css` | `/recruiters/` only (self-contained, does not load `pages.css`); `/dev/template.html` only |
 | CV | `public/cv/cv.json` → `scripts/prerender-cv.mjs` (+ `scripts/lib/cv-render.mjs`) → `public/sre/index.html`; PDF via `scripts/gen-cv-pdf.mjs` | Baked at build (`make cv`); browser only runs `cv-nav.js` for `#cv-role-N` links. A test fails if `sre/index.html` drifts from `cv.json` |
 | Config | `config/upstreams.json` | Probed RPC list (max 12 keyless) |
 | Migrations | `migrations/*.sql` | Forward-only D1 schema |
@@ -92,6 +97,8 @@ Production hostnames block `/dev/*` with Worker-generated `404` plain text. Loca
 | `rpc_daily` | Daily rollup per endpoint | 90 days (`RETENTION_DAILY_DAYS`) | 90-day strip, 30-day uptime | Raw rows |
 | `snapshots` `live` | Materialized board JSON | Current row only | `GET /api/live` | Full JSON blob |
 | `meta` | `probe` / `daily` job timestamps | N/A | `/api/health` booleans only | `last_err` text (not exposed) |
+| `leads`, `lead_blocks` | Form messages; blocked or limited attempts | `lead_blocks` pruned daily | None | All rows (IP stored only as a salted hash) |
+| `page_views`, `events` | Daily tallies, no cookies or IPs | `page_views` pruned daily | None | All rows |
 
 **Decision — no rollup indexes:** Schema keeps primary keys on `(hour, endpoint_id)` / `(day, endpoint_id)` only. Read paths scan bounded windows (last 24h hourly, last 30 days daily). Adding secondary indexes would increase write amplification on every probe for marginal read savings at this scale.
 
@@ -115,7 +122,7 @@ make dev                          # :8787
 curl "http://localhost:8787/__scheduled?cron=*%2F1+*+*+*+*"
 ```
 
-Vitest uses `@cloudflare/vitest-plugin` with `wrangler.jsonc` and `test/fixtures/schema.ts` bootstrap SQL.
+Vitest uses `@cloudflare/vitest-plugin` with `wrangler.jsonc` and `test/fixtures/schema.ts` bootstrap SQL. `test/setup-network.ts` makes any unmocked outbound request fail, so tests never reach Telegram or an RPC provider.
 
 ## Security controls (repo)
 
@@ -132,7 +139,7 @@ Automated gates map security choices to tests. Manual items are in [security-pos
 | Banned-word hash guard (optional) | `scripts/lib/banned-hashes.mjs` | `make check` (skips with notice when unset) |
 | Contact lead + analytics caps | `src/budget.ts`, `src/api/lead.ts` | `test/budget.test.ts`, `test/lead-analytics.test.ts` |
 | `security.txt` freshness | `public/.well-known/security.txt` | `scripts/check-security-txt-expiry.mjs`, `make gates` |
-| Method allow-list (`GET`/`HEAD`) | `src/index.ts`, `src/http/` | `test/http-responses.test.ts`, `test/api-routes.test.ts` |
+| Method allow-list (`GET`/`HEAD`, plus `POST` on two routes) | `src/index.ts`, `src/http/` | `test/http-responses.test.ts`, `test/api-routes.test.ts` |
 | Production blocks `/dev/*` | `src/index.ts` | `test/integration/worker.test.ts` |
 | Workflow pin + permission policy | `.github/workflows/*` | `test-web/ci-guard.test.mjs`, `make lint-workflows` |
 | SAST / Scorecard (on GitHub) | `codeql.yml`, `scorecard.yml` | Actions after publish |

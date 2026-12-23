@@ -1,4 +1,7 @@
 /* /ai/: extra components on top of home.css. Tokens only. */
+/* Sections, in order: hero, stats, cards, feature panel, delivery flow, closing
+ * CTA, motion, look overrides, pricing, proof band.
+ * Kept as one file: index only, splitting adds requests. */
 
 .page-training {
   --td-line: color-mix(in srgb, var(--accent) 35%, var(--hairline-strong));
@@ -331,13 +334,6 @@
   text-wrap: balance;
 }
 
-/* Keyword row under a section lede: one centred line. */
-.page-training .td-tags--centre {
-  justify-content: center;
-  margin: 0 0 var(--space-2);
-  padding: 0;
-}
-
 /* Feeds I Build categories: equal pills in a grid as wide as the lede,
    two rows of six on desktop, three columns on a phone. */
 .page-training .td-tags--grid {
@@ -540,176 +536,6 @@
   }
 }
 
-/* ---- Sample record: what lands in your bucket ---- */
-/* "See Sample Data" lands on the picker, just under the sticky header. */
-.page-training .td-sample-wrap {
-  scroll-margin-top: calc(var(--header-height) + var(--space-3));
-}
-
-/* Sample Data: section title (serif) with the industry picker under it. */
-.page-training .td-sample-pick {
-  display: flex;
-  flex-direction: column;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  margin: 0;
-}
-
-.page-training .td-sample-pick[hidden] {
-  display: none;
-}
-
-.page-training .td-select {
-  position: relative;
-  display: inline-flex;
-  max-width: 100%;
-  font-family: var(--font-meta);
-  font-size: var(--text-meta);
-  letter-spacing: var(--tracking-meta);
-  color: var(--text-muted);
-}
-
-/* Caret: a rotated corner, so the native arrow can go. */
-.page-training .td-select::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: var(--space-2);
-  width: 0.4rem;
-  height: 0.4rem;
-  border-right: var(--border-w) solid var(--accent);
-  border-bottom: var(--border-w) solid var(--accent);
-  transform: translateY(-70%) rotate(45deg);
-  pointer-events: none;
-}
-
-.page-training .td-select select {
-  appearance: none;
-  /* Width is set in JS to the longest option; keep a floor for no-JS. */
-  min-width: 0;
-  max-width: 100%;
-  text-overflow: ellipsis;
-  min-height: var(--tap-min);
-  padding: 0 calc(var(--space-2) * 2 + 0.4rem) 0 var(--space-2);
-  border: var(--border-w) solid var(--td-line);
-  border-radius: var(--radius-pill);
-  background: var(--surface-a70);
-  font: inherit;
-  letter-spacing: inherit;
-  color: var(--accent);
-  cursor: pointer;
-  transition: border-color var(--dur-fast) var(--ease-emphasis);
-}
-
-.page-training .td-select select:hover {
-  border-color: var(--accent);
-}
-
-.page-training .td-select select:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: 2px;
-}
-
-/* Sized to the record, not the section: about 86 characters of code. */
-.page-training .td-sample {
-  max-width: 42rem;
-  margin: var(--space-2) auto 0;
-  border: var(--border-w) solid var(--hairline-strong);
-  border-radius: var(--radius-s);
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
-  overflow: clip;
-}
-
-/* Grow with the record; wrap long lines. overflow-x:auto would make this a
-   scrollport (overflow-y computes to auto) and trap page wheel/trackpad. */
-.page-training .td-sample pre {
-  margin: 0;
-  padding: var(--space-2);
-  overflow: visible;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  font-family: var(--font-meta);
-  font-size: var(--text-meta);
-  line-height: 1.7;
-  color: var(--text-muted);
-  tab-size: 2;
-}
-
-.page-training .td-sample pre:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: calc(-1 * var(--focus-offset));
-}
-
-.page-training .td-k { color: var(--text); }
-.page-training .td-s { color: var(--accent); }
-.page-training .td-n { color: var(--status-ok); }
-
-.page-training .td-sample figcaption {
-  padding: var(--space-1) var(--space-2) var(--space-1_5);
-  border-top: var(--border-w) solid var(--hairline);
-  font-size: var(--text-meta);
-  color: var(--text-muted);
-}
-
-/* Sample files: a row of download links along the bottom of the panel. */
-.page-training .td-downloads {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: var(--border-w) solid var(--hairline);
-}
-
-.page-training .td-downloads[hidden] {
-  display: none;
-}
-
-.page-training .td-downloads li + li {
-  border-top: var(--border-w) solid var(--hairline);
-}
-
-@media (min-width: 720px) {
-  /* The dataset links carry the longest meta lines: give them the room
-     they need on one line and share the rest evenly. */
-  .page-training .td-downloads {
-    grid-template-columns: repeat(2, minmax(max-content, 1.3fr)) repeat(2, minmax(0, 1fr));
-  }
-
-  .page-training .td-downloads li + li {
-    border-top: 0;
-    border-left: var(--border-w) solid var(--hairline);
-  }
-}
-
-.page-training .td-downloads a {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15em;
-  min-height: 2.75rem;
-  padding: var(--space-1) var(--space-2);
-  color: var(--accent);
-  font-size: var(--text-meta);
-  text-decoration: none;
-  transition: background-color var(--dur-fast) ease;
-}
-
-.page-training .td-downloads a:hover,
-.page-training .td-downloads a:focus-visible {
-  background: var(--accent-soft);
-}
-
-.page-training .td-dl-meta {
-  font-family: var(--font-meta);
-  font-size: var(--text-micro);
-  letter-spacing: var(--td-tracking-label);
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-
 /* ---- Closing call to action ---- */
 .page-training .td-cta {
   position: relative;
@@ -760,7 +586,6 @@
     .page-training .td-step,
     .page-training .td-stat,
     .page-training .td-feature,
-    .page-training .td-sample,
     .page-training .td-cta {
       animation: reveal-up linear both;
       animation-timeline: view();
@@ -774,17 +599,6 @@
 @media (min-width: 1200px) {
   .page-training .hero-lede {
     max-width: 64ch;
-  }
-}
-
-/* ---- Contract panel: six roles, three-up on wide screens ---- */
-@media (min-width: 900px) {
-  .page-training .td-features--six > .td-feature:nth-child(3n + 1) {
-    border-left: 0;
-  }
-
-  .page-training .td-features--six > .td-feature:nth-child(n + 4) {
-    border-top: var(--border-w) solid var(--hairline);
   }
 }
 
@@ -839,20 +653,10 @@
   border-radius: var(--radius-s);
 }
 
-@media (max-width: 479px) {
-  .page-training .site-header nav a[href="#compliance"] {
-    display: none;
-  }
-}
-
 @media (max-width: 480px) {
   .page-training .td-stat-value {
     font-size: clamp(1.05rem, 0.8rem + 1.1vw, 1.875rem);
   }
-}
-
-.page-training .td-sample-wrap > .td-lede {
-  margin-top: var(--space-3);
 }
 
 /* ---- Pricing: three plan cards reuse the proof cards; price in the display face ---- */
@@ -896,4 +700,64 @@
   text-align: center;
   text-wrap: balance;
   color: var(--text-muted);
+}
+
+/* Proof band: index only, so it lives here rather than in home.css. */
+.home-proof-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1) var(--space-2);
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  text-align: center;
+  letter-spacing: var(--tracking-meta);
+}
+
+.home-proof-stat-v {
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.home-proof-figure {
+  margin: 0 auto var(--space-2);
+  width: min(100%, 50rem);
+}
+
+.home-proof-poster {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-m);
+  border: var(--border-w) solid var(--hairline-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.home-proof-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: center;
+  margin: 0 0 var(--space-1);
+}
+
+.home-proof-map-panel {
+  margin-top: var(--space-3);
+}
+
+.home-proof-globe-box {
+  margin-inline: auto;
+  max-width: 50rem;
+}
+
+.home-proof-map-links {
+  text-align: center;
+  margin-top: var(--space-2);
+}
+
+.page-training .proof-list.td-contract {
+  margin-bottom: var(--space-3);
 }

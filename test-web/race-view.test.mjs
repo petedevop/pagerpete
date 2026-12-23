@@ -14,10 +14,11 @@ import {
 
 const XSS = "<img onerror=alert(1) src=x>";
 const root = path.dirname(fileURLToPath(import.meta.url));
-const viewSrc = readFileSync(
-	path.join(root, "../public/js/race-view.js"),
-	"utf8",
-);
+const viewSrc = ["view", "card", "pointer"]
+	.map((m) =>
+		readFileSync(path.join(root, `../public/js/race-${m}.js`), "utf8"),
+	)
+	.join("\n");
 const raceCss = readFileSync(path.join(root, "../public/css/race.css"), "utf8");
 
 describe("race-view.js", () => {

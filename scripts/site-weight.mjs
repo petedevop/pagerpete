@@ -39,6 +39,9 @@ export const RESEARCH_LAYOUT_PAGES = new Set([
 export const JS_BUNDLED_SOURCES = new Set([
 	"capex-globe.js",
 	"capex-render.js",
+	"capex-model.js",
+	"capex-compute.js",
+	"capex-sections.js",
 ]);
 /** Lazy 3D map bundle + capex imagery (gzip, separate from page graph). */
 export const CAPEX_GLOBE_GZIP_BUDGET = 380 * 1024;

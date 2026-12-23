@@ -1,5 +1,18 @@
 /* AI data centre capex map — dark institutional layout (tokens only). */
 
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-meta);
+}
+
+.table th,
+.table td {
+  border-bottom: var(--border-w) solid var(--hairline);
+  padding: var(--space-1) var(--space-2);
+  text-align: left;
+}
+
 .page-capex {
   color-scheme: dark;
 }
@@ -60,7 +73,7 @@
 .capex-jump a {
   padding: var(--space-0_5) var(--space-1);
   border: 1px solid var(--hairline);
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   text-decoration: none;
   color: var(--text-muted);
 }
@@ -131,7 +144,7 @@
   border: 1px solid var(--hairline);
   margin-block: var(--space-3) 0;
   margin-inline: calc(50% - min(50vw - var(--space-2), 38rem));
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   overflow: hidden;
   color: var(--n-0);
 }
@@ -186,7 +199,7 @@
   position: absolute;
   background: color-mix(in srgb, var(--n-1000) 82%, transparent);
   border: 1px solid color-mix(in srgb, var(--n-0) 22%, transparent);
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
 }
 
 .capex-map-label {
@@ -246,7 +259,7 @@
   color: inherit;
   background: transparent;
   border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   padding: var(--space-0_5) var(--space-1);
   cursor: pointer;
 }
@@ -414,12 +427,6 @@ button.capex-funnel-label:focus-visible {
   border-inline-start: 3px solid color-mix(in srgb, var(--accent) 70%, transparent);
 }
 
-.capex-funnel-bar-wrap {
-  display: flex;
-  align-items: flex-end;
-  min-height: calc(var(--bar-h, 4px) + 4px);
-}
-
 .capex-funnel-bar-svg,
 .capex-secured-bar-svg {
   display: block;
@@ -507,7 +514,7 @@ rect.capex-funnel-bar.capex-tone-accent {
   font-size: var(--text-micro);
   padding: 2px var(--space-1);
   border: 1px solid color-mix(in srgb, currentColor 35%, var(--hairline));
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   color: var(--text);
   background: color-mix(in srgb, var(--surface) 88%, var(--text) 12%);
   text-transform: lowercase;
@@ -603,17 +610,37 @@ rect.capex-funnel-bar.capex-tone-accent {
 }
 
 .capex-domain-title {
-  font-size: 1rem;
+  font-size: var(--text-body);
   margin: 0 0 var(--space-1);
 }
 
 .capex-domain-body {
   margin: 0;
-  font-size: var(--text-small);
 }
 
 .capex-context-note {
-  font-size: var(--text-small);
   color: var(--text-muted);
   margin: 0 0 var(--space-1);
+}
+
+/* Narrow: one header row. The brand already goes home; this page is current. */
+@media (max-width: 699px) {
+  .page-capex .site-header,
+  .page-capex .site-header nav {
+    flex-wrap: nowrap;
+  }
+
+  .page-capex .site-header {
+    justify-content: space-between;
+  }
+
+  .page-capex .site-brand,
+  .page-capex .site-header nav a {
+    white-space: nowrap;
+  }
+
+  .page-capex .site-header nav a[href="/"],
+  .page-capex .site-header nav a[aria-current="page"] {
+    display: none;
+  }
 }

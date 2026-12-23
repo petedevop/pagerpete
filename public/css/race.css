@@ -12,6 +12,24 @@
  *
  * Markup is rendered by public/js/race-view.js. Breakpoints: 380 / 480 / 600 / 900.
  */
+/* Sections, in order: shell, clock and "About the race", runner form and
+ * scorecard, lanes and stake chips, pick pointer, card shell, race states,
+ * motion. Kept as one file: lazy-loaded on /sre/, splitting adds requests. */
+
+/* Race-only tokens (loaded with this file, not on every page). */
+:root {
+  /* Bright bet callout (distinct from muted --status-warn). */
+  --race-bet: #ffe566;
+  --race-bet-deep: #f0c020;
+  /* Racing! pill uses the same site accent as Lock in bets / CTAs. */
+  --race-green-bright: var(--accent-dark);
+  /* Lane chip discs: silver $1 / gold $10 (blank — size+colour carry value). */
+  --race-coin-ink: #5a4000;
+  --race-chip-1: #9aa3ad;
+  --race-chip-1-face: #d7dde4;
+  --race-chip-10: var(--race-bet);
+  --race-chip-10-face: #ffe98a;
+}
 
 /* ==================================================================
    1. Game
@@ -129,7 +147,7 @@
   display: inline-flex;
   align-items: center;
   justify-self: center;
-  gap: 0.5rem;
+  gap: var(--space-1);
   min-height: 2.25rem;
   /* Centre on the board, not on .race-game's padded content box. */
   margin: 0 0 0 calc(-1 * var(--race-pad-start, 0px));
@@ -268,7 +286,7 @@
   gap: 0.08rem var(--space-1_5);
   min-height: 0;
   margin: 0;
-  padding: var(--space-1_5) 10px;
+  padding: var(--space-1_5) var(--space-1);
   border: var(--border-w) solid var(--hairline-strong);
   border-radius: var(--radius-m);
   background: color-mix(in srgb, var(--surface) 92%, var(--bg));
@@ -415,54 +433,6 @@
   pointer-events: auto;
 }
 
-.race-track-pointer-rail .race-leader-frame {
-  pointer-events: none;
-  cursor: default;
-  touch-action: auto;
-}
-
-.race-leader-frame-body {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: stretch;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  padding: 0;
-  overflow: visible;
-  background: transparent;
-}
-
-.race-leader-frame-border {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: stretch;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-  border: 2px solid color-mix(in srgb, var(--race-bet) 92%, var(--n-0));
-  border-radius: var(--radius-s);
-  background: transparent;
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--race-bet) 35%, transparent),
-    0 0 16px color-mix(in srgb, var(--race-bet) 45%, transparent),
-    0 0 28px color-mix(in srgb, var(--race-bet) 22%, transparent);
-}
-
-.race-leader-frame-window {
-  min-width: 0;
-  background: transparent;
-  pointer-events: none;
-}
-
-@media not (prefers-reduced-motion: reduce) {
-  .race-leader-frame {
-    transition: transform var(--dur-base) var(--ease-emphasis);
-  }
-}
-
 .race-track {
   position: relative;
   display: flex;
@@ -529,7 +499,7 @@
   gap: 0.08rem;
   min-height: 2.75rem;
   padding-block: calc(var(--space-1) * 0.65);
-  padding-inline: 3px var(--space-1);
+  padding-inline: var(--space-0_5) var(--space-1);
   border-block-end: var(--border-w) solid var(--hairline);
   border-inline-start: 3px solid transparent;
 }
@@ -612,7 +582,7 @@
   align-self: center;
   min-width: 0;
   padding-block: 0.14em;
-  padding-inline-start: 10px;
+  padding-inline-start: var(--space-1);
 }
 
 .race-lane-name {
@@ -621,7 +591,7 @@
   overflow: hidden;
   padding-block: 0.08em;
   font-family: var(--font-meta);
-  font-size: 0.6875rem;
+  font-size: var(--text-tiny);
   font-weight: 700;
   font-synthesis: none;
   line-height: 1.25;
@@ -644,7 +614,7 @@
   min-width: 4.25ch;
   overflow: hidden;
   font-family: var(--font-meta);
-  font-size: 0.6875rem;
+  font-size: var(--text-tiny);
   font-variant-numeric: tabular-nums;
   text-align: start;
   text-overflow: ellipsis;
@@ -914,7 +884,7 @@
     display: inline;
     max-width: none;
     overflow: visible;
-    font-size: 0.8125rem;
+    font-size: var(--text-compact);
     letter-spacing: var(--tracking-button);
   }
 
@@ -925,14 +895,14 @@
     margin-inline-start: 0;
     padding: 0.18rem 0.55rem;
     border: var(--border-w) solid color-mix(in srgb, var(--heat, var(--status-warn)) 48%, var(--hairline));
-    border-radius: 2px;
+    border-radius: var(--radius-xs);
     background: linear-gradient(
       180deg,
       color-mix(in srgb, var(--status-warn) 14%, var(--surface)),
       color-mix(in srgb, var(--status-warn) 6%, var(--surface))
     );
     box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--heat, var(--status-warn)) 18%, transparent);
-    font-size: 0.6875rem;
+    font-size: var(--text-tiny);
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: 0.08em;
@@ -954,8 +924,7 @@
    vertical PICK sits on that trailing letter so the track starts after.
    ================================================================== */
 
-.race-back-pointer.race-raise-pill,
-.race-back-pointer.race-leader-frame {
+.race-back-pointer.race-raise-pill {
   position: absolute;
   top: 0;
   inset-inline-start: var(--pill-x, 0px);
@@ -973,9 +942,6 @@
   transform: translateY(calc(var(--pill-y, 1.75rem) - 50%));
   /* No width / inset transitions: the motion policy (tour motion.spec) only
      allows transform and opacity to animate. */
-}
-
-.race-back-pointer.race-raise-pill {
   cursor: grab;
   touch-action: none;
   -webkit-user-select: none;
@@ -983,8 +949,7 @@
   -webkit-touch-callout: none;
 }
 
-.race-raise-pill[hidden],
-.race-leader-frame[hidden] {
+.race-raise-pill[hidden] {
   display: none;
 }
 
@@ -1156,7 +1121,7 @@
 
 .race-raise-word {
   font-family: var(--font-display);
-  font-size: 0.62rem;
+  font-size: var(--text-micro);
   font-weight: 800;
   font-synthesis: weight;
   letter-spacing: 0.14em;
@@ -1240,7 +1205,7 @@
 }
 
 .race-card-header .race-clock-label {
-  font-size: 0.58rem;
+  font-size: var(--text-micro);
   line-height: 1.2;
   text-align: right;
   white-space: nowrap;
@@ -1497,7 +1462,7 @@
   }
 
   .race-raise-word {
-    font-size: 0.7rem;
+    font-size: var(--text-tiny);
   }
 }
 
@@ -1729,11 +1694,6 @@
   0% { opacity: 0.35; transform: translateY(-0.55rem) scale(1.15, 0.85); }
   55% { opacity: 1; transform: translateY(0.08rem) scale(0.92, 1.08); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes race-tag-in {
-  from { opacity: 0; transform: translate(-8px, -50%); }
-  to { opacity: 1; transform: translate(0, -50%); }
 }
 
 @keyframes race-gallop {

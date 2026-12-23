@@ -28,10 +28,9 @@ function heroSectionChunk(html) {
 	assert.ok(heroStart > -1 && heroEnd > heroStart);
 	return html.slice(heroStart, heroEnd);
 }
-const _raceViewJs = readFileSync(
-	path.join(ROOT, "public/js/race-view.js"),
-	"utf8",
-);
+const _raceViewJs = ["view", "card", "pointer"]
+	.map((m) => readFileSync(path.join(ROOT, `public/js/race-${m}.js`), "utf8"))
+	.join("\n");
 const homeCss = readFileSync(path.join(ROOT, "public/css/home.css"), "utf8");
 const siteCss = readFileSync(path.join(ROOT, "public/css/site.css"), "utf8");
 

@@ -6,7 +6,7 @@
 import { recordEvent, sanitizeUtm, sourceBucket } from "../analytics.ts";
 import type { Env } from "../contract.ts";
 import { jsonResponse } from "../http/responses.ts";
-import { notifyTelegram } from "../telegram.ts";
+import { notifyTelegram, oneLine } from "../telegram.ts";
 import {
 	blockReason,
 	clientIp,
@@ -14,6 +14,7 @@ import {
 	noteBlocked,
 	rateKey,
 	rateLimited,
+	UNREACHABLE_CONTACT_TAG,
 } from "./lead-guard.ts";
 
 const LEAD_LIMITS = {
@@ -51,8 +52,6 @@ type LeadInput = {
 	utm_source: string;
 	utm_campaign: string;
 };
-
-const UNREACHABLE_CONTACT_TAG = "unreachable-contact";
 
 const UNREACHABLE_DEDUPE_MS = 10 * 60 * 1000;
 
@@ -180,10 +179,11 @@ function telegramText(
 ): string {
 	const lines = [
 		"New page from pagerpete.com",
-		`Reply to: ${lead.contact}`,
+		`Reply to: ${oneLine(lead.contact)}`,
 		`Service: ${lead.service || "-"}`,
-		`Time zone: ${lead.tz || "-"} · Country: ${country || "-"} · Source: ${source}${utmTelegramSuffix(lead)}`,
+		`Time zone: ${oneLine(lead.tz) || "-"} · Country: ${country || "-"} · Source: ${source}${utmTelegramSuffix(lead)}`,
 		"",
+		// Last in the note, so its line breaks cannot pose as another field.
 		lead.need,
 	];
 	return lines.join("\n").slice(0, 3500);
@@ -196,8 +196,8 @@ function telegramUnreachableText(
 ): string {
 	const lines = [
 		"⚠ Unreachable contact (visitor was asked to fix it)",
-		lead.contact,
-		`Service: ${lead.service || "-"} · Time zone: ${lead.tz || "-"} · Country: ${country || "-"} · Source: ${source}${utmTelegramSuffix(lead)}`,
+		oneLine(lead.contact),
+		`Service: ${lead.service || "-"} · Time zone: ${oneLine(lead.tz) || "-"} · Country: ${country || "-"} · Source: ${source}${utmTelegramSuffix(lead)}`,
 		"",
 		storedNeed(lead),
 	];
@@ -216,7 +216,7 @@ async function insertLead(
 	country: string,
 	now: Date = new Date(),
 	hash = "",
-): Promise<boolean> {
+): Promise<void> {
 	const createdAt = now.toISOString();
 	await db
 		.prepare(
@@ -235,7 +235,6 @@ async function insertLead(
 			lead.utm_campaign,
 		)
 		.run();
-	return true;
 }
 
 function noteLeadOk(
@@ -256,6 +255,41 @@ function noteLeadOk(
 			},
 		),
 	);
+}
+
+function logError(event: string, err: unknown): void {
+	const name = err instanceof Error ? err.name : "Error";
+	console.error(JSON.stringify({ event, name }));
+}
+
+/** Never throws; true only when Telegram accepted the note. */
+function ping(env: Env, text: string): Promise<boolean> {
+	return notifyTelegram(env, text).catch((err) => {
+		logError("lead_notify_error", err);
+		return false;
+	});
+}
+
+/** Stream the body and give up past the limit: Content-Length may be absent. */
+async function readBodyCapped(
+	request: Request,
+	maxBytes: number,
+): Promise<string | null> {
+	if (!request.body) return "";
+	const reader = request.body.getReader();
+	const decoder = new TextDecoder();
+	let bytes = 0;
+	let text = "";
+	for (;;) {
+		const { done, value } = await reader.read();
+		if (done) return text + decoder.decode();
+		bytes += value.byteLength;
+		if (bytes > maxBytes) {
+			await reader.cancel();
+			return null;
+		}
+		text += decoder.decode(value, { stream: true });
+	}
 }
 
 /** Skip a second identical unreachable attempt inside the dedupe window. */
@@ -279,6 +313,14 @@ async function unreachableRecentlyLogged(
 	return row != null;
 }
 
+function busyResponse(reason: "rate-10min" | "rate-day"): Response {
+	const retry = reason === "rate-day" ? "3600" : "600";
+	return jsonResponse({ error: "busy" }, 429, {
+		...NO_STORE,
+		"Retry-After": retry,
+	});
+}
+
 export async function handleLeadRequest(
 	request: Request,
 	env: Env,
@@ -296,8 +338,8 @@ export async function handleLeadRequest(
 	if (declared > LEAD_LIMITS.maxBodyBytes) {
 		return jsonResponse({ error: "too large" }, 413, NO_STORE);
 	}
-	const raw = await request.text();
-	if (raw.length > LEAD_LIMITS.maxBodyBytes) {
+	const raw = await readBodyCapped(request, LEAD_LIMITS.maxBodyBytes);
+	if (raw === null) {
 		return jsonResponse({ error: "too large" }, 413, NO_STORE);
 	}
 	let body: unknown;
@@ -329,60 +371,48 @@ export async function handleLeadRequest(
 				});
 				return jsonResponse({ ok: true }, 201, NO_STORE);
 			}
-			const limited = await rateLimited(env.DB, hash, new Date(), ip);
-			if (limited) {
-				await noteBlocked(env.DB, env, ctx, {
-					hash,
-					ip,
-					country,
-					reason: limited,
-					lead: {
-						contact: parsed.partial.contact,
-						need: parsed.partial.need,
-					},
-				});
-				const retry = limited === "rate-day" ? "3600" : "600";
-				return jsonResponse({ error: "busy" }, 429, {
-					...NO_STORE,
-					"Retry-After": retry,
-				});
-			}
-			const refSource = sourceBucket(
-				parsed.partial.ref || null,
-				"pagerpete.com",
-			);
-			const source = tagUnreachableSource(refSource);
-			const needStored = storedNeed(parsed.partial);
-			const recent = await unreachableRecentlyLogged(
-				env.DB,
-				parsed.partial.contact,
-				needStored,
-			);
-			if (!recent) {
-				const stored = await insertLead(
-					env.DB,
-					parsed.partial,
-					source,
-					country,
-					new Date(),
-					hash,
+			// A storage failure here must not hide the "fix your contact" answer.
+			try {
+				const limited = await rateLimited(env.DB, hash, new Date(), ip, true);
+				if (limited) {
+					await noteBlocked(env.DB, env, ctx, {
+						hash,
+						ip,
+						country,
+						reason: limited,
+						lead: {
+							contact: parsed.partial.contact,
+							need: parsed.partial.need,
+						},
+					});
+					return busyResponse(limited);
+				}
+				const refSource = sourceBucket(
+					parsed.partial.ref || null,
+					"pagerpete.com",
 				);
-				if (stored) {
-					noteLeadOk(env.DB, parsed.partial, ctx);
+				const source = tagUnreachableSource(refSource);
+				const needStored = storedNeed(parsed.partial);
+				const recent = await unreachableRecentlyLogged(
+					env.DB,
+					parsed.partial.contact,
+					needStored,
+				);
+				if (!recent) {
+					await insertLead(
+						env.DB,
+						parsed.partial,
+						source,
+						country,
+						new Date(),
+						hash,
+					);
 					ctx.waitUntil(
-						notifyTelegram(
-							env,
-							telegramUnreachableText(parsed.partial, source, country),
-						).catch((err) => {
-							console.error(
-								JSON.stringify({
-									event: "lead_notify_error",
-									name: err instanceof Error ? err.name : "Error",
-								}),
-							);
-						}),
+						ping(env, telegramUnreachableText(parsed.partial, source, country)),
 					);
 				}
+			} catch (err) {
+				logError("lead_unreachable_error", err);
 			}
 		}
 		return jsonResponse({ error: parsed.error }, 400, NO_STORE);
@@ -401,7 +431,14 @@ export async function handleLeadRequest(
 		});
 		return jsonResponse({ ok: true }, 201, NO_STORE);
 	}
-	const limited = await rateLimited(env.DB, hash, new Date(), ip);
+	// Fails open: if the count cannot be read, taking a real message matters
+	// more than throttling for the length of a D1 outage.
+	const limited = await rateLimited(env.DB, hash, new Date(), ip).catch(
+		(err) => {
+			logError("lead_rate_error", err);
+			return null;
+		},
+	);
 	if (limited) {
 		await noteBlocked(env.DB, env, ctx, {
 			hash,
@@ -410,28 +447,21 @@ export async function handleLeadRequest(
 			reason: limited,
 			lead: { contact: parsed.lead.contact, need: parsed.lead.need },
 		});
-		const retry = limited === "rate-day" ? "3600" : "600";
-		return jsonResponse({ error: "busy" }, 429, {
-			...NO_STORE,
-			"Retry-After": retry,
-		});
+		return busyResponse(limited);
 	}
 
 	const source = sourceBucket(parsed.lead.ref || null, "pagerpete.com");
-	await insertLead(env.DB, parsed.lead, source, country, new Date(), hash);
+	const note = telegramText(parsed.lead, source, country);
+	try {
+		await insertLead(env.DB, parsed.lead, source, country, new Date(), hash);
+	} catch (err) {
+		logError("lead_store_error", err);
+		// Telegram is now the only copy: claim success only if it took it.
+		return (await ping(env, note))
+			? jsonResponse({ ok: true }, 201, NO_STORE)
+			: jsonResponse({ error: "unavailable" }, 503, NO_STORE);
+	}
 	noteLeadOk(env.DB, parsed.lead, ctx);
-
-	ctx.waitUntil(
-		notifyTelegram(env, telegramText(parsed.lead, source, country)).catch(
-			(err) => {
-				console.error(
-					JSON.stringify({
-						event: "lead_notify_error",
-						name: err instanceof Error ? err.name : "Error",
-					}),
-				);
-			},
-		),
-	);
+	ctx.waitUntil(ping(env, note));
 	return jsonResponse({ ok: true }, 201, NO_STORE);
 }

@@ -1,12 +1,13 @@
 """Normalise per-site source URL lists (dedupe, drop stubs, stable ordering)."""
 from __future__ import annotations
 
-import re
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
 EPOCH_CATALOG = "https://epoch.ai/data/data-centers"
 
-_STRIP_QUERY_KEYS = frozenset({"utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid"})
+_STRIP_QUERY_KEYS = frozenset(
+    {"utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid"}
+)
 
 
 def _canonical_url(url: str) -> str:

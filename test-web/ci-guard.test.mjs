@@ -103,6 +103,43 @@ describe("ci guardrails", () => {
 		assert.match(workflow, /branches: \[main\]/);
 	});
 
+	it("ci.yml runs each suite once per time zone, coverage as the UTC run", () => {
+		const runs = [...workflow.matchAll(/^\s+(?:- )?run: (.*make .*)$/gm)].map(
+			(m) => m[1],
+		);
+		assert.deepEqual(runs, [
+			"make check VITEST_GATE=coverage",
+			"TZ=America/Mexico_City make test test-web test-scripts",
+			"make test-hooks",
+			"make scan-history",
+		]);
+		assert.doesNotMatch(workflow, /node --test/);
+		const makefile = readRepo("Makefile");
+		assert.match(makefile, /^VITEST_GATE \?= test$/m);
+		assert.match(
+			makefile,
+			/^check: lint typecheck \$\(VITEST_GATE\) test-web test-scripts schema site dist dryrun$/m,
+		);
+	});
+
+	it("make help and .PHONY cover every target", () => {
+		const makefile = readRepo("Makefile");
+		const targets = [...makefile.matchAll(/^([a-z0-9][a-z0-9-]*):(?!=)/gm)].map(
+			(m) => m[1],
+		);
+		const phony = makefile.match(/^\.PHONY: (.*)$/m)?.[1].split(/\s+/) ?? [];
+		const help = new Set(
+			[...makefile.matchAll(/^\t@echo " {2}make ([a-z0-9-]+)/gm)].map(
+				(m) => m[1],
+			),
+		);
+		assert.deepEqual([...phony].sort(), [...targets].sort());
+		assert.deepEqual(
+			targets.filter((t) => t !== "help" && !help.has(t)),
+			[],
+		);
+	});
+
 	it("tour config avoids deploy and secrets; keeps Telegram off", () => {
 		assert.doesNotMatch(tourConfig, /wrangler deploy/);
 		assert.doesNotMatch(tourConfig, /CLOUDFLARE_/);

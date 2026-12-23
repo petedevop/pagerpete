@@ -6,7 +6,12 @@ const API_CACHE_URLS = [
 	"https://example.com/api/health",
 ];
 
-beforeAll(() => network.enable());
+// Unmocked requests fail instead of reaching the real service (the default
+// only warns). Tests must never call Telegram or an RPC provider.
+beforeAll(() => {
+	network.configure({ onUnhandledFrame: "error" });
+	network.enable();
+});
 afterEach(async () => {
 	network.resetHandlers();
 	const cache = caches.default;

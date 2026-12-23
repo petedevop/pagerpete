@@ -15,7 +15,7 @@ Drops the retired `incidents` and `gas_hourly` tables and the `history` snapshot
 3. `npx wrangler d1 migrations apply pagerpete --remote` (**mutating, deletes the old incident history**).
 4. Forward-only rules: [migrations/README.md](../migrations/README.md).
 
-Local dev: `make migrate-local` applies all pending migrations including `0003`.
+Local dev: `make migrate-local` applies all pending migrations.
 
 ## Saved Workers log queries (dashboard)
 
@@ -49,7 +49,7 @@ Use **Workers & Pages → pagerpete → Logs**. With **`upload_source_maps: true
 
 **Steps:**
 
-1. Confirm with read-only check: `make verify-upstreams` (spaces requests; does not change production).
+1. Confirm with `make verify-upstreams` (spaces requests; does not touch production, but rewrites `config/upstreams.json` and writes a report under `docs/verification/`, so check the diff).
 2. Edit `config/upstreams.json`: set `"enabled": false` on the dead entry **or** replace URL after provider migration.
 3. Re-run `make verify-upstreams` until the endpoint passes or stays disabled.
 4. Run `make schema` (schema-only upstream validation).
@@ -189,7 +189,7 @@ Run `make test` — `test/budget.test.ts` fails if projections exceed assertions
 
 **Manual Mac path** still works: `make predeploy`, then `make preview` → `make promote` (or `make release`). Use it for anything touchy (DNS-adjacent, MTA-STS, migrations that need a D1 apply first). **Owner OK** before any mutating DNS / Email Routing step.
 
-Post-deploy: `bash scripts/smoke.sh https://pagerpete.com` (or the workflow health smoke) and watch one probe cycle on [/status/](/status/).
+Post-deploy: `bash scripts/smoke.sh https://pagerpete.com` (or the workflow health smoke) and watch one probe cycle on the board at `/sre/`.
 
 ## Related
 

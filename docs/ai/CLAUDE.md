@@ -1,6 +1,6 @@
 # Claude: plan, review, diagnose
 
-Claude is secondary here: Opus plans, Sonnet builds inside Claude. Real builds go to the Cursor agent on **Composer**. Entry rules are in [`../../AGENTS.md`](../../AGENTS.md).
+Claude is secondary here. Entry rules are in [`../../AGENTS.md`](../../AGENTS.md).
 
 ## Plan
 

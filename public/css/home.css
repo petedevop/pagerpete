@@ -37,6 +37,54 @@
   }
 }
 
+/* Narrow headers: drop the least important links so none overlap. Each stays
+   reachable: its section is on this page, or in the hero or footer. */
+@media (max-width: 599px) {
+  .page-home .site-header nav a[data-book] {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-training .site-header nav a[data-book],
+  .page-training .site-header nav a[href="#compliance"] {
+    display: none;
+  }
+}
+
+@media (max-width: 479px) {
+  .page-home .site-header nav a[href^="/case-studies/"] {
+    display: none;
+  }
+}
+
+@media (max-width: 429px) {
+  .page-home .site-header nav a[href="#services"] {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .page-home .site-header nav a[href="#faq"] {
+    display: none;
+  }
+}
+
+.story-scroll {
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.row-list {
+  border-top: var(--border-w) solid var(--hairline);
+}
+
+.row-list > * {
+  border-bottom: var(--border-w) solid var(--hairline);
+  padding: var(--space-2) 0;
+}
+
 .page-home.page-shell {
   padding-bottom: calc(var(--space-6) + var(--safe-bottom));
 }
@@ -95,13 +143,6 @@ html:has(.page-home) {
   font-family: var(--font-meta);
   font-size: var(--text-meta);
   font-weight: var(--weight);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.page-home .section-eyebrow {
-  margin: 0;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent);
@@ -188,7 +229,7 @@ html:has(.page-home) {
 .page-home .site-header nav a[href="#page"] {
   order: 3;
   margin-inline-start: var(--space-1);
-  padding: 5px 14px;
+  padding: var(--space-0_5) var(--space-1_5);
   border: var(--border-w) solid var(--accent);
   border-radius: var(--radius-pill);
   background: var(--accent);
@@ -211,7 +252,7 @@ html:has(.page-home) {
 @media (max-width: 359px) {
   .page-home .site-header nav a[href="#page"] {
     margin-inline-start: 2px;
-    padding-inline: 12px;
+    padding-inline: var(--space-1_5);
   }
 }
 
@@ -225,8 +266,8 @@ html:has(.page-home) {
 
 @media (min-width: 480px) and (max-width: 599px) {
   .page-home .site-header nav a[href="#page"] {
-    margin-inline-start: 6px;
-    padding-inline: 14px;
+    margin-inline-start: var(--space-0_5);
+    padding-inline: var(--space-1_5);
   }
 }
 
@@ -447,7 +488,7 @@ html:has(.page-home) {
   border: var(--border-w) solid color-mix(in srgb, var(--accent) 40%, var(--hairline-strong));
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--surface) 75%, transparent);
-  font-size: 0.625rem;
+  font-size: var(--text-micro);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -493,33 +534,6 @@ html:has(.page-home) {
   justify-content: flex-start;
 }
 
-.page-home .hero-previously {
-  width: 100%;
-  max-width: 100%;
-  margin: var(--space-1_5) 0 0;
-  text-align: left;
-  color: var(--text-muted);
-}
-
-.page-home .hero-previously-label {
-  margin: 0;
-  font-size: var(--text-meta);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.page-home .hero-previously-row {
-  margin: 0.35em 0 0;
-  font-family: var(--font-meta);
-  font-size: var(--text-meta);
-  letter-spacing: var(--tracking-meta);
-  line-height: 1.45;
-}
-
-.page-home .hero-previously-name {
-  white-space: nowrap;
-}
-
 .page-home .hero-layout {
   display: flex;
   flex-direction: column;
@@ -539,7 +553,7 @@ html:has(.page-home) {
   }
 
   .page-home .hero-media {
-    padding: 4px;
+    padding: var(--space-0_5);
   }
 
   .page-home .hero-portrait {
@@ -556,7 +570,7 @@ html:has(.page-home) {
 
   .page-home .hero-lede {
     margin-top: var(--space-2);
-    font-size: 1.0625rem;
+    font-size: var(--text-plus);
   }
 
   .page-home .hero-chips {
@@ -567,7 +581,7 @@ html:has(.page-home) {
 
   .page-home .hero-chip {
     padding: 0.32em 0.7em;
-    font-size: 0.6875rem;
+    font-size: var(--text-tiny);
   }
 
   .page-home .hero-cta {
@@ -686,17 +700,10 @@ html:has(.page-home) {
 
   .page-home .hero-lede {
     margin-inline: auto;
-  }
+  margin-top: var(--space-1_5);
+}
 
   .page-home .hero-book-stack {
-    margin-top: var(--space-1_5);
-  }
-
-  .page-home .hero-book-stack .hero-previously {
-    margin-top: var(--space-1);
-  }
-
-  .page-home .hero-lede {
     margin-top: var(--space-1_5);
   }
 
@@ -819,7 +826,7 @@ html:has(.page-home) {
 .page-home .compose-form textarea {
   min-height: 3.25rem;
   margin: 0;
-  padding: var(--space-2) 18px;
+  padding: var(--space-2);
   line-height: var(--leading-body);
   resize: vertical;
 }
@@ -827,7 +834,7 @@ html:has(.page-home) {
 .page-home .compose-field input {
   min-height: 52px;
   margin-top: var(--space-1);
-  padding: 0 18px;
+  padding: 0 var(--space-2);
 }
 
 .page-home .compose-form textarea::placeholder,
@@ -840,7 +847,8 @@ html:has(.page-home) {
 
 .page-home .compose-form textarea:focus-visible,
 .page-home .compose-field input:focus-visible {
-  outline: none;
+  /* Transparent, not none: forced-colours mode drops box-shadow and keeps this. */
+  outline: 2px solid transparent;
   border-color: var(--accent);
   box-shadow: 0 0 0 4px var(--accent-soft);
 }
@@ -866,7 +874,7 @@ html:has(.page-home) {
   width: fit-content;
   min-width: min(100%, 12.5rem);
   max-width: 100%;
-  min-height: 40px;
+  min-height: var(--tap-min);
   margin-inline: auto;
   padding-inline: 2.75rem;
   overflow: hidden;
@@ -950,7 +958,7 @@ html:has(.page-home) {
     inset 0 1px 0 color-mix(in srgb, var(--n-0) 18%, transparent),
     0 2px 0 color-mix(in srgb, var(--accent) 28%, var(--bg)),
     0 8px 18px -14px color-mix(in srgb, var(--accent) 55%, transparent);
-  font-size: 0.8125rem;
+  font-size: var(--text-compact);
   color: var(--accent);
   text-decoration: none;
   transition:
@@ -1003,7 +1011,7 @@ html:has(.page-home) {
   padding-inline: var(--space-2);
   border: var(--border-w) solid var(--hairline-strong);
   border-radius: var(--radius-m);
-  font-size: 0.8125rem;
+  font-size: var(--text-compact);
   text-decoration: none;
 }
 
@@ -1176,7 +1184,7 @@ html:has(.page-home) {
   align-items: center;
   gap: var(--space-1);
   min-height: 36px;
-  padding: 10px var(--space-2);
+  padding: var(--space-1) var(--space-2);
   border: var(--border-w) solid var(--hairline-strong);
   border-radius: var(--radius-pill);
   background: var(--surface-a70);
@@ -1195,7 +1203,7 @@ html:has(.page-home) {
 
 .page-home .compose-pills-meta .hero-stat {
   min-height: 32px;
-  padding: 8px 12px;
+  padding: var(--space-1) var(--space-1_5);
 }
 
 /* Accent dot before every pill */
@@ -1229,7 +1237,7 @@ html:has(.page-home) {
   box-sizing: border-box;
   max-width: 100%;
   min-height: var(--tap-min);
-  padding: 10px var(--space-2);
+  padding: var(--space-1) var(--space-2);
   border: var(--border-w) solid var(--hairline-strong);
   border-radius: var(--radius-pill);
   background: var(--surface-a70);
@@ -1399,10 +1407,6 @@ html:has(.page-home) {
     border-color var(--dur-fast) var(--ease-emphasis),
     transform var(--dur-base) var(--ease-emphasis),
     box-shadow var(--dur-base) var(--ease-emphasis);
-}
-
-/* Track record — company sits under copy (no space-between stretch gap). */
-.page-home .proof-item {
   position: relative;
   padding: var(--space-3);
   border: var(--border-w) solid var(--hairline-strong);
@@ -1442,7 +1446,6 @@ html:has(.page-home) {
     text-wrap: balance;
   }
 }
-
 
 .page-home .proof-src {
   margin: 0;
@@ -1605,11 +1608,6 @@ html:has(.page-home) {
   color: var(--text);
   cursor: pointer;
   touch-action: manipulation;
-}
-
-/* Own arrow as a flex item, so a question that wraps keeps its second line
-   under the words, not under the arrow. Turns a quarter on open. */
-.page-home .faq-q {
   display: flex;
   align-items: baseline;
   gap: 0.5em;
@@ -1687,15 +1685,6 @@ html:has(.page-home) {
    Incidents: expandable write-ups under the track record. Content is baked
    from content/incidents/*.md (make incidents).
    ================================================================== */
-
-.page-home .feeds-lede {
-  max-width: 38rem;
-  margin: 0 auto;
-  text-align: center;
-  line-height: var(--leading-body);
-  text-wrap: balance;
-  color: var(--text-muted);
-}
 
 .page-home .incidents-lede {
   margin: 0;
@@ -1848,7 +1837,6 @@ html:has(.page-home) {
   overflow-wrap: normal;
   white-space: pre;
 }
-
 
 /* Three incidents as one joined row, like the stats band on the training-data page.
    Each open write-up drops out as one panel under the whole row. */
@@ -2049,70 +2037,6 @@ html:has(.page-home) {
   margin-top: 0.15rem;
 }
 
-/* Slide · Check form · Tap/Click to add chips · Wait — centred over the track */
-.page-home .race-steps .race-step-click {
-  display: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .page-home .race-steps .race-step-tap {
-    display: none;
-  }
-
-  .page-home .race-steps .race-step-click {
-    display: inline;
-  }
-}
-
-.page-home .race-steps {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2) var(--space-3);
-  margin: var(--space-3) 0 var(--space-2);
-  padding: 0;
-  list-style: none;
-  font-size: var(--text-meta);
-  letter-spacing: var(--tracking-meta);
-  text-transform: uppercase;
-  color: var(--text);
-}
-
-@media (min-width: 600px) {
-  .page-home .race-steps {
-    column-gap: var(--space-5);
-  }
-}
-
-.page-home .race-steps li {
-  display: inline-flex;
-  align-items: center;
-  /* The last step carries the race clock (moved in by race-view.js). */
-  gap: calc(var(--space-2) + var(--space-0_5));
-}
-
-/* Clock inside the steps row: a touch smaller, no label (the step says it). */
-.page-home .race-steps .race-clock-face {
-  width: 2.25rem;
-  height: 2.25rem;
-}
-
-.page-home .race-steps .race-clock-label {
-  display: none;
-}
-
-/* Phones: steps wrap; last row is “Wait for the race ◷”; a slightly smaller clock. */
-@media (max-width: 599px) {
-  .page-home .race-steps li {
-    gap: var(--space-1);
-  }
-
-  .page-home .race-steps .race-clock-face {
-    width: 2rem;
-    height: 2rem;
-  }
-}
-
 /* The board's fold is always open; its summary is not shown. */
 .page-home #board .scene-fold {
   width: 100%;
@@ -2267,130 +2191,6 @@ html:has(.page-home) {
   .page-home .direct-btn:focus-visible,
   .page-home .direct-btn:active {
     transform: none;
-  }
-}
-
-/* Case study proof band (funds homepage). */
-.home-proof-stats {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-1) var(--space-2);
-  margin: 0 0 var(--space-2);
-  padding: 0;
-  list-style: none;
-  font-family: var(--font-meta);
-  font-size: var(--text-meta);
-  text-align: center;
-  letter-spacing: var(--tracking-meta);
-}
-
-.home-proof-stat-v {
-  font-variant-numeric: tabular-nums;
-  color: var(--text);
-}
-
-.home-proof-figure {
-  margin: 0 auto var(--space-2);
-  width: min(100%, 50rem);
-}
-
-.home-proof-poster {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-m);
-  border: var(--border-w) solid var(--hairline-strong);
-  box-shadow: var(--shadow-card);
-}
-
-.home-proof-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  justify-content: center;
-  margin: 0 0 var(--space-1);
-}
-
-.home-proof-map-panel {
-  margin-top: var(--space-3);
-}
-
-.home-proof-globe-box {
-  margin-inline: auto;
-  max-width: 50rem;
-}
-
-.home-proof-map-links {
-  text-align: center;
-  margin-top: var(--space-2);
-}
-
-.page-training .proof-list.td-contract {
-  margin-bottom: var(--space-3);
-}
-
-.home-case-study {
-  width: min(100%, 44rem);
-  margin: var(--space-4) auto 0;
-}
-
-.home-case-study-link {
-  display: grid;
-  grid-template-columns: minmax(8rem, 15rem) 1fr;
-  grid-template-rows: auto auto 1fr;
-  column-gap: var(--space-3);
-  row-gap: var(--space-0_5);
-  align-items: start;
-  padding: var(--space-2);
-  border: var(--border-w) solid var(--hairline-strong);
-  border-radius: var(--radius-m);
-  text-decoration: none;
-  color: inherit;
-  background: var(--td-panel-fill, color-mix(in srgb, var(--surface) 94%, var(--text) 6%));
-  box-shadow: var(--shadow-card);
-}
-
-.home-case-study-link:hover {
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--hairline));
-}
-
-.home-case-study-thumb {
-  grid-row: 1 / span 3;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: var(--radius-s);
-}
-
-.home-case-study-kicker {
-  align-self: end;
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-meta);
-  font-size: var(--text-micro);
-}
-
-.home-case-study-title {
-  font-family: var(--font-display);
-  font-size: var(--type-title, var(--text-body));
-  line-height: var(--leading-tight);
-}
-
-.home-case-study-dek {
-  font-size: var(--type-text, var(--text-body));
-  text-wrap: pretty;
-  color: var(--text-muted);
-  line-height: var(--leading-normal);
-}
-
-@media (max-width: 599px) {
-  .home-case-study-link {
-    grid-template-columns: 1fr;
-  }
-
-  .home-case-study-thumb {
-    grid-row: auto;
   }
 }
 

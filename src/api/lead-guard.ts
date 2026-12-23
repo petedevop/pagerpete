@@ -6,9 +6,12 @@ import blocklistJson from "../../config/lead-blocklist.json" with {
 	type: "json",
 };
 import type { Env } from "../contract.ts";
-import { notifyTelegram } from "../telegram.ts";
+import { notifyTelegram, oneLine } from "../telegram.ts";
 
 export const LEAD_RATE = { perIp10Min: 3, perIpDay: 10 } as const;
+
+/** Marks stored attempts whose contact could not be replied to. */
+export const UNREACHABLE_CONTACT_TAG = "unreachable-contact";
 
 export type LeadBlockReason =
 	| "blocklist-ip"
@@ -120,6 +123,8 @@ export async function rateLimited(
 	now: Date = new Date(),
 	/** When CF-Connecting-IP is missing or loopback (local wrangler / unit tests). */
 	ip = "",
+	/** Each kind has its own count, so typos never use up a real message's. */
+	unreachable = false,
 ): Promise<"rate-10min" | "rate-day" | null> {
 	// Shared local bucket would brick the tour and Mac form; production always has a real CF IP.
 	if (isLocalDevIp(ip)) return null;
@@ -130,9 +135,9 @@ export async function rateLimited(
 			`SELECT
 			  SUM(CASE WHEN created_at >= ?2 THEN 1 ELSE 0 END) AS n10,
 			  SUM(CASE WHEN created_at >= ?3 THEN 1 ELSE 0 END) AS nDay
-			 FROM leads WHERE ip_hash = ?1`,
+			 FROM leads WHERE ip_hash = ?1 AND (instr(source, ?4) > 0) = ?5`,
 		)
-		.bind(hash, t10, tDay)
+		.bind(hash, t10, tDay, UNREACHABLE_CONTACT_TAG, unreachable ? 1 : 0)
 		.first<{ n10: number | null; nDay: number | null }>();
 	const n10 = Number(row?.n10 ?? 0);
 	const nDay = Number(row?.nDay ?? 0);
@@ -174,8 +179,8 @@ export async function noteBlocked(
 				: args.reason === "rate-10min"
 					? "⏳ Lead rate-limited (4th in 10 min)"
 					: "⏳ Lead rate-limited (11th today)";
-	const contact = args.lead.contact.slice(0, 80);
-	const need = args.lead.need.slice(0, 200);
+	const contact = oneLine(args.lead.contact.slice(0, 80));
+	const need = oneLine(args.lead.need.slice(0, 200));
 	const text = [
 		headline,
 		`IP: ${args.ip} · Country: ${args.country || "-"}`,

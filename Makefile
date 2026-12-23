@@ -2,68 +2,106 @@
 
 BASE ?= main
 
-.PHONY: help install lint format format-check typecheck wrangler-types test test-web test-scripts coverage schema site dist dryrun check predeploy dev seed migrate-local verify-upstreams scan-history cv cv-pdf cv-widows-update cv-widows-record og favicon scan-docs size-report gates hooks test-hooks tour-prep tour tour-gate tour-gate-full slow tour-ui tour-ux tour-chaos tour-report tour-shots-update tour-clean tour-findings tour-copy tour-coverage tour-live lint-workflows live-posture stamp preview promote release d1-export leads lead-blocks leads-backup install-leads-backup traffic events testimonials
+# Vitest target that `check` runs; CI passes VITEST_GATE=coverage so one run does both.
+VITEST_GATE ?= test
+
+.PHONY: help install lint format format-check typecheck wrangler-types test test-web test-scripts coverage schema site dist dryrun check predeploy dev seed migrate-local verify-upstreams scan-history cv cv-pdf cv-widows-update cv-widows-record og favicon scan-docs size-report gates hooks test-hooks tour-prep tour tour-gate tour-gate-full slow tour-ui tour-ux tour-chaos tour-report tour-shots-update tour-clean tour-findings tour-copy tour-coverage tour-live lint-workflows live-posture stamp preview promote release d1-export leads lead-blocks leads-backup install-leads-backup traffic events testimonials incidents capex capex-import capex-map-image capex-poster capex-install capex-fetch capex-build capex-check leads-install leads-check leads-fetch-sample
 
 help:
-	@echo "pagerpete.com — common targets"
+	@echo "pagerpete.com targets (more: GATE.md, docs/deploy.md, tour/README.md)"
 	@echo ""
 	@echo "  Requires Node 26+ (.nvmrc). Gates run on macOS and Linux (CI is ubuntu-24.04)."
 	@echo "  Optional: python3 + fonttools + brotli only for scripts/build-fonts.py."
 	@echo "  Local secrets: cp .dev.vars.example .dev.vars (hooks block .env*)."
 	@echo ""
+	@echo "Set up and run"
 	@echo "  make install              npm ci"
-	@echo "  make check                single CI gate: lint, types, tests, site, dist, dry-run"
-	@echo "  make predeploy            git gate + make check + strict site"
-	@echo "  make preview              predeploy, then upload a preview version (prints its URL; not live)"
-	@echo "  make promote VERSION=<id> send that previewed version live (+ routes/crons)"
-	@echo "  make release              predeploy, then straight to live (skip the preview)"
-	@echo "  make gates                full local release stack (see GATE.md)"
-	@echo "  make format               biome format --write (src, test, scripts, test-*)"
-	@echo "  make format-check         biome format (no write)"
-	@echo "  make lint                 biome check (lint + format)"
-	@echo "  make coverage             vitest line coverage (src/)"
-	@echo "  make typecheck            wrangler types --check, tsc (src/test); check-site runs"
-	@echo "                            scripts/typecheck-web.mjs on public/js"
-	@echo "  make wrangler-types       regenerate worker-configuration.d.ts"
-	@echo "  make test / test-web / test-scripts   Vitest · Playwright policy · Node workflow tests"
-	@echo "  make schema               verify config/upstreams.json schema"
-	@echo "  make site                 scripts/check-site.mjs (non-strict)"
-	@echo "  make dryrun               wrangler deploy --dry-run"
+	@echo "  make hooks                set this clone's core.hooksPath to .githooks"
 	@echo "  make dev                  wrangler dev (http://127.0.0.1:8787)"
-	@echo "  make migrate-local        apply D1 migrations locally"
-	@echo "  make seed                 seed local D1 (optional --scenario=)"
-	@echo "  make stamp                content-hash ?v= on public JS/CSS/HTML"
-	@echo "  make dist                 minify public/ to dist/ (deploy asset tree)"
-	@echo "  make testimonials         bake config/testimonials.json into sre/index.html (approved only)"
-	@echo "  make cv / cv-pdf          bake CV into sre/index.html + PDF (cv-pdf alone regenerates PDF)"
-	@echo "  make cv-widows-update     shrink CV widow baseline (remove fixed lines only)"
-	@echo "  make og                   regenerate public/og.png (Playwright; after brand/tagline changes)"
-	@echo "  make tour                 full Playwright click-through across the device matrix"
-	@echo "  make tour-gate            @gate on desktop Chromium only (pre-push hook; quiet)"
-	@echo "  make tour-gate-full       @gate on Chromium + iPhone (CI browser job and before release)"
-	@echo "  make tour-ux              fuzzy UX audit + HTML report (never fails unless UX_STRICT=1)"
-	@echo "  make tour-chaos           long seeded abuse runs (SEED=… to replay)"
-	@echo "  make tour-ui              tour in Playwright UI mode (watch it click)"
-	@echo "  make tour-report          open the last tour HTML report"
-	@echo "  make tour-shots-update    accept current screenshots as visual baselines"
-	@echo "  make tour-clean           wipe .browser-verify/tour (runs + baselines)"
-	@echo "  make tour-findings        run the known-bug tests for real (pass = fixed)"
-	@echo "  make slow                 heavy browser checks kept out of CI: @gate on Chromium + iPhone,"
-	@echo "                           incl. line-break checks on macOS (run now and then)"
-	@echo "  make tour-copy            line counts + stub last lines in home card groups, all sizes"
-	@echo "  make tour-coverage        tour with JS coverage; lists public/js never run"
-	@echo "  make tour-live            read-only tour against https://pagerpete.com"
-	@echo "  make verify-upstreams     probe/schema check for config/upstreams.json"
-	@echo "  make scan-docs            docs/ai banned-word scan"
-	@echo "  make scan-history         git history secret/PII scan"
-	@echo "  make size-report          page/JS gzip size report"
+	@echo "  make migrate-local        apply D1 migrations to the local database"
+	@echo "  make seed                 seed local D1 (runs scripts/seed-local.mjs)"
+	@echo "  make d1-export            export local D1 SQL to .d1-export/ (git-ignored)"
+	@echo ""
+	@echo "Gates"
+	@echo "  make check                main gate: lint, types, tests, schema, site, dist, dry-run"
+	@echo "  make coverage             Vitest with coverage thresholds (src/)"
+	@echo "  make slow                 @gate tour on Chromium + iPhone; line-break checks on macOS"
+	@echo "  make gates                CI checks, tour gate and workflow lint; needs a clean pushed main"
+	@echo "  make lint                 biome check (lint + format, no write)"
+	@echo "  make format               biome format --write"
+	@echo "  make format-check         biome format (no write)"
+	@echo "  make typecheck            wrangler types --check, then tsc (src/, test/)"
+	@echo "  make wrangler-types       regenerate worker-configuration.d.ts"
+	@echo "  make test                 build dist/, then Vitest (Worker tests)"
+	@echo "  make test-web             node --test on test-web/ (site and policy tests)"
+	@echo "  make test-scripts         node --test on test-scripts/ (build and script tests)"
+	@echo "  make test-hooks           hook guard smoke tests (skips without .cursor/hooks)"
+	@echo "  make schema               check the shape of config/upstreams.json (no network)"
+	@echo "  make site                 prerender freshness checks and scripts/check-site.mjs"
+	@echo "  make dryrun               wrangler deploy --dry-run"
+	@echo "  make size-report          page and JS gzip sizes against budgets"
+	@echo "  make scan-docs            docs/ai banned-word and PII scan"
+	@echo "  make scan-history         git history secret and PII scan"
 	@echo "  make lint-workflows       actionlint (+ optional zizmor) on .github/workflows"
-	@echo "  make live-posture         read-only production posture checks"
-	@echo "  make hooks / test-hooks   install core.hooksPath=.githooks · guard smoke tests"
-	@echo "  make leads                recent contact-form leads (remote D1)"
-	@echo "  make traffic              page views by day/page/source, 30 days (remote D1)"
-	@echo "  make events               conversion events by day/name/utm, 30 days (remote D1)"
-	@echo "  make d1-export            export local D1 SQL to .d1-export/ (gitignored)"
+	@echo "  make verify-upstreams     probe the live RPCs; rewrites config and writes a report"
+	@echo "  make live-posture         read-only checks against production"
+	@echo ""
+	@echo "Build assets (these write files)"
+	@echo "  make dist                 bundle the capex map, then minify public/ into dist/"
+	@echo "  make stamp                content-hash ?v= on public JS, CSS and HTML"
+	@echo "  make cv                   bake the CV into sre/index.html, stamp, build the PDF"
+	@echo "  make cv-pdf               regenerate the CV PDF only"
+	@echo "  make cv-widows-update     shrink the CV widow baseline (never adds lines)"
+	@echo "  make cv-widows-record     overwrite the CV widow baseline with every current widow"
+	@echo "  make testimonials         bake approved testimonials into sre/index.html, stamp"
+	@echo "  make incidents            bake content/incidents/ into the SRE page, stamp"
+	@echo "  make og                   regenerate public/og.png (Playwright)"
+	@echo "  make favicon              regenerate public/favicon.ico (Playwright)"
+	@echo ""
+	@echo "Browser tour (Playwright; one at a time)"
+	@echo "  make tour-prep            build dist/, migrate and seed local D1, rotate old runs"
+	@echo "  make tour                 full click-through across the device matrix"
+	@echo "  make tour-gate            @gate on desktop Chromium (CI browser job)"
+	@echo "  make tour-gate-full       @gate on desktop Chromium and iPhone (same as slow)"
+	@echo "  make tour-ux              soft UX audit with an HTML report"
+	@echo "  make tour-chaos           long seeded abuse runs (SEED=... to replay)"
+	@echo "  make tour-copy            copy-fit checks on card groups and text blocks"
+	@echo "  make tour-coverage        tour with JS coverage; lists public/js never run"
+	@echo "  make tour-findings        run known-bug tests for real (pass = fixed)"
+	@echo "  make tour-ui              tour in Playwright UI mode"
+	@echo "  make tour-report          open the last HTML report"
+	@echo "  make tour-shots-update    accept current screenshots as visual baselines"
+	@echo "  make tour-clean           delete tour runs and baselines"
+	@echo "  make tour-live            read-only tour against https://pagerpete.com"
+	@echo ""
+	@echo "Ship (owner only; a push to main already deploys)"
+	@echo "  make predeploy            clean-tree git check, make check, strict site"
+	@echo "  make preview              predeploy, then upload a preview version (not live)"
+	@echo "  make promote VERSION=<id> send a previewed version live, with routes and crons"
+	@echo "  make release              predeploy, then deploy straight to live"
+	@echo ""
+	@echo "Production data (remote D1; owner only)"
+	@echo "  make leads                latest 50 contact-form messages"
+	@echo "  make lead-blocks          latest blocked or rate-limited senders"
+	@echo "  make traffic              page views by day, page and source, 30 days"
+	@echo "  make events               conversion events by day, name and UTM, 30 days"
+	@echo "  make leads-backup         export the leads table to ~/Backups"
+	@echo "  make install-leads-backup install the weekly launchd leads backup (macOS)"
+	@echo ""
+	@echo "Capex data (capex/, Python)"
+	@echo "  make capex-install        create capex/.venv and install"
+	@echo "  make capex-fetch          download source data"
+	@echo "  make capex-build          install, fetch and build the site data"
+	@echo "  make capex-check          ruff, pytest, validate the site data (needs capex-install)"
+	@echo "  make capex-import         copy capex/site-data into content/capex and rebuild the page"
+	@echo "  make capex                rebuild the case study page and map bundle from content/capex"
+	@echo "  make capex-map-image      rebuild the night-lights map texture (downloads imagery)"
+	@echo "  make capex-poster         screenshot the map poster and home thumbnail (needs make dev)"
+	@echo ""
+	@echo "Recruiting leads tool (leads/, Python)"
+	@echo "  make leads-install        create leads/.venv and install"
+	@echo "  make leads-check          ruff and pytest (needs leads-install)"
+	@echo "  make leads-fetch-sample   dry-run fetch of 5 rows from a public feed"
 
 install:
 	npm ci
@@ -87,7 +125,7 @@ typecheck:
 test: dist
 	npm run test
 
-coverage:
+coverage: dist
 	npx vitest run --coverage
 
 test-web:
@@ -262,17 +300,21 @@ install-leads-backup:
 	@launchctl bootstrap "gui/$$(id -u)" "$$HOME/Library/LaunchAgents/com.pagerpete.leads-backup.plist"
 	@echo "installed com.pagerpete.leads-backup (Monday 09:00 local)"
 
-gates: scan-docs
-	$(MAKE) check
-	TZ=America/Mexico_City $(MAKE) check
+# CI's gates and browser jobs plus workflow lint, in one command. The git gate
+# runs first and last so what passed is what is pushed.
+gates:
+	node scripts/deploy-git-check.mjs
+	$(MAKE) scan-docs
+	$(MAKE) check VITEST_GATE=coverage
+	TZ=America/Mexico_City $(MAKE) test test-web test-scripts
 	node scripts/check-site.mjs --strict
-	$(MAKE) predeploy
-	$(MAKE) tour-gate
 	$(MAKE) size-report
 	$(MAKE) test-hooks
 	$(MAKE) scan-history
 	node scripts/check-security-txt-expiry.mjs
+	$(MAKE) tour-gate
 	$(MAKE) lint-workflows
+	node scripts/deploy-git-check.mjs
 
 hooks:
 	git config core.hooksPath .githooks
@@ -310,7 +352,7 @@ og:
 favicon:
 	node scripts/build-favicon.mjs
 
-check: lint typecheck test test-web test-scripts schema site dist dryrun
+check: lint typecheck $(VITEST_GATE) test-web test-scripts schema site dist dryrun
 
 capex-install:
 	$(MAKE) -C capex install

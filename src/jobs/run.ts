@@ -19,7 +19,7 @@ export async function runJob(
 	} catch (e) {
 		const msg = e instanceof Error ? e.message : String(e);
 		const duration_ms = Date.now() - started;
-		await metaRecordJobError(db, name, msg, duration_ms);
+		// Log first: if D1 is what failed, the meta write below fails too.
 		console.error(
 			JSON.stringify({
 				event: "job_failed",
@@ -29,5 +29,16 @@ export async function runJob(
 				error: msg,
 			}),
 		);
+		try {
+			await metaRecordJobError(db, name, msg, duration_ms);
+		} catch (metaErr) {
+			console.error(
+				JSON.stringify({
+					event: "job_meta_failed",
+					job: name,
+					name: metaErr instanceof Error ? metaErr.name : "Error",
+				}),
+			);
+		}
 	}
 }

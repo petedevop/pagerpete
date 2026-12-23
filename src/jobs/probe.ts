@@ -34,6 +34,16 @@ export interface ProbeJobResult {
 	rows_written: number;
 }
 
+/** A damaged stored snapshot must not stop the run that would overwrite it. */
+function parsePrevLive(json: string): LiveSnapshot | null {
+	try {
+		return JSON.parse(json) as LiveSnapshot | null;
+	} catch {
+		console.error(JSON.stringify({ event: "bad_live_snapshot" }));
+		return null;
+	}
+}
+
 export async function runProbeJob(
 	db: D1Database,
 	request: Request,
@@ -60,9 +70,7 @@ export async function runProbeJob(
 	);
 	const { prevLiveRow, hourly, daily, sameHour } =
 		parseProbeJobReadBatch(readResults);
-	const prevLive: LiveSnapshot | null = prevLiveRow
-		? (JSON.parse(prevLiveRow.json) as LiveSnapshot)
-		: null;
+	const prevLive = prevLiveRow ? parsePrevLive(prevLiveRow.json) : null;
 
 	const probeResults = await probeAll(endpoints);
 	const head = computeHead(probeResults);
@@ -109,7 +117,7 @@ export async function runProbeJob(
 				raw,
 				meta: meta ? { lag, block: meta.block } : undefined,
 				status,
-				prevRecent: prevLive?.services.find((s) => s.id === ep.id)?.recent,
+				prevRecent: prevLive?.services?.find((s) => s.id === ep.id)?.recent,
 				uptimePct: computeUptimePct(epHourly, epDaily, now),
 				dayRows: serviceDaysFromDaily(epDaily),
 				formMs: form24hMs(epHourly),

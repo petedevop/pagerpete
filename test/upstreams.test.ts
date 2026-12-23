@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { loadProbeEndpoints } from "../src/upstreams.ts";
 
 /** Enabled keyless RPC endpoints in config/upstreams.json. */
@@ -21,5 +21,24 @@ describe("upstreams config", () => {
 		for (const ep of eps) {
 			expect(ep.url.startsWith("https://")).toBe(true);
 		}
+	});
+});
+
+describe("upstreams cap", () => {
+	it("refuses to start with more than 12 probe endpoints", async () => {
+		vi.resetModules();
+		vi.doMock("../config/upstreams.json", () => ({
+			default: {
+				rpc: Array.from({ length: 13 }, (_, i) => ({
+					id: `fake${i}`,
+					keyless: true,
+				})),
+			},
+		}));
+		const fresh = await import("../src/upstreams.ts");
+		expect(() => fresh.loadProbeEndpoints()).toThrow(
+			"too many RPC endpoints: 13",
+		);
+		vi.doUnmock("../config/upstreams.json");
 	});
 });

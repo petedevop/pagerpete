@@ -1,8 +1,10 @@
 // @ts-check
 import { getCachedLive, nextPollAt, shouldShowQuota, shouldShowStale } from "./api.js?v=8cd448347fb8";
 import { prefersReducedMotion } from "./motion.js?v=439279e0bba4";
+import { bindFormCardTips } from "./race-card.js?v=3d4628b7a129";
 import { buildFormCardText, CONTENDER_MAX_WIN, isNewerRace, oddsFor, oddsLabel, raceKey, raceWaypoints, rankRace, settleFromRanking } from "./race-engine.js?v=ddd087f72553";
-import { bindBackPointer, bindFormCardTips, bindRaceBoardFold, bindRaceInfo, bindRunnerTrack, ensureRaceShell, flyCoins, formatCredits, POT_CHIP, paintRaceView, potAddAmount } from "./race-view.js?v=b693a2cce96e";
+import { bindBackPointer, flyCoins, formatCredits, POT_CHIP, potAddAmount } from "./race-pointer.js?v=0c9f8c5bafb7";
+import { bindRaceBoardFold, bindRaceInfo, bindRunnerTrack, ensureRaceShell, paintRaceView } from "./race-view.js?v=fdd014825c34";
 import { applyDailyRefill, applySettlement, cancelBet, hasOpenBets, loadWallet, placeBets, safeLocalStorage, savePendingStakes, saveSelectedRunner, settlementKey, totalPendingStakes, WALLET_KEY } from "./race-wallet.js?v=1c62d5fbc6d2";
 
 const LOCK_LEAD_MS = 0;

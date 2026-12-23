@@ -8,13 +8,17 @@ import {
 	pickRunnerIdFromEvent,
 } from "../public/js/race-view.js";
 
-const viewSrc = readFileSync(
-	path.join(
-		path.dirname(fileURLToPath(import.meta.url)),
-		"../public/js/race-view.js",
-	),
-	"utf8",
-);
+const viewSrc = ["view", "card", "pointer"]
+	.map((m) =>
+		readFileSync(
+			path.join(
+				path.dirname(fileURLToPath(import.meta.url)),
+				`../public/js/race-${m}.js`,
+			),
+			"utf8",
+		),
+	)
+	.join("\n");
 const gameSrc = readFileSync(
 	path.join(
 		path.dirname(fileURLToPath(import.meta.url)),

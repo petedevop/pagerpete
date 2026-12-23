@@ -1,7 +1,34 @@
 /* Content pages (security, status shell) and the 404 page. */
 
-.page-shell .content-page,
-.page-shell .status-main {
+.content-page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: var(--space-2) var(--grid-margin) var(--space-6);
+}
+
+.content-page h1 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--text);
+}
+
+.content-page h2 {
+  margin: var(--space-3) 0 var(--space-1);
+  font-family: var(--font-display);
+  font-size: var(--text-l);
+  color: var(--text);
+}
+
+.content-page a:not(.btn) {
+  color: var(--accent);
+}
+
+.content-page a:not(.btn):hover {
+  color: var(--text);
+}
+
+.page-shell .content-page {
   width: 100%;
   max-width: 704px;
   margin-inline: auto;
@@ -75,308 +102,4 @@
   justify-content: center;
   gap: var(--space-2);
   margin: 0;
-}
-
-/* Recruiters: a mini version of the home hero, in the same tokens. */
-.page-recruiters {
-  background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--text) 5%, transparent), transparent 70%);
-  background-attachment: scroll;
-}
-
-.page-recruiters .rec-main {
-  max-width: 45.084rem;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.page-recruiters .rec-back {
-  margin: 0;
-  font-family: var(--font-meta);
-  font-size: var(--text-meta);
-  letter-spacing: var(--tracking-meta);
-}
-
-.page-recruiters .rec-hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-1);
-  padding: var(--space-4) var(--space-3);
-  border: var(--border-w) solid var(--hairline-strong);
-  border-radius: var(--radius-m);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 92%, var(--text)), var(--surface-a70));
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent) inset, 0 12px 32px -20px rgb(0 0 0 / 0.5);
-  text-align: center;
-}
-
-.page-recruiters .rec-eyebrow {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-1) var(--space-2);
-  margin: 0;
-  font-family: var(--font-meta);
-  font-size: var(--text-meta);
-  letter-spacing: var(--tracking-meta);
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.page-recruiters .rec-title {
-  max-width: 20ch;
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.4rem, 0.6rem + 4vw, 2.25rem);
-  line-height: 1.05;
-  letter-spacing: var(--tracking-display);
-  text-wrap: balance;
-  /* Solid ink: forced-dark tools turn gradient titles near-black. */
-  color: var(--text);
-}
-
-.page-recruiters .rec-lede {
-  max-width: 46ch;
-  margin: 0;
-  text-wrap: balance;
-  color: color-mix(in srgb, var(--text-muted) 45%, var(--text));
-}
-
-.page-recruiters .rec-chips {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-1);
-  margin: var(--space-1) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.page-recruiters .rec-chip {
-  padding: 0.26em 0.7em;
-  border: var(--border-w) solid color-mix(in srgb, var(--accent) 40%, var(--hairline-strong));
-  border-radius: var(--radius-pill);
-  font-size: 0.625rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--accent);
-}
-
-.page-recruiters .rec-cta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2);
-  margin: var(--space-1) 0 0;
-}
-
-.page-recruiters .rec-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
-}
-
-.page-recruiters .rec-card {
-  padding: var(--space-3) var(--space-3);
-  border: var(--border-w) solid var(--hairline-strong);
-  border-radius: var(--radius-m);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 88%, var(--text)), var(--surface-a70));
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent) inset, 0 8px 24px -16px rgb(0 0 0 / 0.45);
-}
-
-.page-recruiters .rec-card > :last-child {
-  margin-bottom: 0;
-}
-
-.page-recruiters .rec-card-center {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-
-.page-recruiters .rec-card-title {
-  margin: 0 0 var(--space-2);
-  padding-bottom: var(--space-1);
-  border-bottom: var(--border-w) solid var(--hairline);
-  font-family: var(--font-meta);
-  font-size: var(--text-meta);
-  font-weight: var(--weight);
-  letter-spacing: var(--tracking-meta);
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.page-recruiters .rec-card-center .rec-card-title {
-  align-self: stretch;
-}
-
-.page-recruiters .rec-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.page-recruiters .rec-list li {
-  position: relative;
-  padding-inline-start: var(--space-2);
-}
-
-.page-recruiters .rec-list li::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  top: 0.6em;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.page-recruiters .rec-list li + li {
-  margin-top: var(--space-1);
-}
-
-.page-recruiters .rec-employers {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  margin: 0;
-  text-wrap: balance;
-}
-
-.page-recruiters .rec-employer-row {
-  display: block;
-  text-wrap: balance;
-}
-
-.page-recruiters .rec-email {
-  margin: 0 0 var(--space-2);
-}
-
-.page-recruiters .rec-pills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.page-recruiters .rec-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  min-height: 36px;
-  padding: 10px var(--space-2);
-  border: var(--border-w) solid var(--hairline-strong);
-  border-radius: var(--radius-pill);
-  background: var(--surface-a70);
-  font-family: var(--font-meta);
-  font-size: var(--text-meta);
-  letter-spacing: var(--tracking-meta);
-  color: var(--text);
-  text-decoration: none;
-  touch-action: manipulation;
-  transition:
-    color var(--dur-fast) var(--ease-emphasis),
-    border-color var(--dur-fast) var(--ease-emphasis);
-}
-
-.page-recruiters .rec-pill::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.page-recruiters .rec-pill:hover,
-.page-recruiters .rec-pill:focus-visible {
-  border-color: color-mix(in srgb, var(--accent) 38%, transparent);
-  color: var(--accent);
-}
-
-.page-recruiters .rec-cta-foot {
-  margin-top: 0;
-}
-
-.page-recruiters .rec-card-body {
-  margin: 0;
-  line-height: var(--leading-body);
-}
-
-.page-recruiters .rec-card--wide {
-  grid-column: 1 / -1;
-}
-
-.page-recruiters .rec-pitch-text {
-  margin: 0;
-  padding: var(--space-2);
-  border: var(--border-w) solid var(--hairline);
-  border-radius: var(--radius-s);
-  background: var(--surface-a55);
-  font-size: var(--type-button);
-  line-height: var(--leading-body);
-  text-wrap: pretty;
-  user-select: all;
-  cursor: text;
-}
-
-@media (max-width: 599px) {
-  .page-recruiters .rec-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .page-recruiters .rec-card {
-    padding: var(--space-2);
-  }
-}
-
-/* Recruiters page: header shell shared with home in site.css. */
-.page-recruiters .site-header nav a[href="/sre/#page"] {
-  order: 3;
-  margin-inline-start: var(--space-1);
-  padding: 5px 14px;
-  border: var(--border-w) solid var(--accent);
-  border-radius: var(--radius-pill);
-  background: var(--accent);
-  color: var(--on-accent);
-  font-family: var(--font-body);
-  font-size: var(--type-button);
-  letter-spacing: var(--tracking-meta);
-  transition:
-    box-shadow var(--dur-base) var(--ease-emphasis),
-    transform var(--dur-fast) var(--ease-emphasis);
-}
-
-.page-recruiters .site-header nav a[href="/sre/#page"]:hover,
-.page-recruiters .site-header nav a[href="/sre/#page"]:focus-visible {
-  color: var(--on-accent);
-  box-shadow: var(--accent-glow);
-  transform: translateY(-1px);
-}
-
-@media (max-width: 359px) {
-  .page-recruiters .site-header nav a[href="/sre/#page"] {
-    margin-inline-start: 2px;
-    padding-inline: 12px;
-  }
-}
-
-@media (max-width: 479px) {
-  .page-recruiters .site-header nav a[href="/sre/#page"] {
-    position: sticky;
-    right: 0;
-  }
-}
-
-@media (min-width: 480px) and (max-width: 599px) {
-  .page-recruiters .site-header nav a[href="/sre/#page"] {
-    margin-inline-start: 6px;
-    padding-inline: 14px;
-  }
 }

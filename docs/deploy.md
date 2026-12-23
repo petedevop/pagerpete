@@ -21,7 +21,7 @@
 
 **Push to `main`. That is the deploy.** Nobody (human or agent) needs to run `make release` for a normal change.
 
-1. **CI** runs on the push: `gates` (lint, types, unit/web/script tests, schema, site copy, dist, dry-run, history scan, size) and `browser` (Playwright @gate tour on Chromium + WebKit/iPhone, for site-touching commits) **in parallel**, about 4 minutes.
+1. **CI** runs on the push: `gates` and `browser` (site-touching commits) **in parallel**; [GATE.md](../GATE.md) lists what each runs.
 2. When the whole CI run is green, **Deploy** (`.github/workflows/deploy.yml`) ships commits that touch shipping paths (`public/`, `src/`, `migrations/`, `wrangler.jsonc`, `package.json` / lockfile, `Makefile`), then checks `/api/health` and runs `scripts/smoke.sh` against production. Docs/tests-only commits skip deploy.
 3. A red CI run ships nothing; fix forward with another push. Manual **workflow_dispatch** on Deploy re-ships the current `main`.
 
@@ -135,7 +135,7 @@ Run Wrangler secret commands only on the owner machine; never log secret values.
 
 ## Post-deploy
 
-- Watch first probe cycle on [/status/](/status/).
+- Watch the first probe cycle on the board at `/sre/`.
 - `/api/health` should be 200 within ~5 minutes of first successful cron.
 
 ## Rollback

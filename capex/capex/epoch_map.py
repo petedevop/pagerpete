@@ -85,7 +85,9 @@ def _month_end(iso_date: str) -> str:
     return f"{y}-{m}-{last:02d}"
 
 
-def _timeline_planned_metrics(rows: list[dict], *, cutoff: str) -> tuple[int | None, float | None, int | None]:
+def _timeline_planned_metrics(
+    rows: list[dict], *, cutoff: str
+) -> tuple[int | None, float | None, int | None]:
     """Epoch timeline backfill when the main CSV row has zero current MW/$ (cutoff YYYY-MM-DD)."""
     ceiling = _month_end(cutoff[:10])
     eligible = [r for r in rows if (r.get("Date") or "")[:10] <= ceiling] or rows

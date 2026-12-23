@@ -129,7 +129,7 @@
   }
 
   .page-home .cv-wrap > .cv-download-pill {
-    min-height: 2.25rem;
+    min-height: var(--tap-min);
     padding: 0.45rem 0.8rem;
   }
 }
@@ -249,15 +249,6 @@
   font-weight: 700;
   letter-spacing: 0.01em;
   color: var(--accent);
-}
-
-.page-home .cv-role-heading {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--type-title);
-  font-weight: var(--weight);
-  letter-spacing: var(--tracking-display);
-  color: var(--text);
 }
 
 .page-home .cv-role-dates,
@@ -448,7 +439,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
-  gap: 6px 10px;
+  gap: var(--space-1);
   max-width: 100%;
   margin: 0;
   padding: 0;
@@ -458,7 +449,7 @@
 .page-home .cv-skill-chip {
   display: inline-block;
   max-width: 100%;
-  padding: 4px 10px;
+  padding: var(--space-0_5) var(--space-1);
   border: 0;
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--text-muted) 12%, transparent);
@@ -487,12 +478,12 @@ a.cv-skill-chip:focus-visible {
 }
 
 .page-home .cv-role-tech {
-  gap: 5px 8px;
+  gap: var(--space-0_5) var(--space-1);
   margin: var(--space-2) 0 0;
 }
 
 .page-home .cv-role-tech .cv-skill-chip {
-  padding: 3px 8px;
+  padding: var(--space-0_5) var(--space-1);
   font-size: calc(var(--text-meta) * 0.98);
 }
 
@@ -569,4 +560,76 @@ a.cv-skill-chip:focus-visible {
   .page-home .cv-role-details {
     border: none;
   }
+}
+
+/* /sre/ shell: data banner, shortcut help, uptime bars. */
+.banner {
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  padding: var(--space-1) var(--grid-margin);
+  border-bottom: var(--border-w) solid var(--hairline);
+}
+
+.banner-fixture {
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.banner-stale {
+  color: var(--status-warn);
+}
+
+.banner-quota {
+  color: var(--status-crit);
+}
+
+.bar-ok {
+  fill: var(--status-ok);
+}
+
+.bar-warn {
+  fill: var(--status-warn);
+}
+
+.bar-bad {
+  fill: var(--status-crit);
+}
+
+.bar-none {
+  fill: var(--hairline-strong);
+}
+
+.probe-dot {
+  display: inline-block;
+  width: var(--space-0_5);
+  height: 10px;
+  margin: 1px;
+  border-radius: 1px;
+  background: var(--status-crit);
+}
+
+.probe-dot.ok {
+  background: var(--status-ok);
+}
+
+.keys-help {
+  position: fixed;
+  inset: auto var(--space-2) var(--space-2) var(--space-2);
+  max-width: 22rem;
+  padding: var(--space-2);
+  background: var(--surface);
+  border: var(--border-w) solid var(--hairline);
+  border-radius: var(--radius-s);
+  display: none;
+  z-index: 60;
+}
+
+.keys-help .keys-close {
+  min-height: var(--tap-min);
+  min-width: var(--tap-min);
+  touch-action: manipulation;
+}
+
+.keys-help.open {
+  display: block;
 }

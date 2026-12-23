@@ -76,8 +76,9 @@ function whenNearOrIdle(el, fn) {
 			: null;
 	if (!io) return run();
 	io.observe(el);
-	// @ts-expect-error Network Information API is not in every lib.dom
-	if (navigator.connection?.saveData) return;
+	// Network Information API is not in every lib.dom.
+	const nav = /** @type {Navigator & { connection?: { saveData?: boolean } }} */ (navigator);
+	if (nav.connection?.saveData) return;
 	const idle = () => setTimeout(() => ("requestIdleCallback" in globalThis ? requestIdleCallback(run) : run()), 3000);
 	if (document.readyState === "complete") idle();
 	else addEventListener("load", idle, { once: true });
@@ -103,7 +104,7 @@ function enableLazyCss() {
 
 function startBoard() {
 	startPolling();
-	void enableLazyCss().then(() => import("./board.js?v=5d49dbc34762"));
+	void enableLazyCss().then(() => import("./board.js?v=28db537aaa55"));
 }
 
 function openFold(id) {

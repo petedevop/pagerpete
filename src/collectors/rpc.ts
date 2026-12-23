@@ -41,8 +41,7 @@ async function jsonRpcCall(
 	}
 }
 
-function parseBlockHex(hex: string | undefined): number {
-	if (!hex) return 0;
+function parseBlockHex(hex: string): number {
 	return Number.parseInt(hex, 16);
 }
 
@@ -56,12 +55,19 @@ async function probeEndpoint(
 	const block = await jsonRpcCall(endpoint.url, "eth_blockNumber");
 	const latencyMs = block.ok ? block.ms : Date.now() - blockStart;
 	const blockNum =
-		block.ok && typeof block.result === "string"
+		block.ok &&
+		typeof block.result === "string" &&
+		/^0x[0-9a-f]+$/i.test(block.result)
 			? parseBlockHex(block.result)
 			: 0;
-	const ok = chain.ok && block.ok && chainOk;
+	const blockOk = block.ok && blockNum > 0;
+	const ok = chain.ok && blockOk && chainOk;
 	const err =
-		!chainOk && chain.ok ? "wrong chain" : (chain.error ?? block.error ?? null);
+		!chainOk && chain.ok
+			? "wrong chain"
+			: (chain.error ??
+				block.error ??
+				(block.ok && !blockOk ? "bad block number" : null));
 
 	return {
 		endpointId: endpoint.id,

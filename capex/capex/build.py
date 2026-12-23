@@ -20,12 +20,12 @@ from capex.eia_parse import parse_generators
 from capex.epoch_map import epoch_to_sites
 from capex.fetch.census_c30 import load_construction_spend
 from capex.fetch.common import latest_cached_file
-from capex.outputs import write_csv, write_dictionary, write_summary
 from capex.operators import infer_operator
+from capex.outputs import write_csv, write_dictionary, write_summary
 from capex.quant_estate import build_quant_estate
 from capex.resolve import apply_flags, iter_changes, merge_sites, tickers_for_site
-from capex.source_norm import normalize_site_sources
 from capex.sec_load import load_sec_capex_quarters
+from capex.source_norm import normalize_site_sources
 from capex.validate import validate_payload
 
 ROOT = Path(__file__).resolve().parents[1]

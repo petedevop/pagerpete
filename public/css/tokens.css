@@ -29,11 +29,9 @@
 
   --n-0: #FFFFFF;
   --n-100: #F6F6F6;
-  --n-200: #EEEEEE;
   --n-300: #DDDDDD;
   --n-500: #999999;
   --n-600: #666666;
-  --n-700: #333333;
   --n-800: #161616;
   --n-1000: #000000;
 
@@ -70,6 +68,9 @@
   --text-body: 1rem;
   --text-meta: 0.75rem;
   --text-micro: 0.625rem;
+  --text-tiny: 0.6875rem;
+  --text-compact: 0.8125rem;
+  --text-plus: 1.0625rem;
   --leading-tight: 1.1;
   --leading-body: 1.5;
   --tracking-display: -0.03em;
@@ -110,28 +111,9 @@
   --grid-max: 1752px;
   --header-height: 41px;
   --border-w: 1px;
-  --radius-square: 0;
+  --radius-xs: 2px;
   --radius-s: 4px;
   --radius-m: 12px;
-  /* Bright bet callout (distinct from muted --status-warn). */
-  --race-bet: #ffe566;
-  --race-bet-deep: #f0c020;
-  /* Racing! pill uses the same site accent as Lock in bets / CTAs. */
-  --race-green: var(--accent-light);
-  --race-green-bright: var(--accent-dark);
-  --race-green-ink: var(--on-accent);
-  /* Lane chip discs: silver $1 / gold $10 (blank — size+colour carry value). */
-  --race-coin-rim: #8a6200;
-  --race-coin-ink: #5a4000;
-  --race-coin-hilite: #ffe98a;
-  --race-coin-deep: #9a6e00;
-  --race-chip-1: #9aa3ad;
-  --race-chip-1-face: #d7dde4;
-  /* Kept for podium silver accents; no longer a lane chip denom. */
-  --race-chip-5: #9aa3ad;
-  --race-chip-5-face: #d7dde4;
-  --race-chip-10: var(--race-bet);
-  --race-chip-10-face: #ffe98a;
   --blur-header: 16px;
   /* No blur: blurring the large, drifting hero glow cost 25-35% dropped frames while scrolling. The radial gradients are already soft. */
   --blur-hero: 0px;
@@ -161,8 +143,6 @@
 
   --race-lead-glow: 0 0 12px var(--accent-a35);
 
-  --font: var(--font-body);
-  --muted: var(--text-muted);
   --focus-offset: 3px;
 }
 
