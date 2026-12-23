@@ -79,7 +79,7 @@ export function stressEventsHtml(data) {
 
 /** @param {CapexMapData} data */
 export function changesHtml(data) {
-	const changes = (data.changes || []).slice(0, 6);
+	const changes = (data.changes || []).slice(0, 3);
 	if (!changes.length) {
 		return `<p class="capex-empty">No field moves since the last published run.</p>`;
 	}
@@ -109,7 +109,7 @@ ${changes
 	.join("\n")}
   </tbody>
 </table>`;
-	return `${tableScrollWrap(table, "Point-in-time field revisions")}${more > 0 ? `<p class="capex-micro">${more} older revisions in capex-map.json.</p>` : ""}`;
+	return `${tableScrollWrap(table, "Point-in-time field revisions")}${more > 0 ? `<p class="capex-micro"><a href="data-room/#changes">${more} more changes</a></p>` : ""}`;
 }
 
 /** @param {CapexMapData} data */

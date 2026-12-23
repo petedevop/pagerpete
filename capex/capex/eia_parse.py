@@ -4,7 +4,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from capex.geo import nearest_site_id, round_coord
+from capex.geo import haversine_km, nearest_site_id, round_coord
 
 GAS_TECH = {
     "Natural Gas Fired Combustion Turbine": "gas_ct",
@@ -162,3 +162,43 @@ def parse_generators(
     counts["small or far from a campus"] = len(out) - len(trimmed[:120])
     counts["rows_out"] = len(trimmed[:120])
     return trimmed[:120]
+
+def planned_generators(xlsx: Path, sites: list[dict]) -> list[dict]:
+    """Every proposed generator in the US, any technology, with its nearest campus."""
+    from openpyxl import load_workbook
+
+    ws = load_workbook(xlsx, read_only=True, data_only=True)["Planned"]
+    rows = ws.iter_rows(min_row=3, values_only=True)
+    header = [str(h) for h in next(rows)]
+    out: list[dict] = []
+    for values in rows:
+        r = dict(zip(header, values, strict=False))
+        if r.get("Plant ID") is None:
+            continue
+        lat, lon = r["Latitude"], r["Longitude"]
+        near, km = None, None
+        if isinstance(lat, int | float) and isinstance(lon, int | float):
+            km, near = min((haversine_km(lat, lon, s["lat"], s["lon"]), s["id"]) for s in sites)
+        code = status_code_of(r["Status"])
+        out.append(
+            {
+                "plant_id": int(r["Plant ID"]),
+                "generator_id": str(r["Generator ID"]),
+                "plant": str(r["Plant Name"]).strip(),
+                "owner": str(r["Entity Name"]).strip(),
+                "state": r["Plant State"],
+                "county": r["County"],
+                "grid": r["Balancing Authority Code"],
+                "technology": r["Technology"],
+                "mw": float(r["Nameplate Capacity (MW)"]),
+                "status_code": code,
+                "status": re.sub(r"^\(\w+\)\s*", "", str(r["Status"])),
+                "online": _online(r["Planned Operation Month"], r["Planned Operation Year"]),
+                "lat": lat if km is not None else None,
+                "lon": lon if km is not None else None,
+                "nearest_site": near,
+                "km_to_site": round(km, 1) if km is not None else None,
+            }
+        )
+    out.sort(key=lambda g: (-g["mw"], g["plant_id"], g["generator_id"]))
+    return out

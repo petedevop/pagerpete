@@ -13,6 +13,7 @@ test("no sideways scroll from phone to wide desktop @gate", async ({
 	page,
 	isMobile,
 }) => {
+	test.setTimeout(ROUTES.length * 15_000);
 	/** @type {string[]} */
 	const bad = [];
 	for (const route of ROUTES) {

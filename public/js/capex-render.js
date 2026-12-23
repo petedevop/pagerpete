@@ -42,7 +42,7 @@ export {
 	statusColor,
 	waterStressColor,
 } from "./capex-model.js?v=6b82ae48dd3b";
-export { changesHtml, constructionChartSvg, domainArchitectureHtml, downloadsHtml, findingsHtml, methodologyHtml, quantEstateHtml, secCapexHtml, stressEventsHtml, stressFlagsHtml } from "./capex-sections.js?v=2c605d78ae37";
+export { changesHtml, constructionChartSvg, domainArchitectureHtml, downloadsHtml, findingsHtml, methodologyHtml, quantEstateHtml, secCapexHtml, stressEventsHtml, stressFlagsHtml } from "./capex-sections.js?v=724e2010a213";
 
 /** @param {CapexMapData} data */
 export function asOfHtml(data) {

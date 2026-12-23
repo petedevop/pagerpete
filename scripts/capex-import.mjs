@@ -10,11 +10,14 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = path.join(ROOT, "capex/site-data");
 const DEST = path.join(ROOT, "content/capex");
 // DATA-DICTIONARY.md is edited in content/capex, so it is never copied back from here.
-const FILES = ["capex-map.json", "capex-sites.csv", "pipeline.json"];
+const FILES = ["capex-map.json", "capex-sites.csv", "pipeline.json", "tables"];
 
 mkdirSync(DEST, { recursive: true });
 for (const f of FILES) {
-	cpSync(path.join(SRC, f), path.join(DEST, f), { force: true });
+	cpSync(path.join(SRC, f), path.join(DEST, f), {
+		force: true,
+		recursive: true,
+	});
 }
 
 const data = JSON.parse(

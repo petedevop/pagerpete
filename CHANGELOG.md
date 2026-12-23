@@ -2,6 +2,14 @@
 
 Notable public-facing changes for [pagerpete.com](https://pagerpete.com). Format inspired by Keep a Changelog.
 
+## 2026-12-22 — The data room, and every Texas data centre filing
+
+- New page, The Data Room: the eight tables behind the map, opened like spreadsheets. Sort, search, and download as CSV or Parquet with a schema. Company filings can be shown as they stood on any day. It also lists each source, including the ones turned down and why.
+- The pipeline now searches Texas building filings by cost, name and owner instead of reading only the ones the campus list cites. Costs that can't be right for the floor area are flagged and left out of totals.
+- New sources: the Texas register of tax-exempt data centres, which names occupants, and every proposed US generator from the EIA. SEC figures now keep each revision and the day it was filed. The seven SEC documents cited for campuses are now read too.
+- Fixed: rebuilding the map wiped its change history. It now keeps every past change and adds to it.
+- JavaScript budget raised from 40 KB to 42.5 KB for the data room viewer. Other pages don't load it.
+
 ## 2026-12-22 — Case study rebuilt around a map you can spin
 
 - Homepage: the case study image is now a dotted US map with a beam per campus. Drag to spin it, or step through the campuses with Previous and Next. It loads only when you scroll near it, holds still under reduced motion, and falls back to a still image without JavaScript.

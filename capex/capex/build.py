@@ -16,22 +16,29 @@ from capex.curated_load import (
     load_flags,
     load_nuclear,
     load_sites,
+    load_source_register,
+    load_texas_sites,
     load_ticker_power,
     load_tickers,
 )
-from capex.eia_parse import parse_generators
+from capex.eia_parse import parse_generators, planned_generators
 from capex.epoch_map import epoch_to_sites
 from capex.evidence import build_evidence, read_pages
 from capex.fetch.census_c30 import load_construction_spend
 from capex.fetch.common import latest_cached_file
 from capex.fetch.pages import load_log
-from capex.ledger import build_ledger
+from capex.fetch.tdlr import load_filings
+from capex.fetch.texas_exempt import load as load_exemptions
+from capex.filings_pit import company_facts
+from capex.ledger import build_ledger, crawl_rows
 from capex.operators import infer_operator
 from capex.outputs import write_csv, write_dictionary, write_summary
 from capex.quant_estate import build_quant_estate
 from capex.resolve import apply_flags, iter_changes, merge_sites, tickers_for_site
 from capex.sec_load import load_sec_capex_quarters
-from capex.source_norm import normalize_site_sources
+from capex.source_norm import normalize_site_sources, primary_source_url
+from capex.tables import write_tables
+from capex.texas import clean as clean_texas
 from capex.validate import validate_payload
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -167,9 +174,11 @@ def run_build() -> Path:
 
     sites.sort(key=lambda s: (s["state"], s["id"]))
     new_by_id = {s["id"]: s for s in sites}
-    changes = (
-        list(iter_changes(old_by_id, new_by_id, as_of=run_date, generated_at=now)) if prev else []
-    )
+    # The history grows: newest first, on top of everything already published.
+    changes = [
+        *(iter_changes(old_by_id, new_by_id, as_of=run_date, generated_at=now) if prev else []),
+        *(prev or {}).get("changes", []),
+    ]
 
     sources = [
         {
@@ -250,10 +259,20 @@ def run_build() -> Path:
 
     if pages:
         with epoch_csv.open(encoding="utf-8", newline="") as f:
-            evidence = build_evidence(
-                list(csv.DictReader(f)), pages, sites, load_evidence_review()
-            )
-        rows_in, rows_out = eia_counts.pop("rows_in"), eia_counts.pop("rows_out")
+            epoch_rows = list(csv.DictReader(f))
+        evidence = build_evidence(epoch_rows, pages, sites, load_evidence_review())
+        register, _ = load_exemptions()
+        texas = clean_texas(
+            load_filings() or {"date": None, "nets": [], "filings": []},
+            epoch_rows,
+            {s["name"]: s["id"] for s in sites},
+            register,
+            load_texas_sites(),
+        )
+        facts = company_facts(ROOT / "data" / "raw" / "sec_xbrl")
+        planned = planned_generators(eia_x, sites)
+        rows_in = eia_counts["rows_in"]
+        nuclear = sum(g["status"] == "operating" for g in generators)
         ledger = build_ledger(
             payload,
             epoch_csv=epoch_csv,
@@ -264,12 +283,15 @@ def run_build() -> Path:
                 "name": "EIA-860M generator list",
                 "format": "Excel, two sheets",
                 "rows_in": rows_in,
-                "rows_out": rows_out,
-                "dropped": dict(eia_counts),
+                "rows_out": len(planned) + nuclear,
+                "dropped": {"already running, nuclear aside": rows_in - len(planned) - nuclear},
                 "bytes": eia_x.stat().st_size,
             },
             pages=pages,
             evidence=evidence,
+            facts=len(facts),
+            texas=texas,
+            exemptions=len(register),
             merges=len(merge_log),
         )
         ledger_out = SITE_DATA / "pipeline.json"
@@ -277,6 +299,21 @@ def run_build() -> Path:
             json.dumps(ledger, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
         )
         print(f"wrote {ledger_out} ({ledger_out.stat().st_size} bytes)")
+        write_tables(
+            SITE_DATA / "tables",
+            {
+                "campuses": [{**s, "url": primary_source_url(s["sources"])} for s in sites],
+                "texas_filings": texas["rows"],
+                "texas_exemptions": register,
+                "generators": planned,
+                "company_facts": facts,
+                "construction_spend": payload["construction_spend"],
+                "documents": crawl_rows(pages),
+                "changes": payload["changes"],
+            },
+            load_source_register(),
+            payload["as_of"],
+        )
     _append_notes(merge_log)
     print(f"wrote {out} ({out.stat().st_size} bytes)")
     return out

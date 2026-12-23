@@ -1,0 +1,301 @@
+/* The data room: one sheet, a strip of tabs, nothing else competing with the rows. */
+
+.page-room.page-shell .content-page {
+  max-width: 84rem;
+}
+
+.page-room .content-page > :not([data-room], .room-sources),
+.room-sources > :not(.room-scroll) {
+  max-width: 52rem;
+}
+
+.room-lede,
+.room-notice {
+  color: var(--text-muted);
+}
+
+.room-notice {
+  font-size: var(--text-meta);
+}
+
+.room-section {
+  margin-block-start: var(--space-4);
+}
+
+.room-pitch {
+  margin-block-start: var(--space-4);
+  padding: var(--space-3);
+  border: 1px solid var(--hairline);
+  background: var(--accent-soft);
+}
+
+.room-pitch p {
+  margin: 0;
+}
+
+.room-pitch .room-pitch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+}
+
+.room-scroll {
+  overflow-x: auto;
+}
+
+.room-register {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-compact);
+}
+
+.room-register :is(th, td) {
+  min-width: 8rem;
+  padding: var(--space-1) var(--space-2) var(--space-1) 0;
+  border-block-end: 1px solid var(--hairline);
+  text-align: start;
+  vertical-align: top;
+}
+
+.room-register th {
+  color: var(--text-muted);
+  font-weight: var(--weight);
+}
+
+.room-tabs {
+  display: flex;
+  gap: 20px;
+  overflow: auto hidden;
+  border-block-end: 1px solid var(--hairline-strong);
+}
+
+.content-page .room-tabs a {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap-min);
+  border-block-end: 2px solid transparent;
+  color: var(--text-muted);
+  font-size: var(--text-compact);
+  text-decoration: none;
+}
+
+.content-page .room-tabs a:hover,
+.content-page .room-tabs a[aria-current] {
+  color: var(--text);
+}
+
+.content-page .room-tabs a[aria-current] {
+  border-color: var(--accent);
+}
+
+.room-tab-rows {
+  font-family: var(--font-meta);
+  font-size: var(--text-tiny);
+  color: var(--text-muted);
+}
+
+.room-about p {
+  max-width: 48rem;
+  margin-block: var(--space-1);
+}
+
+.room-more[hidden] {
+  display: none;
+}
+
+.room-files {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+}
+
+.room-files a {
+  padding-block: var(--space-0_5);
+}
+
+.room-query summary {
+  width: fit-content;
+  padding-block: var(--space-1);
+  cursor: pointer;
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+}
+
+.room-query[open] {
+  flex-basis: 100%;
+}
+
+.room-query pre {
+  overflow-x: auto;
+  margin: 0;
+  padding: var(--space-2);
+  background: var(--surface);
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  line-height: var(--leading-body);
+}
+
+.room-tools {
+  display: none;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-2) var(--space-3);
+  margin-block: var(--space-1) var(--space-1_5);
+  font-size: var(--text-compact);
+  color: var(--text-muted);
+}
+
+.room-tools label:not([hidden]) {
+  display: grid;
+  gap: var(--space-0_5);
+}
+
+.room-tools input {
+  min-height: var(--tap-min);
+  padding-inline: var(--space-1_5);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-body);
+}
+
+.room-tools p {
+  min-height: 1lh;
+  margin: 0 0 0 auto;
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+}
+
+.room-sheet {
+  overflow: auto;
+  max-height: min(70vh, 44rem);
+  margin-block-end: var(--space-2);
+  border: 1px solid var(--hairline-strong);
+}
+
+.room-sheet:focus-visible,
+.room-scroll:focus-visible,
+.room-sort:focus-visible,
+.room-tools input:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.room-sheet table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+}
+
+.room-sheet :is(th, td) {
+  max-width: 22rem;
+  overflow: hidden;
+  border: solid var(--hairline);
+  border-width: 0 1px 1px 0;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.room-sheet td {
+  padding: 6px var(--space-1_5);
+}
+
+.room-sheet .num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.room-sheet th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--surface);
+  font-weight: var(--weight);
+}
+
+/* The first column stays put while the rest scrolls. */
+.room-sheet :is(th, td):first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  max-width: 14rem;
+  background: var(--surface);
+}
+
+.room-sheet th:first-child {
+  z-index: 2;
+}
+
+.room-sheet tbody tr:hover td {
+  background: color-mix(in srgb, var(--surface) 88%, var(--accent));
+}
+
+.room-sort {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-0_5) var(--space-1_5);
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.room-sort span {
+  display: block;
+  color: var(--text-muted);
+  font-size: var(--text-tiny);
+}
+
+[aria-sort="ascending"] .room-sort,
+[aria-sort="descending"] .room-sort {
+  color: var(--accent);
+}
+
+[aria-sort="ascending"] .room-sort span::after {
+  content: " low to high";
+}
+
+[aria-sort="descending"] .room-sort span::after {
+  content: " high to low";
+}
+
+@media (max-width: 40rem) {
+  .room-tools label {
+    width: 100%;
+  }
+
+  .room-tools p {
+    margin: 0;
+  }
+
+  .room-sheet :is(th, td):first-child {
+    max-width: 9rem;
+  }
+}
+
+/* With JavaScript only the open table is described. Decided here, not in the script, so the page
+   never jumps as it loads. */
+@media (scripting: enabled) {
+  .room-about:not(.is-open) {
+    display: none;
+  }
+
+  .room-tools {
+    display: flex;
+  }
+
+  .room-sheet {
+    height: min(70vh, 44rem);
+  }
+}

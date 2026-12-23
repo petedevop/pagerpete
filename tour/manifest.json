@@ -65,6 +65,19 @@
 				"tooltip div#capex-globe-mount": "capex.spec.mjs"
 			}
 		},
+		"/case-studies/ai-datacentres/data-room/": {
+			"title": "AI data centre data room",
+			"ogImage": "https://pagerpete.com/case-studies/ai-datacentres/og.png",
+			"required": [".room-tabs", ".room-sheet tbody tr"],
+			"inventory": {
+				"button button.room-sort": "data-room.spec.mjs",
+				"tooltip button.room-sort": "data-room.spec.mjs",
+				"button button.room-more": "data-room.spec.mjs",
+				"field input#room-find": "data-room.spec.mjs",
+				"field input#room-day": "data-room.spec.mjs",
+				"details details.room-query": "data-room.spec.mjs"
+			}
+		},
 		"/security/": {
 			"title": "Security",
 			"required": ["[data-copy-email]", "a[href='/.well-known/security.txt']"],

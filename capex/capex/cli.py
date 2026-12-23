@@ -4,6 +4,8 @@ import argparse
 import sys
 from pathlib import Path
 
+from capex.fetch import FETCHERS, run_fetch
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -15,7 +17,7 @@ def main(argv: list[str] | None = None) -> int:
     fetch_p.add_argument("--refresh", action="store_true", help="Ignore cache")
     fetch_p.add_argument(
         "--only",
-        choices=["epoch", "eia860m", "census_c30", "sec_xbrl", "aqueduct", "pages"],
+        choices=list(FETCHERS),
         help="Fetch a single source",
     )
 
@@ -30,7 +32,6 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.cmd == "fetch":
-        from capex.fetch import run_fetch
 
         run_fetch(refresh=args.refresh, only=args.only)
         return 0

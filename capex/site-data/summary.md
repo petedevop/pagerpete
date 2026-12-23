@@ -1,6 +1,6 @@
 # Capex map build summary
 
-Generated: 2026-12-23T04:43:38Z
+Generated: 2026-12-23T06:15:45Z
 as_of: 2026-12-22
 Sites: 79 ({'operating': 61, 'construction': 18})
 

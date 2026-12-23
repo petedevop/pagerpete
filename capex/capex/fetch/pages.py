@@ -17,11 +17,12 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlparse
-from urllib.robotparser import RobotFileParser
 
 import httpx
 
 from capex.fetch.common import RAW, cache_dir, latest_cached_file
+from capex.fetch.robots import Robots
+from capex.fetch.sec_xbrl import sec_user_agent
 from capex.source_norm import _canonical_url, is_social
 
 USER_AGENT = "capex-source-check/1.0"
@@ -51,9 +52,9 @@ SKIP_HOSTS = {
     "www.theinformation.com": "paywall",
     "drive.google.com": "viewer",
     "docs.google.com": "viewer",
-    # The SEC asks crawlers to give a contact address. The XBRL fetch does; this one is anonymous.
-    "www.sec.gov": "contact",
 }
+# The SEC asks for a contact address with each request. No other site is sent one.
+HOST_AGENTS = {"www.sec.gov": sec_user_agent}
 CHALLENGE = re.compile(rb"just a moment\.\.\.|cf-chl-|captcha-delivery|px-captcha", re.I)
 
 
@@ -73,9 +74,8 @@ def frontier(csv_path: Path) -> dict[str, list[str]]:
     return out
 
 
-def robots_for(client: httpx.Client, root: str) -> RobotFileParser | None:
+def robots_for(client: httpx.Client, root: str, agent: str = USER_AGENT) -> Robots | None:
     """Rules for a host. No file means crawling is allowed; an unreachable one means it is not."""
-    rules = RobotFileParser()
     try:
         resp = client.get(f"{root}/robots.txt")
     except httpx.HTTPError:
@@ -84,8 +84,7 @@ def robots_for(client: httpx.Client, root: str) -> RobotFileParser | None:
         return None
     # A 403 or 404 here means "no rules published", and an HTML page is not a rule file.
     is_rules = resp.status_code == 200 and "html" not in resp.headers.get("content-type", "")
-    rules.parse(resp.text.splitlines() if is_rules else [])
-    return rules
+    return Robots(resp.text if is_rules else "", agent)
 
 
 def _get(client: httpx.Client, url: str, headers: dict) -> tuple[httpx.Response, bytes, int]:
@@ -109,11 +108,12 @@ def _crawl_host(host_urls: list[str], known: dict[str, dict], dest: Path) -> lis
     parsed = urlparse(host_urls[0])
     root = f"{parsed.scheme}://{parsed.netloc}"
     rows: list[dict] = []
+    agent = HOST_AGENTS.get(parsed.netloc, lambda: USER_AGENT)()
     with httpx.Client(
-        timeout=30.0, follow_redirects=True, headers={"User-Agent": USER_AGENT}
+        timeout=30.0, follow_redirects=True, headers={"User-Agent": agent}
     ) as client:
-        rules = robots_for(client, root)
-        delay = rules.crawl_delay(USER_AGENT) if rules else None
+        rules = robots_for(client, root, agent)
+        delay = rules.delay if rules else None
         pause = min(max(float(delay or 0), PAUSE_S), MAX_PAUSE_S)
         for url in host_urls:
             row: dict = {"url": url, "host": parsed.netloc}
@@ -121,7 +121,7 @@ def _crawl_host(host_urls: list[str], known: dict[str, dict], dest: Path) -> lis
             if rules is None:
                 row["outcome"] = "unreachable"
                 continue
-            if not rules.can_fetch(USER_AGENT, url):
+            if not rules.allows(url):
                 row["outcome"] = "robots"
                 continue
             time.sleep(pause)

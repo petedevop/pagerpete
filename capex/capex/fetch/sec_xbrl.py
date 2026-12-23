@@ -38,9 +38,14 @@ CONCEPTS = [
 MAX_QUARTERS = 12
 
 
+def sec_user_agent() -> str:
+    return os.environ.get("SEC_USER_AGENT", "").strip() or DEFAULT_USER_AGENT
+
+
+
 def fetch(*, refresh: bool = False) -> Path:
     dest_dir = cache_dir("sec_xbrl")
-    ua = os.environ.get("SEC_USER_AGENT", "").strip() or DEFAULT_USER_AGENT
+    ua = sec_user_agent()
     headers = {"User-Agent": ua, "Accept-Encoding": "gzip, deflate"}
     (dest_dir / "SKIPPED").unlink(missing_ok=True)
     for ticker, cik in CIKS.items():

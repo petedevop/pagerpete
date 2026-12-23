@@ -12,7 +12,7 @@ Schema version **2**. JSON root: `content/capex/capex-map.json` (mirrored from `
 | sources | array | no | Provenance rows |
 | sites | array | no | US AI data centre campuses tracked by Epoch AI |
 | events | array | no | Curated map-level events |
-| changes | array | no | Point-in-time field revisions vs prior published JSON |
+| changes | array | no | Every field change between published runs, newest first |
 | generators | array | no | EIA-860M gas/nuclear near sites |
 | nuclear_deals | array | no | Curated nuclear PPAs |
 | ticker_power | array | no | Issuer disclosed MW |
@@ -99,12 +99,29 @@ A separate file, written by the same run as the map.
 | clean, match | Blank owners and addresses, how campuses were placed, joins made |
 | evidence | How many campuses a cited document names, and how many power figures were proposed, accepted and rejected |
 | campuses | The same per campus. `best` is `address` (names the street) or `named` (names the town and a company) |
-| building_records | Texas building registrations: cost, floor area, dates and the state's status. No contact details |
+| texas | The Texas crawl in numbers: projects searched, filings kept, cost and floor area, occupants found |
 | trace | One campus as collected, as filed and as delivered |
 | checks | Rules run over the finished rows, and how many rows each covered |
 | pages | Crawl log: URL, outcome, status, bytes, SHA-256 (first 16 characters), date and figures. Social posts by host only |
 
 `figures` are values found in the text (`mw`, `usd_m`, `sqft`). They are not claims about a campus until matched and reviewed.
+
+## tables/ (the data room)
+
+Eight tables, each as CSV and Parquet. `tables/datapackage.json` is a [Frictionless](https://datapackage.org/) data package: it describes every column, gives a SHA-256 for each CSV, and carries `source_register`, the sources used and turned down.
+
+| Table | One row per | Point in time |
+|-------|-------------|---------------|
+| campuses | campus | as of the run |
+| texas_filings | data centre filing with Texas | `registered` |
+| texas_exemptions | registered data centre | `effective` |
+| generators | proposed US generator | as of the EIA month |
+| company_facts | figure, period and revision | `known_on`, `revision` |
+| construction_spend | month | as of the run |
+| documents | cited document | `fetched_at` |
+| changes | changed campus field | `as_of_date`, `known_at` |
+
+In `texas_filings`, `usd` is the cost as filed. Rows with a `cost_problem` are kept but left out of totals. `company_facts.measure` groups XBRL tags that companies define differently, purchase commitments above all, so compare a company with itself before comparing it with another.
 
 ## quant_estate
 

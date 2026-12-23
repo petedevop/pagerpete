@@ -28,12 +28,16 @@ export function pageGzipBudget(pageRel) {
 	if (RESEARCH_LAYOUT_PAGES.has(pageRel)) return RESEARCH_PAGE_GZIP_BUDGET;
 	return PAGE_GZIP_BUDGET;
 }
-/** Total gzip of shipped scripts under public/js/ (see check-site.mjs). */
-export const JS_GZIP_BUDGET = 40 * 1024;
+/**
+ * Total gzip of shipped scripts under public/js/ (see check-site.mjs).
+ * Raised from 40 KB on 2026-12-22 for the data room viewer, which only its own page loads.
+ */
+export const JS_GZIP_BUDGET = 42.5 * 1024;
 /** Prerendered research pages (full campus index + SEC tables for SR access). */
 export const RESEARCH_PAGE_GZIP_BUDGET = 59 * 1024;
 export const RESEARCH_LAYOUT_PAGES = new Set([
 	"case-studies/ai-datacentres/index.html",
+	"case-studies/ai-datacentres/data-room/index.html",
 ]);
 /** Bundled elsewhere (lazy vendor chunk); do not double-count source entry. */
 export const JS_BUNDLED_SOURCES = new Set([

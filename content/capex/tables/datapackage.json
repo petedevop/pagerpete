@@ -1,0 +1,761 @@
+{
+ "profile": "tabular-data-package",
+ "name": "us-ai-data-centres",
+ "title": "US AI Data Centres",
+ "created": "2026-12-22",
+ "resources": [
+  {
+   "name": "campuses",
+   "title": "Campuses",
+   "description": "Every US campus Epoch tracks, placed, cleaned and tied to listed companies.",
+   "grain": "One row per AI data centre campus",
+   "path": "campuses.csv",
+   "parquet": "campuses.parquet",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "rows": 79,
+   "bytes": 16310,
+   "hash": "sha256:46967b5db97a56c85bd1493254a57c59ebbb623438bc66372247401eda24be8c",
+   "sources": [
+    {
+     "title": "Epoch AI, Frontier Data Centers",
+     "path": "https://epoch.ai/data/data-centers"
+    }
+   ],
+   "schema": {
+    "fields": [
+     {
+      "name": "name",
+      "type": "string",
+      "description": "Campus name"
+     },
+     {
+      "name": "id",
+      "type": "string",
+      "description": "Our id. Joins to the other tables"
+     },
+     {
+      "name": "operator",
+      "type": "string",
+      "description": "Who runs it"
+     },
+     {
+      "name": "tenants",
+      "type": "string",
+      "description": "Who uses it"
+     },
+     {
+      "name": "tickers",
+      "type": "string",
+      "description": "Listed companies involved"
+     },
+     {
+      "name": "state",
+      "type": "string",
+      "description": "US state"
+     },
+     {
+      "name": "status",
+      "type": "string",
+      "description": "announced, construction, operating or cancelled"
+     },
+     {
+      "name": "mw_operating",
+      "type": "integer",
+      "description": "Megawatts live today"
+     },
+     {
+      "name": "mw_planned",
+      "type": "integer",
+      "description": "Megawatts at full build-out"
+     },
+     {
+      "name": "capex_usd_bn",
+      "type": "number",
+      "description": "Spent to date, USD billions, modelled by Epoch"
+     },
+     {
+      "name": "first_power",
+      "type": "string",
+      "description": "Month the first power went live"
+     },
+     {
+      "name": "lat",
+      "type": "number",
+      "description": "Latitude"
+     },
+     {
+      "name": "lon",
+      "type": "number",
+      "description": "Longitude"
+     },
+     {
+      "name": "url",
+      "type": "string",
+      "description": "Main source"
+     }
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "texas_filings",
+   "title": "Texas Building Filings",
+   "description": "Cost, floor area and dates for each building, filed with the state.",
+   "grain": "One row per data centre filing. A building can have two: shell, then fit-out",
+   "path": "texas_filings.csv",
+   "parquet": "texas_filings.parquet",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "rows": 283,
+   "bytes": 71533,
+   "hash": "sha256:ebc6fd1f008d2aa30348a6422722155a32e8357bff2eb46936a35f71ec1fc866",
+   "sources": [
+    {
+     "title": "Texas Department of Licensing and Regulation, building projects",
+     "path": "https://www.tdlr.texas.gov/TABS/Search"
+    },
+    {
+     "title": "Texas Comptroller, registered data centers",
+     "path": "https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php"
+    }
+   ],
+   "schema": {
+    "fields": [
+     {
+      "name": "number",
+      "type": "string",
+      "description": "State project number"
+     },
+     {
+      "name": "registered",
+      "type": "date",
+      "description": "Day it was filed"
+     },
+     {
+      "name": "project",
+      "type": "string",
+      "description": "Project name, often a codename"
+     },
+     {
+      "name": "building",
+      "type": "string",
+      "description": "Building name"
+     },
+     {
+      "name": "owner",
+      "type": "string",
+      "description": "Owner on the filing, if a company"
+     },
+     {
+      "name": "occupant",
+      "type": "string",
+      "description": "Occupant, from the tax register"
+     },
+     {
+      "name": "city",
+      "type": "string",
+      "description": "Town"
+     },
+     {
+      "name": "county",
+      "type": "string",
+      "description": "County"
+     },
+     {
+      "name": "usd",
+      "type": "integer",
+      "description": "Estimated cost, USD, as filed"
+     },
+     {
+      "name": "sqft",
+      "type": "integer",
+      "description": "Floor area, square feet"
+     },
+     {
+      "name": "usd_per_sqft",
+      "type": "integer",
+      "description": "Cost over floor area"
+     },
+     {
+      "name": "mw",
+      "type": "number",
+      "description": "Megawatts, where the filing states them"
+     },
+     {
+      "name": "start",
+      "type": "date",
+      "description": "Planned start"
+     },
+     {
+      "name": "finish",
+      "type": "date",
+      "description": "Planned finish"
+     },
+     {
+      "name": "status",
+      "type": "string",
+      "description": "The state's status"
+     },
+     {
+      "name": "designer",
+      "type": "string",
+      "description": "Design firm"
+     },
+     {
+      "name": "known_by",
+      "type": "string",
+      "description": "What proves it: name, scope, owner, register or other filing"
+     },
+     {
+      "name": "cost_problem",
+      "type": "string",
+      "description": "Why the cost is left out of totals"
+     },
+     {
+      "name": "site",
+      "type": "string",
+      "description": "Matching campus id"
+     },
+     {
+      "name": "url",
+      "type": "string",
+      "description": "The filing"
+     }
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "texas_exemptions",
+   "title": "Texas Tax Register",
+   "description": "Who owns, occupies and operates each site exempt from Texas sales tax.",
+   "grain": "One row per registered data centre",
+   "path": "texas_exemptions.csv",
+   "parquet": "texas_exemptions.parquet",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "rows": 235,
+   "bytes": 33000,
+   "hash": "sha256:a9362bdc645cdd702f692b142738191eaaf76aedc06e85813e5a44ed8be543f0",
+   "sources": [
+    {
+     "title": "Texas Comptroller, registered data centers",
+     "path": "https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php"
+    }
+   ],
+   "schema": {
+    "fields": [
+     {
+      "name": "registration",
+      "type": "string",
+      "description": "State registration number"
+     },
+     {
+      "name": "name",
+      "type": "string",
+      "description": "Data centre name or codename"
+     },
+     {
+      "name": "effective",
+      "type": "date",
+      "description": "Exemption start"
+     },
+     {
+      "name": "large_project",
+      "type": "boolean",
+      "description": "On the large project list"
+     },
+     {
+      "name": "owners",
+      "type": "string",
+      "description": "Owners"
+     },
+     {
+      "name": "occupants",
+      "type": "string",
+      "description": "Occupants"
+     },
+     {
+      "name": "operators",
+      "type": "string",
+      "description": "Operators"
+     },
+     {
+      "name": "ends",
+      "type": "date",
+      "description": "Exemption end, if set"
+     }
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "generators",
+   "title": "New Power Plants",
+   "description": "Every generator proposed in the US, with its distance to the nearest campus.",
+   "grain": "One row per proposed generator",
+   "path": "generators.csv",
+   "parquet": "generators.parquet",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "rows": 2396,
+   "bytes": 539738,
+   "hash": "sha256:cca9bc1236a472dbab3453780900c37deb31bf0b2ea3ce7d9bf618659c083621",
+   "sources": [
+    {
+     "title": "EIA-860M, generator inventory",
+     "path": "https://www.eia.gov/electricity/data/eia860m/"
+    }
+   ],
+   "schema": {
+    "fields": [
+     {
+      "name": "plant",
+      "type": "string",
+      "description": "Plant name"
+     },
+     {
+      "name": "owner",
+      "type": "string",
+      "description": "Owner"
+     },
+     {
+      "name": "state",
+      "type": "string",
+      "description": "US state"
+     },
+     {
+      "name": "county",
+      "type": "string",
+      "description": "County"
+     },
+     {
+      "name": "grid",
+      "type": "string",
+      "description": "Balancing authority"
+     },
+     {
+      "name": "technology",
+      "type": "string",
+      "description": "Technology"
+     },
+     {
+      "name": "mw",
+      "type": "number",
+      "description": "Nameplate megawatts"
+     },
+     {
+      "name": "status_code",
+      "type": "string",
+      "description": "EIA status code"
+     },
+     {
+      "name": "status",
+      "type": "string",
+      "description": "What the code means"
+     },
+     {
+      "name": "online",
+      "type": "string",
+      "description": "Planned month of operation"
+     },
+     {
+      "name": "nearest_site",
+      "type": "string",
+      "description": "Nearest campus id"
+     },
+     {
+      "name": "km_to_site",
+      "type": "number",
+      "description": "Kilometres to it"
+     },
+     {
+      "name": "lat",
+      "type": "number",
+      "description": "Latitude"
+     },
+     {
+      "name": "lon",
+      "type": "number",
+      "description": "Longitude"
+     },
+     {
+      "name": "plant_id",
+      "type": "integer",
+      "description": "EIA plant id"
+     },
+     {
+      "name": "generator_id",
+      "type": "string",
+      "description": "EIA generator id"
+     }
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "company_facts",
+   "title": "Company Filings",
+   "description": "Point in time. Shows what was public on any day, restatements included.",
+   "grain": "One row per figure, per period, per revision",
+   "path": "company_facts.csv",
+   "parquet": "company_facts.parquet",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "rows": 1486,
+   "bytes": 304435,
+   "hash": "sha256:bcd86f16560c2c6b9390a34e23cdf9b10a61f70fa592c7d2e27090434cd6ce15",
+   "sources": [
+    {
+     "title": "SEC EDGAR, company facts",
+     "path": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+    }
+   ],
+   "schema": {
+    "fields": [
+     {
+      "name": "ticker",
+      "type": "string",
+      "description": "Ticker"
+     },
+     {
+      "name": "measure",
+      "type": "string",
+      "description": "Our name for the figure"
+     },
+     {
+      "name": "period_start",
+      "type": "date",
+      "description": "Period start. Empty for a balance"
+     },
+     {
+      "name": "period_end",
+      "type": "date",
+      "description": "Period end"
+     },
+     {
+      "name": "usd",
+      "type": "integer",
+      "description": "Value, USD"
+     },
+     {
+      "name": "known_on",
+      "type": "date",
+      "description": "Day it was filed. Filter on this in a backtest"
+     },
+     {
+      "name": "revision",
+      "type": "integer",
+      "description": "0 as first reported, then 1, 2 for each change"
+     },
+     {
+      "name": "form",
+      "type": "string",
+      "description": "SEC form"
+     },
+     {
+      "name": "tag",
+      "type": "string",
+      "description": "XBRL tag the company used"
+     },
+     {
+      "name": "cik",
+      "type": "string",
+      "description": "SEC company id"
+     },
+     {
+      "name": "accession",
+      "type": "string",
+      "description": "SEC filing id"
+     },
+     {
+      "name": "url",
+      "type": "string",
+      "description": "The filing"
+     }
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "construction_spend",
+   "title": "Construction Spending",
+   "description": "Private US data centre construction, at a seasonally adjusted annual rate.",
+   "grain": "One row per month",
+   "path": "construction_spend.csv",
+   "parquet": "construction_spend.parquet",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "rows": 58,
+   "bytes": 822,
+   "hash": "sha256:bab9496a57668f175d2db1b42d24647f35654f538d8c91dc33eb5267119ba541",
+   "sources": [
+    {
+     "title": "Census Bureau, construction spending",
+     "path": "https://www.census.gov/construction/c30/c30index.html"
+    }
+   ],
+   "schema": {
+    "fields": [
+     {
+      "name": "month",
+      "type": "string",
+      "description": "Month"
+     },
+     {
+      "name": "usd_bn",
+      "type": "number",
+      "description": "USD billions, annual rate"
+     }
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "documents",
+   "title": "Crawled Documents",
+   "description": "What the crawler asked for, what came back, and what it found inside.",
+   "grain": "One row per cited document",
+   "path": "documents.csv",
+   "parquet": "documents.parquet",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "rows": 231,
+   "bytes": 36774,
+   "hash": "sha256:b5ac35de83cf2d76b9ce45a122f9178ff6be0927f56c5f4fe1a5a4d12b18e3d1",
+   "sources": [
+    {
+     "title": "Epoch AI, Frontier Data Centers",
+     "path": "https://epoch.ai/data/data-centers"
+    }
+   ],
+   "schema": {
+    "fields": [
+     {
+      "name": "url",
+      "type": "string",
+      "description": "Address. Social posts by host only"
+     },
+     {
+      "name": "outcome",
+      "type": "string",
+      "description": "read, or why not"
+     },
+     {
+      "name": "campuses",
+      "type": "string",
+      "description": "Campuses that cite it"
+     },
+     {
+      "name": "kind",
+      "type": "string",
+      "description": "html or pdf"
+     },
+     {
+      "name": "status",
+      "type": "integer",
+      "description": "HTTP status"
+     },
+     {
+      "name": "bytes",
+      "type": "integer",
+      "description": "Size"
+     },
+     {
+      "name": "date",
+      "type": "date",
+      "description": "Date on the document"
+     },
+     {
+      "name": "fetched_at",
+      "type": "string",
+      "description": "When it was fetched, UTC"
+     },
+     {
+      "name": "sha256",
+      "type": "string",
+      "description": "Hash of the file, first 16 characters"
+     }
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "changes",
+   "title": "Change History",
+   "description": "Every campus field that moved from one published run to the next.",
+   "grain": "One row per changed field",
+   "path": "changes.csv",
+   "parquet": "changes.parquet",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "rows": 108,
+   "bytes": 9080,
+   "hash": "sha256:20315efd91659c280cacad41eb1dbeb65e24d968dbdcadd0e7a725748108a326",
+   "sources": [
+    {
+     "title": "Epoch AI, Frontier Data Centers",
+     "path": "https://epoch.ai/data/data-centers"
+    }
+   ],
+   "schema": {
+    "fields": [
+     {
+      "name": "site",
+      "type": "string",
+      "description": "Campus id"
+     },
+     {
+      "name": "field",
+      "type": "string",
+      "description": "Field, or site when a campus was added"
+     },
+     {
+      "name": "prev",
+      "type": "string",
+      "description": "Before"
+     },
+     {
+      "name": "next",
+      "type": "string",
+      "description": "After"
+     },
+     {
+      "name": "as_of_date",
+      "type": "date",
+      "description": "Date of the run"
+     },
+     {
+      "name": "known_at",
+      "type": "string",
+      "description": "When the change was recorded, UTC"
+     }
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  }
+ ],
+ "source_register": [
+  {
+   "id": "epoch",
+   "name": "Epoch AI, Frontier Data Centers",
+   "url": "https://epoch.ai/data/data-centers",
+   "use": "used",
+   "format": "CSV in a ZIP",
+   "terms": "CC-BY 4.0. Credit required"
+  },
+  {
+   "id": "tdlr",
+   "name": "Texas Department of Licensing and Regulation, building projects",
+   "url": "https://www.tdlr.texas.gov/TABS/Search",
+   "use": "used",
+   "format": "JSON search, then one web page per filing",
+   "terms": "Public record. May be copied with source, date and a no-endorsement notice"
+  },
+  {
+   "id": "texas_exempt",
+   "name": "Texas Comptroller, registered data centers",
+   "url": "https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php",
+   "use": "used",
+   "format": "Web page tables",
+   "terms": "Public record"
+  },
+  {
+   "id": "eia860m",
+   "name": "EIA-860M, generator inventory",
+   "url": "https://www.eia.gov/electricity/data/eia860m/",
+   "use": "used",
+   "format": "Excel",
+   "terms": "US public domain"
+  },
+  {
+   "id": "census_c30",
+   "name": "Census Bureau, construction spending",
+   "url": "https://www.census.gov/construction/c30/c30index.html",
+   "use": "used",
+   "format": "Excel",
+   "terms": "US public domain"
+  },
+  {
+   "id": "sec_xbrl",
+   "name": "SEC EDGAR, company facts",
+   "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+   "use": "used",
+   "format": "JSON API",
+   "terms": "US public domain. Contact address required with each request"
+  },
+  {
+   "id": "miso",
+   "name": "MISO, generator connection queue",
+   "url": "https://www.misoenergy.org/planning/resource-utilization/GI_Queue/",
+   "use": "turned_down",
+   "format": "JSON",
+   "terms": "Terms ban automated access and republishing"
+  },
+  {
+   "id": "ercot",
+   "name": "ERCOT, generator connection queue",
+   "url": "https://www.ercot.com/gridinfo/resource",
+   "use": "turned_down",
+   "format": "Excel",
+   "terms": "robots.txt blocks the report folder"
+  },
+  {
+   "id": "caiso",
+   "name": "CAISO, generator connection queue",
+   "url": "https://www.caiso.com/generation-transmission/generation/generator-interconnection",
+   "use": "not_needed",
+   "format": "Excel",
+   "terms": "Usable, but no campus here is in California"
+  },
+  {
+   "id": "epa_echo",
+   "name": "EPA ECHO, air permits",
+   "url": "https://echo.epa.gov/",
+   "use": "turned_down",
+   "format": "JSON API",
+   "terms": "robots.txt blocks crawlers. Bulk files are the route in"
+  },
+  {
+   "id": "bls_qcew",
+   "name": "BLS, jobs and wages by county",
+   "url": "https://www.bls.gov/cew/",
+   "use": "turned_down",
+   "format": "CSV",
+   "terms": "robots.txt blocks crawlers on the data host"
+  },
+  {
+   "id": "va_deq",
+   "name": "Virginia DEQ, data center air permits",
+   "url": "https://www.deq.virginia.gov/",
+   "use": "turned_down",
+   "format": "Web pages and PDFs",
+   "terms": "Site refuses automated requests. Ask the agency for the file"
+  }
+ ]
+}

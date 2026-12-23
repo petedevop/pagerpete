@@ -14,8 +14,10 @@ from pathlib import Path
 
 from capex.epoch_map import locate, state_from_address
 from capex.fetch.census_c30 import load_construction_spend
-from capex.fetch.sec_xbrl import CIKS, CONCEPTS
+from capex.fetch.sec_xbrl import CIKS
+from capex.filings_pit import MEASURES
 from capex.geo import haversine_km, override_by_name
+from capex.texas import floor_area
 
 SKIP_ORDER = [
     "read",
@@ -128,16 +130,17 @@ def _epoch_feed(path: Path) -> tuple[dict, dict]:
 def _sec_feed(raw: Path, rows_out: int) -> dict:
     newest: dict[str, Path] = {p.stem: p for p in sorted(raw.glob("*/*.json")) if p.stem in CIKS}
     facts = 0
+    tags = {tag for group in MEASURES.values() for tag in group}
     for path in newest.values():
         gaap = json.loads(path.read_text(encoding="utf-8")).get("facts", {}).get("us-gaap", {})
-        facts += sum(len(gaap.get(c, {}).get("units", {}).get("USD", [])) for c in CONCEPTS)
+        facts += sum(len(gaap.get(c, {}).get("units", {}).get("USD", [])) for c in tags)
     return {
         "id": "sec_xbrl",
         "name": "SEC company facts",
         "format": f"JSON API, {len(newest)} companies",
         "rows_in": facts,
         "rows_out": rows_out,
-        "dropped": {"repeats, year-to-date totals and older quarters": facts - rows_out},
+        "dropped": {"before 2022, or a repeat of the same number": facts - rows_out},
         "bytes": sum(p.stat().st_size for p in newest.values()),
     }
 
@@ -156,6 +159,53 @@ def _census_feed(path: Path) -> dict:
         "rows_out": kept,
         "dropped": {"before 2022, or a footnote": dated - kept},
         **_file(path),
+    }
+
+
+def _texas_feeds(texas: dict, exemptions: int) -> list[dict]:
+    if not texas["rows"]:
+        return []
+    dropped = {
+        "clearly something else, like a school or a road": texas["outcomes"].get("not_opened", 0),
+        "no answer": texas["outcomes"].get("unreachable", 0),
+        **texas["dropped"],
+    }
+    return [
+        {
+            "id": "tdlr",
+            "name": "Texas building filings",
+            "format": "JSON search, then a web page each",
+            "rows_in": texas["found"],
+            "rows_out": len(texas["rows"]),
+            "dropped": {k: v for k, v in dropped.items() if v},
+            "bytes": texas["bytes"],
+        },
+        {
+            "id": "texas_exempt",
+            "name": "Texas data centre tax register",
+            "format": "Web page tables",
+            "rows_in": exemptions,
+            "rows_out": exemptions,
+            "dropped": {},
+            "bytes": texas["register_bytes"],
+        },
+    ]
+
+
+def _texas_summary(texas: dict) -> dict:
+    rows = texas["rows"]
+    good = [r for r in rows if not r["cost_problem"]]
+    return {
+        "date": texas["date"],
+        "searched": max((n["held"] for n in texas["nets"]), default=0),
+        "filings": len(rows),
+        "usd_bn": round(sum(r["usd"] for r in good) / 1e9, 1),
+        "sqft_m": round(floor_area(good) / 1e6, 1),
+        "costs_left_out": len(rows) - len(good),
+        "not_in_name": sum(r["known_by"] != "name" for r in rows),
+        "occupant_found": sum(bool(r["occupant"]) for r in rows),
+        "on_a_campus": sum(bool(r["site"]) for r in rows),
+        "campuses": len({r["site"] for r in rows if r["site"]}),
     }
 
 
@@ -239,6 +289,9 @@ def build_ledger(
     pages: list[dict],
     evidence: dict,
     merges: int,
+    facts: int,
+    texas: dict,
+    exemptions: int,
 ) -> dict:
     epoch, clean = _epoch_feed(epoch_csv)
     ev = evidence["sites"].values()
@@ -251,9 +304,11 @@ def build_ledger(
             epoch,
             eia_feed,
             _census_feed(census_xlsx),
-            _sec_feed(sec_dir, len(payload["capex"])),
+            _sec_feed(sec_dir, facts),
+            *_texas_feeds(texas, exemptions),
         ],
         "crawl": crawl_summary(pages),
+        "texas": _texas_summary(texas),
         "clean": clean,
         "match": {
             "tickers": sum(bool(s["tickers"]) for s in sites),
@@ -270,9 +325,6 @@ def build_ledger(
             "rejected": sum(bool(e["agree"]) and e["agree"]["verdict"] == "reject" for e in ev),
         },
         "campuses": evidence["sites"],
-        "building_records": sorted(
-            evidence["records"], key=lambda r: r["start"] or "", reverse=True
-        ),
         "trace": trace_site("Vantage TX1", epoch_csv, payload, evidence),
         "checks": run_checks(payload),
         "changes": len(payload["changes"]),

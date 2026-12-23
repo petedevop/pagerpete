@@ -1,0 +1,8 @@
+# Texas building filings that belong to a campus but don't share its street address.
+# `match` is tested against project, building and owner. Each line was read before it was added.
+- {match: "project (ludicrous|plaid)", county: Taylor, site: us-tx-abilene-stargate, why: Buildings 1 to 8 of the Crusoe campus in Abilene}
+- {match: "abilene dc(9|10)\\b", county: Taylor, site: us-tx-abilene-crusoe-abilene-expansion, why: Buildings 9 and 10 next to the first eight}
+- {match: "project frontier", county: Shackelford, site: us-tx-abilene-openai-stargate-shackelford, why: "The campus list cites one of the ten, TX305"}
+- {match: "galaxy helios", site: us-tx-helios-galaxy, why: Named in the owner}
+- {match: "\\bgn dc1\\b", site: us-tx-claude-goodnight, why: Goodnight site near Claude}
+- {match: "milam county data center", site: us-tx-tx-openai-stargate-milam, why: The campus list cites DC01}

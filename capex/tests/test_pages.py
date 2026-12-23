@@ -138,3 +138,16 @@ def test_simhash_tells_copies_from_different_pages():
     a = "the quick brown fox jumps over the lazy dog near the river bank " * 5
     assert (simhash(a) ^ simhash(a + "extra")).bit_count() <= 6
     assert (simhash(a) ^ simhash("power plants in ohio burn gas " * 10)).bit_count() > 10
+
+
+def test_only_the_sec_is_sent_a_contact_address(monkeypatch, tmp_path):
+    agents = {}
+
+    def handler(req):
+        agents[req.url.host] = req.headers["user-agent"]
+        return httpx.Response(404)
+
+    for url in ("https://a.test/p", "https://www.sec.gov/p"):
+        crawl(monkeypatch, tmp_path, handler, [url])
+    assert "@" not in agents["a.test"]
+    assert "@" in agents["www.sec.gov"]

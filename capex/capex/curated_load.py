@@ -40,3 +40,11 @@ def load_context() -> list[dict]:
 
 def load_evidence_review() -> dict[str, dict]:
     return _load("evidence_review.yaml") or {}
+
+
+def load_texas_sites() -> list[dict]:
+    return _load("texas_sites.yaml") or []
+
+
+def load_source_register() -> list[dict]:
+    return _load("source_register.yaml") or []

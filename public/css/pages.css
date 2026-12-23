@@ -103,3 +103,51 @@
   gap: var(--space-2);
   margin: 0;
 }
+
+/* Capex map and data room. Narrow: one header row. The brand already goes home, and the map
+   links to itself or sits above the data room's title. */
+@media (max-width: 699px) {
+  .page-map .site-header,
+  .page-map .site-header nav {
+    flex-wrap: nowrap;
+  }
+
+  .page-map .site-header {
+    justify-content: space-between;
+  }
+
+  .page-map .site-brand,
+  .page-map .site-header nav a {
+    white-space: nowrap;
+  }
+
+  .page-map .site-header nav a[href="/"],
+  .page-map .site-header nav a[href="/case-studies/ai-datacentres/"] {
+    display: none;
+  }
+}
+
+/* Same header as the homepage: display brand on the left, links and the call to action on the right. */
+.page-map .site-header {
+  justify-content: space-between;
+}
+
+.page-map .site-brand {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  letter-spacing: var(--tracking-display);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.page-map .site-brand:hover,
+.page-map .site-brand:focus-visible {
+  color: var(--accent);
+}
+
+.page-map .site-header nav a[href="/#page"] {
+  padding: var(--space-0_5) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+}

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import io
 import logging
 import re
@@ -97,42 +98,63 @@ def figures(text: str) -> dict[str, list[float]]:
     }
 
 
-def _us_date(text: str) -> str | None:
+def us_date(text: str) -> str | None:
     try:
         return datetime.strptime(text.strip(), "%m/%d/%Y").date().isoformat()
     except ValueError:
         return None
 
 
+COMPANY = re.compile(
+    r"\b(llc|l\.l\.c|inc|lp|l\.p|llp|ltd|corp|corporation|company|co|holdings|partners|"
+    r"properties|trust|group|centers?|services)\b\.?",
+    re.I,
+)
+
+
+def _company(name: str) -> str | None:
+    """A name is only kept when it is plainly a company's. Some filings name a person."""
+    name = " ".join(name.split())
+    name = re.split(r" c/o |(?<=inc\.) - |(?<=inc) - |(?<=llc) - ", name, flags=re.I)[0]
+    return name if COMPANY.search(name) else None
+
+
 def tdlr_record(parts: list[str]) -> dict | None:
     """A Texas building registration as fields. Contact names and phones are never read."""
 
-    def after(label: str) -> str:
-        return parts[parts.index(label) + 1] if label in parts[:-1] else ""
+    def after(label: str, skip: int = 1) -> str:
+        i = parts.index(label) + skip if label in parts else len(parts)
+        return parts[i] if i < len(parts) and not parts[i].endswith(":") else ""
 
     number = after("Project Number:")
     if not number:
         return None
     scope = after("Scope of Work:")
-    cost = re.sub(r"[^\d]", "", after("Estimated Cost:"))
+    cost = re.sub(r"[^\d]", "", after("Estimated Cost:").split(".")[0])
     area = re.sub(r"[^\d]", "", after("Square Footage:").split("ft")[0])
     return {
         "number": number,
+        "project": after("Project Name:"),
         "building": after("Facility Name:") or after("Project Name:"),
+        "address": after("Location Address:"),
+        "city": after("Location Address:", 2).split(",")[0],
+        "county": after("Location County:"),
         "work": after("Type of Work:"),
-        "start": _us_date(after("Start Date:")),
-        "finish": _us_date(after("Completion Date:")),
+        "registered": us_date(after("Registration Date:")),
+        "start": us_date(after("Start Date:")),
+        "finish": us_date(after("Completion Date:")),
         "usd": int(cost) if cost else None,
         "sqft": int(area) if area else None,
         "mw": max(figures(scope)["mw"], default=None),
+        "scope": scope,
         "status": after("Current Status:") or None,
+        "owner": _company(after("Owner Name:")),
+        "designer": _company(after("Design Firm Name:")),
     }
 
 
 def simhash(text: str) -> int:
     """64-bit fingerprint: near-identical pages differ by only a few bits."""
-    import hashlib
-
     words = re.findall(r"[a-z0-9]+", text.lower())
     counts = [0] * 64
     for i in range(len(words) - 3):

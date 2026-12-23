@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Eight tables behind the US AI data centre map. Open, sort and filter them in the browser, or take them as CSV or Parquet with a schema.">
+  <title>AI data centre data room | Pager Pete</title>
+  <link rel="canonical" href="https://pagerpete.com/case-studies/ai-datacentres/data-room/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pager Pete">
+  <meta property="og:title" content="AI data centre data room | Pager Pete">
+  <meta property="og:description" content="Eight tables behind the US AI data centre map. Open, sort and filter them in the browser, or take them as CSV or Parquet with a schema.">
+  <meta property="og:url" content="https://pagerpete.com/case-studies/ai-datacentres/data-room/">
+  <meta property="og:image" content="https://pagerpete.com/case-studies/ai-datacentres/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI data centre data room | Pager Pete">
+  <meta name="twitter:description" content="Eight tables behind the US AI data centre map. Open, sort and filter them in the browser, or take them as CSV or Parquet with a schema.">
+  <meta name="twitter:image" content="https://pagerpete.com/case-studies/ai-datacentres/og.png">
+  <meta name="twitter:image:alt" content="Night map of US AI data centre campuses with capex headline figures.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css?v=bd4def54ecf7">
+  <link rel="stylesheet" href="/css/site.css?v=9d8ad6275057">
+  <link rel="stylesheet" href="/css/pages.css?v=c36c6a0b657d">
+  <link rel="stylesheet" href="/css/data-room.css?v=621bb1a31e43">
+</head>
+<body class="page-docs page-shell page-room page-map">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" aria-label="Pager Pete">
+    <a href="/" class="site-brand" aria-label="Pager Pete, home">Pager Pete</a>
+    <nav aria-label="Primary">
+      <a href="/" aria-label="Alternative data for funds — home">Data for Funds</a>
+      <a href="/case-studies/ai-datacentres/">CapEx Map</a>
+      <a href="/#pricing" aria-label="Monthly plans and pricing">Pricing</a>
+      <a href="/#page" aria-label="Message Pete — send me a message">Message Pete</a>
+    </nav>
+  </header>
+  <main id="main" class="content-page">
+    <p class="meta"><a href="/case-studies/ai-datacentres/">CapEx Map</a></p>
+    <h1>The Data Room</h1>
+    <p class="room-lede">Every table behind the map. Open one, sort it, search it, and download it in the format your team already uses.</p>
+    <div data-room>
+      <!-- CAPEX:ROOM_TABS -->
+<nav class="room-tabs" aria-label="Tables">
+<a href="#campuses" data-table="campuses" aria-current="true"><span class="room-tab-name">Campuses</span> <span class="room-tab-rows">79</span></a>
+<a href="#texas_filings" data-table="texas_filings"><span class="room-tab-name">Texas Building Filings</span> <span class="room-tab-rows">283</span></a>
+<a href="#texas_exemptions" data-table="texas_exemptions"><span class="room-tab-name">Texas Tax Register</span> <span class="room-tab-rows">235</span></a>
+<a href="#generators" data-table="generators"><span class="room-tab-name">New Power Plants</span> <span class="room-tab-rows">2,396</span></a>
+<a href="#company_facts" data-table="company_facts"><span class="room-tab-name">Company Filings</span> <span class="room-tab-rows">1,486</span></a>
+<a href="#construction_spend" data-table="construction_spend"><span class="room-tab-name">Construction Spending</span> <span class="room-tab-rows">58</span></a>
+<a href="#documents" data-table="documents"><span class="room-tab-name">Crawled Documents</span> <span class="room-tab-rows">231</span></a>
+<a href="#changes" data-table="changes"><span class="room-tab-name">Change History</span> <span class="room-tab-rows">108</span></a>
+</nav>
+<!-- /CAPEX:ROOM_TABS -->
+      <!-- CAPEX:ROOM_ABOUT -->
+<section class="room-about is-open" id="campuses" aria-labelledby="campuses-h">
+<h2 id="campuses-h">Campuses</h2>
+<p>Every US campus Epoch tracks, placed, cleaned and tied to listed companies. One row per AI data centre campus. From <a href="https://epoch.ai/data/data-centers">Epoch AI, Frontier Data Centers</a>.</p>
+<div class="room-files"><a href="/case-studies/ai-datacentres/data/tables/campuses.csv" download>CSV, 16 KB</a> <a href="/case-studies/ai-datacentres/data/tables/campuses.parquet" download>Parquet</a> <a href="/case-studies/ai-datacentres/data/tables/datapackage.json" download>Schema</a>
+<details class="room-query"><summary>Query It</summary><pre><code>select state, sum(mw_operating) as live, sum(mw_planned) as planned
+from &#39;campuses.parquet&#39; group by state order by planned desc</code></pre></details>
+</div>
+</section>
+<section class="room-about" id="texas_filings" aria-labelledby="texas_filings-h">
+<h2 id="texas_filings-h">Texas Building Filings</h2>
+<p>Cost, floor area and dates for each building, filed with the state. One row per data centre filing. A building can have two: shell, then fit-out. From <a href="https://www.tdlr.texas.gov/TABS/Search">Texas Department of Licensing and Regulation, building projects</a> and <a href="https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php">Texas Comptroller, registered data centers</a>.</p>
+<div class="room-files"><a href="/case-studies/ai-datacentres/data/tables/texas_filings.csv" download>CSV, 72 KB</a> <a href="/case-studies/ai-datacentres/data/tables/texas_filings.parquet" download>Parquet</a> <a href="/case-studies/ai-datacentres/data/tables/datapackage.json" download>Schema</a>
+<details class="room-query"><summary>Query It</summary><pre><code>select occupant, count(*) as filings, sum(usd) / 1e9 as usd_bn
+from &#39;texas_filings.parquet&#39;
+where occupant is not null and cost_problem is null
+group by occupant order by usd_bn desc</code></pre></details>
+</div>
+</section>
+<section class="room-about" id="texas_exemptions" aria-labelledby="texas_exemptions-h">
+<h2 id="texas_exemptions-h">Texas Tax Register</h2>
+<p>Who owns, occupies and operates each site exempt from Texas sales tax. One row per registered data centre. From <a href="https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php">Texas Comptroller, registered data centers</a>.</p>
+<div class="room-files"><a href="/case-studies/ai-datacentres/data/tables/texas_exemptions.csv" download>CSV, 33 KB</a> <a href="/case-studies/ai-datacentres/data/tables/texas_exemptions.parquet" download>Parquet</a> <a href="/case-studies/ai-datacentres/data/tables/datapackage.json" download>Schema</a>
+<details class="room-query"><summary>Query It</summary><pre><code>select occupants, count(*) as sites from &#39;texas_exemptions.parquet&#39;
+group by occupants order by sites desc</code></pre></details>
+</div>
+</section>
+<section class="room-about" id="generators" aria-labelledby="generators-h">
+<h2 id="generators-h">New Power Plants</h2>
+<p>Every generator proposed in the US, with its distance to the nearest campus. One row per proposed generator. From <a href="https://www.eia.gov/electricity/data/eia860m/">EIA-860M, generator inventory</a>.</p>
+<div class="room-files"><a href="/case-studies/ai-datacentres/data/tables/generators.csv" download>CSV, 540 KB</a> <a href="/case-studies/ai-datacentres/data/tables/generators.parquet" download>Parquet</a> <a href="/case-studies/ai-datacentres/data/tables/datapackage.json" download>Schema</a>
+<details class="room-query"><summary>Query It</summary><pre><code>select nearest_site, sum(mw) as gas_mw from &#39;generators.parquet&#39;
+where technology like &#39;Natural Gas%&#39; and km_to_site &lt;= 50
+group by nearest_site order by gas_mw desc</code></pre></details>
+</div>
+</section>
+<section class="room-about" id="company_facts" aria-labelledby="company_facts-h">
+<h2 id="company_facts-h">Company Filings</h2>
+<p>Point in time. Shows what was public on any day, restatements included. One row per figure, per period, per revision. From <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC EDGAR, company facts</a>.</p>
+<div class="room-files"><a href="/case-studies/ai-datacentres/data/tables/company_facts.csv" download>CSV, 304 KB</a> <a href="/case-studies/ai-datacentres/data/tables/company_facts.parquet" download>Parquet</a> <a href="/case-studies/ai-datacentres/data/tables/datapackage.json" download>Schema</a>
+<details class="room-query"><summary>Query It</summary><pre><code>-- what a backtest may see on 1 March 2025
+select ticker, period_end, usd from &#39;company_facts.parquet&#39;
+where measure = &#39;capex_paid&#39; and known_on &lt;= date &#39;2025-03-01&#39;
+qualify row_number() over (
+  partition by ticker, tag, period_start, period_end order by revision desc) = 1</code></pre></details>
+</div>
+</section>
+<section class="room-about" id="construction_spend" aria-labelledby="construction_spend-h">
+<h2 id="construction_spend-h">Construction Spending</h2>
+<p>Private US data centre construction, at a seasonally adjusted annual rate. One row per month. From <a href="https://www.census.gov/construction/c30/c30index.html">Census Bureau, construction spending</a>.</p>
+<div class="room-files"><a href="/case-studies/ai-datacentres/data/tables/construction_spend.csv" download>CSV, 1 KB</a> <a href="/case-studies/ai-datacentres/data/tables/construction_spend.parquet" download>Parquet</a> <a href="/case-studies/ai-datacentres/data/tables/datapackage.json" download>Schema</a>
+<details class="room-query"><summary>Query It</summary><pre><code>select month, usd_bn, usd_bn / lag(usd_bn, 12) over (order by month) - 1 as yoy
+from &#39;construction_spend.parquet&#39; order by month desc</code></pre></details>
+</div>
+</section>
+<section class="room-about" id="documents" aria-labelledby="documents-h">
+<h2 id="documents-h">Crawled Documents</h2>
+<p>What the crawler asked for, what came back, and what it found inside. One row per cited document. From <a href="https://epoch.ai/data/data-centers">Epoch AI, Frontier Data Centers</a>.</p>
+<div class="room-files"><a href="/case-studies/ai-datacentres/data/tables/documents.csv" download>CSV, 37 KB</a> <a href="/case-studies/ai-datacentres/data/tables/documents.parquet" download>Parquet</a> <a href="/case-studies/ai-datacentres/data/tables/datapackage.json" download>Schema</a>
+<details class="room-query"><summary>Query It</summary><pre><code>select outcome, count(*) as documents from &#39;documents.parquet&#39;
+group by outcome order by documents desc</code></pre></details>
+</div>
+</section>
+<section class="room-about" id="changes" aria-labelledby="changes-h">
+<h2 id="changes-h">Change History</h2>
+<p>Every campus field that moved from one published run to the next. One row per changed field. From <a href="https://epoch.ai/data/data-centers">Epoch AI, Frontier Data Centers</a>.</p>
+<div class="room-files"><a href="/case-studies/ai-datacentres/data/tables/changes.csv" download>CSV, 9 KB</a> <a href="/case-studies/ai-datacentres/data/tables/changes.parquet" download>Parquet</a> <a href="/case-studies/ai-datacentres/data/tables/datapackage.json" download>Schema</a>
+<details class="room-query"><summary>Query It</summary><pre><code>select field, count(*) as changes from &#39;changes.parquet&#39;
+group by field order by changes desc</code></pre></details>
+</div>
+</section>
+<!-- /CAPEX:ROOM_ABOUT -->
+      <div class="room-tools">
+        <label>Search this table <input type="search" id="room-find" data-room-find autocomplete="off"></label>
+        <label data-room-asof hidden>Show what was public on <input type="date" id="room-day" data-room-day min="2022-01-01"></label>
+        <p data-room-count role="status"></p>
+      </div>
+      <div class="room-sheet" tabindex="0" role="region" aria-label="Table rows">
+        <!-- CAPEX:ROOM_SHEET -->
+<table><thead><tr><th scope="col" aria-sort="none"><button type="button" class="room-sort" data-col="0" title="Campus name">name <span>string</span></button></th><th scope="col" aria-sort="none"><button type="button" class="room-sort" data-col="1" title="Our id. Joins to the other tables">id <span>string</span></button></th><th scope="col" aria-sort="none"><button type="button" class="room-sort" data-col="2" title="Who runs it">operator <span>string</span></button></th><th scope="col" aria-sort="none"><button type="button" class="room-sort" data-col="3" title="Who uses it">tenants <span>string</span></button></th><th scope="col" aria-sort="none"><button type="button" class="room-sort" data-col="4" title="Listed companies involved">tickers <span>string</span></button></th><th scope="col" aria-sort="none"><button type="button" class="room-sort" data-col="5" title="US state">state <span>string</span></button></th><th scope="col" aria-sort="none"><button type="button" class="room-sort" data-col="6" title="announced, construction, operating or cancelled">status <span>string</span></button></th><th scope="col" class="num" aria-sort="none"><button type="button" class="room-sort" data-col="7" title="Megawatts live today">mw_operating <span>integer</span></button></th><th scope="col" class="num" aria-sort="none"><button type="button" class="room-sort" data-col="8" title="Megawatts at full build-out">mw_planned <span>integer</span></button></th><th scope="col" class="num" aria-sort="none"><button type="button" class="room-sort" data-col="9" title="Spent to date, USD billions, modelled by Epoch">capex_usd_bn <span>number</span></button></th><th scope="col" aria-sort="none"><button type="button" class="room-sort" data-col="10" title="Month the first power went live">first_power <span>string</span></button></th><th scope="col" class="num" aria-sort="none"><button type="button" class="room-sort" data-col="11" title="Latitude">lat <span>number</span></button></th><th scope="col" class="num" aria-sort="none"><button type="button" class="room-sort" data-col="12" title="Longitude">lon <span>number</span></button></th><th scope="col" aria-sort="none"><button type="button" class="room-sort" data-col="13" title="Main source">url <span>string</span></button></th></tr></thead>
+<tbody><tr><td>Meta Montgomery</td><td>us-al-montgomery-meta-montgomery</td><td>Meta</td><td>Meta</td><td>META</td><td>AL</td><td>operating</td><td class="num">153</td><td class="num">358</td><td class="num">5.8</td><td>2026-06</td><td class="num">32.38</td><td class="num">-86.31</td><td><a href="https://datacenters.atmeta.com/2024/05/hello-montgomery">Open</a></td></tr>
+<tr><td>Meta Huntsville</td><td>us-al-toney-meta-huntsville</td><td>Meta</td><td>Meta</td><td>META</td><td>AL</td><td>operating</td><td class="num">146</td><td class="num">146</td><td class="num">5.53</td><td>2026-03</td><td class="num">34.9</td><td class="num">-86.73</td><td><a href="https://plateauexcavation.com/projects/huntsville-meta-data-center-meta-project-ferris">Open</a></td></tr>
+<tr><td>Google Mesa</td><td>us-az-az-google-mesa</td><td>Google</td><td></td><td>GOOGL</td><td>AZ</td><td>operating</td><td class="num">183</td><td class="num">183</td><td class="num">6.93</td><td>2025-07</td><td class="num">33.35</td><td class="num">-111.67</td><td><a href="https://datacenters.google/efficiency">Open</a></td></tr>
+<tr><td>Stream Phoenix</td><td>us-az-az-stream-phoenix</td><td></td><td></td><td></td><td>AZ</td><td>operating</td><td class="num">64</td><td class="num">220</td><td class="num">2.42</td><td>2026-05</td><td class="num">33.42</td><td class="num">-112.36</td><td><a href="https://www.streamdatacenters.com/locations/phoenix">Open</a></td></tr>
+<tr><td>Microsoft Goodyear</td><td>us-az-goodyear-microsoft-goodyear</td><td>Microsoft</td><td>OpenAI; Microsoft</td><td>MSFT</td><td>AZ</td><td>operating</td><td class="num">202</td><td class="num">202</td><td class="num">7.65</td><td>2023-04</td><td class="num">33.41</td><td class="num">-112.36</td><td><a href="https://edms.maricopa.gov/aq/api/Document/AQizTh7Ek3Odb1UYnAFQc%C3%81Z0k59aCsu4%C3%890gw6xcPqnhTfYtG7scD%C3%89BewWyX4qdzXFk%C3%81xL9%C3%89VthN71ODAxZuKKeU%3D">Open</a></td></tr>
+<tr><td>xAI QTS Atlanta</td><td>us-ga-atlanta-xai-qts-atlanta</td><td>SpaceXAI</td><td>SpaceXAI</td><td>SPCX</td><td>GA</td><td>operating</td><td class="num">17</td><td class="num">17</td><td class="num">0.66</td><td>2025-02</td><td class="num">33.78</td><td class="num">-84.42</td><td><a href="https://fortune.com/2025/01/24/elon-musk-xai-sharing-x-equipment-gpus-datacenter-georgia-tax-breaks-documents">Open</a></td></tr>
+<tr><td>CoreWeave Dalton 1 &amp; 2</td><td>us-ga-dalton-coreweave-dalton-1-2</td><td>CoreWeave</td><td>OpenAI</td><td>CRWV</td><td>GA</td><td>operating</td><td class="num">28</td><td class="num">28</td><td class="num">1.06</td><td>2026-02</td><td class="num">34.71</td><td class="num">-84.95</td><td><a href="https://www.sec.gov/Archives/edgar/data/1839341/000162828024027821/corescientificinvestorda.htm">Open</a></td></tr>
+<tr><td>Microsoft Fairwater Atlanta</td><td>us-ga-fayetteville-microsoft-fairwater-atlanta</td><td>Microsoft</td><td>OpenAI; Microsoft</td><td>MSFT</td><td>GA</td><td>operating</td><td class="num">636</td><td class="num">636</td><td class="num">24.09</td><td>2025-10</td><td class="num">33.45</td><td class="num">-84.53</td><td><a href="https://www.bloomberg.com/news/features/2024-12-08/georgia-s-blackstone-backed-qts-data-center-hits-resistance-over-ai-power-needs">Open</a></td></tr>
+<tr><td>Google Council Bluffs (East)</td><td>us-ia-council-bluffs-google-council-bluffs-east</td><td>Google</td><td>Google DeepMind</td><td>GOOGL</td><td>IA</td><td>operating</td><td class="num">237</td><td class="num">237</td><td class="num">8.98</td><td>2024-11</td><td class="num">41.17</td><td class="num">-95.8</td><td><a href="https://programs.iowadnr.gov/easyair/Public/EnSuite/Shared/Pages/Util/ServerRptViewer.aspx?sr=%2FIDNR%2FReports%2FEASY%2FRPT_Construction_Application_A_GEN&amp;SUBMISSION_RID=67330&amp;SUB_FORM_RID=148293">Open</a></td></tr>
+<tr><td>Microsoft Project Osmium</td><td>us-ia-cumming-microsoft-project-osmium</td><td>Microsoft</td><td>OpenAI</td><td>MSFT</td><td>IA</td><td>operating</td><td class="num">190</td><td class="num">190</td><td class="num">7.2</td><td>2021-01</td><td class="num">41.48</td><td class="num">-93.76</td><td><a href="https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf">Open</a></td></tr>
+<tr><td>QTS Cedar Rapids</td><td>us-ia-fairfax-qts-cedar-rapids</td><td>Meta</td><td>Meta</td><td>META</td><td>IA</td><td>construction</td><td class="num"></td><td class="num">1,133</td><td class="num"></td><td>2026-12</td><td class="num">41.91</td><td class="num">-91.75</td><td><a href="https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf">Open</a></td></tr>
+<tr><td>Google Cedar Rapids</td><td>us-ia-ia-google-cedar-rapids</td><td>Google</td><td>Google DeepMind</td><td>GOOGL</td><td>IA</td><td>construction</td><td class="num"></td><td class="num">582</td><td class="num"></td><td>2026-12</td><td class="num">41.92</td><td class="num">-91.72</td><td><a href="https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf">Open</a></td></tr></tbody></table>
+<!-- /CAPEX:ROOM_SHEET -->
+      </div>
+      <button type="button" class="btn room-more" data-room-more hidden>Show More Rows</button>
+    </div>
+    <section class="room-section" aria-labelledby="room-delivery-h">
+      <h2 id="room-delivery-h">How It Arrives</h2>
+      <p>Each table comes as CSV and as typed Parquet, with a <a href="https://datapackage.org/">Frictionless</a> schema that describes every column. DuckDB, pandas, Snowflake and BigQuery all read the Parquet files as they are. Campus ids join the tables together.</p>
+      <p>Company figures keep the day they were filed and every later revision, so a backtest only sees what was public at the time.</p>
+    </section>
+    <section class="room-section room-sources" aria-labelledby="room-sources-h">
+      <h2 id="room-sources-h">Where It Came From</h2>
+      <p>I check the terms and robots.txt of every source. These are the ones I used, and the ones I didn&rsquo;t.</p>
+      <!-- CAPEX:ROOM_SOURCES -->
+<div class="room-scroll" tabindex="0" role="region" aria-label="Source register"><table class="room-register">
+<thead><tr><th scope="col">Source</th><th scope="col">Decision</th><th scope="col">Arrives as</th><th scope="col">Terms</th></tr></thead>
+<tbody>
+<tr><td><a href="https://epoch.ai/data/data-centers">Epoch AI, Frontier Data Centers</a></td><td>Used</td><td>CSV in a ZIP</td><td>CC-BY 4.0. Credit required</td></tr>
+<tr><td><a href="https://www.tdlr.texas.gov/TABS/Search">Texas Department of Licensing and Regulation, building projects</a></td><td>Used</td><td>JSON search, then one web page per filing</td><td>Public record. May be copied with source, date and a no-endorsement notice</td></tr>
+<tr><td><a href="https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php">Texas Comptroller, registered data centers</a></td><td>Used</td><td>Web page tables</td><td>Public record</td></tr>
+<tr><td><a href="https://www.eia.gov/electricity/data/eia860m/">EIA-860M, generator inventory</a></td><td>Used</td><td>Excel</td><td>US public domain</td></tr>
+<tr><td><a href="https://www.census.gov/construction/c30/c30index.html">Census Bureau, construction spending</a></td><td>Used</td><td>Excel</td><td>US public domain</td></tr>
+<tr><td><a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC EDGAR, company facts</a></td><td>Used</td><td>JSON API</td><td>US public domain. Contact address required with each request</td></tr>
+<tr><td><a href="https://www.misoenergy.org/planning/resource-utilization/GI_Queue/">MISO, generator connection queue</a></td><td>Turned down</td><td>JSON</td><td>Terms ban automated access and republishing</td></tr>
+<tr><td><a href="https://www.ercot.com/gridinfo/resource">ERCOT, generator connection queue</a></td><td>Turned down</td><td>Excel</td><td>robots.txt blocks the report folder</td></tr>
+<tr><td><a href="https://www.caiso.com/generation-transmission/generation/generator-interconnection">CAISO, generator connection queue</a></td><td>Not needed</td><td>Excel</td><td>Usable, but no campus here is in California</td></tr>
+<tr><td><a href="https://echo.epa.gov/">EPA ECHO, air permits</a></td><td>Turned down</td><td>JSON API</td><td>robots.txt blocks crawlers. Bulk files are the route in</td></tr>
+<tr><td><a href="https://www.bls.gov/cew/">BLS, jobs and wages by county</a></td><td>Turned down</td><td>CSV</td><td>robots.txt blocks crawlers on the data host</td></tr>
+<tr><td><a href="https://www.deq.virginia.gov/">Virginia DEQ, data center air permits</a></td><td>Turned down</td><td>Web pages and PDFs</td><td>Site refuses automated requests. Ask the agency for the file</td></tr>
+</tbody></table></div>
+<!-- /CAPEX:ROOM_SOURCES -->
+      <!-- CAPEX:ROOM_NOTICE -->
+<p class="room-notice">Texas records were copied from the Texas Department of Licensing and Regulation (www.tdlr.texas.gov) and the Texas Comptroller of Public Accounts (comptroller.texas.gov) on 2026-12-23. Neither this site nor the information on it is endorsed by the State of Texas or any state agency.</p>
+<!-- /CAPEX:ROOM_NOTICE -->
+    </section>
+    <div class="room-pitch">
+      <p>Yours would look like this, built around your question and your companies, and delivered to your own warehouse. You own the data and the code.</p>
+      <p class="room-pitch-actions">
+        <a class="btn btn-primary" href="/#page">Message Pete</a>
+        <a class="btn" href="/#pricing">See Plans</a>
+      </p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p class="micro">Analysis, not investment advice · <a href="/">Pager Pete</a></p>
+  </footer>
+  <script type="module" src="/js/data-room.js?v=5f10ee9b2c99"></script>
+</body>
+</html>

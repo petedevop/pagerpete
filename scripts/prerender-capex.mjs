@@ -27,6 +27,7 @@ import {
 	tickerExposureHtml,
 	top10Html,
 } from "../public/js/capex-render.js";
+import { ROOM_SECTIONS } from "./lib/capex-data-room.mjs";
 import {
 	homeMapData,
 	homeRecordHtml,
@@ -36,6 +37,10 @@ import { pipelineHtml } from "./lib/capex-pipeline.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PAGE = path.join(ROOT, "public/case-studies/ai-datacentres/index.html");
+const ROOM = path.join(
+	ROOT,
+	"public/case-studies/ai-datacentres/data-room/index.html",
+);
 const HOME = path.join(ROOT, "public/index.html");
 const DOTS_JSON = path.join(ROOT, "content/capex-dots.json");
 const SRC_DIR = path.join(ROOT, "content/capex");
@@ -84,6 +89,17 @@ export function bakeHome(html, data) {
 	return bake(html, data, HOME_SECTIONS);
 }
 
+/** @param {string} html */
+export function bakeRoom(html) {
+	const tables = path.join(SRC_DIR, "tables");
+	const pkg = JSON.parse(
+		readFileSync(path.join(tables, "datapackage.json"), "utf8"),
+	);
+	const { texas } = JSON.parse(readFileSync(PIPELINE_JSON, "utf8"));
+	const first = readFileSync(path.join(tables, pkg.resources[0].path), "utf8");
+	return bake(html, { ...pkg, texas, first }, ROOM_SECTIONS);
+}
+
 /** @param {import("../public/js/capex-render.js").CapexMapData} data */
 export function homeMapJson(data) {
 	return `${JSON.stringify(homeMapData(data, JSON.parse(readFileSync(DOTS_JSON, "utf8"))))}\n`;
@@ -125,8 +141,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	const baked = bake(html, data);
 	const home = readFileSync(HOME, "utf8");
 	const bakedHome = bakeHome(home, data);
+	const room = readFileSync(ROOM, "utf8");
+	const bakedRoom = bakeRoom(room);
 	if (process.argv.includes("--check")) {
-		if (baked !== html || bakedHome !== home) {
+		if (baked !== html || bakedHome !== home || bakedRoom !== room) {
 			console.error(
 				"prerender-capex: page is out of date; run node scripts/prerender-capex.mjs",
 			);
@@ -149,6 +167,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	} else {
 		writeFileSync(PAGE, baked);
 		writeFileSync(HOME, bakedHome);
+		writeFileSync(ROOM, bakedRoom);
 		syncDataFiles(data);
 	}
 }

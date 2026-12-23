@@ -1,5 +1,5 @@
 /** "How This Feed Is Built": every figure comes from pipeline.json, written by the run itself. */
-import { formatDate, formatGw, plural } from "../../public/js/capex-model.js";
+import { formatDate, formatGw } from "../../public/js/capex-model.js";
 import { escapeHtml } from "../../public/js/escape.js";
 
 const GITHUB = "https://github.com/petedevop";
@@ -24,10 +24,6 @@ const OUTCOMES = {
 	viewer: ["In a file viewer", "Google Drive copies. Not crawled"],
 	paywall: ["Paywalled", "Not attempted without a licence"],
 	social: ["Social post", "Not used as evidence"],
-	contact: [
-		"Needs a contact address",
-		"SEC filings. Not requested by this crawler",
-	],
 };
 
 /** @param {string[]} head @param {string[][]} rows cells are already escaped */
@@ -85,6 +81,7 @@ function traceHtml(d) {
 /** @param {any} d pipeline.json */
 export function pipelineHtml(d) {
 	const c = d.crawl;
+	const t = d.texas;
 	const rowsIn = d.feeds.reduce((a, f) => a + f.rows_in, 0);
 	const rowsOut = d.feeds.reduce((a, f) => a + f.rows_out, 0);
 	const fetched = c.outcomes.read + c.outcomes.no_text + c.outcomes.scan;
@@ -132,22 +129,9 @@ ${table(
 			name: "Parse",
 			big: n(sum(c.figures)),
 			line: `power, money and floor-area figures pulled from ${n(Math.round(c.words / 1000))},000 words`,
-			body: `<p>${c.html} web pages and ${c.pdf} PDFs, turned into typed values in one unit each: ${n(c.figures.mw)} in megawatts, ${n(c.figures.usd_m)} in dollars, ${n(c.figures.sqft)} in square feet. Texas building registrations have a parser of their own. Contact names and phone numbers on them are never read.</p>
-${table(
-	"Texas building registrations",
-	["Building", "Filing", "Cost", "Floor area", "Due", "State's status"],
-	d.building_records
-		.slice(0, 6)
-		.map((r) => [
-			escapeHtml(r.building),
-			link(r.url, r.number),
-			`$${n(Math.round(r.usd / 1e6))}M`,
-			`${n(r.sqft)} sq ft`,
-			escapeHtml(r.finish ?? ""),
-			escapeHtml(r.status ?? ""),
-		]),
-)}
-<p class="capex-micro">${plural(Math.max(0, d.building_records.length - 6), "more filing", "more filings")} in pipeline.json.</p>`,
+			body: `<p>${c.html} web pages and ${c.pdf} PDFs, turned into typed values in one unit each: ${n(c.figures.mw)} in megawatts, ${n(c.figures.usd_m)} in dollars, ${n(c.figures.sqft)} in square feet. Contact names and phone numbers are never read.</p>
+<p>Texas has ${n(t.searched)} building projects on file since 2021. I searched them by cost, by name and by owner, read the likely ones and kept ${n(t.filings)} filings for data centres: $${n(Math.round(t.usd_bn))}B of building work and ${n(Math.round(t.sqft_m))} million square feet, counting each building once. ${n(t.not_in_name)} of them don't say so in the name. ${n(t.occupant_found)} have a named occupant, found by joining the state's tax register. ${n(t.costs_left_out)} have a cost that can't be right for the size, so the total leaves them out. <a href="data-room/#texas_filings">See every filing</a>.</p>
+<p class="capex-micro">Copied from the Texas Department of Licensing and Regulation (www.tdlr.texas.gov) on ${escapeHtml(formatDate(t.date))}. Neither this site nor the information on it is endorsed by the State of Texas or any state agency.</p>`,
 		},
 		{
 			name: "Clean",

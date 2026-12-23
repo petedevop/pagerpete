@@ -22,10 +22,10 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/tokens.css?v=bd4def54ecf7">
   <link rel="stylesheet" href="/css/site.css?v=9d8ad6275057">
-  <link rel="stylesheet" href="/css/pages.css?v=9c4b759582a9">
-  <link rel="stylesheet" href="/css/capex.css?v=e01853d36910">
+  <link rel="stylesheet" href="/css/pages.css?v=c36c6a0b657d">
+  <link rel="stylesheet" href="/css/capex.css?v=4958383b2598">
 </head>
-<body class="page-docs page-shell page-capex">
+<body class="page-docs page-shell page-capex page-map">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" aria-label="Pager Pete">
     <a href="/" class="site-brand" aria-label="Pager Pete, home">Pager Pete</a>
@@ -94,23 +94,25 @@
       <!-- CAPEX:PIPELINE -->
 <ol class="capex-stages">
 <li><details class="capex-stage">
-<summary><span class="capex-stage-name">Collect</span> <span class="capex-stage-big">33,160</span> <span class="capex-stage-line">rows from 4 public feeds in 4 different shapes</span></summary>
+<summary><span class="capex-stage-name">Collect</span> <span class="capex-stage-big">38,728</span> <span class="capex-stage-line">rows from 6 public feeds in 6 different shapes</span></summary>
 <div class="capex-stage-body"><div class="capex-table-scroll" tabindex="0" role="region" aria-label="Feeds collected"><table class="capex-table">
 <thead><tr><th scope="col">Feed</th><th scope="col">Format</th><th scope="col">Size</th><th scope="col">Rows</th></tr></thead>
 <tbody>
 <tr><td>Epoch AI campus list</td><td>CSV in a ZIP</td><td>0.1 MB</td><td>101</td></tr>
 <tr><td>EIA-860M generator list</td><td>Excel, two sheets</td><td>14.0 MB</td><td>31,095</td></tr>
 <tr><td>Census construction spending</td><td>Excel, one sheet</td><td>0.2 MB</td><td>414</td></tr>
-<tr><td>SEC company facts</td><td>JSON API, 14 companies</td><td>36.7 MB</td><td>1,550</td></tr>
+<tr><td>SEC company facts</td><td>JSON API, 14 companies</td><td>36.7 MB</td><td>5,550</td></tr>
+<tr><td>Texas building filings</td><td>JSON search, then a web page each</td><td>13.2 MB</td><td>1,333</td></tr>
+<tr><td>Texas data centre tax register</td><td>Web page tables</td><td>0.2 MB</td><td>235</td></tr>
 </tbody></table></div></div>
 </details></li>
 <li><details class="capex-stage" open>
-<summary><span class="capex-stage-name">Crawl</span> <span class="capex-stage-big">231</span> <span class="capex-stage-line">permits, filings, dockets and announcements across 114 websites. 157 fetched, 147 read</span></summary>
+<summary><span class="capex-stage-name">Crawl</span> <span class="capex-stage-big">231</span> <span class="capex-stage-line">permits, filings, dockets and announcements across 114 websites. 164 fetched, 154 read</span></summary>
 <div class="capex-stage-body"><p>These are the documents cited for each campus. The crawler reads robots.txt first, sends each site one request at a time with a pause between them, backs off when asked, and on later runs asks only for what changed. Raw files are kept with a SHA-256 hash, so I can parse them again without fetching them again.</p>
 <div class="capex-table-scroll" tabindex="0" role="region" aria-label="Crawl outcomes"><table class="capex-table">
 <thead><tr><th scope="col">What came back</th><th scope="col">Documents</th><th scope="col">What I did</th></tr></thead>
 <tbody>
-<tr><td>Read</td><td>147</td><td>Parsed to text, with a date where the page gives one</td></tr>
+<tr><td>Read</td><td>154</td><td>Parsed to text, with a date where the page gives one</td></tr>
 <tr><td>Needs a browser</td><td>7</td><td>Page builds itself with JavaScript. Not read yet</td></tr>
 <tr><td>Scanned image</td><td>3</td><td>PDF with no text in it. Needs OCR, not read yet</td></tr>
 <tr><td>Refused</td><td>5</td><td>The site said no, so I left it</td></tr>
@@ -121,33 +123,25 @@
 <tr><td>In a file viewer</td><td>29</td><td>Google Drive copies. Not crawled</td></tr>
 <tr><td>Paywalled</td><td>8</td><td>Not attempted without a licence</td></tr>
 <tr><td>Social post</td><td>10</td><td>Not used as evidence</td></tr>
-<tr><td>Needs a contact address</td><td>7</td><td>SEC filings. Not requested by this crawler</td></tr>
 </tbody></table></div></div>
 </details></li>
 <li><details class="capex-stage">
-<summary><span class="capex-stage-name">Parse</span> <span class="capex-stage-big">842</span> <span class="capex-stage-line">power, money and floor-area figures pulled from 317,000 words</span></summary>
-<div class="capex-stage-body"><p>120 web pages and 27 PDFs, turned into typed values in one unit each: 374 in megawatts, 399 in dollars, 69 in square feet. Texas building registrations have a parser of their own. Contact names and phone numbers on them are never read.</p>
-<div class="capex-table-scroll" tabindex="0" role="region" aria-label="Texas building registrations"><table class="capex-table">
-<thead><tr><th scope="col">Building</th><th scope="col">Filing</th><th scope="col">Cost</th><th scope="col">Floor area</th><th scope="col">Due</th><th scope="col">State's status</th></tr></thead>
-<tbody>
-<tr><td>TTX03</td><td><a href="https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026008019">TABS2026008019</a></td><td>$197M</td><td>145,000 sq ft</td><td>2026-09-30</td><td>Project Registered</td></tr>
-<tr><td>DC01</td><td><a href="https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026017746">TABS2026017746</a></td><td>$470M</td><td>548,950 sq ft</td><td>2026-10-15</td><td>Project Registered</td></tr>
-<tr><td>TX305</td><td><a href="https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026024094">TABS2026024094</a></td><td>$955M</td><td>344,796 sq ft</td><td>2027-02-15</td><td>Review Complete</td></tr>
-<tr><td>TX12</td><td><a href="https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026001234">TABS2026001234</a></td><td>$277M</td><td>432,800 sq ft</td><td>2027-08-31</td><td>Review Complete</td></tr>
-<tr><td>Helios</td><td><a href="https://www.tdlr.texas.gov/TABS/Search/Project/TABS2025012175">TABS2025012175</a></td><td>$800M</td><td>147,457 sq ft</td><td>2026-06-30</td><td>Review Complete</td></tr>
-<tr><td>TX11</td><td><a href="https://www.tdlr.texas.gov/TABS/Search/Project/TABS2024007561">TABS2024007561</a></td><td>$96M</td><td>242,667 sq ft</td><td>2026-09-01</td><td>Inspection Complete</td></tr>
-</tbody></table></div>
-<p class="capex-micro">7 more filings in pipeline.json.</p></div>
+<summary><span class="capex-stage-name">Parse</span> <span class="capex-stage-big">1,705</span> <span class="capex-stage-line">power, money and floor-area figures pulled from 642,000 words</span></summary>
+<div class="capex-stage-body"><p>127 web pages and 27 PDFs, turned into typed values in one unit each: 451 in megawatts, 1,184 in dollars, 70 in square feet. Contact names and phone numbers are never read.</p>
+<p>Texas has 151,430 building projects on file since 2021. I searched them by cost, by name and by owner, read the likely ones and kept 283 filings for data centres: $100B of building work and 82 million square feet, counting each building once. 220 of them don't say so in the name. 77 have a named occupant, found by joining the state's tax register. 8 have a cost that can't be right for the size, so the total leaves them out. <a href="data-room/#texas_filings">See every filing</a>.</p>
+<p class="capex-micro">Copied from the Texas Department of Licensing and Regulation (www.tdlr.texas.gov) on 2026-12-23. Neither this site nor the information on it is endorsed by the State of Texas or any state agency.</p></div>
 </details></li>
 <li><details class="capex-stage">
-<summary><span class="capex-stage-name">Clean</span> <span class="capex-stage-big">397</span> <span class="capex-stage-line">rows kept out of 33,160, with a reason logged for every one dropped</span></summary>
+<summary><span class="capex-stage-name">Clean</span> <span class="capex-stage-big">4,623</span> <span class="capex-stage-line">rows kept out of 38,728, with a reason logged for every one dropped</span></summary>
 <div class="capex-stage-body"><div class="capex-table-scroll" tabindex="0" role="region" aria-label="Rows kept and dropped"><table class="capex-table">
 <thead><tr><th scope="col">Feed</th><th scope="col">In</th><th scope="col">Kept</th><th scope="col">Dropped, and why</th></tr></thead>
 <tbody>
 <tr><td>Epoch AI campus list</td><td>101</td><td>79</td><td>22 outside the US</td></tr>
-<tr><td>EIA-860M generator list</td><td>31,095</td><td>120</td><td>30,472 other technology<br>172 unit under 50 MW<br>283 merged into the same plant<br>48 small or far from a campus</td></tr>
+<tr><td>EIA-860M generator list</td><td>31,095</td><td>2,482</td><td>28,613 already running, nuclear aside</td></tr>
 <tr><td>Census construction spending</td><td>414</td><td>58</td><td>356 before 2022, or a footnote</td></tr>
-<tr><td>SEC company facts</td><td>1,550</td><td>140</td><td>1,410 repeats, year-to-date totals and older quarters</td></tr>
+<tr><td>SEC company facts</td><td>5,550</td><td>1,486</td><td>4,064 before 2022, or a repeat of the same number</td></tr>
+<tr><td>Texas building filings</td><td>1,333</td><td>283</td><td>536 clearly something else, like a school or a road<br>469 not a data centre<br>30 small, or a support building<br>15 filed again later</td></tr>
+<tr><td>Texas data centre tax register</td><td>235</td><td>235</td><td></td></tr>
 </tbody></table></div>
 <p>154 confidence tags were stripped out of company names. 6 campuses had no owner and 7 had no address. 17 were placed by hand because their address was blank or wouldn't look up.</p></div>
 </details></li>
@@ -372,7 +366,7 @@
 
     <section class="capex-section" aria-labelledby="capex-downloads-h">
       <h2 id="capex-downloads-h">Take the Data</h2>
-      <p class="capex-section-intro">The same files this page is built from, with a data dictionary.</p>
+      <p class="capex-section-intro">Open every table in <a href="data-room/">the data room</a>: sort it, search it, or take it as CSV or Parquet. These are the files this page is built from.</p>
       <!-- CAPEX:DOWNLOADS -->
 <ul class="capex-downloads">
   <li><a href="data/capex-map.json" download>capex-map.json</a> <span class="capex-micro">as of 2026-12-22</span></li>
@@ -632,36 +626,9 @@
       <td>added</td>
       <td><a href="https://datacenters.google/efficiency">link</a></td>
     </tr>
-    <tr>
-      <td>2026-12-22</td>
-      <td>2026-12-23T04:43:38Z</td>
-      <td>Stream Phoenix</td>
-      <td>site</td>
-      <td>—</td>
-      <td>added</td>
-      <td><a href="https://www.streamdatacenters.com/locations/phoenix">link</a></td>
-    </tr>
-    <tr>
-      <td>2026-12-22</td>
-      <td>2026-12-23T04:43:38Z</td>
-      <td>CoreWeave Dalton 1 &amp; 2</td>
-      <td>site</td>
-      <td>—</td>
-      <td>added</td>
-      <td><a href="https://www.sec.gov/Archives/edgar/data/1839341/000162828024027821/corescientificinvestorda.htm">link</a></td>
-    </tr>
-    <tr>
-      <td>2026-12-22</td>
-      <td>2026-12-23T04:43:38Z</td>
-      <td>Microsoft Project Osmium</td>
-      <td>site</td>
-      <td>—</td>
-      <td>added</td>
-      <td><a href="https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf">link</a></td>
-    </tr>
   </tbody>
 </table>
-</div><p class="capex-micro">102 older revisions in capex-map.json.</p>
+</div><p class="capex-micro"><a href="data-room/#changes">105 more changes</a></p>
 <!-- /CAPEX:CHANGES -->
     </section>
 

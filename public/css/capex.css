@@ -361,12 +361,6 @@
   margin-block-end: var(--space-1);
 }
 
-.capex-leaderboard-mw,
-.capex-funnel-meta,
-.capex-secured-meta {
-  font-variant-numeric: tabular-nums;
-}
-
 .capex-micro {
   font-family: var(--font-meta);
   font-size: var(--text-micro);
@@ -382,7 +376,6 @@
 .capex-tone-status-warn { color: var(--status-warn); }
 .capex-tone-status-crit { color: var(--status-crit); }
 .capex-tone-accent { color: var(--text-muted); }
-.capex-tone-text-muted { color: var(--text-muted); }
 
 /* Power bars: amber is live, the paler length is the full build-out. */
 .capex-build-bar {
@@ -591,10 +584,6 @@
   fill: var(--accent);
 }
 
-.capex-leaderboard {
-  padding-inline-start: var(--space-3);
-}
-
 .capex-globe-panel {
   margin-block-start: var(--space-2);
   padding: var(--space-2);
@@ -656,53 +645,6 @@
 .capex-context-note {
   color: var(--text-muted);
   margin: 0 0 var(--space-1);
-}
-
-/* Narrow: one header row. The brand already goes home; this page is current. */
-@media (max-width: 699px) {
-  .page-capex .site-header,
-  .page-capex .site-header nav {
-    flex-wrap: nowrap;
-  }
-
-  .page-capex .site-header {
-    justify-content: space-between;
-  }
-
-  .page-capex .site-brand,
-  .page-capex .site-header nav a {
-    white-space: nowrap;
-  }
-
-  .page-capex .site-header nav a[href="/"],
-  .page-capex .site-header nav a[aria-current="page"] {
-    display: none;
-  }
-}
-
-/* Same header as the homepage: display brand on the left, links and the call to action on the right. */
-.page-capex .site-header {
-  justify-content: space-between;
-}
-
-.page-capex .site-brand {
-  font-family: var(--font-display);
-  font-size: 1.375rem;
-  letter-spacing: var(--tracking-display);
-  color: var(--text);
-  text-decoration: none;
-}
-
-.page-capex .site-brand:hover,
-.page-capex .site-brand:focus-visible {
-  color: var(--accent);
-}
-
-.page-capex .site-header nav a[href="/#page"] {
-  padding: var(--space-0_5) var(--space-2);
-  border-radius: var(--radius-pill);
-  background: var(--accent);
-  color: var(--on-accent);
 }
 
 /* Reference material stays on the page, folded, so the story reads first. */

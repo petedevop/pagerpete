@@ -1,0 +1,74 @@
+# Every source considered for this case study, used or not. Checked by hand on the date given.
+# `robots` is what robots.txt says about the path. `terms` is a plain summary, not legal advice.
+- id: epoch
+  name: Epoch AI, Frontier Data Centers
+  url: https://epoch.ai/data/data-centers
+  use: used
+  format: CSV in a ZIP
+  terms: CC-BY 4.0. Credit required
+- id: tdlr
+  name: Texas Department of Licensing and Regulation, building projects
+  url: https://www.tdlr.texas.gov/TABS/Search
+  use: used
+  format: JSON search, then one web page per filing
+  terms: Public record. May be copied with source, date and a no-endorsement notice
+- id: texas_exempt
+  name: Texas Comptroller, registered data centers
+  url: https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php
+  use: used
+  format: Web page tables
+  terms: Public record
+- id: eia860m
+  name: EIA-860M, generator inventory
+  url: https://www.eia.gov/electricity/data/eia860m/
+  use: used
+  format: Excel
+  terms: US public domain
+- id: census_c30
+  name: Census Bureau, construction spending
+  url: https://www.census.gov/construction/c30/c30index.html
+  use: used
+  format: Excel
+  terms: US public domain
+- id: sec_xbrl
+  name: SEC EDGAR, company facts
+  url: https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+  use: used
+  format: JSON API
+  terms: US public domain. Contact address required with each request
+- id: miso
+  name: MISO, generator connection queue
+  url: https://www.misoenergy.org/planning/resource-utilization/GI_Queue/
+  use: turned_down
+  format: JSON
+  terms: Terms ban automated access and republishing
+- id: ercot
+  name: ERCOT, generator connection queue
+  url: https://www.ercot.com/gridinfo/resource
+  use: turned_down
+  format: Excel
+  terms: robots.txt blocks the report folder
+- id: caiso
+  name: CAISO, generator connection queue
+  url: https://www.caiso.com/generation-transmission/generation/generator-interconnection
+  use: not_needed
+  format: Excel
+  terms: Usable, but no campus here is in California
+- id: epa_echo
+  name: EPA ECHO, air permits
+  url: https://echo.epa.gov/
+  use: turned_down
+  format: JSON API
+  terms: robots.txt blocks crawlers. Bulk files are the route in
+- id: bls_qcew
+  name: BLS, jobs and wages by county
+  url: https://www.bls.gov/cew/
+  use: turned_down
+  format: CSV
+  terms: robots.txt blocks crawlers on the data host
+- id: va_deq
+  name: Virginia DEQ, data center air permits
+  url: https://www.deq.virginia.gov/
+  use: turned_down
+  format: Web pages and PDFs
+  terms: Site refuses automated requests. Ask the agency for the file

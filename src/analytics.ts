@@ -12,6 +12,7 @@ const COUNTED_PATHS = new Set([
 	"/recruiters/",
 	"/sre/",
 	"/case-studies/ai-datacentres/",
+	"/case-studies/ai-datacentres/data-room/",
 ]);
 
 const RECRUITER_REF_RE = /^[a-z0-9-]{1,40}$/;
