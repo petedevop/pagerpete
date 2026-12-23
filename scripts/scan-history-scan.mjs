@@ -87,6 +87,14 @@ const isDatasetSample = (f) => DATASET_SAMPLE_DIRS.some((d) => f.startsWith(d));
 const SOURCE_URL_DIRS = ["capex/", "content/capex/", "public/case-studies/"];
 const isSourceUrlData = (f) => SOURCE_URL_DIRS.some((d) => f.startsWith(d));
 
+/**
+ * Data centres that the state of Texas lists under their street address. Exact names only, and only
+ * in the capex data, so any other address there still fails.
+ * The [ ] keeps this line from matching itself.
+ */
+const PUBLIC_RECORD_NAMES =
+	/\b(3301 Hibbetts[ ]Road Data Center|908 Quality Way Suite[ ]210-310 PBB)\b/g;
+
 const hits = [];
 const MAX = 20;
 
@@ -179,7 +187,10 @@ for (let i = 0; i < lines.length; i++) {
 		!isDatasetSample(file) &&
 		file !== "test-web/scan-history.test.mjs" &&
 		postalRe.test(
-			line.startsWith("+") || line.startsWith("-") ? line : `+${body}`,
+			(line.startsWith("+") || line.startsWith("-")
+				? line
+				: `+${body}`
+			).replace(isSourceUrlData(file) ? PUBLIC_RECORD_NAMES : /$^/, ""),
 		)
 	) {
 		pushHit("postal-marker", lineNo, file);

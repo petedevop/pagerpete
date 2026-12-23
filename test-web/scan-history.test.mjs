@@ -106,6 +106,21 @@ describe("scan-history reporting", () => {
 		);
 	});
 
+	it("allows a data centre named after its street, and no other address beside it", () => {
+		const scan = (text) => {
+			const dir = mkdtempSync(path.join(os.tmpdir(), "scan-named-"));
+			seedMinimalRepo(dir);
+			mkdirSync(path.join(dir, "content/capex"), { recursive: true });
+			writeFileSync(path.join(dir, "content/capex/t.csv"), text);
+			git(dir, ["add", "."]);
+			git(dir, ["commit", "-m", "table"]);
+			return runScanHistory(dir).status;
+		};
+		const named = "DC1,3301 Hibbetts Road Data Center,2024-02-20\n";
+		assert.equal(scan(named), 0);
+		assert.notEqual(scan(`${named}DC2,12 Example Road Data Center,x\n`), 0);
+	});
+
 	it("detects planted secret in commit message without printing it", () => {
 		const dir = mkdtempSync(path.join(os.tmpdir(), "scan-hist-"));
 		seedMinimalRepo(dir);
