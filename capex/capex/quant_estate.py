@@ -132,7 +132,7 @@ def _supply(payload: dict) -> dict[str, Any]:
         if s.get("mw_basis") == "facility":
             continue
         capex = s.get("capex_usd_bn")
-        mw = s.get("mw_planned")
+        mw = s.get("mw_operating")
         if capex and mw:
             ratios.append((float(capex) * 1000.0) / float(mw))
     ratios.sort()

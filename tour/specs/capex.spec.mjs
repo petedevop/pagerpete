@@ -25,6 +25,47 @@ test.describe("capex case study", () => {
 		await expect(page.locator("#capex-globe-mount canvas")).toBeVisible();
 	});
 
+	test("reference folds open from the keyboard @gate", async ({ page }) => {
+		await page.goto("/case-studies/ai-datacentres/");
+		const folds = page.locator("details.capex-fold");
+		await expect(folds).toHaveCount(3);
+		const fold = folds.first();
+		await expect(fold.locator("table").first()).toBeHidden();
+		await fold.locator("summary").focus();
+		await page.keyboard.press("Enter");
+		await expect(fold.locator("table").first()).toBeVisible();
+	});
+
+	test("pipeline stages open, and the crawl log downloads @gate", async ({
+		page,
+	}) => {
+		await page.goto("/case-studies/ai-datacentres/");
+		const stages = page.locator("details.capex-stage");
+		await expect(stages).toHaveCount(6);
+		const last = stages.last();
+		await expect(last.locator("table")).toBeHidden();
+		await last.locator("summary").focus();
+		await page.keyboard.press("Enter");
+		await expect(last.locator("table")).toBeVisible();
+		const res = await page.request.get(
+			"/case-studies/ai-datacentres/data/pipeline.json",
+		);
+		expect(res.ok()).toBeTruthy();
+		expect((await res.json()).pages.length).toBeGreaterThan(100);
+	});
+
+	test("a power row filters the map @gate", async ({ page }) => {
+		test.setTimeout(120_000);
+		await page.goto("/case-studies/ai-datacentres/");
+		await page.waitForSelector("#capex-filter-state", { timeout: 90_000 });
+		await page
+			.locator('button.capex-power-key[data-capex-map-hash="#state=TX"]')
+			.click();
+		await expect(page.locator("#capex-filter-state")).toHaveValue("TX", {
+			timeout: 15_000,
+		});
+	});
+
 	test("hash ticker restores filter @gate", async ({ page }) => {
 		test.setTimeout(120_000);
 		await page.goto("/case-studies/ai-datacentres/#ticker=ORCL");

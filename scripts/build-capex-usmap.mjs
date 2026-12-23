@@ -63,17 +63,17 @@ const svg = (body) =>
 
 const lights = await sharp(await source())
 	.resize(WIDTH, HEIGHT, { fit: "fill" })
-	.modulate({ brightness: 1.4, saturation: 1.1 })
+	.modulate({ brightness: 1.4, saturation: 0.15 })
 	.png()
 	.toBuffer();
 
 await sharp(lights)
 	.composite([
 		// Lift the dim interior so the country reads as a shape.
-		{ input: svg(`<path d="${land}" fill="rgb(34,52,96)"/>`), blend: "screen" },
+		{ input: svg(`<path d="${land}" fill="rgb(44,42,38)"/>`), blend: "screen" },
 		{
 			input: svg(
-				`<path d="${borders}" fill="none" stroke="rgb(140,165,220)" stroke-opacity="0.5" stroke-width="1.4"/><path d="${coast}" fill="none" stroke="rgb(150,185,255)" stroke-opacity="0.95" stroke-width="2.4"/>`,
+				`<path d="${borders}" fill="none" stroke="rgb(150,145,135)" stroke-opacity="0.5" stroke-width="1.4"/><path d="${coast}" fill="none" stroke="rgb(190,184,170)" stroke-opacity="0.95" stroke-width="2.4"/>`,
 			),
 		},
 		// Everything outside the contiguous US becomes transparent.

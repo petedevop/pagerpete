@@ -29,6 +29,16 @@ def _canonical_url(url: str) -> str:
     return urlunparse((parsed.scheme, parsed.netloc.lower(), path, "", query, ""))
 
 
+# Social posts are not evidence for a row. They only ever appear as flags, marked unverified.
+SOCIAL_HOSTS = ("linkedin.com", "x.com", "twitter.com", "facebook.com", "t.co", "lnkd.in")
+
+
+def is_social(url: str) -> bool:
+    """True for a social post, or an archived copy of one."""
+    host = urlparse(url[url.rfind("http") :]).netloc.lower()
+    return any(host == h or host.endswith(f".{h}") for h in SOCIAL_HOSTS)
+
+
 def _is_useless(url: str) -> bool:
     if url == EPOCH_CATALOG:
         return False
@@ -84,7 +94,7 @@ def normalize_site_sources(sources: list | None) -> list[str]:
         if s == "epoch":
             epoch_hit = True
             continue
-        if _is_useless(s):
+        if _is_useless(s) or is_social(s):
             continue
         key = s.lower()
         if key in seen:

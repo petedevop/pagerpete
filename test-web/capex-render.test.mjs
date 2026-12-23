@@ -5,8 +5,8 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
 	changesHtml,
+	computeBuild,
 	computeFindings,
-	computeFunnel,
 	computeHeadlineTiles,
 	computeStateLeaderboard,
 	computeTickerExposure,
@@ -98,17 +98,29 @@ describe("capex-render fixtures", () => {
 		assert.ok(t.flaggedCount >= 2);
 	});
 
-	it("computeFunnel spans lifecycle", async () => {
+	it("computeBuild splits the full build-out without losing any", async () => {
 		const data = await load();
-		const rows = computeFunnel(data);
-		assert.ok(rows.some((r) => r.status === "construction" && r.count > 0));
+		const b = computeBuild(data);
+		const t = computeHeadlineTiles(data);
+		assert.ok(Math.abs(b.live - t.operatingMw) < 1);
+		assert.ok(b.live + b.growing + b.dark >= t.plannedMw - 1);
+		assert.equal(b.liveSites + b.darkSites, data.sites.length);
 	});
 
-	it("computeFunnel MW matches IT headline total", async () => {
-		const data = await load();
-		const tiles = computeHeadlineTiles(data);
-		const funnelMw = computeFunnel(data).reduce((a, r) => a + r.mw, 0);
-		assert.ok(Math.abs(funnelMw - tiles.plannedMw) < 1);
+	it("gas finding counts only plants near a mapped campus", () => {
+		const site = { state: "TX", status: "operating", mw_planned: 100 };
+		const sites = [1, 2, 3, 4, 5].map((i) => ({ ...site, id: `s${i}` }));
+		const gas = { tech: "gas_ct", mw: 200, status: "construction" };
+		const { items } = computeFindings({
+			sites,
+			generators: [
+				{ ...gas, near_site: "s1" },
+				{ ...gas, near_site: null },
+			],
+		});
+		const text = items.join(" ");
+		assert.match(text, /200 MW of new gas/);
+		assert.doesNotMatch(text, /400 MW of new gas/);
 	});
 
 	it("computeTop10 orders by capex", async () => {
@@ -119,11 +131,13 @@ describe("capex-render fixtures", () => {
 		assert.ok(siteCapexBn(top[0]) >= siteCapexBn(top[1]));
 	});
 
-	it("computeTickerExposure joins ticker_power", async () => {
+	it("computeTickerExposure sums live and full build per ticker", async () => {
 		const data = await load();
 		const rows = computeTickerExposure(data);
-		assert.equal(rows.length, 5);
-		assert.ok(rows[0].site_mw >= 0);
+		const orcl = rows.find((r) => r.key === "ORCL");
+		const want = data.sites.filter((s) => (s.tickers || []).includes("ORCL"));
+		assert.equal(orcl?.sites, want.length);
+		assert.ok(rows.every((r) => r.live <= r.mw + 1));
 	});
 
 	it("computeStateLeaderboard sorts by MW", async () => {

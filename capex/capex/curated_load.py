@@ -37,3 +37,6 @@ def load_ticker_power() -> list[dict]:
 
 def load_context() -> list[dict]:
     return _load("context.yaml") or []
+
+def load_evidence_review() -> dict[str, dict]:
+    return _load("evidence_review.yaml") or {}

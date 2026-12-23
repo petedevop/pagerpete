@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import re
+from collections import Counter
 from pathlib import Path
 
 from capex.geo import nearest_site_id, round_coord
@@ -13,8 +15,15 @@ CONSTRUCTION_STATUS = {"U", "V", "TS"}
 PLANNED_STATUS = {"P", "L", "T", "OT", "TS"}
 
 
+def status_code_of(raw: str | None) -> str:
+    """EIA writes "(U) Under construction, ..." in newer workbooks and "U" in older ones."""
+    text = str(raw or "").strip().upper()
+    m = re.match(r"\((\w+)\)", text)
+    return m.group(1) if m else text
+
+
 def _map_status(code: str | None, sheet: str) -> str:
-    c = (code or "").strip().upper()
+    c = status_code_of(code)
     if sheet == "Operating":
         return "operating"
     if c in CONSTRUCTION_STATUS:
@@ -38,11 +47,14 @@ def _online(planned_month, planned_year) -> str | None:
     return f"{y:04d}-{m:02d}"
 
 
-def parse_generators(xlsx: Path, sites: list[dict], tickers_map: dict) -> list[dict]:
+def parse_generators(
+    xlsx: Path, sites: list[dict], tickers_map: dict, counts: Counter | None = None
+) -> list[dict]:
     from openpyxl import load_workbook
 
     wb = load_workbook(xlsx, read_only=True, data_only=True)
     records: list[dict] = []
+    counts = Counter() if counts is None else counts
     for sheet in ("Planned", "Operating"):
         if sheet not in wb.sheetnames:
             continue
@@ -56,14 +68,19 @@ def parse_generators(xlsx: Path, sites: list[dict], tickers_map: dict) -> list[d
             return row[i] if i is not None and i < len(row) else None
 
         for row in rows:
+            if col(row, "Plant ID") is None:
+                continue  # Footnotes below the table.
+            counts["rows_in"] += 1
             tech_raw = col(row, "Technology")
             if sheet == "Operating":
                 if str(tech_raw) != "Nuclear":
+                    counts["other technology"] += 1
                     continue
                 tech = "nuclear"
             else:
                 tech = GAS_TECH.get(str(tech_raw))
                 if not tech:
+                    counts["other technology"] += 1
                     continue
             mw = col(row, "Nameplate Capacity (MW)")
             try:
@@ -71,6 +88,7 @@ def parse_generators(xlsx: Path, sites: list[dict], tickers_map: dict) -> list[d
             except (TypeError, ValueError):
                 continue
             if mw_f < 50:
+                counts["unit under 50 MW"] += 1
                 continue
             state = col(row, "Plant State")
             lat, lon = col(row, "Latitude"), col(row, "Longitude")
@@ -87,7 +105,7 @@ def parse_generators(xlsx: Path, sites: list[dict], tickers_map: dict) -> list[d
             for name, meta in tickers_map.items():
                 if name.lower() in owner.lower():
                     tickers.append(meta["ticker"])
-            eia_status = str(status_code or "").strip().upper()
+            eia_status = status_code_of(status_code)
             records.append(
                 {
                     "id": gid,
@@ -129,7 +147,18 @@ def parse_generators(xlsx: Path, sites: list[dict], tickers_map: dict) -> list[d
     out = list(agg.values())
     for g in out:
         g["near_site"] = nearest_site_id(g["lat"], g["lon"], sites)
-    out.sort(key=lambda x: (-x["mw"], x["state"], x["id"]))
+    # Gas near a campus comes first, so the row limit below can never cut it from the totals.
+    out.sort(
+        key=lambda x: (
+            not (x["near_site"] and x["tech"] != "nuclear"),
+            -x["mw"],
+            x["state"],
+            x["id"],
+        )
+    )
     # Budget: keep gas ≥100 MW; all nuclear operating
     trimmed = [g for g in out if g["tech"] == "nuclear" or g["mw"] >= 100]
+    counts["merged into the same plant"] = len(records) - len(out)
+    counts["small or far from a campus"] = len(out) - len(trimmed[:120])
+    counts["rows_out"] = len(trimmed[:120])
     return trimmed[:120]

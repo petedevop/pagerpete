@@ -19,7 +19,7 @@ describe("training-data page", () => {
 			"js/tap.js",
 			"js/payments-tip.js",
 			"js/training.js",
-			"js/home-capex-globe.js",
+			"js/home-proof.js",
 		];
 		assert.equal(scripts.length, want.length);
 		want.forEach((f, i) => {
@@ -203,11 +203,11 @@ describe("training-data page", () => {
 			html,
 			/<a href="\/case-studies\/ai-datacentres\/"[^>]*>Case Study<\/a>/,
 		);
-		assert.match(html, /id="case-study"[\s\S]*globe-poster\.webp/);
-		assert.match(html, /home-proof-stat-v">9\.19 GW<\/span> IT tracked/);
-		assert.match(
-			html,
-			/home-proof-stat-v">132<\/span> SEC quarterly CapEx rows/,
+		assert.match(html, /id="case-study"[\s\S]*home-map-dark\.webp/);
+		assert.equal(
+			[...html.matchAll(/class="home-proof-stat-v"/g)].length,
+			3,
+			"three baked headline figures",
 		);
 		assert.match(
 			html,

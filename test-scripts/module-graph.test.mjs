@@ -11,7 +11,7 @@ const JS_DIR = path.join(PUBLIC, "js");
 
 /** Script entrypoints from shipped HTML (modules). */
 const HTML_ENTRY_SCRIPTS = [
-	"/js/home-capex-globe.js",
+	"/js/home-proof.js",
 	"/js/payments-tip.js",
 	"/js/main.js",
 	"/js/home-cv.js",

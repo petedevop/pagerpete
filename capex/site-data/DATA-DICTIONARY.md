@@ -10,7 +10,7 @@ Schema version **2**. JSON root: `content/capex/capex-map.json` (mirrored from `
 | generated_at | string (UTC ISO) | no | Build timestamp (`known_at` for the bundle) |
 | as_of | string `YYYY-MM-DD` | no | Latest upstream vintage in the payload |
 | sources | array | no | Provenance rows |
-| sites | array | no | 41 US mega campuses |
+| sites | array | no | US AI data centre campuses tracked by Epoch AI |
 | events | array | no | Curated map-level events |
 | changes | array | no | Point-in-time field revisions vs prior published JSON |
 | generators | array | no | EIA-860M gas/nuclear near sites |
@@ -26,11 +26,11 @@ Schema version **2**. JSON root: `content/capex/capex-map.json` (mirrored from `
 | Field | Type | Unit / enum | Bitemporal | Source licence |
 |-------|------|-------------|------------|----------------|
 | id | string | slug `us-<st>-<place>-<name>` | — | Pipeline |
-| mw_planned | integer | MW | `announced` month | Epoch CC-BY 4.0, filings |
-| mw_operating | integer | MW | `first_power` | Epoch timelines, filings |
+| mw_planned | integer | MW at full build-out, forecast | `announced` month | Epoch CC-BY 4.0 |
+| mw_operating | integer, null | MW live today | `first_power` | Epoch timelines |
 | mw_basis | string | `it`, `facility`, null | — | Per-site documentation |
 | capex_scope | string | `powered_shell`, `turnkey_facility`, `full_stack_it` | — | Inferred + curated |
-| capex_usd_bn | number | USD billions | — | Epoch, press, filings |
+| capex_usd_bn | number, null | USD billions spent to date, modelled by Epoch, chips included | — | Epoch CC-BY 4.0 |
 | status | string | announced … cancelled | — | Epoch + flags |
 | water_stress | string | `low` … `extremely_high`, null | — | WRI Aqueduct 4.0 CC-BY 4.0 |
 | power | string[] | grid, gas_onsite, … | — | Permits, curated |
@@ -39,7 +39,7 @@ Schema version **2**. JSON root: `content/capex/capex-map.json` (mirrored from `
 | sources | string[] | URLs or `epoch` | `first_seen` on add | — |
 | first_seen | string | date first in JSON | — | Pipeline |
 
-**IT MW totals** on the page sum `mw_basis=it` only. Four facility-basis campuses are reported separately in headline copy.
+**IT MW totals** on the page sum `mw_basis=it` only. Null in `mw_operating` or `capex_usd_bn` means nothing is live yet.
 
 ## changes[]
 
@@ -87,6 +87,24 @@ Legacy `from` / `to` duplicate `prev` / `next` for older consumers.
 | confidence | string | `primary`, `press`, `social` |
 
 Null means not disclosed in the cited source — not zero.
+
+## pipeline.json
+
+A separate file, written by the same run as the map.
+
+| Field | Description |
+|-------|-------------|
+| feeds | Per feed: format, bytes, SHA-256, rows in, rows out, and rows dropped by reason |
+| crawl | Cited documents by outcome, plus words read and figures found |
+| clean, match | Blank owners and addresses, how campuses were placed, joins made |
+| evidence | How many campuses a cited document names, and how many power figures were proposed, accepted and rejected |
+| campuses | The same per campus. `best` is `address` (names the street) or `named` (names the town and a company) |
+| building_records | Texas building registrations: cost, floor area, dates and the state's status. No contact details |
+| trace | One campus as collected, as filed and as delivered |
+| checks | Rules run over the finished rows, and how many rows each covered |
+| pages | Crawl log: URL, outcome, status, bytes, SHA-256 (first 16 characters), date and figures. Social posts by host only |
+
+`figures` are values found in the text (`mw`, `usd_m`, `sqft`). They are not claims about a campus until matched and reviewed.
 
 ## quant_estate
 

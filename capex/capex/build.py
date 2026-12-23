@@ -1,15 +1,18 @@
 from __future__ import annotations
 
+import csv
 import json
 import subprocess
+from collections import Counter
 from datetime import UTC, date, datetime
 from pathlib import Path
 
 from capex.aqueduct_join import attach_water_stress
 from capex.capex_scope import infer_capex_scope
-from capex.context_build import merge_context
+from capex.context_build import epoch_world_cards, merge_context
 from capex.curated_load import (
     load_context,
+    load_evidence_review,
     load_flags,
     load_nuclear,
     load_sites,
@@ -18,8 +21,11 @@ from capex.curated_load import (
 )
 from capex.eia_parse import parse_generators
 from capex.epoch_map import epoch_to_sites
+from capex.evidence import build_evidence, read_pages
 from capex.fetch.census_c30 import load_construction_spend
 from capex.fetch.common import latest_cached_file
+from capex.fetch.pages import load_log
+from capex.ledger import build_ledger
 from capex.operators import infer_operator
 from capex.outputs import write_csv, write_dictionary, write_summary
 from capex.quant_estate import build_quant_estate
@@ -76,6 +82,13 @@ def _as_of(payload_parts: list) -> str:
     return max(dates) if dates else date.today().isoformat()
 
 
+def _cache_date(source: str, default: str) -> str:
+    """Day a source was really downloaded (its newest cache folder), not the day of the build."""
+    base = ROOT / "data" / "raw" / source
+    days = [d.name for d in base.glob("*") if d.is_dir() and not (d / "SKIPPED").exists()]
+    return max(days, default=default)
+
+
 def run_build() -> Path:
     run_date = date.today().isoformat()
     now = datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
@@ -85,15 +98,18 @@ def run_build() -> Path:
         raise SystemExit("No Epoch cache — run: python -m capex fetch --only epoch")
     tl_csv = epoch_csv.parent / "data_center_timelines.csv"
 
-    epoch_sites = epoch_to_sites(epoch_csv, tl_csv, run_date=run_date)
+    epoch_sites = epoch_to_sites(epoch_csv, tl_csv, run_date=epoch_csv.parent.name)
     curated = load_sites()
     sites, merge_log = merge_sites(epoch_sites, curated)
 
     flags_by_site, extra_events = load_flags()
     apply_flags(sites, flags_by_site)
 
+    pages = read_pages(load_log())
+    dead = {p["url"] for p in pages if p["outcome"] == "gone"}
     for site in sites:
         infer_operator(site)
+        site["sources"] = [u for u in site.get("sources") or [] if u not in dead]
         site["sources"] = normalize_site_sources(site.get("sources") or [])
         site.setdefault("tenants", [])
         site.setdefault("tickers", [])
@@ -124,8 +140,9 @@ def run_build() -> Path:
 
     eia_x = latest_cached_file("eia860m", "*.xlsx")
     generators = []
+    eia_counts: Counter = Counter()
     if eia_x:
-        generators = parse_generators(eia_x, sites, ticker_map)
+        generators = parse_generators(eia_x, sites, ticker_map, eia_counts)
 
     c30_file = latest_cached_file("census_c30", "privsatime.xlsx")
     construction_spend = load_construction_spend(c30_file.parent) if c30_file else []
@@ -134,7 +151,7 @@ def run_build() -> Path:
 
     eia_retrieved = eia_x.parent.name if eia_x else run_date
     context = merge_context(
-        load_context(),
+        load_context() + epoch_world_cards(epoch_csv),
         construction_spend=construction_spend,
         generators=generators,
         eia_retrieved=eia_retrieved,
@@ -160,7 +177,7 @@ def run_build() -> Path:
             "name": "Epoch AI Frontier Data Centers",
             "url": "https://epoch.ai/data/data-centers",
             "licence": "CC-BY 4.0",
-            "retrieved": run_date,
+            "retrieved": epoch_csv.parent.name,
         },
     ]
     if eia_x:
@@ -170,7 +187,7 @@ def run_build() -> Path:
                 "name": "EIA-860M Preliminary Monthly Electric Generator Inventory",
                 "url": "https://www.eia.gov/electricity/data/eia860m/",
                 "licence": "public domain",
-                "retrieved": run_date,
+                "retrieved": eia_x.parent.name,
             }
         )
     if construction_spend:
@@ -180,7 +197,7 @@ def run_build() -> Path:
                 "name": "Census C30 Private Construction Spending (privsatime.xlsx)",
                 "url": "https://www.census.gov/construction/c30/xlsx/privsatime.xlsx",
                 "licence": "public domain",
-                "retrieved": run_date,
+                "retrieved": c30_file.parent.name,
             }
         )
     if capex_rows:
@@ -190,7 +207,7 @@ def run_build() -> Path:
                 "name": "SEC XBRL company facts API",
                 "url": "https://www.sec.gov/edgar/sec-api-documentation",
                 "licence": "public domain",
-                "retrieved": run_date,
+                "retrieved": _cache_date("sec_xbrl", run_date),
             }
         )
     if any(s.get("water_stress") for s in sites):
@@ -200,7 +217,7 @@ def run_build() -> Path:
                 "name": "WRI Aqueduct 4.0 baseline water stress",
                 "url": "https://www.wri.org/data/aqueduct-global-maps-40-data",
                 "licence": "CC-BY 4.0",
-                "retrieved": run_date,
+                "retrieved": _cache_date("aqueduct", run_date),
             }
         )
 
@@ -231,6 +248,35 @@ def run_build() -> Path:
     write_dictionary(SITE_DATA / "DATA-DICTIONARY.md")
     write_summary(SITE_DATA / "summary.md", payload)
 
+    if pages:
+        with epoch_csv.open(encoding="utf-8", newline="") as f:
+            evidence = build_evidence(
+                list(csv.DictReader(f)), pages, sites, load_evidence_review()
+            )
+        rows_in, rows_out = eia_counts.pop("rows_in"), eia_counts.pop("rows_out")
+        ledger = build_ledger(
+            payload,
+            epoch_csv=epoch_csv,
+            census_xlsx=c30_file,
+            sec_dir=ROOT / "data" / "raw" / "sec_xbrl",
+            eia_feed={
+                "id": "eia860m",
+                "name": "EIA-860M generator list",
+                "format": "Excel, two sheets",
+                "rows_in": rows_in,
+                "rows_out": rows_out,
+                "dropped": dict(eia_counts),
+                "bytes": eia_x.stat().st_size,
+            },
+            pages=pages,
+            evidence=evidence,
+            merges=len(merge_log),
+        )
+        ledger_out = SITE_DATA / "pipeline.json"
+        ledger_out.write_text(
+            json.dumps(ledger, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
+        )
+        print(f"wrote {ledger_out} ({ledger_out.stat().st_size} bytes)")
     _append_notes(merge_log)
     print(f"wrote {out} ({out.stat().st_size} bytes)")
     return out

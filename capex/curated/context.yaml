@@ -1,6 +1,6 @@
 - id: census-dc-spend-oct26
   group: money
-  label: US private data-centre construction (SAAR)
+  label: US data centre construction, annual rate
   value: 105.19
   unit: $bn
   date: "2026-10-01"
@@ -18,11 +18,11 @@
 
 - id: stargate-announcement
   group: money
-  label: Stargate initiative announced investment
+  label: Stargate, as announced
   value: 500
   unit: $bn
   date: "2025-01-21"
-  url: https://www.whitehouse.gov/briefing-room/statements-releases/2025/01/21/the-stargate-project/
+  url: https://openai.com/index/announcing-the-stargate-project/
   confidence: primary
 
 - id: oracle-jupiter-notice
@@ -33,24 +33,6 @@
   date: "2026-09-24"
   url: https://www.reuters.com/business/oracle-cites-force-majeure-shield-itself-controversial-data-center-bloomberg-2026-09-24/
   confidence: press
-
-- id: epoch-sites-covered
-  group: grid
-  label: Epoch Frontier data centres (global count)
-  value: 101
-  unit: sites
-  date: "2026-12-14"
-  url: https://epoch.ai/data/data-centers
-  confidence: primary
-
-- id: epoch-it-power
-  group: grid
-  label: Combined IT power across Epoch sites (global)
-  value: 16.4
-  unit: GW
-  date: "2026-12-14"
-  url: https://epoch.ai/data/data-centers
-  confidence: primary
 
 - id: eia-generators
   group: grid

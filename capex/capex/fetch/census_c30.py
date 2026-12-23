@@ -20,8 +20,8 @@ def fetch(*, refresh: bool = False) -> Path:
 def _month_key(label: str) -> str | None:
     if not label or not isinstance(label, str):
         return None
-    label = label.strip().replace("p", "").replace("r", "")
-    m = re.match(r"^([A-Za-z]{3})-(\d{2})$", label)
+    # A trailing p (preliminary) or r (revised) marks the figure, as in "Sep-26r".
+    m = re.match(r"^([A-Za-z]{3})-(\d{2})[pr]?$", label.strip())
     if not m:
         return None
     mon, yy = m.group(1), int(m.group(2))
@@ -58,4 +58,9 @@ def load_construction_spend(cache: Path) -> list[dict]:
         if val is None or not isinstance(val, int | float):
             continue
         out.append({"month": month, "usd_bn": round(float(val) / 1000.0, 2)})
-    return sorted(out, key=lambda r: r["month"])
+    out.sort(key=lambda r: r["month"])
+    for prev, row in zip(out, out[1:], strict=False):
+        y, m = map(int, prev["month"].split("-"))
+        if row["month"] != (f"{y + 1}-01" if m == 12 else f"{y}-{m + 1:02d}"):
+            raise SystemExit(f"census: months missing between {prev['month']} and {row['month']}")
+    return out

@@ -1,7 +1,7 @@
 // @ts-check
 // Capex page HTML: stress, filings, water, chart and methodology sections.
 
-import { computeFindings } from "./capex-compute.js?v=e3a21e959c94";
+import { computeFindings } from "./capex-compute.js?v=ef60910373ec";
 import { formatBn, formatDate, formatMonth, heightScale, siteIsTroubled, TROUBLE_KINDS, tableScrollWrap } from "./capex-model.js?v=6b82ae48dd3b";
 import { escapeHtml } from "./escape.js?v=83de26f862d2";
 
@@ -61,7 +61,7 @@ ${rows
 		return `    <tr>
       <td><time datetime="${escapeHtml(r.date)}">${escapeHtml(formatDate(r.date))}</time></td>
       <td>${escapeHtml(site.name)} <span class="capex-micro">${escapeHtml(site.state)}</span></td>
-      <td><span class="capex-chip">${escapeHtml(r.kind)}</span></td>
+      <td><span class="capex-chip">${escapeHtml(r.kind.replace("_", " "))}</span></td>
       <td>${href}</td>
       <td>${escapeHtml(r.confidence)}</td>
     </tr>`;
@@ -114,45 +114,22 @@ ${changes
 
 /** @param {CapexMapData} data */
 export function secCapexHtml(data) {
-	const rows = (data.capex || []).slice(0, 36);
+	const rows = data.capex || [];
 	if (!rows.length) return `<p class="capex-empty">No SEC quarterly cash CapEx in this cut.</p>`;
 	const latestByTicker = new Map();
 	for (const r of rows) {
 		if (!latestByTicker.has(r.ticker)) latestByTicker.set(r.ticker, r);
 	}
-	const spend = (data.construction_spend || []).slice(-1)[0];
-	const c30 = spend ? `${formatBn(spend.usd_bn)} SAAR (${formatMonth(spend.month)})` : "n/a";
-	const focus = new Set(["MSFT", "GOOGL", "AMZN", "META", "ORCL", "DLR", "EQIX", "APLD", "CORZ", "IREN", "WULF"]);
-	const tableRows = [...latestByTicker.values()].filter((r) => focus.has(r.ticker) && r.usd_bn > 0 && r.usd_bn < 40).sort((a, b) => b.usd_bn - a.usd_bn);
-	const totalRows = (data.capex || []).length;
+	const tableRows = [...latestByTicker.values()].filter((r) => r.usd_bn > 0).sort((a, b) => b.usd_bn - a.usd_bn);
 	const table = `<table class="capex-table">
   <caption class="visually-hidden">Latest reported quarterly CapEx</caption>
-  <thead><tr><th scope="col">Ticker</th><th scope="col">Period end</th><th scope="col">Filed</th><th scope="col">CapEx ($bn)</th><th scope="col">Known at</th></tr></thead>
+  <thead><tr><th scope="col">Ticker</th><th scope="col">Period end</th><th scope="col">Filed</th><th scope="col">Capex</th></tr></thead>
   <tbody>
-${tableRows.map((r) => `    <tr><td>${escapeHtml(r.ticker)}</td><td>${escapeHtml(r.period_end || "")}</td><td>${escapeHtml(r.filed || "")}</td><td>${escapeHtml(formatBn(r.usd_bn))}</td><td>${escapeHtml(r.known_at || "")}</td></tr>`).join("\n")}
+${tableRows.map((r) => `    <tr><td>${escapeHtml(r.ticker)}</td><td>${escapeHtml(r.period_end || "")}</td><td>${escapeHtml(r.filed || "")}</td><td>${escapeHtml(formatBn(r.usd_bn))}</td></tr>`).join("\n")}
   </tbody>
 </table>`;
-	return `<p class="capex-section-intro">${totalRows} quarterly CapEx rows in capex-map.json. Sample below: latest filing per focus ticker from SEC XBRL <code>PaymentsToAcquirePropertyPlantAndEquipment</code>, against Census C30 physical construction at ${escapeHtml(c30)}.</p>
+	return `<p class="capex-section-intro">${rows.length} quarters of cash capex from SEC filings, each dated by the filing that first reported it. Below is the latest quarter per company.</p>
 ${tableScrollWrap(table, "Latest quarterly cash CapEx by ticker")}`;
-}
-
-/** @param {CapexMapData} data */
-export function waterRiskHtml(data) {
-	const high = (data.sites || [])
-		.filter((s) => ["high", "extremely_high"].includes(String(s.water_stress || "")))
-		.sort((a, b) => String(b.water_stress).localeCompare(String(a.water_stress)))
-		.slice(0, 8);
-	const missing = (data.sites || []).filter((s) => !s.water_stress).length;
-	if (!high.length && missing === (data.sites || []).length) {
-		return `<p class="capex-empty">WRI Aqueduct 4.0 baseline water stress not joined in this run.</p>`;
-	}
-	const totalHigh = (data.sites || []).filter((s) => ["high", "extremely_high"].includes(String(s.water_stress || ""))).length;
-	const list = high.length
-		? `<ul class="capex-water-list">${high.map((s) => `  <li><strong>${escapeHtml(s.name)}</strong> (${escapeHtml(s.state)}) · ${escapeHtml(String(s.water_stress).replace("_", " "))}</li>`).join("\n")}</ul>`
-		: `<p class="capex-micro">No high or extremely-high baseline stress among mapped campuses.</p>`;
-	const tail = totalHigh > high.length ? `<p class="capex-micro">${totalHigh - high.length} more high-stress campuses in the JSON.</p>` : "";
-	const joined = data.sites?.length ?? 0;
-	return `<p class="capex-section-intro">WRI Aqueduct 4.0 baseline water stress (max bws_score by US state). ${missing ? `${missing} campuses lack a join in this build.` : `All ${joined} campuses joined.`} ${totalHigh} high or extremely high.</p>${list}${tail}`;
 }
 
 export function domainArchitectureHtml() {
@@ -234,6 +211,7 @@ export function downloadsHtml(data) {
 	const items = [
 		{ label: "capex-map.json", href: "data/capex-map.json" },
 		{ label: "capex-sites.csv", href: "data/capex-sites.csv" },
+		{ label: "pipeline.json", href: "data/pipeline.json" },
 		{ label: "DATA-DICTIONARY.md", href: "data/DATA-DICTIONARY.md" },
 	];
 	return `<ul class="capex-downloads">
@@ -298,7 +276,7 @@ ${e.storage_tiers.map((t) => `    <tr><td>${escapeHtml(t.tier)}</td><td>${escape
 	const op = e.supply.operating_share != null ? `${(100 * e.supply.operating_share).toFixed(0)}%` : "—";
 	const opMw = Number(e.supply.it_mw_operating).toLocaleString("en-GB");
 	return `${tileHtml}
-<p class="capex-section-intro">${escapeHtml(e.note || "")} Mapped operating IT MW is ${escapeHtml(opMw)} (${escapeHtml(op)} of announced IT MW). The modelled 32-GPU research reservation draws about ${escapeHtml(String(e.supply.research_kw_modelled))} kW, so the fund constraint is reservable hours and colo, not national campus MW. Same utilised hours on demand would cost ${escapeHtml(formatUsd(e.research.ondemand_same_hours_usd))} against ${escapeHtml(formatUsd(e.research.compute_usd))} reserved-plus-burst. Queueing sketch: mean wait factor ${escapeHtml(String(e.reservation.queue_wait_factor_70))} at 70% utilisation, ${escapeHtml(String(e.reservation.queue_wait_factor_85))} at 85%.</p>
+<p class="capex-section-intro">${escapeHtml(e.note || "")} Mapped operating IT MW is ${escapeHtml(opMw)} (${escapeHtml(op)} of full build-out). The modelled 32-GPU research reservation draws about ${escapeHtml(String(e.supply.research_kw_modelled))} kW, so the fund constraint is reservable hours and colo, not national campus MW. Same utilised hours on demand would cost ${escapeHtml(formatUsd(e.research.ondemand_same_hours_usd))} against ${escapeHtml(formatUsd(e.research.compute_usd))} reserved-plus-burst. Queueing sketch: mean wait factor ${escapeHtml(String(e.reservation.queue_wait_factor_70))} at 70% utilisation, ${escapeHtml(String(e.reservation.queue_wait_factor_85))} at 85%.</p>
 ${tableScrollWrap(pods, "Modelled monthly chargeback by pod")}
 ${tableScrollWrap(tiers, "Market-data storage and licence tiers")}
 <p class="capex-micro">L3 replay corpus modelled at 18 TB Nasdaq MBO: one-off pull ${escapeHtml(formatUsd(e.research.l3_pull_usd_once))} at $1.20/GB. Production colo ${escapeHtml(formatUsd(e.production.colo_usd))}; SIP and display ${escapeHtml(formatUsd(e.production.sip_usd))}. Illustrative Sharpe is a ranking weight, not a track record. Proprietary equity direct-feed licence fees are venue-specific and left out.</p>`;
@@ -310,9 +288,9 @@ export function methodologyHtml(data) {
 	const asOf = data.as_of || "";
 	const generated = data.generated_at || "";
 	return `<div class="capex-methodology">
-  <p>Point-in-time map as of ${escapeHtml(asOf)}. Each site row links to at least one primary source; unknown MW or $ fields stay blank rather than estimated. Social posts appear only as dated flags marked unverified. IT MW totals use the IT basis where Epoch states it; mixed-basis sites are not summed silently.</p>
+  <p>Point-in-time map as of ${escapeHtml(asOf)}. Power is IT load, the part that reaches the servers. Live power is what Epoch AI judges to be running, mostly from satellite images and filings. Full build-out is its forecast for every building it tracks. Money spent is its cost model applied to live power, not a figure the companies published. Campus points are town level where the street address isn't public.</p>
   <ul>${sources.map((s) => `<li><a href="${escapeHtml(s.url)}">${escapeHtml(s.name)}</a> (${escapeHtml(s.licence)}) · retrieved ${escapeHtml(s.retrieved)}</li>`).join("")}</ul>
-  <p>Campus list and coordinates: Epoch AI Frontier Data Centers (CC-BY 4.0). Gas and nuclear layer: EIA-860M planned and under-construction units (EIA status and plant_id preserved). Construction spend: Census C30 private data-centre series (SAAR). Quarterly issuer CapEx: SEC XBRL company facts. Baseline water stress: WRI Aqueduct 4.0 (max bws_score among watersheds in the site's US state). Curated pauses, nuclear deals and headline context stats are hand-entered with source URLs and confidence tags. The desk lens is a modelled eight-pod overlay: public list prices for GPU hours, NY4 colo, CME connectivity and CTA SIP, with labelled assumptions for utilisation, message count and pod shares.</p>
+  <p>Campus list, power and cost: Epoch AI Frontier Data Centers (CC-BY 4.0). Gas and nuclear layer: EIA-860M plants of 100 MW or more, planned and under construction (EIA status and plant_id kept). Construction spend: Census C30 private data-centre series (SAAR). Quarterly issuer CapEx: SEC XBRL company facts. Baseline water stress: WRI Aqueduct 4.0 (max bws_score among watersheds in the site's US state). Curated pauses, nuclear deals and headline context stats are hand-entered with source URLs and confidence tags. The desk lens is a modelled eight-pod overlay: public list prices for GPU hours, NY4 colo, CME connectivity and CTA SIP, with labelled assumptions for utilisation, message count and pod shares.</p>
   <p class="capex-micro">Generated ${escapeHtml(formatDate(generated))}. Analysis, not investment advice. Map imagery: NASA Black Marble night lights (NASA GIBS); state outlines from the US Census.</p>
 </div>`;
 }

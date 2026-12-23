@@ -1,22 +1,15 @@
 from __future__ import annotations
 
-import calendar
 import csv
 import re
 from pathlib import Path
 
-from capex.geo import geocode_address, round_coord
+from capex.geo import geocode_address, override_by_name, round_coord
 from capex.source_norm import normalize_site_sources
 
-STATUS_CONSTRUCTION = (
-    "construction",
-    "under construction",
-    "building",
-    "land clearing",
-    "excavation",
-)
-STATUS_OPERATING = ("operating", "operational", "complete", "completed", "online")
-STATUS_PAUSED = ("pause", "paused", "delay", "stalled")
+# Whole words only: free text also says things like "a 6-month delay after Building 4"
+# about buildings that do not exist yet, which is not a paused campus.
+PAUSED_RE = re.compile(r"\b(paused|stalled|halted|suspended|on hold)\b", re.I)
 
 
 def _strip_confidence(s: str) -> str:
@@ -30,9 +23,42 @@ def _parse_list_field(raw: str) -> list[str]:
     return [_strip_confidence(p) for p in parts if p.strip()]
 
 
+STATE_NAMES = {
+    "Arizona": "AZ",
+    "Mississippi": "MS",
+    "Nebraska": "NE",
+    "New Jersey": "NJ",
+}
+
+
 def state_from_address(address: str) -> str | None:
-    m = re.search(r",\s*([A-Z]{2})\s*(?:\d{5})?\s*$", address or "")
-    return m.group(1) if m else None
+    """Two-letter state from Epoch's free-text address, which has no fixed format."""
+    text = re.sub(r",?\s*USA\s*$", "", (address or "").strip())
+    m = re.search(r"\b([A-Z]{2}),?\s+\d{5}\b", text) or re.search(r",\s*([A-Z]{2})$", text)
+    if m:
+        return m.group(1)
+    return next((code for name, code in STATE_NAMES.items() if name in text), None)
+
+
+def locate(name: str, address: str, *, refresh: bool = False) -> tuple[str, float, float]:
+    """State and campus point. Raises instead of dropping a campus it cannot place."""
+    known = override_by_name(name)
+    if known:
+        return known
+    state = state_from_address(address)
+    coords = geocode_address(f"{address}, USA", refresh=refresh) if state else None
+    if not coords and state:
+        # Street not in OpenStreetMap: use the town, with its postcode when there is one.
+        town = re.sub(r",?\s*USA\s*$", "", address.strip()).split(",", 1)[-1].strip()
+        # A bare "WY 82007" is not a town, and OpenStreetMap guesses a wrong place for it.
+        if not re.fullmatch(r"[A-Z]{2}(,?\s+\d{5})?", town):
+            coords = geocode_address(f"{town}, USA", refresh=refresh)
+    if not state or not coords:
+        raise SystemExit(
+            f"cannot place {name!r} ({address!r}): add it to by_name in "
+            "curated/geocode_overrides.yaml"
+        )
+    return state, coords[0], coords[1]
 
 
 def slugify(name: str, state: str, address: str) -> str:
@@ -50,23 +76,33 @@ def slugify(name: str, state: str, address: str) -> str:
     return f"us-{state.lower()}-{part(place)}-{part(name)}"[:80]
 
 
-def _map_status(power_mw: float | None, timeline_status: str | None) -> str:
-    t = (timeline_status or "").lower()
-    if any(k in t for k in STATUS_PAUSED):
+def _map_status(operating_mw: int | None, note: str | None) -> str:
+    """Status from measured power first; the latest dated note decides what is not yet live."""
+    if operating_mw:
+        return "operating"
+    note = note or ""
+    if PAUSED_RE.search(note):
         return "paused"
-    if power_mw and power_mw > 50 and any(k in t for k in STATUS_OPERATING):
-        return "operating"
-    if any(k in t for k in STATUS_OPERATING) and power_mw and power_mw > 10:
-        return "operating"
-    if any(k in t for k in STATUS_CONSTRUCTION):
-        return "construction"
-    if "permit" in t:
-        return "permitted"
-    if power_mw and power_mw > 100:
-        return "operating"
-    if power_mw and power_mw > 0:
+    if note:
         return "construction"
     return "announced"
+
+
+def latest_row(rows: list[dict], *, cutoff: str) -> dict | None:
+    """Newest timeline row dated on or before the cutoff (rows after it are forecasts)."""
+    past = [r for r in rows if r.get("Date") and r["Date"][:10] <= cutoff[:10]]
+    return max(past, key=lambda r: r["Date"]) if past else None
+
+
+def _row_mw(row: dict | None) -> int | None:
+    if not row:
+        return None
+    try:
+        live = float(row.get("Buildings operational") or 0) > 0
+        mw = float(row.get("IT power (MW)") or 0)
+    except ValueError:
+        return None
+    return int(mw) or None if live else None
 
 
 def load_timelines(path: Path) -> dict[str, list[dict]]:
@@ -79,44 +115,10 @@ def load_timelines(path: Path) -> dict[str, list[dict]]:
     return by_name
 
 
-def _month_end(iso_date: str) -> str:
-    y, m, _ = iso_date.split("-")[:3]
-    last = calendar.monthrange(int(y), int(m))[1]
-    return f"{y}-{m}-{last:02d}"
-
-
-def _timeline_planned_metrics(
-    rows: list[dict], *, cutoff: str
-) -> tuple[int | None, float | None, int | None]:
-    """Epoch timeline backfill when the main CSV row has zero current MW/$ (cutoff YYYY-MM-DD)."""
-    ceiling = _month_end(cutoff[:10])
-    eligible = [r for r in rows if (r.get("Date") or "")[:10] <= ceiling] or rows
-    best_mw = 0.0
-    best_capex: float | None = None
-    best_operating = 0.0
-    for row in eligible:
-        try:
-            mw = float(row.get("IT power (MW)") or 0)
-        except ValueError:
-            mw = 0.0
-        try:
-            bld = float(row.get("Buildings operational") or 0)
-        except ValueError:
-            bld = 0.0
-        if mw >= best_mw:
-            best_mw = mw
-            try:
-                cap = float(row.get("Total capital cost (2025 USD billions)") or 0)
-                best_capex = round(cap, 2) if cap else None
-            except ValueError:
-                pass
-        if bld > 0 and mw > best_operating:
-            best_operating = mw
-    return (
-        int(best_mw) if best_mw > 0 else None,
-        best_capex,
-        int(best_operating) if best_operating > 0 else None,
-    )
+def full_build_mw(rows: list[dict], current: float | None) -> int | None:
+    """IT power once every building Epoch tracks is running, forecasts included."""
+    peak = max((float(r.get("IT power (MW)") or 0) for r in rows), default=0.0)
+    return int(max(peak, current or 0)) or None
 
 
 def _timeline_announce_operate(rows: list[dict]) -> tuple[str | None, str | None]:
@@ -153,43 +155,32 @@ def epoch_to_sites(
             if row.get("Country") != "United States":
                 continue
             address = row.get("Address") or ""
-            state = state_from_address(address)
-            if not state:
-                continue
             name = row.get("Name") or "Unknown"
-            coords = geocode_address(f"{address}, USA", refresh=refresh_geocode)
-            if not coords:
-                continue
-            lat, lon = round_coord(coords[0]), round_coord(coords[1])
+            state, lat, lon = locate(name, address, refresh=refresh_geocode)
+            lat, lon = round_coord(lat), round_coord(lon)
             try:
-                power = float(row.get("Current power (MW)") or 0) or None
+                current = float(row.get("Current power (MW)") or 0) or None
             except ValueError:
-                power = None
+                current = None
             try:
                 capex = float(row.get("Current total capital cost (2025 USD billions)") or 0)
                 capex = round(capex, 2) if capex else None
             except ValueError:
                 capex = None
             tl = timelines.get(name, [])
-            latest_status = tl[-1].get("Construction status") if tl else None
+            latest = latest_row(tl, cutoff=run_date)
             announced, first_power = _timeline_announce_operate(tl)
-            tl_mw, tl_capex, tl_operating = _timeline_planned_metrics(tl, cutoff=run_date)
-            if not power and tl_mw:
-                power = float(tl_mw)
-            if not capex and tl_capex:
-                capex = tl_capex
             owner = _strip_confidence(row.get("Owner") or "")
             users = _parse_list_field(row.get("Users") or "")
             sources = ["epoch"]
             sel = row.get("Selected Sources") or ""
             for link in re.findall(r"https?://[^\s\])>]+", sel):
                 sources.append(link.rstrip(".,)"))
-            status = _map_status(power, latest_status)
-            mw_operating: int | None = None
-            if power and status == "operating":
-                mw_operating = int(power)
-            elif tl_operating and status == "operating":
-                mw_operating = tl_operating
+            # No timeline: fall back to Epoch's own "current power" column.
+            mw_operating = _row_mw(latest) if tl else (int(current) if current else None)
+            status = _map_status(
+                mw_operating, latest.get("Construction status") if latest else None
+            )
             sources_norm = normalize_site_sources(list(dict.fromkeys(sources))[:12])
             sites.append(
                 {
@@ -202,10 +193,12 @@ def epoch_to_sites(
                     "tenants": users,
                     "tickers": [],
                     "status": status,
-                    "mw_planned": int(power) if power else None,
+                    "mw_planned": full_build_mw(tl, current),
                     "mw_operating": mw_operating,
                     "mw_basis": "it",
                     "capex_usd_bn": capex,
+                    # Epoch costs the whole campus: servers, building, cooling and power.
+                    "capex_scope": "full_stack_it",
                     "first_power": first_power,
                     "announced": announced,
                     "power": ["grid"],

@@ -17,7 +17,7 @@ const MASK = [
 	"#status-caption",
 	"#svc-rows",
 	"#how-it-works",
-	"#home-proof-map-panel",
+	".home-proof-map",
 	"time",
 	".hero-stat",
 	"#banner-fixture",

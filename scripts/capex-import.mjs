@@ -9,7 +9,8 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = path.join(ROOT, "capex/site-data");
 const DEST = path.join(ROOT, "content/capex");
-const FILES = ["capex-map.json", "capex-sites.csv", "DATA-DICTIONARY.md"];
+// DATA-DICTIONARY.md is edited in content/capex, so it is never copied back from here.
+const FILES = ["capex-map.json", "capex-sites.csv", "pipeline.json"];
 
 mkdirSync(DEST, { recursive: true });
 for (const f of FILES) {

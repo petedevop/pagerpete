@@ -78,6 +78,6 @@ entities:
   Bloom Energy:
     ticker: BE
     role: equipment
-  SpaceXAI:
-    ticker: null
-    role: null
+  SpaceXAI: # SpaceX absorbed xAI in February 2026 and listed on Nasdaq in June 2026.
+    ticker: SPCX
+    role: neocloud

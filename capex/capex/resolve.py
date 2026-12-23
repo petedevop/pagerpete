@@ -32,11 +32,12 @@ def merge_sites(
     for cur in curated_sites:
         cur_id = cur["id"]
         match_id: str | None = None
+        wanted = _norm_name(cur.get("match") or cur.get("name", ""))
         for sid, ep in by_id.items():
-            if _norm_name(ep.get("name", "")) == _norm_name(cur.get("name", "")):
+            if _norm_name(ep.get("name", "")) == wanted:
                 match_id = sid
                 break
-        if match_id is None:
+        if match_id is None and cur.get("lat") is not None:
             for sid, ep in by_id.items():
                 if _operator(ep) != _operator(cur) or not _operator(cur):
                     continue
@@ -53,7 +54,7 @@ def merge_sites(
         if match_id:
             merged = dict(by_id[match_id])
             for key, val in cur.items():
-                if key == "sources":
+                if key in ("sources", "match"):
                     continue
                 if val is None:
                     continue
@@ -71,6 +72,8 @@ def merge_sites(
         else:
             curated_only.append(cur)
             by_id[cur_id] = cur
+            if cur.get("lat") is None:
+                raise ValueError(f"curated site {cur_id} matches no Epoch campus")
             log.append(f"add curated: {cur_id} ({cur.get('name')})")
 
     return list(by_id.values()), log

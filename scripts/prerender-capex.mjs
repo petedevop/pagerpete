@@ -7,6 +7,7 @@ import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+	asOfHtml,
 	changesHtml,
 	constructionChartSvg,
 	contextCards,
@@ -25,13 +26,21 @@ import {
 	stressEventsHtml,
 	tickerExposureHtml,
 	top10Html,
-	waterRiskHtml,
 } from "../public/js/capex-render.js";
+import {
+	homeMapData,
+	homeRecordHtml,
+	homeStatsHtml,
+} from "./lib/capex-home.mjs";
+import { pipelineHtml } from "./lib/capex-pipeline.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PAGE = path.join(ROOT, "public/case-studies/ai-datacentres/index.html");
+const HOME = path.join(ROOT, "public/index.html");
+const DOTS_JSON = path.join(ROOT, "content/capex-dots.json");
 const SRC_DIR = path.join(ROOT, "content/capex");
 const DATA_JSON = path.join(SRC_DIR, "capex-map.json");
+const PIPELINE_JSON = path.join(SRC_DIR, "pipeline.json");
 const OUT_DATA = path.join(ROOT, "public/case-studies/ai-datacentres/data");
 
 /** @type {[string, (data: import("../public/js/capex-render.js").CapexMapData) => string][]} */
@@ -41,7 +50,7 @@ const SECTIONS = [
 	["CONTEXT_MONEY", (d) => contextCards(d, "money")],
 	["SEC_CAPEX", secCapexHtml],
 	["CONTEXT_GRID", (d) => contextCards(d, "grid")],
-	["WATER_RISK", waterRiskHtml],
+	["AS_OF", asOfHtml],
 	["FUNNEL", funnelHtml],
 	["SITES_INDEX", sitesIndexHtml],
 	["TOP10", top10Html],
@@ -55,15 +64,38 @@ const SECTIONS = [
 	["DOWNLOADS", downloadsHtml],
 	["DOMAIN_ARCH", () => domainArchitectureHtml()],
 	["METHODOLOGY", methodologyHtml],
+	[
+		"PIPELINE",
+		() => pipelineHtml(JSON.parse(readFileSync(PIPELINE_JSON, "utf8"))),
+	],
+];
+
+/** Homepage case study block: same data, so its figures cannot drift from the page it links to. */
+const HOME_SECTIONS = [
+	["HOME_RECORD", homeRecordHtml],
+	["HOME_STATS", homeStatsHtml],
 ];
 
 /**
  * @param {string} html
  * @param {import("../public/js/capex-render.js").CapexMapData} data
  */
-export function bake(html, data) {
+export function bakeHome(html, data) {
+	return bake(html, data, HOME_SECTIONS);
+}
+
+/** @param {import("../public/js/capex-render.js").CapexMapData} data */
+export function homeMapJson(data) {
+	return `${JSON.stringify(homeMapData(data, JSON.parse(readFileSync(DOTS_JSON, "utf8"))))}\n`;
+}
+
+/**
+ * @param {string} html
+ * @param {import("../public/js/capex-render.js").CapexMapData} data
+ */
+export function bake(html, data, sections = SECTIONS) {
 	let out = html;
-	for (const [key, render] of SECTIONS) {
+	for (const [key, render] of sections) {
 		const rx = new RegExp(
 			`(<!-- CAPEX:${key} -->)[\\s\\S]*?(<!-- /CAPEX:${key} -->)`,
 		);
@@ -84,14 +116,17 @@ export function syncDataFiles(data) {
 		path.join(OUT_DATA, "capex-globe.json"),
 		`${JSON.stringify(globe)}\n`,
 	);
+	writeFileSync(path.join(OUT_DATA, "home-map.json"), homeMapJson(data));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	const data = JSON.parse(readFileSync(DATA_JSON, "utf8"));
 	const html = readFileSync(PAGE, "utf8");
 	const baked = bake(html, data);
+	const home = readFileSync(HOME, "utf8");
+	const bakedHome = bakeHome(home, data);
 	if (process.argv.includes("--check")) {
-		if (baked !== html) {
+		if (baked !== html || bakedHome !== home) {
 			console.error(
 				"prerender-capex: page is out of date; run node scripts/prerender-capex.mjs",
 			);
@@ -104,8 +139,16 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 			console.error("prerender-capex: capex-globe.json is out of date");
 			process.exit(1);
 		}
+		if (
+			readFileSync(path.join(OUT_DATA, "home-map.json"), "utf8") !==
+			homeMapJson(data)
+		) {
+			console.error("prerender-capex: home-map.json is out of date");
+			process.exit(1);
+		}
 	} else {
 		writeFileSync(PAGE, baked);
+		writeFileSync(HOME, bakedHome);
 		syncDataFiles(data);
 	}
 }

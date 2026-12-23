@@ -8,7 +8,7 @@
   mw: 835
   kind: restart
   target: "2027"
-  url: https://blogs.microsoft.com/on-the-issues/2024/09/20/three-mile-island-crane-clean-energy-center/
+  url: https://www.constellationenergy.com/news/2024/Constellation-to-Launch-Crane-Clean-Energy-Center-Restoring-Jobs-and-Carbon-Free-Power-to-The-Grid.html
 
 - id: susquehanna-amzn
   name: Susquehanna nuclear site PPA (Talen–Amazon)
@@ -17,10 +17,10 @@
   lon: -76.15
   buyer: Amazon
   tickers: [AMZN, TLN]
-  mw: 960
+  mw: 1920
   kind: ppa
-  target: "2030s"
-  url: https://www.aboutamazon.com/news/aws/aws-talen-energy-nuclear-power-agreement
+  target: "2032"
+  url: https://www.world-nuclear-news.org/articles/new-supply-agreement-expands-talen-amazon-partnership
 
 - id: clinton-meta
   name: Clinton Clean Energy Center PPA (Constellation–Meta)
@@ -29,10 +29,10 @@
   lon: -88.83
   buyer: Meta
   tickers: [META, CEG]
-  mw: 1100
+  mw: 1121
   kind: ppa
-  target: "2030"
-  url: https://www.constellationenergy.com/newsroom/2024/meta-expands-nuclear-energy-purchases.html
+  target: "2027"
+  url: https://www.constellationenergy.com/news/2025/constellation-meta-sign-20-year-deal-for-clean-reliable-nuclear-energy-in-illinois.html
 
 - id: kairos-google
   name: Kairos Power SMR project (Google energy agreement)

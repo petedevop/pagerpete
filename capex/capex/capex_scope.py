@@ -9,7 +9,7 @@ def infer_capex_scope(site: dict) -> str:
         return explicit
 
     capex = site.get("capex_usd_bn")
-    mw = site.get("mw_planned")
+    mw = site.get("mw_operating")
     basis = site.get("mw_basis")
     dpm_m: float | None = None
     if capex and mw and basis != "facility":

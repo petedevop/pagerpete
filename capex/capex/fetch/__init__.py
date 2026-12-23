@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from capex.fetch import aqueduct, census_c30, eia860m, epoch, sec_xbrl
+from capex.fetch import aqueduct, census_c30, eia860m, epoch, pages, sec_xbrl
 
 FETCHERS = {
     "epoch": epoch.fetch,
@@ -8,6 +8,7 @@ FETCHERS = {
     "census_c30": census_c30.fetch,
     "sec_xbrl": sec_xbrl.fetch,
     "aqueduct": aqueduct.fetch,
+    "pages": pages.fetch,
 }
 
 

@@ -1,32 +1,20 @@
-# WGS84 centroids when Nominatim returns no match (campus/town level, not exact addresses).
-# Keys must match geocode_address normalisation (lower case, single spaces, ", usa" suffix).
-
-55001 larrison blvd, new carlisle, in 46552, usa:
-  lat: 41.7
-  lon: -86.51
-  source: https://epoch.ai/data/data-centers
-
-1 community cir, new albany, oh 43054, usa:
-  lat: 40.08
-  lon: -82.81
-  source: https://epoch.ai/data/data-centers
-
-984 county road 112, afton, tx 79220, usa:
-  lat: 29.55
-  lon: -95.45
-  source: https://investor.galaxy.com/news/news-details/2025/Galaxy-Announces-Third-Quarter-2025-Financial-Results/default.aspx
-
-10001 lima rd, claude, tx 79019, usa:
-  lat: 32.49
-  lon: -99.8
-  source: https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026008308
-
-1275 n community cir, eagle mountain, ut 84005, usa:
-  lat: 40.27
-  lon: -112.03
-  source: https://epoch.ai/data/data-centers
-
-652 e hyperscale way, eagle mountain, ut 84013, usa:
-  lat: 40.27
-  lon: -112.03
-  source: https://q.com/data-centers/eagle-mountain/
+# Campuses placed by hand: Epoch gives no address, or one OpenStreetMap cannot find or misplaces.
+# Points are the town or county the sources name, not exact addresses (WGS84).
+by_name:
+  Amazon Madison Mega Site: {state: MS, lat: 32.57, lon: -90.08} # Canton
+  Anthropic Barber Lake: {state: TX, lat: 32.39, lon: -100.86} # Colorado City
+  Anthropic River Bend: {state: LA, lat: 30.78, lon: -91.38} # St. Francisville
+  AWS New Albany: {state: OH, lat: 40.10, lon: -82.75} # New Albany
+  Coreweave Helios: {state: TX, lat: 33.77, lon: -100.81} # Afton
+  Goodnight: {state: TX, lat: 35.11, lon: -101.36} # Claude
+  Google Kansas City East: {state: MO, lat: 39.16, lon: -94.48} # Hunt Midwest Business Center
+  Google Mesa: {state: AZ, lat: 33.35, lon: -111.67} # Elliot Road and Sossaman Road
+  Google Storey County: {state: NV, lat: 39.55, lon: -119.45} # Tahoe Reno Industrial Center
+  Google Papillion: {state: NE, lat: 41.13, lon: -96.11} # Gold Coast Road
+  Meta Cheyenne: {state: WY, lat: 41.08, lon: -104.80} # South Cheyenne, 82007
+  OpenAI Stargate Michigan: {state: MI, lat: 42.13, lon: -83.86} # Saline Township
+  OpenAI Stargate Milam: {state: TX, lat: 30.79, lon: -96.98} # Milam County
+  OpenAI Stargate New Mexico: {state: NM, lat: 31.86, lon: -106.68} # Santa Teresa
+  OpenAI Stargate Shackelford: {state: TX, lat: 32.74, lon: -99.35} # Shackelford County
+  OpenAI Stargate Wisconsin: {state: WI, lat: 43.39, lon: -87.88} # Port Washington
+  Stream Phoenix: {state: AZ, lat: 33.42, lon: -112.36} # Goodyear

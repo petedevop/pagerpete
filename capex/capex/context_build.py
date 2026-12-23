@@ -1,6 +1,36 @@
 from __future__ import annotations
 
-from capex.eia_parse import CONSTRUCTION_STATUS, PLANNED_STATUS
+import csv
+from pathlib import Path
+
+
+def epoch_world_cards(path: Path) -> list[dict]:
+    """World totals for scale, counted from the same Epoch file as the map."""
+    with path.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    mw = sum(float(r.get("Current power (MW)") or 0) for r in rows)
+    common = {
+        "group": "grid",
+        "date": path.parent.name,
+        "url": "https://epoch.ai/data/data-centers",
+        "confidence": "primary",
+    }
+    return [
+        {
+            "id": "epoch-sites-covered",
+            "label": "AI data centres Epoch tracks worldwide",
+            "value": len(rows),
+            "unit": "sites",
+            **common,
+        },
+        {
+            "id": "epoch-it-power",
+            "label": "IT power live at those sites worldwide",
+            "value": round(mw / 1000, 1),
+            "unit": "GW",
+            **common,
+        },
+    ]
 
 
 def _eia_gas_nuclear_gw(generators: list[dict], *, near_only: bool = True) -> dict[str, float]:
@@ -64,32 +94,28 @@ def merge_context(
             if c.get("id") == "census-dc-spend-oct26":
                 parts = []
                 if mom_pct is not None:
-                    parts.append(f"MoM {mom_pct:+.1f}%")
+                    parts.append(f"{mom_pct:+.1f}% on the month")
                 if yoy_pct is not None:
-                    parts.append(f"YoY {yoy_pct:+.1f}%")
-                c["body"] = "; ".join(parts) if parts else None
+                    parts.append(f"{yoy_pct:+.1f}% on the year")
+                c["body"] = ", ".join(parts) if parts else None
                 c["value"] = latest["usd_bn"]
                 c["date"] = f"{latest['month']}-01"
 
     if generators:
         eia = _eia_gas_nuclear_gw(generators)
-        uc = ",".join(sorted(CONSTRUCTION_STATUS))
-        pl = ",".join(sorted(PLANNED_STATUS))
-        status_note = f"EIA status UC: {uc}; planned: {pl}"
         cards.append(
             {
                 "id": "eia-near-gas-nuclear",
                 "group": "grid",
-                "label": "Gas & nuclear GW within 50 km of mapped campuses (EIA-860M)",
-                "value": eia["gas_construction_gw"] + eia["nuclear_uc_gw"],
+                "label": "New gas generation within 50 km of a mapped campus (EIA-860M)",
+                "value": round(eia["gas_planned_gw"] + eia["gas_construction_gw"], 2),
                 "unit": "GW",
                 "date": eia_retrieved,
                 "url": "https://www.eia.gov/electricity/data/eia860m/",
                 "confidence": "primary",
                 "body": (
-                    f"Gas under construction {eia['gas_construction_gw']} GW; gas planned "
-                    f"{eia['gas_planned_gw']} GW; nuclear planned/UC {eia['nuclear_uc_gw']} GW. "
-                    f"{status_note}."
+                    f"{eia['gas_construction_gw']} GW under construction, "
+                    f"{eia['gas_planned_gw']} GW planned. Plants of 100 MW or more."
                 ),
             }
         )

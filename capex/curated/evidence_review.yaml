@@ -1,0 +1,18 @@
+# Power figures the crawler found beside a campus name, within 10% of ours. The passage behind
+# each one has been read. Only `accept` counts; a new proposal counts for nothing until reviewed.
+us-tx-denton-coreweave-denton-tx: {verdict: accept}
+us-va-sandston-qts-richmond-1: {verdict: accept}
+us-va-sandston-qts-richmond-3: {verdict: accept}
+us-nd-ellendale-coreweave: {verdict: accept}
+us-nc-marble-coreweave-marble-nc: {verdict: accept}
+us-nj-nj-microsoft-nebius-new-jersey: {verdict: accept}
+us-tx-san-antonio-vantage-tx1: {verdict: accept}
+us-tx-abernathy-anthropic-abernathy: {verdict: accept}
+us-la-st-francisville-anthropic-river-bend: {verdict: accept}
+us-pa-lancaster-coreweave-lancaster-greenfield-site: {verdict: accept}
+us-ia-ia-google-cedar-rapids: {verdict: accept}
+us-mi-mi-openai-stargate-michigan: {verdict: accept}
+us-ia-cumming-microsoft-project-osmium: {verdict: reject, why: The figure is for Project Ginger West}
+us-ga-dalton-coreweave-dalton-1-2: {verdict: reject, why: "The figure is for Auburn, Alabama"}
+us-tx-tx-anthropic-barber-lake: {verdict: reject, why: The figure is for a site in Cotulla}
+us-tx-abilene-openai-stargate-shackelford: {verdict: reject, why: The figure covers two other sites}

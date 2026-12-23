@@ -13,8 +13,12 @@
   text-align: left;
 }
 
-.page-capex {
+/* One palette for map, bars and chips: amber is live, white is being built, red is flagged. */
+.page-capex.page-shell {
   color-scheme: dark;
+  accent-color: var(--accent);
+  --status-ok: var(--accent-dark);
+  --status-warn: var(--n-0);
 }
 
 /* Keep contrast when the OS prefers light: map and HUD stay on dark tokens. */
@@ -25,9 +29,10 @@
     --text: var(--n-0);
     --text-muted: var(--n-300);
     --hairline: rgba(255, 255, 255, 0.12);
+    --hairline-strong: rgba(255, 255, 255, 0.2);
+    --surface-raised: color-mix(in srgb, var(--n-800) 94%, var(--n-0));
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 30px 80px -30px rgba(0, 0, 0, 0.8);
     --accent: var(--accent-dark);
-    --status-ok: var(--ok-dark);
-    --status-warn: var(--warn-dark);
     --status-crit: var(--crit-dark);
     --focus-ring: 2px solid var(--accent-dark);
   }
@@ -46,14 +51,6 @@
 
 .capex-as-of {
   margin-block-end: var(--space-1);
-}
-
-.capex-hook {
-  font-family: var(--font-display);
-  font-size: var(--text-l);
-  line-height: var(--leading-tight);
-  color: var(--text);
-  margin-block: var(--space-2);
 }
 
 .capex-lede {
@@ -84,13 +81,8 @@
   border-color: color-mix(in srgb, var(--accent) 45%, var(--hairline));
 }
 
-.capex-tile--lead {
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--hairline));
-  background: color-mix(in srgb, var(--surface) 78%, var(--accent) 22%);
-}
-
 .capex-tile-link {
-  display: inline-block;
+  display: block;
   margin-block-start: var(--space-1);
   font-family: var(--font-meta);
   font-size: var(--text-micro);
@@ -139,9 +131,9 @@
 
 .capex-globe-box {
   position: relative;
+  box-shadow: var(--shadow-card);
+  outline: 1px solid var(--hairline);
   aspect-ratio: 16 / 10;
-  background: radial-gradient(ellipse at 50% 60%, color-mix(in srgb, var(--n-1000) 80%, var(--accent-dark) 20%), var(--n-1000) 70%);
-  border: 1px solid var(--hairline);
   margin-block: var(--space-3) 0;
   margin-inline: calc(50% - min(50vw - var(--space-2), 38rem));
   border-radius: var(--radius-xs);
@@ -305,31 +297,36 @@
 
 .capex-tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-m);
+  background: linear-gradient(160deg, var(--surface-raised), var(--surface));
+  box-shadow: var(--shadow-card);
 }
 
 .capex-tile {
-  padding: var(--space-2);
-  border: 1px solid var(--hairline);
-  background: color-mix(in srgb, var(--surface) 88%, var(--text) 12%);
+  padding: var(--space-3) var(--space-2);
 }
 
 .capex-tile-k {
   display: block;
-  font-family: var(--font-meta);
-  font-size: var(--text-micro);
-  letter-spacing: var(--tracking-meta);
+  font-size: var(--text-meta);
   color: var(--text-muted);
-  text-transform: uppercase;
 }
 
 .capex-tile-v {
-  font-family: var(--font-meta);
-  font-size: var(--text-l);
+  display: block;
+  margin-block: var(--space-0_5);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
   font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-display);
   color: var(--text);
   line-height: var(--leading-tight);
+}
+
+.capex-tile:first-child .capex-tile-v {
+  color: var(--accent);
 }
 
 .capex-context-grid,
@@ -343,17 +340,21 @@
 .capex-spotlight {
   padding: var(--space-2);
   border: 1px solid var(--hairline);
+  border-radius: var(--radius-s);
   background: var(--surface);
 }
 
 .capex-context-metric {
-  font-family: var(--font-meta);
+  margin-block: 0 var(--space-1);
+  font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
-  font-size: var(--text-body);
-  color: var(--accent);
+  font-size: var(--text-l);
+  line-height: var(--leading-tight);
+  color: var(--text);
 }
 
 .capex-context-title {
+  font-family: var(--font-body);
   font-size: var(--text-meta);
   font-weight: 600;
   line-height: var(--leading-tight);
@@ -372,94 +373,122 @@
   color: var(--text-muted);
 }
 
+.capex-tile .capex-micro {
+  display: block;
+  line-height: var(--leading-tight);
+}
+
 .capex-tone-status-ok { color: var(--status-ok); }
 .capex-tone-status-warn { color: var(--status-warn); }
 .capex-tone-status-crit { color: var(--status-crit); }
-.capex-tone-accent { color: var(--accent); }
+.capex-tone-accent { color: var(--text-muted); }
 .capex-tone-text-muted { color: var(--text-muted); }
 
-.capex-funnel-row,
-.capex-secured-row {
-  display: grid;
-  grid-template-columns: 7rem 1fr auto;
-  gap: var(--space-1);
-  align-items: end;
-  margin-block-end: var(--space-1);
+/* Power bars: amber is live, the paler length is the full build-out. */
+.capex-build-bar {
+  display: block;
+  width: 100%;
+  height: 2.5rem;
+  border-radius: var(--radius-s);
+  box-shadow: 0 0 40px -12px var(--accent);
 }
 
-button.capex-funnel-label {
-  font: inherit;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  text-align: left;
+.capex-build-bar .is-live,
+.capex-power-bar .is-live {
+  fill: var(--accent);
+}
+
+.capex-build-bar .is-growing { fill: color-mix(in srgb, var(--n-0) 62%, var(--n-1000)); }
+.capex-build-bar .is-dark { fill: color-mix(in srgb, var(--n-0) 26%, var(--n-1000)); }
+.capex-power-bar .is-full { fill: color-mix(in srgb, var(--n-0) 24%, var(--n-1000)); }
+
+.capex-funnel ul,
+.capex-power {
+  margin: var(--space-2) 0 0;
   padding: 0;
-  text-transform: lowercase;
+  list-style: none;
 }
 
-button.capex-funnel-label:hover,
-button.capex-funnel-label:focus-visible {
+.capex-funnel li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1);
+  padding-block: var(--space-1);
+}
+
+.capex-funnel li::before {
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+}
+
+.capex-funnel li.is-growing::before { background: color-mix(in srgb, var(--n-0) 62%, var(--n-1000)); }
+.capex-funnel li.is-dark::before { background: color-mix(in srgb, var(--n-0) 26%, var(--n-1000)); }
+
+.capex-funnel strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.capex-funnel-label,
+.capex-power-key {
+  min-height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
   text-decoration: underline;
+  text-decoration-color: var(--hairline-strong);
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.capex-funnel-label:hover,
+.capex-power-key:hover {
+  color: var(--accent);
+}
+
+.capex-funnel-label:focus-visible,
+.capex-power-key:focus-visible {
   outline: var(--focus-ring);
   outline-offset: 2px;
 }
 
-@media (min-width: 42rem) {
-  .capex-funnel {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
-    gap: var(--space-2);
-    align-items: end;
-  }
-
-  .capex-funnel-row {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-  }
-
-  .capex-funnel-meta {
-    font-size: var(--text-micro);
-  }
+.capex-power li {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) 14rem;
+  gap: var(--space-2);
+  align-items: center;
+  padding-block: var(--space-0_5);
+  font-size: var(--text-meta);
 }
 
-.capex-spotlight {
-  border-inline-start: 3px solid color-mix(in srgb, var(--accent) 70%, transparent);
+.capex-power-meta {
+  font-variant-numeric: tabular-nums;
 }
 
-.capex-funnel-bar-svg,
-.capex-secured-bar-svg {
+.capex-power-bar {
   display: block;
+  width: 100%;
+  min-width: 6rem;
+  height: 0.75rem;
+  border-radius: var(--radius-xs);
 }
 
-.capex-funnel-bar,
-.capex-bar.secured,
-.capex-bar.pipeline,
-.capex-bar.live {
-  fill: currentColor;
-}
+@media (max-width: 40rem) {
+  .capex-power li {
+    grid-template-columns: 4rem minmax(0, 1fr);
+  }
 
-.capex-tone-status-ok .capex-funnel-bar,
-rect.capex-funnel-bar.capex-tone-status-ok {
-  fill: var(--status-ok);
+  .capex-power-bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
 }
-
-.capex-funnel-row .capex-tone-status-ok,
-rect.capex-funnel-bar.capex-tone-status-warn {
-  fill: var(--status-warn);
-}
-
-rect.capex-funnel-bar.capex-tone-status-crit {
-  fill: var(--status-crit);
-}
-
-rect.capex-funnel-bar.capex-tone-accent {
-  fill: var(--accent);
-}
-
-.capex-bar.secured { fill: var(--status-ok); }
-.capex-bar.pipeline { fill: var(--status-warn); }
-.capex-bar.live { fill: var(--accent); }
 
 .capex-table {
   width: 100%;
@@ -558,7 +587,7 @@ rect.capex-funnel-bar.capex-tone-accent {
   transition: fill 120ms ease;
 }
 
-.capex-spend-bar.is-active {
+.capex-spend-bar:hover {
   fill: var(--accent);
 }
 
@@ -618,6 +647,12 @@ rect.capex-funnel-bar.capex-tone-accent {
   margin: 0;
 }
 
+.capex-context-body {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-meta);
+}
+
 .capex-context-note {
   color: var(--text-muted);
   margin: 0 0 var(--space-1);
@@ -642,5 +677,234 @@ rect.capex-funnel-bar.capex-tone-accent {
   .page-capex .site-header nav a[href="/"],
   .page-capex .site-header nav a[aria-current="page"] {
     display: none;
+  }
+}
+
+/* Same header as the homepage: display brand on the left, links and the call to action on the right. */
+.page-capex .site-header {
+  justify-content: space-between;
+}
+
+.page-capex .site-brand {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  letter-spacing: var(--tracking-display);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.page-capex .site-brand:hover,
+.page-capex .site-brand:focus-visible {
+  color: var(--accent);
+}
+
+.page-capex .site-header nav a[href="/#page"] {
+  padding: var(--space-0_5) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Reference material stays on the page, folded, so the story reads first. */
+.capex-fold > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding-inline: var(--space-2);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-s);
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  cursor: pointer;
+  list-style: none;
+}
+
+.capex-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.capex-fold > summary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.capex-fold > summary:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.capex-fold[open] > summary {
+  margin-block-end: var(--space-2);
+}
+
+/* Buttons on this page behave like keys: a lit top edge, and they go down when pressed. */
+.capex-map-btn,
+.capex-globe-btn,
+.capex-link-btn,
+.capex-fold > summary {
+  min-height: 2rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-s);
+  background: linear-gradient(var(--surface-raised), var(--surface));
+  box-shadow: 0 1px 0 var(--hairline) inset, 0 2px 0 var(--hairline-strong);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-emphasis), box-shadow var(--dur-fast) var(--ease-emphasis);
+}
+
+:is(.capex-map-btn, .capex-globe-btn, .capex-link-btn):hover {
+  border-color: var(--accent);
+}
+
+:is(.capex-map-btn, .capex-globe-btn, .capex-link-btn, .capex-fold > summary):active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--hairline) inset;
+}
+
+.capex-map-card {
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.capex-map-btn, .capex-globe-btn, .capex-link-btn, .capex-fold > summary) {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:has(.page-capex) {
+    scroll-behavior: smooth;
+  }
+}
+
+.capex-spotlights {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+.capex-top10 td:not(:first-child) {
+  white-space: nowrap;
+}
+
+/* The pipeline is one lit panel: a row per stage, in the order they run. */
+.capex-stages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-m);
+  background: linear-gradient(160deg, var(--surface-raised), var(--surface));
+  box-shadow: var(--shadow-card);
+}
+
+.capex-stages > li + li {
+  border-block-start: 1px solid var(--hairline-strong);
+}
+
+.capex-stage > summary {
+  display: grid;
+  grid-template-columns: 4.5rem 8.5rem minmax(0, 1fr) 1rem;
+  gap: var(--space-2);
+  align-items: baseline;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-m);
+  cursor: pointer;
+  list-style: none;
+}
+
+.capex-stage > summary::-webkit-details-marker {
+  display: none;
+}
+
+.capex-stage > summary::after {
+  content: "+";
+  color: var(--text-muted);
+  text-align: end;
+}
+
+.capex-stage[open] > summary::after {
+  content: "\2212";
+}
+
+.capex-stage > summary:hover .capex-stage-big {
+  color: var(--accent);
+}
+
+.capex-stage > summary:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.capex-stage[open] .capex-stage-big {
+  color: var(--accent);
+}
+
+.capex-stage-big {
+  font-family: var(--font-display);
+  font-size: var(--text-l);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+}
+
+.capex-stage-line,
+.capex-stage-body p,
+.capex-trace dt {
+  color: var(--text-muted);
+}
+
+.capex-stage-body {
+  padding: 0 var(--space-3) var(--space-2);
+  font-size: var(--text-meta);
+}
+
+.capex-stage-body td {
+  vertical-align: top;
+}
+
+.capex-trace {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-3);
+}
+
+.capex-trace h4 {
+  margin: 0 0 var(--space-1);
+  padding-block-end: var(--space-1);
+  border-block-end: 2px solid var(--hairline-strong);
+  font-size: var(--text-meta);
+}
+
+.capex-trace section:last-child h4 {
+  border-color: var(--accent);
+}
+
+.capex-trace dl {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-meta);
+  font-size: var(--text-micro);
+}
+
+.capex-trace dl > div {
+  padding-block: var(--space-0_5);
+}
+
+.capex-trace dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 40rem) {
+  .capex-stage > summary {
+    grid-template-columns: minmax(0, 1fr) auto 1rem;
+    padding-inline: var(--space-2);
+  }
+
+  .capex-stage-line {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .capex-stage-body {
+    padding-inline: var(--space-2);
   }
 }

@@ -31,8 +31,7 @@
   <link rel="stylesheet" href="/css/tokens.css?v=bd4def54ecf7">
   <link rel="stylesheet" href="/css/site.css?v=9d8ad6275057">
   <link rel="stylesheet" href="/css/home.css?v=df940bcd4728">
-  <link rel="stylesheet" href="/css/training.css?v=d0701caa1750">
-  <link id="home-capex-css-href" rel="prefetch" as="style" href="/css/capex.css?v=cd91b861f3f1">
+  <link rel="stylesheet" href="/css/training.css?v=520891ef0910">
 </head>
 <body class="page-home page-shell page-training">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -202,34 +201,49 @@
     <section id="case-study" class="scene scene-services home-proof" aria-labelledby="case-study-title">
       <div class="services-wrap">
         <div class="services-chapter services-chapter--proof">
-        <h2 id="case-study-title" class="services-subtitle">US AI Data Centre Capex · Case Study</h2>
-        <ul class="home-proof-stats" aria-label="Headline case study figures">
-          <li><span class="home-proof-stat-v">41</span> US campuses</li>
-          <li><span class="home-proof-stat-v">9.19 GW</span> IT tracked</li>
-          <li><span class="home-proof-stat-v">132</span> SEC quarterly CapEx rows</li>
-          <li><span class="home-proof-stat-v">41/41</span> WRI Aqueduct high stress</li>
-          <li>JSON &amp; CSV downloads</li>
-        </ul>
-        <figure class="home-proof-figure">
-          <img class="home-proof-poster" src="/img/capex/globe-poster.webp" width="800" height="500" loading="lazy" decoding="async" alt="Night-time map of the United States with a column of light on each sourced AI data centre campus.">
-        </figure>
-        <p class="home-proof-actions">
-          <button type="button" class="btn btn-primary" id="home-explore-map">Explore interactive map</button>
-          <a class="btn" href="/case-studies/ai-datacentres/">Read the case study</a>
-        </p>
-        <div id="home-proof-map-panel" class="home-proof-map-panel" hidden>
-          <div class="capex-globe-box home-proof-globe-box">
-            <img class="capex-globe-poster" src="/img/capex/globe-poster.webp" width="800" height="500" decoding="async" alt="" aria-hidden="true">
-            <div id="capex-globe-mount" data-globe-json="/case-studies/ai-datacentres/data/capex-globe.json" aria-label="Interactive 3D map of US data centre campuses"></div>
+        <h2 id="case-study-title" class="services-subtitle">A Feed I Built: US AI Data Centres</h2>
+        <p class="td-lede">Every beam is a campus: solid where the power is on, faint where it&rsquo;s still being built. I crawled the permits, filings and announcements behind them, joined four public datasets and checked every row, with its sources&nbsp;attached.</p>
+        <div id="home-proof" class="home-proof-stage" data-proof-src="/case-studies/ai-datacentres/data/home-map.json">
+          <div class="home-proof-map">
+            <picture>
+              <source srcset="/img/capex/home-map-light.webp" media="(prefers-color-scheme: light)">
+              <img class="home-proof-poster" src="/img/capex/home-map-dark.webp" width="900" height="500" loading="lazy" decoding="async" alt="Map of the United States drawn in dots, with a beam of light on each AI data centre campus. Taller beams draw more power.">
+            </picture>
+            <canvas class="home-proof-canvas" aria-hidden="true"></canvas>
           </div>
-          <p class="home-proof-map-links meta">
-            <a href="/case-studies/ai-datacentres/">Full case study</a>
-            <span class="footer-sep" aria-hidden="true">·</span>
-            <a href="/case-studies/ai-datacentres/data/capex-map.json" download>capex-map.json</a>
-            <span class="footer-sep" aria-hidden="true">·</span>
-            <a href="/case-studies/ai-datacentres/data/capex-sites.csv" download>capex-sites.csv</a>
-          </p>
+          <div class="home-proof-side">
+            <div class="home-proof-record">
+            <!-- CAPEX:HOME_RECORD -->
+            <h3>Colossus 2</h3>
+            <p class="home-proof-power"><strong>1.2 GW</strong> <span>live of 1.8 GW</span></p>
+            <progress class="home-proof-meter" max="1776" value="1246" aria-label="Live share of full build-out"></progress>
+            <dl>
+              <div><dt>operator</dt><dd>SpaceXAI</dd></div>
+              <div><dt>state</dt><dd>TN</dd></div>
+              <div><dt>spent so far</dt><dd>$47.2B</dd></div>
+              <div><dt>ticker</dt><dd>SPCX</dd></div>
+              <div><dt>sources</dt><dd>4 on file</dd></div>
+            </dl>
+<!-- /CAPEX:HOME_RECORD -->
+            </div>
+            <div class="home-proof-controls" role="group" aria-label="Browse campuses">
+              <button type="button" class="home-proof-btn" aria-label="Previous campus">Previous</button>
+              <button type="button" class="home-proof-btn">Pause</button>
+              <button type="button" class="home-proof-btn" aria-label="Next campus">Next</button>
+            </div>
+          </div>
         </div>
+        <ul class="home-proof-stats" aria-label="Headline case study figures">
+          <!-- CAPEX:HOME_STATS -->
+          <li><span class="home-proof-stat-v">79</span> US campuses mapped</li>
+          <li><span class="home-proof-stat-v">13.6 GW</span> live, of 35.0 GW planned</li>
+          <li><span class="home-proof-stat-v">$202B</span> hyperscaler capex, Q3 2026</li>
+<!-- /CAPEX:HOME_STATS -->
+        </ul>
+        <p class="home-proof-actions">
+          <a class="btn btn-primary" href="/case-studies/ai-datacentres/">Explore the Case Study</a>
+          <a class="btn" href="#page">Ask for One Like It</a>
+        </p>
         </div>
       </div>
     </section>
@@ -333,6 +347,6 @@
   <script type="module" src="/js/tap.js?v=278bd7c9ef38"></script>
   <script type="module" src="/js/payments-tip.js?v=52908e40e4b7"></script>
   <script type="module" src="/js/training.js?v=84f262c970af"></script>
-  <script type="module" src="/js/home-capex-globe.js?v=c3e3c2e890b4"></script>
+  <script type="module" src="/js/home-proof.js?v=84371e98f129"></script>
 </body>
 </html>

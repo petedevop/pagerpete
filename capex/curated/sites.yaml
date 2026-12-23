@@ -1,16 +1,10 @@
-# Curated US mega campuses — merges with Epoch by name or within 25 km.
-# Coordinates are town/campus centroids (WGS84, ~2 dp), not exact addresses.
+# Extra facts for Epoch campuses: power, financing, tenants and sources.
+# Epoch owns place, power, cost and status. Do not repeat those here: hand-typed copies go stale.
+# `match` is the Epoch name, when ours is different.
 - id: us-tx-abilene-stargate
   name: OpenAI Stargate Abilene
-  state: TX
-  lat: 32.45
-  lon: -99.73
   operator: Oracle
   tenants: [OpenAI]
-  status: construction
-  mw_planned: 824
-  mw_basis: it
-  capex_usd_bn: 40
   power: [grid, gas_onsite]
   financing: [project_debt, lease]
   sources:
@@ -19,16 +13,9 @@
 
 - id: us-nm-dona-ana-jupiter
   name: Project Jupiter
-  state: NM
-  lat: 32.35
-  lon: -106.76
+  match: OpenAI Stargate New Mexico
   operator: Oracle
   tenants: [OpenAI]
-  tickers: [ORCL, BE]
-  status: construction
-  mw_planned: 2450
-  mw_basis: facility
-  capex_usd_bn: 18
   power: [fuel_cell, gas_onsite]
   financing: [project_debt, private_credit]
   sources:
@@ -36,15 +23,8 @@
 
 - id: us-la-richland-meta-hyperion
   name: Meta Hyperion
-  state: LA
-  lat: 32.45
-  lon: -91.55
   operator: Meta
   tenants: [Meta]
-  status: construction
-  mw_planned: 2200
-  mw_basis: facility
-  capex_usd_bn: 42.31
   power: [grid, solar_storage]
   financing: [balance_sheet]
   sources:
@@ -53,14 +33,7 @@
 
 - id: us-oh-new-albany-prometheus
   name: Meta Prometheus
-  state: OH
-  lat: 40.08
-  lon: -82.81
   operator: Meta
-  status: construction
-  mw_planned: 833
-  mw_basis: it
-  capex_usd_bn: 12.6
   power: [grid]
   financing: [balance_sheet]
   sources:
@@ -68,31 +41,14 @@
 
 - id: us-tn-memphis-colossus-2
   name: Colossus 2
-  state: TN
-  lat: 35.12
-  lon: -89.97
   operator: SpaceXAI
-  status: construction
-  mw_planned: 1246
-  mw_basis: it
-  capex_usd_bn: 47.2
   power: [grid, gas_onsite]
   financing: [balance_sheet, vendor]
-  sources:
-    - https://www.wsj.com/tech/elon-musk-xai-memphis-tennessee-power-dec4c70d
 
 - id: us-in-new-carlisle-rainier
   name: Anthropic-Amazon New Carlisle
-  state: IN
-  lat: 41.70
-  lon: -86.51
   operator: Amazon
   tenants: [Anthropic]
-  status: construction
-  mw_planned: 1037
-  mw_operating: 1037
-  mw_basis: it
-  capex_usd_bn: 39.28
   power: [grid]
   financing: [balance_sheet]
   sources:
@@ -100,29 +56,15 @@
     - https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster
 
 - id: us-wi-mount-pleasant-fairwater
-  name: Microsoft Fairwater
-  state: WI
-  lat: 42.70
-  lon: -87.86
+  name: Microsoft Fairwater Wisconsin
   operator: Microsoft
   tenants: [OpenAI]
-  status: announced
-  mw_planned: 1200
-  mw_basis: facility
   power: [grid, nuclear_ppa]
   financing: [balance_sheet]
-  sources:
-    - https://blogs.microsoft.com/on-the-issues/2025/07/01/fairwater-ai-datacenter-wisconsin/
 
 - id: us-nd-ellendale-coreweave
   name: CoreWeave Ellendale ND
-  state: ND
-  lat: 46.36
-  lon: -98.53
   operator: CoreWeave
-  status: construction
-  mw_planned: 250
-  mw_basis: facility
   power: [grid]
   financing: [lease]
   sources:
@@ -130,14 +72,8 @@
 
 - id: us-ny-lake-mariner-terawulf
   name: Anthropic Lake Mariner
-  state: NY
-  lat: 42.63
-  lon: -79.04
   operator: TeraWulf
   tenants: [Anthropic]
-  status: construction
-  mw_planned: 210
-  mw_basis: it
   power: [grid, nuclear_ppa]
   financing: [lease]
   sources:
@@ -147,10 +83,6 @@
   name: Crusoe Abilene Expansion
   operator: Crusoe
   tenants: [Microsoft]
-  status: construction
-  mw_planned: 336
-  mw_basis: it
-  capex_usd_bn: 12.73
   sources:
     - https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026008308
 
@@ -158,22 +90,12 @@
   name: CoreWeave Lancaster Greenfield site
   operator: CoreWeave
   tenants: [OpenAI]
-  status: construction
-  mw_planned: 92
-  mw_basis: it
-  capex_usd_bn: 6
   sources:
     - https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Multi-Billion-Dollar-Commitment-to-AI-Infrastructure-in-Pennsylvania/default.aspx
 
 - id: us-tx-helios-galaxy
   name: Coreweave Helios
-  state: TX
-  lat: 29.55
-  lon: -95.45
   operator: CoreWeave
-  status: construction
-  mw_planned: 132
-  mw_basis: it
   power: [grid]
   financing: [project_debt]
   sources:

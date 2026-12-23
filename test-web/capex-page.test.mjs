@@ -3,8 +3,14 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
+import { computeHeadlineTiles } from "../public/js/capex-compute.js";
 import { globeTrimData } from "../public/js/capex-render.js";
-import { bake, syncDataFiles } from "../scripts/prerender-capex.mjs";
+import {
+	bake,
+	bakeHome,
+	homeMapJson,
+	syncDataFiles,
+} from "../scripts/prerender-capex.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PAGE = path.join(ROOT, "public/case-studies/ai-datacentres/index.html");
@@ -66,5 +72,30 @@ describe("capex case study page", () => {
 		);
 		const want = `${JSON.stringify(globeTrimData(data))}\n`;
 		assert.equal(readFileSync(globePath, "utf8"), want);
+	});
+
+	it("hand-written descriptions match the data", () => {
+		const t = computeHeadlineTiles(data);
+		const facts = [
+			`${t.siteCount} (US )?campuses`,
+			`\\$${Math.round(t.totalCapexBn)}bn`,
+			`${(t.operatingMw / 1000).toFixed(1)} GW live of ${(t.plannedMw / 1000).toFixed(1)} GW planned`,
+		];
+		const metas = [
+			...html.matchAll(/<meta (?:name|property)="[a-z:]*description"[^>]*>/g),
+		].map((m) => m[0]);
+		assert.equal(metas.length, 3);
+		for (const meta of metas)
+			for (const f of facts) assert.match(meta, new RegExp(f));
+	});
+
+	it("homepage figures, record and map file are current", () => {
+		const home = readFileSync(path.join(ROOT, "public/index.html"), "utf8");
+		assert.equal(bakeHome(home, data), home);
+		const map = path.join(
+			ROOT,
+			"public/case-studies/ai-datacentres/data/home-map.json",
+		);
+		assert.equal(readFileSync(map, "utf8"), homeMapJson(data));
 	});
 });

@@ -122,7 +122,7 @@
   contracted_mw: null
   live_mw: null
   as_of: "2025-09-30"
-  url: https://www.riotplatforms.com/investors/sec-filings
+  url: https://www.riotplatforms.com/overview/investors/
   confidence: primary
 
 - ticker: CLSK
@@ -140,5 +140,5 @@
   contracted_mw: null
   live_mw: null
   as_of: "2025-09-30"
-  url: https://ir.mara.com/financial-information/sec-filings
+  url: https://ir.mara.com/sec-filings
   confidence: primary

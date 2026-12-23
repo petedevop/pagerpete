@@ -15,10 +15,10 @@
 				"#compose-form",
 				"#compose-service",
 				"a[href='/case-studies/ai-datacentres/']",
-				".home-proof-actions :is(#home-explore-map, a.btn-primary[href='/case-studies/ai-datacentres/'])"
+				".home-proof-actions a.btn-primary[href='/case-studies/ai-datacentres/']"
 			],
 			"inventory": {
-				"button button#home-explore-map": "home-capex.spec.mjs",
+				"button button.home-proof-btn": "home-capex.spec.mjs",
 				"button button#any-data-tip-btn": "tooltips.spec.mjs",
 				"button button#compose-send": "messages.spec.mjs",
 				"button button#delivery-tip-btn": "tooltips.spec.mjs",
@@ -50,6 +50,7 @@
 				"button button.capex-map-btn": "capex.spec.mjs",
 				"button button.capex-map-label": "capex.spec.mjs",
 				"button button.capex-funnel-label": "capex.spec.mjs",
+				"button button.capex-power-key": "capex.spec.mjs",
 				"field input#capex-layer-gas": "capex.spec.mjs",
 				"field input#capex-layer-nuclear": "capex.spec.mjs",
 				"field input#capex-filter-troubled": "capex.spec.mjs",
@@ -58,6 +59,8 @@
 				"field select#capex-filter-state": "capex.spec.mjs",
 				"field select#capex-filter-status": "capex.spec.mjs",
 				"field select#capex-filter-ticker": "capex.spec.mjs",
+				"details details.capex-fold": "capex.spec.mjs",
+				"details details.capex-stage": "capex.spec.mjs",
 				"form form.capex-globe-controls": "capex.spec.mjs",
 				"tooltip div#capex-globe-mount": "capex.spec.mjs"
 			}

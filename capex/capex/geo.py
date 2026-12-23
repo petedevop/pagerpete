@@ -75,6 +75,15 @@ def _geocode_override(key: str) -> tuple[float, float] | None:
     return float(entry["lat"]), float(entry["lon"])
 
 
+def override_by_name(name: str) -> tuple[str, float, float] | None:
+    """Hand-placed campuses, for rows whose address is blank or cannot be looked up."""
+    if not GEOCODE_OVERRIDES.is_file():
+        return None
+    raw = yaml.safe_load(GEOCODE_OVERRIDES.read_text(encoding="utf-8")) or {}
+    entry = (raw.get("by_name") or {}).get(name)
+    return (entry["state"], float(entry["lat"]), float(entry["lon"])) if entry else None
+
+
 def geocode_address(address: str, *, refresh: bool = False) -> tuple[float, float] | None:
     """Campus centroid via Nominatim; cache by normalised address. Source: OSM."""
     key = re.sub(r"\s+", " ", address.strip().lower())

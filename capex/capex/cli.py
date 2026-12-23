@@ -15,7 +15,7 @@ def main(argv: list[str] | None = None) -> int:
     fetch_p.add_argument("--refresh", action="store_true", help="Ignore cache")
     fetch_p.add_argument(
         "--only",
-        choices=["epoch", "eia860m", "census_c30", "sec_xbrl", "aqueduct"],
+        choices=["epoch", "eia860m", "census_c30", "sec_xbrl", "aqueduct", "pages"],
         help="Fetch a single source",
     )
 

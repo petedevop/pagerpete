@@ -703,37 +703,205 @@
 }
 
 /* Proof band: index only, so it lives here rather than in home.css. */
-.home-proof-stats {
+/* ---- Case study: spinnable dot map beside the row it draws ---- */
+.page-home .services-chapter > .home-proof-stage {
+  display: grid;
+  gap: var(--space-2);
+  align-items: center;
+  width: min(100%, 78rem);
+  margin-inline: auto;
+}
+
+.home-proof-map {
+  position: relative;
+  aspect-ratio: 9 / 5;
+  min-width: 0;
+}
+
+.home-proof-poster,
+.home-proof-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.home-proof-canvas {
+  cursor: grab;
+  opacity: 0;
+  /* Sideways drags spin the map; vertical swipes still scroll the page. */
+  touch-action: pan-y;
+  transition: opacity var(--dur-slow) var(--ease-emphasis);
+}
+
+.home-proof-canvas:active {
+  cursor: grabbing;
+}
+
+.home-proof-stage[data-ready="true"] .home-proof-canvas {
+  opacity: 1;
+}
+
+.home-proof-stage[data-ready="true"] .home-proof-poster {
+  visibility: hidden;
+}
+
+/* The card is one lit panel: a bright top edge, a deep shadow, and glass over the map's dots. */
+.home-proof-side {
+  padding: var(--space-3);
+  border: var(--border-w) solid var(--hairline-strong);
+  border-radius: var(--radius-m);
+  background: linear-gradient(160deg, var(--surface-raised), var(--surface));
+  box-shadow: var(--shadow-card);
+}
+
+.home-proof-power {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-compact);
+}
+
+.home-proof-power strong {
+  margin-inline-end: var(--space-0_5);
+  font-family: var(--font-display);
+  font-size: var(--type-header);
+  font-weight: var(--weight);
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  color: var(--accent);
+}
+
+.home-proof-meter {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin-block: var(--space-1_5) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  appearance: none;
+  background: var(--hairline-strong);
+}
+
+.home-proof-meter::-webkit-progress-bar {
+  background: var(--hairline-strong);
+}
+
+.home-proof-meter::-webkit-progress-value {
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 45%, transparent), var(--accent));
+  transition: inline-size var(--dur-slow) var(--ease-emphasis);
+}
+
+.home-proof-meter::-moz-progress-bar {
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
+.home-proof-record h3 {
+  margin: 0 0 var(--space-1_5);
+  font-family: var(--font-display);
+  font-size: var(--type-title);
+  font-weight: var(--weight);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  color: var(--text);
+  /* Always one line, so a long campus name never moves the page. */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-proof-record dl {
+  margin: 0;
+  font-family: var(--font-meta);
+  font-size: var(--text-compact);
+}
+
+.home-proof-record dl > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--space-1);
+  padding-block: var(--space-1);
+  border-top: var(--border-w) solid var(--hairline);
+}
+
+.home-proof-record dt {
+  color: var(--text-muted);
+}
+
+.home-proof-record dd {
+  margin: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-proof-controls {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-1) var(--space-2);
-  margin: 0 0 var(--space-2);
-  padding: 0;
-  list-style: none;
+  gap: var(--space-1);
+  margin-top: var(--space-1_5);
+}
+
+/* Space is held for the controls, so nothing jumps when the map arrives. */
+.home-proof-stage:not([data-ready="true"]) .home-proof-controls {
+  visibility: hidden;
+}
+
+.home-proof-btn {
+  flex: 1;
+  min-height: var(--tap-min);
+  padding: var(--space-0_5) var(--space-1);
+  border: var(--border-w) solid var(--hairline-strong);
+  border-radius: var(--radius-s);
+  background: linear-gradient(var(--surface-raised), var(--surface));
+  box-shadow: 0 1px 0 var(--hairline) inset, 0 2px 0 var(--hairline-strong);
+  color: var(--text);
   font-family: var(--font-meta);
   font-size: var(--text-meta);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-emphasis), box-shadow var(--dur-fast) var(--ease-emphasis), border-color var(--dur-fast);
+}
+
+.home-proof-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* A real key: it goes down when pressed. */
+.home-proof-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--hairline) inset;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-proof-btn,
+  .home-proof-meter::-webkit-progress-value {
+    transition: none;
+  }
+}
+
+.home-proof-stats {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) auto;
+  padding: 0;
+  list-style: none;
+  font-size: var(--type-text);
+  color: var(--text-muted);
   text-align: center;
-  letter-spacing: var(--tracking-meta);
 }
 
 .home-proof-stat-v {
-  font-variant-numeric: tabular-nums;
-  color: var(--text);
-}
-
-.home-proof-figure {
-  margin: 0 auto var(--space-2);
-  width: min(100%, 50rem);
-}
-
-.home-proof-poster {
   display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-m);
-  border: var(--border-w) solid var(--hairline-strong);
-  box-shadow: var(--shadow-card);
+  font-family: var(--font-display);
+  font-size: var(--type-header);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  color: var(--text);
 }
 
 .home-proof-actions {
@@ -744,20 +912,26 @@
   margin: 0 0 var(--space-1);
 }
 
-.home-proof-map-panel {
-  margin-top: var(--space-3);
+@media (min-width: 768px) {
+  .home-proof-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 60rem;
+  }
 }
 
-.home-proof-globe-box {
-  margin-inline: auto;
-  max-width: 50rem;
-}
-
-.home-proof-map-links {
-  text-align: center;
-  margin-top: var(--space-2);
+@media (min-width: 1024px) {
+  .page-home .services-chapter > .home-proof-stage {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: var(--space-4);
+  }
 }
 
 .page-training .proof-list.td-contract {
   margin-bottom: var(--space-3);
+}
+
+@media (scripting: none) {
+  .home-proof-controls {
+    display: none;
+  }
 }

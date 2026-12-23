@@ -2,6 +2,23 @@
 
 Notable public-facing changes for [pagerpete.com](https://pagerpete.com). Format inspired by Keep a Changelog.
 
+## 2026-12-22 — Case study rebuilt around a map you can spin
+
+- Homepage: the case study image is now a dotted US map with a beam per campus. Drag to spin it, or step through the campuses with Previous and Next. It loads only when you scroll near it, holds still under reduced motion, and falls back to a still image without JavaScript.
+- Case study page: the map comes first, reference tables fold away, and colours match the rest of the site (amber is live, white is under construction).
+- New section, How This Feed Is Built: the run behind the map in six stages (collect, crawl, parse, clean, match, check), with its own counts, the rows it dropped and why, and one campus traced from raw row to delivered row. The crawl log is a download.
+- The pipeline now crawls the permits, filings and announcements cited for each campus, respects robots.txt, and checks that they name the place they are cited for. Social posts no longer count as sources, and dead links are removed.
+- Data fixes, all from the 22 December sources:
+  - The map had silently dropped 38 of Epoch's 79 US campuses because their addresses didn't parse. All 79 are in, and the build now stops if one can't be placed.
+  - "Planned" power was really today's power, which made the build-out look 88% live. It is now the full build-out: 13.6 GW live of 35.0 GW, or 39%.
+  - Seven campuses were in the wrong place, and several carried a stale status. Epoch's location and latest dated record now win.
+  - The Census series was missing every March, April and September. It is complete now, and the build stops on a gap.
+  - Gas plants under construction are counted as such, and the "within 50 km" figure counts only plants within 50 km.
+  - SEC capex rows use the filing that first reported each quarter, and every company shows its latest one.
+  - Dead source links replaced.
+- Both maps show live power and what is still to be built on the same beam. Company, state and status sections share one bar that shows the same split.
+- Homepage and share-card figures are now baked from the data file instead of typed by hand.
+
 ## 2026-12-20 — CapEx case study desk lens
 
 - The US AI data centre map now carries a modelled systematic-desk overlay: research GPU hours versus production colo, L1/L2/L3 feed tiers, pod chargeback, reservation break-even and dollar-per-million-messages, with public list prices and labelled assumptions.

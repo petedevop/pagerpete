@@ -96,7 +96,7 @@ help:
 	@echo "  make capex-import         copy capex/site-data into content/capex and rebuild the page"
 	@echo "  make capex                rebuild the case study page and map bundle from content/capex"
 	@echo "  make capex-map-image      rebuild the night-lights map texture (downloads imagery)"
-	@echo "  make capex-poster         screenshot the map poster and home thumbnail (needs make dev)"
+	@echo "  make capex-poster         screenshot the map poster and homepage map stills (needs make dev)"
 	@echo ""
 	@echo "Recruiting leads tool (leads/, Python)"
 	@echo "  make leads-install        create leads/.venv and install"
@@ -161,7 +161,7 @@ capex-map-image:
 
 capex-poster:
 	node scripts/capex-poster.mjs
-	node scripts/capex-home-thumb.mjs
+	node scripts/capex-home-poster.mjs
 
 site:
 	node scripts/prerender-testimonials.mjs --check

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 import time
+from datetime import date
 from pathlib import Path
 
 import httpx
@@ -10,6 +11,7 @@ from capex.fetch.common import cache_dir
 
 DEFAULT_USER_AGENT = "PagerPete pete@pagerpete.com"
 
+# NBIS is left out: its only capex tag in the API covers a sliver of its real spend.
 CIKS = {
     "MSFT": "0000789019",
     "GOOGL": "0001652044",
@@ -19,7 +21,6 @@ CIKS = {
     "DLR": "0001297996",
     "EQIX": "0001101239",
     "CRWV": "0001769628",
-    "NBIS": "0001995807",
     "IREN": "0001878848",
     "APLD": "0001144879",
     "WULF": "0001083301",
@@ -28,10 +29,13 @@ CIKS = {
     "CIFR": "0001819989",
 }
 
+# Issuers change tags over time, so take whichever one the newest filing uses.
 CONCEPTS = [
     "PaymentsToAcquirePropertyPlantAndEquipment",
     "PaymentsToAcquireProductiveAssets",
+    "PaymentsToAcquireOtherPropertyPlantAndEquipment",
 ]
+MAX_QUARTERS = 12
 
 
 def fetch(*, refresh: bool = False) -> Path:
@@ -55,76 +59,64 @@ def fetch(*, refresh: bool = False) -> Path:
     return dest_dir
 
 
-def quarters_from_companyfacts(payload: dict, ticker: str) -> list[dict]:
-    """Derive discrete quarterly capex ($bn) from YTD cash-flow facts."""
-    facts = payload.get("facts", {})
-    us_gaap = facts.get("us-gaap", {})
-    rows: list[dict] = []
-    for concept in CONCEPTS:
-        if concept not in us_gaap:
+def _days(start: str, end: str) -> int:
+    return (date.fromisoformat(end) - date.fromisoformat(start)).days
+
+
+def _is_quarter(days: int) -> bool:
+    return 80 <= days <= 100
+
+
+def _first_filed(units: list[dict]) -> dict[tuple[str, str], dict]:
+    """One fact per exact period, from the filing that first reported it.
+
+    Every 10-Q repeats last year's figure as a comparative, and `fy`/`fp` describe the
+    filing, not the fact. Keying on them (or keeping the latest filing) returns last
+    year's number stamped with this year's date, so key on start and end instead.
+    """
+    facts: dict[tuple[str, str], dict] = {}
+    for item in units:
+        if item.get("form") not in ("10-Q", "10-K", "10-Q/A", "10-K/A"):
             continue
-        units = us_gaap[concept].get("units", {}).get("USD", [])
-        for item in units:
-            if item.get("form") not in ("10-Q", "10-K"):
+        start, end, filed = item.get("start"), item.get("end"), item.get("filed")
+        if not (start and end and filed) or item.get("val") is None:
+            continue
+        seen = facts.get((start, end))
+        if seen is None or filed < seen["filed"]:
+            facts[(start, end)] = item
+    return facts
+
+
+def quarters_from_companyfacts(payload: dict, ticker: str) -> list[dict]:
+    """Discrete quarterly capex ($bn), newest first, dated by when each was first filed."""
+    us_gaap = payload.get("facts", {}).get("us-gaap", {})
+    options = [
+        _first_filed(us_gaap.get(c, {}).get("units", {}).get("USD", [])) for c in CONCEPTS
+    ]
+    facts = max(options, key=lambda f: max((end for _, end in f), default=""))
+
+    quarters: dict[str, dict] = {}
+    for (start, end), item in facts.items():
+        val = float(item["val"])
+        if not _is_quarter(_days(start, end)):
+            # Year-to-date figure: subtract the YTD that ended one quarter earlier.
+            prior = [
+                float(f["val"])
+                for (s, e), f in facts.items()
+                if s == start and e < end and _is_quarter(_days(e, end))
+            ]
+            if not prior:
                 continue
-            fp = item.get("fp")
-            fy = item.get("fy")
-            val = item.get("val")
-            filed = item.get("filed")
-            end = item.get("end")
-            if val is None or fy is None or fp is None or filed is None:
-                continue
-            rows.append(
-                {
-                    "ticker": ticker,
-                    "fy": int(fy),
-                    "fp": str(fp),
-                    "end": end,
-                    "filed": filed,
-                    "ytd_usd": float(val),
-                    "concept": concept,
-                }
-            )
-        break
-
-    deduped: dict[tuple[int, str], dict] = {}
-    for r in rows:
-        key = (r["fy"], r["fp"])
-        if key not in deduped or r["filed"] > deduped[key]["filed"]:
-            deduped[key] = r
-
-    by_fy: dict[int, list[dict]] = {}
-    for r in deduped.values():
-        by_fy.setdefault(r["fy"], []).append(r)
-
-    quarters: list[dict] = []
-    for fy, frows in sorted(by_fy.items()):
-        frows.sort(key=lambda x: {"Q1": 1, "Q2": 2, "Q3": 3, "FY": 4}.get(x["fp"], 9))
-        prev = 0.0
-        for r in frows:
-            if r["fp"] == "FY":
-                q_val = r["ytd_usd"] - prev if prev else r["ytd_usd"]
-            else:
-                q_val = r["ytd_usd"] - prev
-                prev = r["ytd_usd"]
-            if q_val < 0:
-                continue
-            filed = r["filed"]
-            known_at = f"{filed}T00:00:00Z" if filed and "T" not in filed else filed
-            quarters.append(
-                {
-                    "ticker": ticker,
-                    "period_end": r["end"],
-                    "filed": filed,
-                    "known_at": known_at,
-                    "usd_bn": round(q_val / 1e9, 3),
-                }
-            )
-
-    by_end: dict[str, dict] = {}
-    for q in quarters:
-        pe = q["period_end"]
-        if pe not in by_end or q["filed"] > by_end[pe]["filed"]:
-            by_end[pe] = q
-    quarters = sorted(by_end.values(), key=lambda q: (q["period_end"], q["filed"]), reverse=True)
-    return quarters[:12]
+            val -= prior[0]
+        if val < 0:
+            continue
+        row = {
+            "ticker": ticker,
+            "period_end": end,
+            "filed": item["filed"],
+            "known_at": f"{item['filed']}T00:00:00Z",
+            "usd_bn": round(val / 1e9, 3),
+        }
+        if end not in quarters or row["filed"] < quarters[end]["filed"]:
+            quarters[end] = row
+    return sorted(quarters.values(), key=lambda q: q["period_end"], reverse=True)[:MAX_QUARTERS]

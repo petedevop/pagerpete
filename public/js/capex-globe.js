@@ -5,7 +5,7 @@
  */
 import * as THREE from "three";
 import { MapControls } from "three/examples/jsm/controls/MapControls.js";
-import { formatBn, formatGw, formatMonth, parseHash, serialiseHash, siteCapexBn, siteIsTroubled, siteItPlannedMw, sitePlannedMw, statusColor } from "./capex-render.js?v=1ea907c3680a";
+import { formatBn, formatGw, formatMonth, parseHash, serialiseHash, siteCapexBn, siteIsTroubled, siteOperatingMw, sitePlannedMw, statusColor } from "./capex-render.js?v=0c245a3cc9c6";
 import { prefersReducedMotion } from "./motion.js?v=439279e0bba4";
 
 /** @typedef {import("./capex-render.js").CapexSite} CapexSite */
@@ -31,15 +31,15 @@ const project = (lat, lon) => new THREE.Vector3((lon - (BOUNDS.w + BOUNDS.e) / 2
 const ease = (/** @type {number} */ t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const clamp01 = (/** @type {number} */ t) => Math.min(1, Math.max(0, t));
 
-/** Fixed dark-theme tokens: the map is a night scene in both page themes. */
+/** Fixed dark-theme tokens: the map is a night scene in both page themes. Amber means live power. */
 function palette() {
 	const style = getComputedStyle(document.documentElement);
 	const read = (/** @type {string} */ k) => style.getPropertyValue(k).trim();
 	return {
-		"status-ok": read("--ok-dark"),
-		"status-warn": read("--warn-dark"),
+		"status-ok": read("--accent-dark"),
+		"status-warn": read("--n-0"),
 		"status-crit": read("--crit-dark"),
-		accent: read("--accent-dark"),
+		accent: read("--n-500"),
 		"text-muted": read("--n-0"),
 		text: read("--n-0"),
 	};
@@ -71,7 +71,7 @@ function button(label, onClick) {
 }
 
 /** @param {CapexSite} s */
-const summary = (s) => `${formatGw(sitePlannedMw(s))} · ${siteCapexBn(s) ? formatBn(siteCapexBn(s)) : "Capex not disclosed"} · ${s.status}`;
+const summary = (s) => `${s.mw_operating ? `${formatGw(s.mw_operating)} live` : "Nothing live yet"} of ${formatGw(sitePlannedMw(s))}`;
 
 /** @param {HTMLElement} mount @param {MapPayload} data */
 function createMap(mount, data) {
@@ -118,8 +118,9 @@ function createMap(mount, data) {
 		ctx.fillRect(0, 0, n, n);
 	});
 	const unitColumn = (/** @type {number} */ r) => new THREE.CylinderGeometry(r, r, 1, 16, 1, true).translate(0, 0.5, 0);
-	const coreGeo = unitColumn(0.11);
-	const haloGeo = unitColumn(0.34);
+	const coreGeo = unitColumn(0.08);
+	const shellGeo = unitColumn(0.045);
+	const haloGeo = unitColumn(0.22);
 	const hitGeo = unitColumn(0.5);
 	const flatGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
 	const ringGeo = new THREE.RingGeometry(0.86, 1, 48).rotateX(-Math.PI / 2);
@@ -131,9 +132,12 @@ function createMap(mount, data) {
 		const group = new THREE.Group();
 		group.position.copy(project(site.lat, site.lon));
 		const height = 0.8 + Math.sqrt(sitePlannedMw(site) / maxMw) * 5.2;
+		// The solid part is live power; the pale shaft above it is what's still to be built.
+		const live = height * Math.sqrt(clamp01(siteOperatingMw(site) / (sitePlannedMw(site) || 1)));
+		const shell = new THREE.Mesh(shellGeo, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, opacity: live ? 0.5 : 0.85 }));
 		const core = new THREE.Mesh(coreGeo, new THREE.MeshBasicMaterial({ transparent: true }));
-		const halo = new THREE.Mesh(haloGeo, new THREE.MeshBasicMaterial({ ...additive, alphaMap: fadeTex, opacity: 0.55, side: THREE.DoubleSide }));
-		const pool = new THREE.Mesh(flatGeo, new THREE.MeshBasicMaterial({ ...additive, map: glowTex, opacity: 0.9 }));
+		const halo = new THREE.Mesh(haloGeo, new THREE.MeshBasicMaterial({ ...additive, alphaMap: fadeTex, opacity: live ? 0.34 : 0.07, side: THREE.DoubleSide }));
+		const pool = new THREE.Mesh(flatGeo, new THREE.MeshBasicMaterial({ ...additive, map: glowTex, opacity: live ? 0.45 : 0.14 }));
 		pool.position.y = 0.02;
 		pool.scale.setScalar(1.2 + height * 0.45);
 		const cap = new THREE.Sprite(new THREE.SpriteMaterial({ ...additive, map: glowTex }));
@@ -144,11 +148,11 @@ function createMap(mount, data) {
 			ring.position.y = 0.04;
 			group.add(ring);
 		}
-		group.add(core, halo, pool, cap, hit);
+		group.add(core, shell, halo, pool, cap, hit);
 		scene.add(group);
 		// West-to-east stagger so columns rise as the camera sweeps across.
 		const delay = 0.12 + 0.55 * clamp01((site.lon - BOUNDS.w) / (BOUNDS.e - BOUNDS.w));
-		return { site, group, core, halo, pool, cap, hit, ring, height, delay, grow: 0, shown: true };
+		return { site, group, core, shell, halo, pool, cap, hit, ring, height, live, delay, grow: 0, shown: true };
 	});
 
 	// --- power layers ---------------------------------------------------------
@@ -157,7 +161,7 @@ function createMap(mount, data) {
 	const gas = (data.generators || [])
 		.filter((g) => g.near_site)
 		.map((g) => {
-			const m = new THREE.Mesh(gasGeo, new THREE.MeshBasicMaterial({ color: colours["status-warn"] }));
+			const m = new THREE.Mesh(gasGeo, new THREE.MeshBasicMaterial({ color: colours.accent }));
 			m.position.copy(project(g.lat, g.lon)).setY(0.12);
 			m.userData = { near: g.near_site, label: g.name, detail: `Gas generation · ${formatGw(g.mw)} · ${g.status}` };
 			layers.gas.add(m);
@@ -165,7 +169,7 @@ function createMap(mount, data) {
 		});
 	const nukeGeo = new THREE.OctahedronGeometry(0.34);
 	const nukes = (data.nuclear_deals || []).map((n) => {
-		const m = new THREE.Mesh(nukeGeo, new THREE.MeshBasicMaterial({ color: colours.accent, wireframe: true }));
+		const m = new THREE.Mesh(nukeGeo, new THREE.MeshBasicMaterial({ color: colours.text, wireframe: true }));
 		m.position.copy(project(n.lat, n.lon)).setY(0.7);
 		m.userData = { label: n.name, detail: `Nuclear deal · ${formatGw(n.mw)} · ${n.buyer}` };
 		layers.nuclear.add(m);
@@ -253,9 +257,9 @@ function createMap(mount, data) {
 		const list = el("dl", "capex-map-facts");
 		const facts = [
 			["Status", s.status],
-			["Planned", formatGw(sitePlannedMw(s))],
-			["Operating", s.mw_operating ? formatGw(Number(s.mw_operating)) : "None yet"],
-			["Capex", siteCapexBn(s) ? formatBn(siteCapexBn(s)) : "Not disclosed"],
+			["Live", s.mw_operating ? formatGw(Number(s.mw_operating)) : "None yet"],
+			["Full build", formatGw(sitePlannedMw(s))],
+			["Spent", siteCapexBn(s) ? formatBn(siteCapexBn(s)) : "Nothing live yet"],
 			["Announced", s.announced ? formatMonth(String(s.announced)) : "—"],
 			["Tenants", (s.tenants || []).join(", ") || "—"],
 		];
@@ -319,15 +323,16 @@ function createMap(mount, data) {
 			t.shown = !((filters.status && s.status !== filters.status) || (filters.state && s.state !== filters.state) || (filters.ticker && !(s.tickers || []).includes(filters.ticker)) || (filters.troubled && !siteIsTroubled(s)) || (month && s.announced && String(s.announced).slice(0, 7) > month));
 			if (t.shown) {
 				visible.add(s.id);
-				mw += siteItPlannedMw(s);
+				mw += siteOperatingMw(s);
 				capex += siteCapexBn(s);
 			}
 			const scale = colourBy === "mw" ? sitePlannedMw(s) / 2000 : colourBy === "capex" ? siteCapexBn(s) / 20 : null;
-			const key = scale == null ? statusColor(s.status) : scale > 0.66 ? "status-crit" : scale > 0.33 ? "status-warn" : "status-ok";
+			const key = scale == null ? statusColor(s.status) : scale > 0.66 ? "status-ok" : scale > 0.33 ? "status-warn" : "accent";
+			t.shell.material.color.set(colours[scale == null && key === "status-ok" ? "text" : key]);
 			for (const mesh of [t.core, t.halo, t.pool, t.cap]) /** @type {any} */ (mesh.material).color.set(colours[key]);
 		}
 		for (const m of gas) m.visible = visible.has(m.userData.near);
-		headline.textContent = `${visible.size} campuses · ${formatGw(mw)} IT planned · $${Math.round(capex)}B disclosed`;
+		headline.textContent = `${visible.size} campuses · ${formatGw(mw)} live · $${Math.round(capex)}B spent`;
 	}
 
 	// --- loop -----------------------------------------------------------------
@@ -391,11 +396,14 @@ function createMap(mount, data) {
 			const goal = t.shown ? (reduce ? 1 : clamp01((intro - t.delay) / 0.3)) : 0;
 			t.grow = reduce ? goal : THREE.MathUtils.damp(t.grow, goal, 9, dt);
 			const h = Math.max(0.001, t.height * t.grow);
-			t.core.scale.y = h;
-			t.halo.scale.y = h * 1.04;
+			const lit = Math.max(0.001, t.live * t.grow);
+			t.core.scale.y = lit;
+			t.core.visible = t.live > 0;
+			t.shell.scale.y = h;
+			t.halo.scale.y = (t.live ? lit : h) * 1.04;
 			t.hit.scale.y = Math.max(0.5, h);
-			t.cap.position.y = h;
-			t.cap.scale.setScalar(0.9 * t.grow);
+			t.cap.position.y = t.live ? lit : h;
+			t.cap.scale.setScalar((t.live ? 0.9 : 0.35) * t.grow);
 			t.group.visible = t.grow > 0.01;
 			if (t.ring) {
 				const p = reduce ? 0.5 : (now / 1600 + t.delay) % 1;
@@ -485,17 +493,17 @@ function createControls(data, map, root) {
 	panel.innerHTML = `<div class="capex-map-actions"></div>
 <label class="capex-map-timeline">Build-Out Over Time <input type="range" id="capex-spend-month" min="0" max="0" value="0"><output data-capex-spend-label></output></label>
 <form class="capex-globe-controls" aria-label="Map filters">
-  <label>Colour by <select id="capex-colour-by"><option value="status">Status</option><option value="mw">Capacity</option><option value="capex">Capex</option></select></label>
+  <label>Colour by <select id="capex-colour-by"><option value="status">Status</option><option value="mw">Full build</option><option value="capex">Money spent</option></select></label>
   <label>Status <select id="capex-filter-status"><option value="">All</option></select></label>
   <label>State <select id="capex-filter-state"><option value="">All</option></select></label>
   <label>Ticker <select id="capex-filter-ticker"><option value="">All</option></select></label>
-  <label><input type="checkbox" id="capex-filter-troubled"> Troubled only</label>
+  <label><input type="checkbox" id="capex-filter-troubled"> Flagged only</label>
   <label><input type="checkbox" id="capex-layer-gas" checked> Gas plants nearby</label>
   <label><input type="checkbox" id="capex-layer-nuclear" checked> Nuclear deals</label>
 </form>
 <ul class="capex-map-legend">
-  <li class="capex-tone-status-ok">Operating</li><li class="capex-tone-status-warn">Construction or gas</li>
-  <li class="capex-tone-status-crit">Paused</li><li class="capex-tone-accent">Announced or nuclear</li>
+  <li class="capex-tone-status-ok">Live power</li><li class="capex-tone-status-warn">Still to be built</li>
+  <li class="capex-tone-status-crit">Paused or disputed</li><li class="capex-tone-accent">Gas plant</li>
 </ul>`;
 	root.after(panel);
 

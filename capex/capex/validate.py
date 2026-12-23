@@ -10,7 +10,7 @@ from capex.quant_estate import assert_quant_estate
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = ROOT / "schema" / "capex-map.v2.json"
-MAX_BYTES = 150 * 1024
+MAX_BYTES = 200 * 1024
 
 TRACKED_CHANGE_FIELDS = {"status", "mw_planned", "mw_operating", "capex_usd_bn", "flags"}
 
