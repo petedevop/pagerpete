@@ -232,6 +232,7 @@ export async function buildStampedFiles(opts = {}) {
 		"case-studies/ai-datacentres/index.html",
 		"case-studies/ai-datacentres/data-room/index.html",
 		"recruiters/index.html",
+		"startups/index.html",
 		"sre/index.html",
 		"dev/template.html",
 	];

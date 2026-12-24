@@ -134,6 +134,13 @@
 				"tooltip span.race-card-v": "tooltips.spec.mjs",
 				"tooltip span.race-lane-form-tip": "tooltips.spec.mjs"
 			}
+		},
+		"/startups/": {
+			"title": "Startups",
+			"required": ["#su-title", "#examples", "a[data-book]", "a[href='/sre/']"],
+			"inventory": {
+				"button button[data-copy-email]": "gestures.spec.mjs"
+			}
 		}
 	}
 }

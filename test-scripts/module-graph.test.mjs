@@ -71,6 +71,7 @@ function htmlEntrypoints() {
 		"404.html",
 		"security/index.html",
 		"recruiters/index.html",
+		"startups/index.html",
 		"sre/index.html",
 	];
 	const found = new Set();

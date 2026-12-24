@@ -15,6 +15,7 @@ export const DOCS_MAIN_TEXT_BASELINE = {
 const DOCS_HTML = [
 	"public/security/index.html",
 	"public/recruiters/index.html",
+	"public/startups/index.html",
 ];
 
 const RETRO_CLASS_RE =
