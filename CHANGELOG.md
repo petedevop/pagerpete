@@ -2,6 +2,10 @@
 
 Notable public-facing changes for [pagerpete.com](https://pagerpete.com). Format inspired by Keep a Changelog.
 
+## 2026-12-25 — Help with the rest of your tech
+
+- Homepage: every plan now includes help with a client's website, company email, logins, backups and small apps, at no extra charge and within the plan's days. There's a line under the plans and a new FAQ answer.
+
 ## 2026-12-22 — The data room, and every Texas data centre filing
 
 - New page, The Data Room: the eight tables behind the map, opened like spreadsheets. Sort, search, and download as CSV or Parquet with a schema. Company filings can be shown as they stood on any day. It also lists each source, including the ones turned down and why.
