@@ -1,9 +1,25 @@
 /* /fde/: client traits and the work ledger, on top of home.css and training.css.
  * The hero keeps the SRE page's glow; everything below uses the data page's calm panels. */
 
+/* ---- Page tokens: every gap, column and light level below comes from here or tokens.css ---- */
+.page-fde {
+  /* Vertical rhythm: section edge to divider, title to lede, header to content. */
+  --fde-section: var(--td-rhythm);
+  --fde-title-gap: var(--space-1_5);
+  --fde-body-gap: var(--space-4);
+  /* Ledger columns: the problem, the work, the result. */
+  --fde-col-need: 17rem;
+  --fde-col-result: 11.5rem;
+  --fde-step-measure: 24ch;
+  --fde-btn-min: 11rem;
+  --fde-glow: 0.5;
+  --fde-beam: 0.9;
+  --fde-beam-turn: 9s;
+}
+
 /* ---- Hero: warm light and the turning beam, which training.css turns down ---- */
 .page-fde .hero-backdrop {
-  opacity: 0.5;
+  opacity: var(--fde-glow);
 }
 
 @media not (prefers-reduced-motion: reduce) {
@@ -12,14 +28,51 @@
   }
 
   .page-fde .hero-compose-beam::before {
-    animation: beam-spin 9s linear infinite;
-    opacity: 0.9;
+    animation: beam-spin var(--fde-beam-turn) linear infinite;
+    opacity: var(--fde-beam);
   }
 }
 
-/* Even air either side of each divider. */
+.page-fde :is(.hero-lede, .hero-book-stack) {
+  margin-top: var(--space-3);
+}
+
+/* "Message Pete" focuses the message box: stop with the card's title in view, clear of the header. */
+.page-fde #compose-need {
+  scroll-margin-top: calc(var(--header-height) + var(--space-7) + var(--space-5));
+}
+
+/* Pills share one height, and it is a full tap target. */
+.page-fde .compose-pills .hero-stat {
+  min-height: var(--tap-min);
+  padding-inline: var(--space-2);
+}
+
+/* ---- One button style for the hero, the map and the closing card ---- */
+.page-fde :is(.hero-cta, .home-proof-actions, .services-cta) .btn {
+  justify-content: center;
+  min-width: var(--fde-btn-min);
+  min-height: var(--tap-min);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: var(--type-button);
+  letter-spacing: var(--tracking-meta);
+}
+
+.page-fde :is(.hero-cta, .home-proof-actions) .btn:not(.btn-primary) {
+  border-color: var(--accent-a70);
+  color: var(--accent);
+}
+
+.page-fde :is(.hero-cta, .home-proof-actions) .btn:not(.btn-primary):hover {
+  border-color: var(--accent);
+  box-shadow: var(--accent-glow);
+}
+
+/* ---- Section rhythm: the same air either side of every divider ---- */
 .page-fde :is(#clients, #work, #week, #case-study, #faq, .td-cta) {
-  margin-top: var(--td-rhythm);
+  margin-top: var(--fde-section);
   border-top: var(--border-w) solid var(--hairline);
 }
 
@@ -27,8 +80,21 @@
   border: var(--border-w) solid var(--hairline-strong);
 }
 
+.page-fde .services-chapter {
+  gap: 0;
+}
+
 .page-fde .td-lede {
-  margin-bottom: var(--space-3_5);
+  margin-block: var(--fde-title-gap) var(--fde-body-gap);
+}
+
+.page-fde .faq-wrap {
+  gap: var(--fde-body-gap);
+}
+
+/* The last block in a section adds nothing below itself. */
+.page-fde :is(.td-flow, .home-proof-actions) {
+  margin-block: 0;
 }
 
 /* ---- Good with clients: open text in three columns, no boxes ---- */
@@ -91,7 +157,7 @@
 .page-fde .fde-result {
   margin: 0;
   font-size: var(--type-text);
-  line-height: 1.35;
+  line-height: var(--leading-body);
   text-wrap: balance;
   color: var(--text-muted);
 }
@@ -102,27 +168,29 @@
   font-family: var(--font-display);
   font-size: var(--type-header);
   font-weight: var(--weight);
-  line-height: 1;
+  line-height: var(--leading-tight);
   letter-spacing: var(--tracking-display);
   white-space: nowrap;
   color: var(--accent);
 }
 
 @media (min-width: 900px) {
+  /* Every row as tall as the tallest. */
+  .page-fde .fde-ledger {
+    display: grid;
+    grid-auto-rows: 1fr;
+  }
+
   .page-fde .fde-row {
-    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) 11.5rem;
+    grid-template-columns: minmax(0, var(--fde-col-need)) minmax(0, 1fr) var(--fde-col-result);
     gap: var(--space-5);
     align-items: start;
   }
 }
 
-.page-fde .home-proof-actions {
-  margin-top: var(--space-1);
-}
-
 /* ---- A week: one plain sentence per stop on the rail ---- */
 .page-fde .fde-step-text {
-  max-width: 24ch;
+  max-width: var(--fde-step-measure);
   margin: var(--space-0_5) 0 0;
   font-size: var(--type-text);
   line-height: var(--leading-body);
@@ -138,4 +206,29 @@
 
 .page-fde :is(.faq-a, .proof-refs) {
   text-wrap: balance;
+}
+
+/* Footer links: full tap height. */
+.page-fde .site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+}
+
+/* "Copy" sits as close to "Email" as it reads, with no spare gap after it. */
+.page-fde .site-footer .email-copy-btn {
+  margin-inline: 0 calc(-1 * var(--space-1));
+  padding-inline: 0;
+}
+
+/* Every panel shares one corner. */
+.page-fde :is(.faq-list details, .td-cta) {
+  border-radius: var(--radius-m);
+}
+
+/* Stacked hero: the message card ends clear of the first divider. */
+@media (max-width: 767px) {
+  .page-fde #screen-hero {
+    padding-bottom: var(--fde-section);
+  }
 }
