@@ -99,6 +99,41 @@ export async function servedBytes(rel, buf) {
 	return buf;
 }
 
+/** Cloudflare ignores _headers rules past this many. */
+const MAX_HEADER_RULES = 100;
+
+/**
+ * Turn each "/dir/*" rule marked immutable into one rule per file that exists.
+ * Cloudflare applies _headers to 404s too, so the wildcard would let a browser
+ * keep a missing file for a year (a visit in the middle of a deploy can hit one).
+ * @param {string} text public/_headers
+ * @param {string[]} files posix paths under public/
+ */
+export function expandImmutableRules(text, files) {
+	const out = text
+		.split(/\n{2,}/)
+		.map((block) => {
+			const [rule, ...headers] = block.trim().split("\n");
+			if (!/^\/.+\/\*$/.test(rule) || !/\bimmutable\b/.test(block))
+				return block;
+			const dir = rule.slice(1, -1);
+			return files
+				.filter((f) => f.startsWith(dir))
+				.sort()
+				.map((f) => [`/${f}`, ...headers].join("\n"))
+				.join("\n\n");
+		})
+		.filter(Boolean)
+		.join("\n\n");
+	const count = out.match(/^\//gm)?.length ?? 0;
+	if (count > MAX_HEADER_RULES) {
+		throw new Error(
+			`build-dist: ${count} _headers rules, Cloudflare allows ${MAX_HEADER_RULES}`,
+		);
+	}
+	return out;
+}
+
 /** @param {string} rel @param {Buffer} src */
 async function copyBytes(rel, src) {
 	const dest = path.join(DIST, rel);
@@ -120,8 +155,12 @@ export async function buildDist() {
 	/** @type {{ rel: string, publicBytes: number, distBytes: number }[]} */
 	const sized = [];
 
+	/** @type {string[]} */
+	const files = [];
+
 	for await (const abs of walkFiles(PUBLIC)) {
 		const rel = path.relative(PUBLIC, abs).replace(/\\/g, "/");
+		files.push(rel);
 		const buf = await readFile(abs);
 
 		if (isByteIdentical(rel)) {
@@ -174,6 +213,9 @@ export async function buildDist() {
 
 		await copyBytes(rel, buf);
 	}
+
+	const headers = await readFile(path.join(PUBLIC, "_headers"), "utf8");
+	await writeText("_headers", expandImmutableRules(headers, files));
 
 	const securityPub = await readFile(
 		path.join(PUBLIC, ".well-known/security.txt"),

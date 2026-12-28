@@ -6,6 +6,8 @@ Notable public-facing changes for [pagerpete.com](https://pagerpete.com). Format
 
 - New page at `/fde/`: why one engineer can do the whole job, how I work with clients, five client problems with what I built and what changed, how a week runs, and the spinning data centre map. It takes the warm hero and career proof from the SRE page and the layout from the homepage.
 
+- Fixed: a visit in the middle of a deploy could leave a browser holding on to a missing stylesheet for a year. Missing files are no longer cached.
+
 ## 2026-12-25 — Help with the rest of your tech
 
 - Homepage: every plan now includes help with a client's website, company email, logins, backups and small apps, at no extra charge and within the plan's days. There's a line under the plans and a new FAQ answer.

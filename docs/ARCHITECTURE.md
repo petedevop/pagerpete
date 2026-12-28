@@ -28,6 +28,8 @@ flowchart TB
 
 **Trade-off (accepted):** Asset exclusions match by path only, not hostname. Static assets under `/css/`, `/js/`, `/img/`, and `/fonts/` are served from the asset binding on **apex, www, and mta-sts** without running Worker fetch logic—so there is no Worker HTTP→HTTPS redirect or www→apex redirect on those URLs (HSTS and `public/_headers` still apply). Non-asset paths on www and mta-sts still hit the Worker as before.
 
+**Missing files are never cached for long:** Cloudflare applies `_headers` to 404s too, so `scripts/build-dist.mjs` turns each one-year wildcard rule in `public/_headers` into one rule per file that exists. The build fails if that passes Cloudflare's 100-rule limit.
+
 ## Cron flow
 
 ```mermaid
