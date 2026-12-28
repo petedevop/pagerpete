@@ -41,7 +41,10 @@ const ROOM = path.join(
 	ROOT,
 	"public/case-studies/ai-datacentres/data-room/index.html",
 );
-const HOME = path.join(ROOT, "public/index.html");
+/** Pages that carry the spinning map block. */
+const HOMES = ["public/index.html", "public/fde/index.html"].map((p) =>
+	path.join(ROOT, p),
+);
 const DOTS_JSON = path.join(ROOT, "content/capex-dots.json");
 const SRC_DIR = path.join(ROOT, "content/capex");
 const DATA_JSON = path.join(SRC_DIR, "capex-map.json");
@@ -139,12 +142,18 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	const data = JSON.parse(readFileSync(DATA_JSON, "utf8"));
 	const html = readFileSync(PAGE, "utf8");
 	const baked = bake(html, data);
-	const home = readFileSync(HOME, "utf8");
-	const bakedHome = bakeHome(home, data);
+	const homes = HOMES.map((file) => {
+		const now = readFileSync(file, "utf8");
+		return { file, now, baked: bakeHome(now, data) };
+	});
 	const room = readFileSync(ROOM, "utf8");
 	const bakedRoom = bakeRoom(room);
 	if (process.argv.includes("--check")) {
-		if (baked !== html || bakedHome !== home || bakedRoom !== room) {
+		if (
+			baked !== html ||
+			homes.some((h) => h.baked !== h.now) ||
+			bakedRoom !== room
+		) {
 			console.error(
 				"prerender-capex: page is out of date; run node scripts/prerender-capex.mjs",
 			);
@@ -166,7 +175,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 		}
 	} else {
 		writeFileSync(PAGE, baked);
-		writeFileSync(HOME, bakedHome);
+		for (const h of homes) writeFileSync(h.file, h.baked);
 		writeFileSync(ROOM, bakedRoom);
 		syncDataFiles(data);
 	}

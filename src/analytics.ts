@@ -12,6 +12,7 @@ const COUNTED_PATHS = new Set([
 	"/recruiters/",
 	"/startups/",
 	"/sre/",
+	"/fde/",
 	"/case-studies/ai-datacentres/",
 	"/case-studies/ai-datacentres/data-room/",
 ]);

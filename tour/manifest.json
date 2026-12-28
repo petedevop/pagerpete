@@ -135,6 +135,33 @@
 				"tooltip span.race-lane-form-tip": "tooltips.spec.mjs"
 			}
 		},
+		"/fde/": {
+			"title": "Forward Deployed Engineer",
+			"required": [
+				"#hero-title",
+				"#clients",
+				"#work",
+				"#week",
+				"#build",
+				"#case-study",
+				"#faq",
+				"#compose-form",
+				"a[data-book]"
+			],
+			"inventory": {
+				"button button.home-proof-btn": "home-capex.spec.mjs",
+				"button button#compose-send": "messages.spec.mjs",
+				"button button#prev-tip-btn": "tooltips.spec.mjs",
+				"button button[data-copy-email]": "gestures.spec.mjs",
+				"details details.faq-item": "disclosure.spec.mjs",
+				"field input#compose-contact": "messages.spec.mjs",
+				"field input#compose-website": "messages.spec.mjs",
+				"field textarea#compose-need": "messages.spec.mjs",
+				"form form#compose-form": "messages.spec.mjs",
+				"tooltip button#prev-tip-btn": "tooltips.spec.mjs",
+				"tooltip span#prev-tip": "tooltips.spec.mjs"
+			}
+		},
 		"/startups/": {
 			"title": "Startups",
 			"required": ["#su-title", "#examples", "a[data-book]", "a[href='/sre/']"],

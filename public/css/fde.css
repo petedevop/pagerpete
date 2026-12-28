@@ -1,0 +1,112 @@
+/* /fde/: client traits and the work ledger, on top of home.css and training.css.
+ * The hero keeps the SRE page's glow; everything below uses the data page's calm panels. */
+
+/* ---- Hero: warm light and the turning beam, which training.css turns down ---- */
+.page-fde .hero-backdrop {
+  opacity: 0.5;
+}
+
+@media not (prefers-reduced-motion: reduce) {
+  .page-fde .hero-backdrop {
+    animation: hero-drift var(--hero-drift) var(--ease-emphasis) infinite alternate;
+  }
+
+  .page-fde .hero-compose-beam::before {
+    animation: beam-spin 9s linear infinite;
+    opacity: 0.9;
+  }
+}
+
+.page-fde :is(#work, #week, #build) {
+  margin-top: var(--space-4);
+  border-top: var(--border-w) solid var(--hairline);
+}
+
+/* ---- Good with clients: open text in two columns, no boxes ---- */
+.page-fde .fde-traits {
+  display: grid;
+  gap: var(--space-3_5) var(--space-6);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-fde .fde-trait {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+@media (min-width: 768px) {
+  .page-fde .fde-traits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---- The ledger: what they needed, what I built, what changed ---- */
+.page-fde .fde-ledger {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-fde .fde-row {
+  display: grid;
+  gap: var(--space-1_5);
+  padding-block: var(--space-3);
+  border-top: var(--border-w) solid var(--hairline-strong);
+}
+
+.page-fde .fde-row:last-child {
+  border-bottom: var(--border-w) solid var(--hairline-strong);
+}
+
+.page-fde .fde-need-title {
+  margin: 0;
+  font-size: var(--text-l);
+  text-wrap: balance;
+}
+
+.page-fde .fde-client {
+  margin: var(--space-1) 0 0;
+  color: var(--text-muted);
+}
+
+.page-fde .fde-built {
+  margin: 0;
+  font-size: var(--type-text);
+  text-wrap: balance;
+  color: var(--td-copy);
+}
+
+.page-fde .fde-result {
+  margin: 0;
+  font-size: var(--type-text);
+  line-height: 1.35;
+  text-wrap: balance;
+  color: var(--text-muted);
+}
+
+.page-fde .fde-result strong {
+  display: block;
+  margin-bottom: var(--space-0_5);
+  font-family: var(--font-display);
+  font-size: var(--type-header);
+  font-weight: var(--weight);
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  white-space: nowrap;
+  color: var(--accent);
+}
+
+@media (min-width: 900px) {
+  .page-fde .fde-row {
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) 11.5rem;
+    gap: var(--space-5);
+    align-items: start;
+  }
+}
+
+.page-fde .home-proof-actions {
+  margin-top: var(--space-1);
+}

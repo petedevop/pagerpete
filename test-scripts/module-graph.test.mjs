@@ -73,6 +73,7 @@ function htmlEntrypoints() {
 		"recruiters/index.html",
 		"startups/index.html",
 		"sre/index.html",
+		"fde/index.html",
 	];
 	const found = new Set();
 	for (const rel of htmlFiles) {
