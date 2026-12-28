@@ -232,3 +232,10 @@
     padding-bottom: var(--fde-section);
   }
 }
+
+/* Phones: "Message Pete" needs the room, and Clients is a short scroll away. */
+@media (max-width: 429px) {
+  .page-fde .site-header nav a[href="#clients"] {
+    display: none;
+  }
+}
