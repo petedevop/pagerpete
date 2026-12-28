@@ -137,6 +137,7 @@
 		},
 		"/fde/": {
 			"title": "Forward Deployed Engineer",
+			"ogImage": "https://pagerpete.com/fde/og.png",
 			"required": [
 				"#hero-title",
 				"#clients",

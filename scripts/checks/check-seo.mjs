@@ -24,12 +24,14 @@ export async function checkSeoAssets(ctx) {
 	}
 	ctx.ok("sitemap.xml urls");
 
-	try {
-		const og = await readPublic("og.png");
-		if (og.length > 150 * 1024) ctx.fail(`og.png ${og.length} B > 150KB`);
-		else ctx.ok(`og.png ${og.length} B`);
-	} catch {
-		ctx.fail("missing public/og.png");
+	for (const file of ["og.png", "fde/og.png"]) {
+		try {
+			const og = await readPublic(file);
+			if (og.length > 150 * 1024) ctx.fail(`${file} ${og.length} B > 150KB`);
+			else ctx.ok(`${file} ${og.length} B`);
+		} catch {
+			ctx.fail(`missing public/${file}`);
+		}
 	}
 
 	const notFound = (await readPublic("404.html")).toString("utf8");

@@ -37,6 +37,13 @@
   margin-top: var(--space-3);
 }
 
+/* Phones: the headline leads the page, so it outranks every section title. */
+@media (max-width: 479px) {
+  .page-fde .hero-title {
+    font-size: var(--text-xxl);
+  }
+}
+
 /* "Message Pete" focuses the message box: stop with the card's title in view, clear of the header. */
 .page-fde #compose-need {
   scroll-margin-top: calc(var(--header-height) + var(--space-7) + var(--space-5));
