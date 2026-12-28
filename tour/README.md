@@ -31,6 +31,12 @@ Linux/CI (or with `TOUR_FIREFOX=1`; Playwright Firefox is broken on macOS 27).
 
 Extra Playwright args: `make tour ARGS='race --project=iphone'`.
 
+## Cloud Agent offload
+
+Run the slow browser checks (`make slow`, and the longer `make tour` / `make tour-chaos` when needed) **asynchronously on a Grok Build macOS Cloud Agent VM**. Use macOS because the line-break checks in `make slow` are macOS-only. Keep them off the main CI gate. Trigger **manually** by default. If `make slow` has not passed in **14 days**, a lightweight staleness check may warn or start one async Cloud Agent run. Do not add a weekly cron.
+
+The CI `browser` job may still run the lighter `make tour-gate` slice. Leave that split for later if pushes still wait on it.
+
 ## How it runs
 
 - `make tour-prep` builds `dist/`, migrates + seeds local D1, and rotates runs.

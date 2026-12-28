@@ -10,9 +10,6 @@ When Pete asks or the work spans several areas, write `docs/ai/plans/p-<name>.md
 
 Read-only unless Pete asks for a patch. Rank findings with `file:line`; say so if nothing is wrong. Run `make check` once, not in a retry loop.
 
-## Model delegation (Claude Code)
+## Model delegation
 
-- Search, fetch, or read widely → subagent on **Haiku** (`model: "haiku"`, e.g. Explore / web-fetch). Ask for a summary of 200 words or fewer with paths/URLs, not file dumps.
-- Coding and medium tasks with a clear brief (a fix, a refactor, a doc pass) → subagent on **Sonnet** (`model: "sonnet"`). Brief it with files, the gate command, and what done means; check its diff before committing.
-- Opus (the main session) keeps planning, judgement calls, reviewing subagent output, and edits quicker to make than to brief. Don't spawn for a lookup one grep answers.
-- Builds handed off outside Claude go to the Cursor agent on **Composer**.
+Haiku searches, Sonnet builds from a clear brief, Opus plans and reviews. Builds outside Claude go to a Cursor agent on **Composer**.

@@ -1,31 +1,22 @@
-# Agents
+# pagerpete.com
 
-pagerpete.com: a personal site and portfolio on a Cloudflare Worker with a D1 database (`wrangler.jsonc`, `package.json`). The repo is **public**, so never commit secrets, private notes or the voice guide.
+Pete's personal site and portfolio: a Cloudflare Worker with a D1 database. This repo is **public**: no secrets, private notes, private repo names or voice guide, in files or commit messages.
 
-## Pick one row, read it, stop
+- **Pushing deploys to production.** Details: [`docs/deploy.md`](docs/deploy.md).
+- **Gate:** `make check` ([`GATE.md`](GATE.md)); `make slow` adds the Mac-only checks. Setup: `make install`; secrets go in `.dev.vars`.
+- **Find docs:** [`docs/README.md`](docs/README.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/ai/INDEX.md`](docs/ai/INDEX.md). Contribution rules: [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- Read Pete's private voice guide before writing site copy, CV text or case studies. Never copy it here.
 
-| You're here to… | Read |
-|---|---|
-| Which AI doc answers what | [`docs/ai/INDEX.md`](docs/ai/INDEX.md) |
-| Plan, review or diagnose (Claude) | [`docs/ai/CLAUDE.md`](docs/ai/CLAUDE.md) |
-| Run or write a build plan (Cursor Composer) | [`docs/ai/plans/README.md`](docs/ai/plans/README.md) (plans are git-ignored) |
-| What has to pass before a push or deploy | [`GATE.md`](GATE.md) |
-| How the site is built | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
-| Ship, roll back, operate | [`docs/deploy.md`](docs/deploy.md), [`docs/runbook.md`](docs/runbook.md) |
-| Any other doc | [`docs/README.md`](docs/README.md) |
-| Setup, secrets, contribution rules | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+<!-- shared-rules:start (edit in the agents repo) -->
+## Pete's rules
 
-## Non-negotiables
+- Result first, plain British English, under 120 words unless he asks for more. He dictates, so read through garbled words.
+- Do what he asked and nothing extra. Mention other problems in one line.
+- Settle small things yourself. Ask one question only if two readings lead to different work, or it can't be undone.
+- Commit your own files on the main branch when done, and leave other agents' unfinished changes alone. Push only when he asks.
+- No heavy jobs on his Mac in the daytime. Run servers in the background, and stop whatever you started.
+- Run the gate once at the end. Say what you checked, where, and what you didn't.
 
-- **Setup:** `make install` (runs `npm ci`; Node 26, see `.nvmrc`). Secrets go in `.dev.vars`, never committed.
-- **Gate:** `make check` once at the end of a change; the full list is in [`GATE.md`](GATE.md). `make slow` runs the macOS-only checks CI skips.
-- **Deploy:** a push to `main` runs CI, then `.github/workflows/deploy.yml` deploys to production. Pushing is deploying. Details in [`docs/deploy.md`](docs/deploy.md).
-- **`docs/ai/` is scanned** (`make scan-docs`) for banned words, phone/postal patterns and private repo references. Keep it clean.
-
-## Git rule (canonical)
-
-Rebase on latest `main`, commit straight to `main`, run the gate before every push, never force-push, never `--no-verify`. Branch/PR only when Pete asks.
-
-## Voice rule (canonical)
-
-Before writing prose in Pete's voice (site copy, CV, case studies, outreach), read the private voice guide on your machine (British English; path only in the git-excluded Cursor rule `.cursor/rules/voice.local.mdc`). Never copy it into the repo.
+Skills: `brief` hand work on · `prove-it` before saying "fixed" · `pete-voice` anything written as him · `mac-friendly` heavy jobs · `overnight` · `status`
+Specialists: `builder` · `reviewer` · `debugger` · `copywriter`
+<!-- shared-rules:end -->

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Sensitive-content guard for docs/ai (hashed banned words; no match echo).
+ * Sensitive-content guard for docs/ai, AGENTS.md and CLAUDE.md (hashed banned words; no match echo).
  */
 import { createHash } from "node:crypto";
 import { lstat, readdir, readFile } from "node:fs/promises";
@@ -244,6 +244,33 @@ export async function scanTree(root, opts = {}) {
 }
 
 /**
+ * Root agent instructions are public too, so they get the same scan.
+ * @param {string} [root]
+ * @param {{ bannedHashes?: Set<string> }} [opts]
+ */
+export async function scanAgentFiles(root = DEFAULT_ROOT, opts = {}) {
+	const hits = [];
+	for (const name of ["AGENTS.md", "CLAUDE.md"]) {
+		const file = path.join(root, name);
+		let text;
+		try {
+			text = await readFile(file, "utf8");
+		} catch (e) {
+			if (e?.code === "ENOENT") continue;
+			throw e;
+		}
+		hits.push(
+			...scanText(text, {
+				bannedHashes: opts.bannedHashes,
+				privateRepoRe: privateRepoRefRe(loadPrivateRepoSlug()),
+				fileLabel: file,
+			}),
+		);
+	}
+	return hits;
+}
+
+/**
  * @param {{ file: string, line: number, category: string }[]} hits
  */
 export function formatFindings(hits) {
@@ -271,6 +298,7 @@ async function main() {
 	let hits;
 	try {
 		hits = await scanTree(abs);
+		if (!process.argv[2]) hits.push(...(await scanAgentFiles()));
 	} catch (e) {
 		console.error(String(e?.message ?? e));
 		process.exit(2);

@@ -17,6 +17,7 @@ import { privateRepoRefRe } from "../scripts/lib/banned-hashes.mjs";
 import {
 	formatFindings,
 	getBannedWordHashes,
+	scanAgentFiles,
 	scanText,
 	scanTree,
 } from "../scripts/scan-docs-ai.mjs";
@@ -53,6 +54,18 @@ describe("scan-docs-ai.mjs", () => {
 				else process.env[k] = v;
 			}
 		}
+	});
+
+	it("scans root agent files and tolerates a missing one", async () => {
+		const pair = "zz" + "private agentname";
+		const hex = createHash("sha256").update(pair).digest("hex");
+		const dir = await mkdtemp(path.join(os.tmpdir(), "agent-files-"));
+		await writeFile(path.join(dir, "AGENTS.md"), `ok\nAsk ${pair}\n`, "utf8");
+		const hits = await scanAgentFiles(dir, { bannedHashes: new Set([hex]) });
+		assert.deepEqual(
+			hits.map((h) => [path.basename(h.file), h.line, h.category]),
+			[["AGENTS.md", 2, "banned-word"]],
+		);
 	});
 
 	it("negative allowlist lines stay clean", () => {
