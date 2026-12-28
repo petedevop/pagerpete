@@ -20,22 +20,22 @@
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "4.14.1",
-		"@biomejs/biome": "2.6.9",
-		"@cloudflare/vitest-plugin": "1.11.3",
-		"@cloudflare/workers-types": "5.20261128.1",
+		"@biomejs/biome": "2.6.12",
+		"@cloudflare/vitest-plugin": "1.13.2",
+		"@cloudflare/workers-types": "5.20261223.1",
 		"@msw/cloudflare": "0.2.0",
 		"@playwright/test": "1.65.1",
 		"@vitest/coverage-istanbul": "5.1.2",
 		"esbuild": "0.28.2",
-		"globe.gl": "2.45.0",
+		"globe.gl": "2.46.2",
 		"html-minifier-terser": "7.2.0",
-		"msw": "3.0.8",
+		"msw": "3.0.13",
 		"playwright": "1.65.1",
-		"three": "0.181.2",
+		"three": "0.188.0",
 		"topojson-client": "3.1.0",
-		"typescript": "7.0.2",
+		"typescript": "7.1.2",
 		"us-atlas": "3.0.1",
 		"vitest": "5.1.2",
-		"wrangler": "4.173.1"
+		"wrangler": "4.177.0"
 	}
 }

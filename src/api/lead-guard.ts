@@ -14,10 +14,7 @@ export const LEAD_RATE = { perIp10Min: 3, perIpDay: 10 } as const;
 export const UNREACHABLE_CONTACT_TAG = "unreachable-contact";
 
 export type LeadBlockReason =
-	| "blocklist-ip"
-	| "blocklist-country"
-	| "rate-10min"
-	| "rate-day";
+	"blocklist-ip" | "blocklist-country" | "rate-10min" | "rate-day";
 
 export type LeadBlocklist = {
 	ips: string[];
