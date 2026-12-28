@@ -17,16 +17,25 @@
   }
 }
 
-.page-fde :is(#work, #week, #build) {
-  margin-top: var(--space-4);
+/* Even air either side of each divider. */
+.page-fde :is(#clients, #work, #week, #case-study, #faq, .td-cta) {
+  margin-top: var(--td-rhythm);
   border-top: var(--border-w) solid var(--hairline);
 }
 
-/* ---- Good with clients: open text in two columns, no boxes ---- */
+.page-fde .td-cta {
+  border: var(--border-w) solid var(--hairline-strong);
+}
+
+.page-fde .td-lede {
+  margin-bottom: var(--space-3_5);
+}
+
+/* ---- Good with clients: open text in three columns, no boxes ---- */
 .page-fde .fde-traits {
   display: grid;
-  gap: var(--space-3_5) var(--space-6);
-  margin: var(--space-2) 0 0;
+  gap: var(--space-3_5) var(--space-5);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -37,15 +46,15 @@
   gap: var(--space-1);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .page-fde .fde-traits {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 /* ---- The ledger: what they needed, what I built, what changed ---- */
 .page-fde .fde-ledger {
-  margin: var(--space-2) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -109,4 +118,24 @@
 
 .page-fde .home-proof-actions {
   margin-top: var(--space-1);
+}
+
+/* ---- A week: one plain sentence per stop on the rail ---- */
+.page-fde .fde-step-text {
+  max-width: 24ch;
+  margin: var(--space-0_5) 0 0;
+  font-size: var(--type-text);
+  line-height: var(--leading-body);
+  text-wrap: balance;
+  color: var(--td-copy);
+}
+
+@media (max-width: 767px) {
+  .page-fde .fde-step-text {
+    max-width: none;
+  }
+}
+
+.page-fde :is(.faq-a, .proof-refs) {
+  text-wrap: balance;
 }

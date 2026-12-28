@@ -4,7 +4,7 @@ Notable public-facing changes for [pagerpete.com](https://pagerpete.com). Format
 
 ## 2026-12-28 — A page for forward deployed engineer roles
 
-- New page at `/fde/`: how I work with clients, five client problems with what I built and what changed, how a week runs, and the spinning data centre map. It takes the warm hero and career proof from the SRE page and the layout from the homepage.
+- New page at `/fde/`: why one engineer can do the whole job, how I work with clients, five client problems with what I built and what changed, how a week runs, and the spinning data centre map. It takes the warm hero and career proof from the SRE page and the layout from the homepage.
 
 ## 2026-12-25 — Help with the rest of your tech
 
