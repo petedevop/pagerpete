@@ -188,6 +188,10 @@
   }
 }
 
+.page-fde .fde-more {
+  margin-top: var(--space-3);
+}
+
 /* ---- A week: one plain sentence per stop on the rail ---- */
 .page-fde .fde-step-text {
   max-width: var(--fde-step-measure);
