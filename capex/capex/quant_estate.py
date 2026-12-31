@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from capex.resolve import troubled
+
 HOURS_PER_MONTH = 730
 P5_ONDEMAND_USD_H = 55.04
 P5_CSP_1Y_USD_H = 43.344
@@ -118,15 +120,7 @@ def _supply(payload: dict) -> dict[str, Any]:
     sites = payload.get("sites") or []
     planned = sum(_it_mw(s, "mw_planned") for s in sites)
     operating = sum(_it_mw(s, "mw_operating") for s in sites)
-    troubled = [
-        s
-        for s in sites
-        if any(
-            (fl.get("kind") in ("pause", "force_majeure", "delay", "cancel"))
-            for fl in (s.get("flags") or [])
-        )
-        or s.get("status") in ("paused", "cancelled")
-    ]
+    flagged = [s for s in sites if troubled(s) or s.get("status") in ("paused", "cancelled")]
     ratios = []
     for s in sites:
         if s.get("mw_basis") == "facility":
@@ -142,7 +136,7 @@ def _supply(payload: dict) -> dict[str, Any]:
         "it_mw_planned": int(round(planned)),
         "it_mw_operating": int(round(operating)),
         "operating_share": _round(operating / planned, 4) if planned else None,
-        "troubled_sites": len(troubled),
+        "troubled_sites": len(flagged),
         "median_usd_m_per_it_mw": _round(median, 1) if median is not None else None,
         "research_kw_modelled": _round(RESERVED_INSTANCES * GPUS_PER_INSTANCE * 0.7, 1),
     }

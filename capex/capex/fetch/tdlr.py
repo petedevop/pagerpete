@@ -16,7 +16,7 @@ from pathlib import Path
 
 import httpx
 
-from capex.fetch.common import cache_dir, latest_cached_file
+from capex.fetch.common import cache_dir, latest_cached_file, write_atomic
 from capex.fetch.pages import MAX_PAUSE_S, RETRY_STATUS, USER_AGENT, robots_for
 
 ROOT_URL = "https://www.tdlr.texas.gov"
@@ -186,6 +186,9 @@ def fetch(*, refresh: bool = False) -> Path:
             file=str(path),
             fetched_at=datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         )
+    # A search that was cut short would make filings vanish, then look new next week.
+    if not found or not all(n["finished"] for n in nets):
+        raise SystemExit("tdlr: the search did not finish")
     out = dest / "filings.json"
     ledger = {
         "date": datetime.now(UTC).date().isoformat(),
@@ -193,7 +196,7 @@ def fetch(*, refresh: bool = False) -> Path:
         "nets": nets,
         "filings": filings,
     }
-    out.write_text(json.dumps(ledger), encoding="utf-8")
+    write_atomic(out, json.dumps(ledger).encode())
     opened = sum(f["outcome"] == "fetched" for f in filings)
     print(f"tdlr: {len(filings)} filings found, {opened} opened, {client.requests} requests")
     return out

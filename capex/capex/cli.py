@@ -22,6 +22,11 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     sub.add_parser("build", help="Merge sources into capex-map.json")
+    week_p = sub.add_parser("weekly", help="Cut a weekly report issue")
+    week_p.add_argument("--id", help="UTC date of the cut (default today)")
+    week_p.add_argument("--seed-from", help="Folder with capex-map.json and tables/ to start from")
+    week_p.add_argument("--seed-id", help="Date that folder was published")
+
     val_p = sub.add_parser("validate", help="Validate capex-map.json")
     val_p.add_argument(
         "path",
@@ -39,6 +44,11 @@ def main(argv: list[str] | None = None) -> int:
         from capex.build import run_build
 
         run_build()
+        return 0
+    if args.cmd == "weekly":
+        from capex.weekly import run
+
+        run(args.id, args.seed_from, args.seed_id)
         return 0
     if args.cmd == "validate":
         from capex.validate import validate_file

@@ -1,0 +1,30 @@
+{
+ "id": "2026-12-31",
+ "cut_at": "2026-12-31T05:40:17Z",
+ "hashes": {
+  "epoch": "966447e51ad48027",
+  "eia860m": "e2664fc5924c5d26",
+  "census_c30": "909d4d485e2cda72",
+  "tdlr": "7812e247b64af4f9",
+  "texas_exempt": "80b3b3ca47a2f0e8",
+  "sec_xbrl": "663a459ce07cd71d"
+ },
+ "totals": {
+  "campuses": 80,
+  "mw_operating": 14774,
+  "mw_planned": 35597,
+  "capex_usd_bn": 559.68,
+  "flagged_mw": 1750,
+  "texas_filings": 285,
+  "texas_usd_bn": 100.4,
+  "register": 241,
+  "construction_usd_bn": 105.19,
+  "month": "2026-10"
+ },
+ "flags": {
+  "us-nm-dona-ana-jupiter": [
+   "force_majeure",
+   "other"
+  ]
+ }
+}

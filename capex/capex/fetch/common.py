@@ -33,6 +33,14 @@ def latest_cached_file(source: str, pattern: str) -> Path | None:
     return None
 
 
+def write_atomic(dest: Path, data: bytes) -> None:
+    """All of it or nothing, so a later run never picks up half a file."""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    part = dest.with_name(dest.name + ".part")
+    part.write_bytes(data)
+    part.replace(dest)
+
+
 def download(
     url: str,
     dest: Path,
@@ -46,7 +54,9 @@ def download(
     with httpx.Client(timeout=120.0, follow_redirects=True, headers=headers or {}) as client:
         resp = client.get(url)
         resp.raise_for_status()
-        dest.write_bytes(resp.content)
+        if not resp.content:
+            raise httpx.HTTPError(f"empty response from {url}")
+        write_atomic(dest, resp.content)
     return dest
 
 

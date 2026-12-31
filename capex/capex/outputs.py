@@ -4,6 +4,7 @@ import csv
 import statistics
 from pathlib import Path
 
+from capex.resolve import TROUBLE_KINDS, troubled
 from capex.source_norm import primary_source_url
 
 
@@ -121,11 +122,9 @@ def write_summary(
             state_capex[s["state"]] = state_capex.get(s["state"], 0) + float(s["capex_usd_bn"])
     top_states = sorted(state_capex.items(), key=lambda x: x[1], reverse=True)[:5]
 
-    troubled = [s for s in sites if any(
-        fl.get("kind") in ("pause", "force_majeure", "cancel") for fl in (s.get("flags") or [])
-    )]
-    troubled_capex = sum(float(s["capex_usd_bn"] or 0) for s in troubled)
-    troubled_mw = sum(float(s["mw_planned"] or 0) for s in troubled)
+    flagged = [s for s in sites if troubled(s)]
+    troubled_capex = sum(float(s["capex_usd_bn"] or 0) for s in flagged)
+    troubled_mw = sum(float(s["mw_planned"] or 0) for s in flagged)
 
     gas_near = sum(g["mw"] for g in gens if g.get("tech", "").startswith("gas") and g.get("near_site"))
 
@@ -167,8 +166,8 @@ def write_summary(
 
     lines += [
         "",
-        "## Troubled sites (pause / force_majeure / cancel flags)",
-        f"- Count: {len(troubled)}; ${troubled_capex:,.1f}bn; {troubled_mw:,.0f} MW planned",
+        "## Troubled sites (pause / force_majeure / delay / cancel flags)",
+        f"- Count: {len(flagged)}; ${troubled_capex:,.1f}bn; {troubled_mw:,.0f} MW planned",
         f"- Planned/UC gas MW within 50 km of a site: {gas_near:,.0f}",
         "",
     ]
@@ -187,18 +186,18 @@ def write_summary(
 
     flagged_since_oct = [
         s
-        for s in troubled
+        for s in flagged
         if any(
             (fl.get("date") or "") >= "2026-10-01"
             for fl in (s.get("flags") or [])
-            if fl.get("kind") in ("pause", "force_majeure", "cancel")
+            if fl.get("kind") in TROUBLE_KINDS
         )
     ]
     flagged_bn = sum(float(s.get("capex_usd_bn") or 0) for s in flagged_since_oct)
     lines += [
         "",
         "## Findings (descriptive)",
-        f"- H1 dispersion: Census YoY {yoy if spend and yoy is not None else 'n/a'}% vs "
+        f"- H1 dispersion: Census YoY {f'{yoy:.1f}' if yoy is not None else 'n/a'}% vs "
         f"{len(flagged_since_oct)} sites flagged since 2026-10-01 (${flagged_bn:.1f}bn); "
         "method: compare latest privsatime YoY to flagged-site capex sum; caveat: mixed MW/$ units.",
     ]
@@ -220,15 +219,17 @@ def write_summary(
             ratio = float(row["live_mw"]) / float(row["secured_mw"])
             by_role.setdefault(row.get("role") or "other", []).append(ratio)
     medians = {k: statistics.median(v) for k, v in by_role.items() if v}
-    lines.append(
-        f"- H6 miner-hosts: live/secured median by role {medians}; "
-        "method: ticker_power table; caveat: company-reported definitions differ."
-    )
+    if medians:
+        lines.append(
+            f"- H6 miner-hosts: live/secured median by role {medians}; "
+            "method: ticker_power table; caveat: company-reported definitions differ."
+        )
 
     ratios = []
     for s in sites:
         if s.get("capex_usd_bn") and s.get("mw_planned"):
-            ratios.append((s["capex_usd_bn"] / s["mw_planned"], s))
+            # $bn over MW, shown as $m per MW.
+            ratios.append((s["capex_usd_bn"] * 1000 / s["mw_planned"], s))
     if ratios:
         vals = [r[0] for r in ratios]
         lines.append(

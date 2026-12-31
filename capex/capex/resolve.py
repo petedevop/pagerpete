@@ -5,6 +5,13 @@ from collections.abc import Iterable
 
 from capex.geo import haversine_km
 
+# The same kinds as TROUBLE_KINDS in public/js/capex-model.js.
+TROUBLE_KINDS = frozenset({"pause", "force_majeure", "delay", "cancel"})
+
+
+def troubled(site: dict) -> bool:
+    return any(f.get("kind") in TROUBLE_KINDS for f in site.get("flags") or [])
+
 
 def _norm_name(name: str) -> str:
     s = name.lower()

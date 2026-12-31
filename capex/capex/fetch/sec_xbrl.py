@@ -7,7 +7,7 @@ from pathlib import Path
 
 import httpx
 
-from capex.fetch.common import cache_dir
+from capex.fetch.common import cache_dir, write_atomic
 
 DEFAULT_USER_AGENT = "PagerPete pete@pagerpete.com"
 
@@ -60,7 +60,8 @@ def fetch(*, refresh: bool = False) -> Path:
                 (dest_dir / f"{ticker}.missing").write_text(url, encoding="utf-8")
                 continue
             resp.raise_for_status()
-            out.write_text(resp.text, encoding="utf-8")
+            resp.json()  # a page that is not JSON must not become the newest copy
+            write_atomic(out, resp.content)
     return dest_dir
 
 

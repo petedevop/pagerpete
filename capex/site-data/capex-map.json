@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-31T05:35:32Z",
+  "generated_at": "2026-12-31T05:40:17Z",
   "as_of": "2026-12-31",
   "sources": [
     {
@@ -3013,7 +3013,7 @@
       "from": null,
       "to": "added",
       "as_of_date": "2026-12-31",
-      "known_at": "2026-12-31T05:35:32Z",
+      "known_at": "2026-12-31T05:40:17Z",
       "source_url": "https://boards.greenhouse.io/spacex/jobs/8805414002?gh_jid=8805414002"
     },
     {
@@ -3024,7 +3024,7 @@
       "from": "construction",
       "to": "operating",
       "as_of_date": "2026-12-31",
-      "known_at": "2026-12-31T05:35:32Z",
+      "known_at": "2026-12-31T05:40:17Z",
       "source_url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
     },
     {
@@ -3035,7 +3035,7 @@
       "from": null,
       "to": 448,
       "as_of_date": "2026-12-31",
-      "known_at": "2026-12-31T05:35:32Z",
+      "known_at": "2026-12-31T05:40:17Z",
       "source_url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
     },
     {
@@ -3046,7 +3046,7 @@
       "from": null,
       "to": 16.97,
       "as_of_date": "2026-12-31",
-      "known_at": "2026-12-31T05:35:32Z",
+      "known_at": "2026-12-31T05:40:17Z",
       "source_url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
     },
     {
@@ -3057,7 +3057,7 @@
       "from": "construction",
       "to": "operating",
       "as_of_date": "2026-12-31",
-      "known_at": "2026-12-31T05:35:32Z",
+      "known_at": "2026-12-31T05:40:17Z",
       "source_url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
     },
     {
@@ -3068,7 +3068,7 @@
       "from": null,
       "to": 145,
       "as_of_date": "2026-12-31",
-      "known_at": "2026-12-31T05:35:32Z",
+      "known_at": "2026-12-31T05:40:17Z",
       "source_url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
     },
     {
@@ -3079,7 +3079,7 @@
       "from": null,
       "to": 5.49,
       "as_of_date": "2026-12-31",
-      "known_at": "2026-12-31T05:35:32Z",
+      "known_at": "2026-12-31T05:40:17Z",
       "source_url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
     },
     {
@@ -3090,7 +3090,7 @@
       "from": 68,
       "to": 88,
       "as_of_date": "2026-12-31",
-      "known_at": "2026-12-31T05:35:32Z",
+      "known_at": "2026-12-31T05:40:17Z",
       "source_url": "https://ir.applieddigital.com/news-events/press-releases/detail/123/applied-digital-announces-250mw-ai-data-center-lease-with"
     },
     {
@@ -3101,7 +3101,7 @@
       "from": 2.58,
       "to": 3.33,
       "as_of_date": "2026-12-31",
-      "known_at": "2026-12-31T05:35:32Z",
+      "known_at": "2026-12-31T05:40:17Z",
       "source_url": "https://ir.applieddigital.com/news-events/press-releases/detail/123/applied-digital-announces-250mw-ai-data-center-lease-with"
     },
     {
@@ -3112,7 +3112,7 @@
       "from": "construction",
       "to": "operating",
       "as_of_date": "2026-12-31",
-      "known_at": "2026-12-31T05:35:32Z",
+      "known_at": "2026-12-31T05:40:17Z",
       "source_url": "https://applications.deq.ok.gov/permitspublic/storedpermits/9138.pdf"
     },
     {
@@ -3123,7 +3123,7 @@
       "from": null,
       "to": 70,
       "as_of_date": "2026-12-31",
-      "known_at": "2026-12-31T05:35:32Z",
+      "known_at": "2026-12-31T05:40:17Z",
       "source_url": "https://applications.deq.ok.gov/permitspublic/storedpermits/9138.pdf"
     },
     {
@@ -3134,7 +3134,7 @@
       "from": null,
       "to": 2.65,
       "as_of_date": "2026-12-31",
-      "known_at": "2026-12-31T05:35:32Z",
+      "known_at": "2026-12-31T05:40:17Z",
       "source_url": "https://applications.deq.ok.gov/permitspublic/storedpermits/9138.pdf"
     },
     {
@@ -3145,7 +3145,7 @@
       "from": "construction",
       "to": "operating",
       "as_of_date": "2026-12-31",
-      "known_at": "2026-12-31T05:35:32Z",
+      "known_at": "2026-12-31T05:40:17Z",
       "source_url": "https://www.sec.gov/Archives/edgar/data/1083301/000108330126000031/wulf-20251231.htm"
     },
     {
@@ -3156,7 +3156,7 @@
       "from": null,
       "to": 168,
       "as_of_date": "2026-12-31",
-      "known_at": "2026-12-31T05:35:32Z",
+      "known_at": "2026-12-31T05:40:17Z",
       "source_url": "https://www.sec.gov/Archives/edgar/data/1083301/000108330126000031/wulf-20251231.htm"
     },
     {
@@ -3167,7 +3167,7 @@
       "from": null,
       "to": 6.36,
       "as_of_date": "2026-12-31",
-      "known_at": "2026-12-31T05:35:32Z",
+      "known_at": "2026-12-31T05:40:17Z",
       "source_url": "https://www.sec.gov/Archives/edgar/data/1083301/000108330126000031/wulf-20251231.htm"
     },
     {
@@ -3178,7 +3178,7 @@
       "from": "construction",
       "to": "operating",
       "as_of_date": "2026-12-31",
-      "known_at": "2026-12-31T05:35:32Z",
+      "known_at": "2026-12-31T05:40:17Z",
       "source_url": "https://www.sec.gov/Archives/edgar/data/1819989/000095010325015073/dp237633_ex9901.htm"
     },
     {
@@ -3189,7 +3189,7 @@
       "from": null,
       "to": 168,
       "as_of_date": "2026-12-31",
-      "known_at": "2026-12-31T05:35:32Z",
+      "known_at": "2026-12-31T05:40:17Z",
       "source_url": "https://www.sec.gov/Archives/edgar/data/1819989/000095010325015073/dp237633_ex9901.htm"
     },
     {
@@ -3200,7 +3200,7 @@
       "from": null,
       "to": 6.36,
       "as_of_date": "2026-12-31",
-      "known_at": "2026-12-31T05:35:32Z",
+      "known_at": "2026-12-31T05:40:17Z",
       "source_url": "https://www.sec.gov/Archives/edgar/data/1819989/000095010325015073/dp237633_ex9901.htm"
     },
     {
@@ -3211,7 +3211,7 @@
       "from": "construction",
       "to": "operating",
       "as_of_date": "2026-12-31",
-      "known_at": "2026-12-31T05:35:32Z",
+      "known_at": "2026-12-31T05:40:17Z",
       "source_url": "https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application%2Fpdf"
     },
     {
@@ -3222,7 +3222,7 @@
       "from": null,
       "to": 203,
       "as_of_date": "2026-12-31",
-      "known_at": "2026-12-31T05:35:32Z",
+      "known_at": "2026-12-31T05:40:17Z",
       "source_url": "https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application%2Fpdf"
     },
     {
@@ -3233,7 +3233,7 @@
       "from": null,
       "to": 7.69,
       "as_of_date": "2026-12-31",
-      "known_at": "2026-12-31T05:35:32Z",
+      "known_at": "2026-12-31T05:40:17Z",
       "source_url": "https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application%2Fpdf"
     },
     {

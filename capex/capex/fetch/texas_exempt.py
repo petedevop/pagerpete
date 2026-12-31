@@ -13,7 +13,7 @@ from pathlib import Path
 import httpx
 
 from capex.extract import us_date
-from capex.fetch.common import cache_dir, latest_cached_file
+from capex.fetch.common import cache_dir, latest_cached_file, write_atomic
 from capex.fetch.pages import USER_AGENT, robots_for
 
 ROOT_URL = "https://comptroller.texas.gov"
@@ -40,9 +40,12 @@ def fetch(*, refresh: bool = False) -> Path:
             raise SystemExit("texas_exempt: robots.txt does not allow the list")
         resp = client.get(URL)
         resp.raise_for_status()
+    rows = parse(resp.text)
+    if not rows:
+        raise SystemExit("texas_exempt: no data centres on the page")
     out = cache_dir("texas_exempt") / "list.html"
-    out.write_bytes(resp.content)
-    print(f"texas_exempt: {len(parse(resp.text))} registered data centres")
+    write_atomic(out, resp.content)
+    print(f"texas_exempt: {len(rows)} registered data centres")
     return out
 
 

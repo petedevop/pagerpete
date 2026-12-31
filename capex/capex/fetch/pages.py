@@ -20,7 +20,7 @@ from urllib.parse import urlparse
 
 import httpx
 
-from capex.fetch.common import RAW, cache_dir, latest_cached_file
+from capex.fetch.common import RAW, cache_dir, latest_cached_file, write_atomic
 from capex.fetch.robots import Robots
 from capex.fetch.sec_xbrl import sec_user_agent
 from capex.source_norm import _canonical_url, is_social
@@ -200,7 +200,8 @@ def fetch(*, refresh: bool = False) -> Path:
     for row in rows:
         row["campuses"] = cited[row["url"]]
     rows.sort(key=lambda r: r["url"])
-    log = dest / "crawl.jsonl"
-    log.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    if not any(r["outcome"] == "fetched" for r in rows):
+        raise SystemExit("pages: nothing could be fetched")
+    write_atomic(dest / "crawl.jsonl", "".join(json.dumps(r) + "\n" for r in rows).encode())
     print(f"pages: {len(rows)} cited, {sum(r['outcome'] == 'fetched' for r in rows)} fetched")
     return RAW / "pages"

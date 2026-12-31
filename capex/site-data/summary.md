@@ -1,6 +1,6 @@
 # Capex map build summary
 
-Generated: 2026-12-31T05:35:32Z
+Generated: 2026-12-31T05:40:17Z
 as_of: 2026-12-31
 Sites: 80 ({'operating': 67, 'construction': 13})
 
@@ -40,7 +40,7 @@ Sites: 80 ({'operating': 67, 'construction': 13})
 - SPCX: 4 sites, 2,708 MW ann, 1,603 MW op (59% op)
 - WULF: 1 sites, 378 MW ann, 210 MW op (56% op)
 
-## Troubled sites (pause / force_majeure / cancel flags)
+## Troubled sites (pause / force_majeure / delay / cancel flags)
 - Count: 1; $0.0bn; 1,750 MW planned
 - Planned/UC gas MW within 50 km of a site: 28,026
 
@@ -49,10 +49,9 @@ Sites: 80 ({'operating': 67, 'construction': 13})
 - YoY change: +93.9%
 
 ## Findings (descriptive)
-- H1 dispersion: Census YoY 93.86288241798746% vs 0 sites flagged since 2026-10-01 ($0.0bn); method: compare latest privsatime YoY to flagged-site capex sum; caveat: mixed MW/$ units.
+- H1 dispersion: Census YoY 93.9% vs 0 sites flagged since 2026-10-01 ($0.0bn); method: compare latest privsatime YoY to flagged-site capex sum; caveat: mixed MW/$ units.
 - H4 power: 48% of announced MW operating at gas/fuel_cell sites vs 41% grid-only; method: mw_operating/mw_planned by power tag; caveat: IT MW.
-- H6 miner-hosts: live/secured median by role {}; method: ticker_power table; caveat: company-reported definitions differ.
-- $/MW: median $0.04m/MW, range $0.01–$0.04m/MW (mw_basis=it); high: us-ga-atlanta-xai-qts-atlanta, us-ny-barker-core42-lake-mariner, us-tn-gallatin-meta-gallatin; low: us-wi-mount-pleasant-fairwater, us-in-fort-wayne-google-fort-wayne, us-nd-ellendale-coreweave.
+- $/MW: median $37.86m/MW, range $5.96–$38.82m/MW (mw_basis=it); high: us-ga-atlanta-xai-qts-atlanta, us-ny-barker-core42-lake-mariner, us-tn-gallatin-meta-gallatin; low: us-wi-mount-pleasant-fairwater, us-in-fort-wayne-google-fort-wayne, us-nd-ellendale-coreweave.
 - Gas next door: 46,624 MW planned/UC gas in file within 50 km tagging; 22% MW with a listed utility owner ticker; method: EIA-860M + tickers.yaml.
 
 ## Changes since last commit: 129 entries

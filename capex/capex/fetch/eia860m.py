@@ -1,11 +1,12 @@
 from __future__ import annotations
 
 import re
+import shutil
 from pathlib import Path
 
 import httpx
 
-from capex.fetch.common import cache_dir, today_stamp
+from capex.fetch.common import cache_dir, today_stamp, write_atomic
 
 EIA_INDEX = "https://www.eia.gov/electricity/data/eia860m/"
 
@@ -30,31 +31,29 @@ def fetch(*, refresh: bool = False) -> Path:
     if dest.is_file() and not refresh:
         return dest_dir
 
-    with httpx.Client(timeout=90.0, follow_redirects=True) as client:
-        html = client.get(EIA_INDEX).text
-        last_err: str | None = None
-        for url in _candidate_urls(html):
-            try:
-                resp = client.get(url)
-                if resp.status_code != 200:
+    try:
+        with httpx.Client(timeout=90.0, follow_redirects=True) as client:
+            index = client.get(EIA_INDEX)
+            index.raise_for_status()
+            last_err = "no workbook linked"
+            for url in _candidate_urls(index.text):
+                try:
+                    resp = client.get(url)
+                except httpx.HTTPError as exc:
+                    last_err = str(exc)
                     continue
-                if not _is_xlsx(resp.content):
-                    last_err = f"{url} returned non-xlsx"
+                if resp.status_code != 200 or not _is_xlsx(resp.content):
+                    last_err = f"{url} returned no workbook"
                     continue
-                dest.write_bytes(resp.content)
+                write_atomic(dest, resp.content)
                 (dest_dir / "retrieved.txt").write_text(
                     f"{today_stamp()}\n{url}\n",
                     encoding="utf-8",
                 )
                 return dest_dir
-            except httpx.HTTPError as exc:
-                last_err = str(exc)
-    # Bundled fallback for tests / offline (December 2025 archive).
-    note = dest_dir / "FETCH_FAILED.txt"
-    note.write_text(last_err or "no workbook", encoding="utf-8")
-    root = Path(__file__).resolve().parents[2]
-    fixture = root / "tests" / "fixtures" / "eia860m_december2025.xlsx"
-    if fixture.is_file():
-        dest.write_bytes(fixture.read_bytes())
-        (dest_dir / "retrieved.txt").write_text(f"fixture\n{fixture}\n", encoding="utf-8")
-    return dest_dir
+        raise httpx.HTTPError(f"eia860m: {last_err}")
+    except httpx.HTTPError:
+        # Leave no half-made folder: the build then uses last month's file.
+        if not dest.is_file():
+            shutil.rmtree(dest_dir)
+        raise

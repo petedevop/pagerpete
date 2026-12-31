@@ -13,6 +13,9 @@ def fetch(*, refresh: bool = False) -> Path:
     dest_dir = cache_dir("census_c30")
     xlsx_path = dest_dir / "privsatime.xlsx"
     download(PRIVSA_URL, xlsx_path, refresh=refresh)
+    if xlsx_path.read_bytes()[:2] != b"PK":
+        xlsx_path.unlink()
+        raise ValueError("census_c30: not a workbook")
     (dest_dir / "source.txt").write_text(PRIVSA_URL, encoding="utf-8")
     return dest_dir
 

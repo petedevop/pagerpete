@@ -1,0 +1,1275 @@
+{
+ "schema": 1,
+ "id": "2026-12-31",
+ "number": 1,
+ "previous": "2026-12-22",
+ "cut_at": "2026-12-31T05:40:17Z",
+ "headline": null,
+ "note": null,
+ "sources": [
+  {
+   "id": "epoch",
+   "name": "Epoch AI Frontier Data Centers",
+   "url": "https://epoch.ai/data/data-centers",
+   "checked": "2026-12-31",
+   "changed": true,
+   "failed": false
+  },
+  {
+   "id": "eia860m",
+   "name": "EIA-860M generator list",
+   "url": "https://www.eia.gov/electricity/data/eia860m/",
+   "checked": "2026-12-31",
+   "changed": false,
+   "failed": false
+  },
+  {
+   "id": "census_c30",
+   "name": "Census construction spending",
+   "url": "https://www.census.gov/construction/c30/",
+   "checked": "2026-12-31",
+   "changed": false,
+   "failed": false
+  },
+  {
+   "id": "sec_xbrl",
+   "name": "SEC company facts",
+   "url": "https://www.sec.gov/edgar/sec-api-documentation",
+   "checked": "2026-12-31",
+   "changed": false,
+   "failed": false
+  },
+  {
+   "id": "tdlr",
+   "name": "Texas building filings",
+   "url": "https://www.tdlr.texas.gov/TABS/Search",
+   "checked": "2026-12-30",
+   "changed": true,
+   "failed": false
+  },
+  {
+   "id": "texas_exempt",
+   "name": "Texas data centre tax register",
+   "url": "https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php",
+   "checked": "2026-12-31",
+   "changed": true,
+   "failed": false
+  }
+ ],
+ "totals": {
+  "campuses": {
+   "now": 80,
+   "prev": 79
+  },
+  "mw_operating": {
+   "now": 14774,
+   "prev": 13552
+  },
+  "mw_planned": {
+   "now": 35597,
+   "prev": 35022
+  },
+  "capex_usd_bn": {
+   "now": 559.68,
+   "prev": 513.41
+  },
+  "flagged_mw": {
+   "now": 1750,
+   "prev": 1750
+  },
+  "texas_filings": {
+   "now": 285,
+   "prev": 283
+  },
+  "texas_usd_bn": {
+   "now": 100.4,
+   "prev": 99.8
+  },
+  "register": {
+   "now": 241,
+   "prev": 235
+  },
+  "construction_usd_bn": {
+   "now": 105.19,
+   "prev": 105.19,
+   "month": "2026-10",
+   "prev_month": "2026-10"
+  }
+ },
+ "campuses": {
+  "added": [
+   {
+    "id": "us-tx-starbase-starbase",
+    "name": "Starbase",
+    "state": "TX",
+    "operator": "SpaceXSI",
+    "tickers": [
+     "SPCX"
+    ],
+    "status": "construction",
+    "mw_planned": 575,
+    "mw_operating": null,
+    "first_power": "2027-03",
+    "url": "https://boards.greenhouse.io/spacex/jobs/8805414002?gh_jid=8805414002"
+   }
+  ],
+  "removed": [],
+  "changed": [
+   {
+    "id": "us-ia-fairfax-qts-cedar-rapids",
+    "name": "QTS Cedar Rapids",
+    "state": "IA",
+    "tickers": [
+     "META"
+    ],
+    "status": {
+     "now": "operating",
+     "prev": "construction"
+    },
+    "mw_operating": {
+     "now": 448,
+     "prev": null
+    },
+    "mw_planned": {
+     "now": 1133,
+     "prev": 1133
+    },
+    "capex_usd_bn": {
+     "now": 16.97,
+     "prev": null
+    },
+    "flags": {
+     "now": [],
+     "prev": []
+    },
+    "basis": "estimate_reached",
+    "url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
+   },
+   {
+    "id": "us-ia-ia-google-cedar-rapids",
+    "name": "Google Cedar Rapids",
+    "state": "IA",
+    "tickers": [
+     "GOOGL"
+    ],
+    "status": {
+     "now": "operating",
+     "prev": "construction"
+    },
+    "mw_operating": {
+     "now": 145,
+     "prev": null
+    },
+    "mw_planned": {
+     "now": 582,
+     "prev": 582
+    },
+    "capex_usd_bn": {
+     "now": 5.49,
+     "prev": null
+    },
+    "flags": {
+     "now": [],
+     "prev": []
+    },
+    "basis": "estimate_reached",
+    "url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
+   },
+   {
+    "id": "us-nd-ellendale-coreweave",
+    "name": "CoreWeave Ellendale ND",
+    "state": "ND",
+    "tickers": [
+     "CRWV"
+    ],
+    "status": {
+     "now": "operating",
+     "prev": "operating"
+    },
+    "mw_operating": {
+     "now": 88,
+     "prev": 68
+    },
+    "mw_planned": {
+     "now": 400,
+     "prev": 400
+    },
+    "capex_usd_bn": {
+     "now": 3.33,
+     "prev": 2.58
+    },
+    "flags": {
+     "now": [],
+     "prev": []
+    },
+    "basis": "estimate_reached",
+    "url": "https://ir.applieddigital.com/news-events/press-releases/detail/123/applied-digital-announces-250mw-ai-data-center-lease-with"
+   },
+   {
+    "id": "us-ok-muskogee-coreweave-muskogee-ok",
+    "name": "CoreWeave Muskogee OK",
+    "state": "OK",
+    "tickers": [
+     "CRWV"
+    ],
+    "status": {
+     "now": "operating",
+     "prev": "construction"
+    },
+    "mw_operating": {
+     "now": 70,
+     "prev": null
+    },
+    "mw_planned": {
+     "now": 153,
+     "prev": 153
+    },
+    "capex_usd_bn": {
+     "now": 2.65,
+     "prev": null
+    },
+    "flags": {
+     "now": [],
+     "prev": []
+    },
+    "basis": "estimate_reached",
+    "url": "https://applications.deq.ok.gov/permitspublic/storedpermits/9138.pdf"
+   },
+   {
+    "id": "us-tx-abernathy-anthropic-abernathy",
+    "name": "Anthropic Abernathy",
+    "state": "TX",
+    "tickers": [],
+    "status": {
+     "now": "operating",
+     "prev": "construction"
+    },
+    "mw_operating": {
+     "now": 168,
+     "prev": null
+    },
+    "mw_planned": {
+     "now": 168,
+     "prev": 168
+    },
+    "capex_usd_bn": {
+     "now": 6.36,
+     "prev": null
+    },
+    "flags": {
+     "now": [],
+     "prev": []
+    },
+    "basis": "estimate_reached",
+    "url": "https://www.sec.gov/Archives/edgar/data/1083301/000108330126000031/wulf-20251231.htm"
+   },
+   {
+    "id": "us-tx-tx-anthropic-barber-lake",
+    "name": "Anthropic Barber Lake",
+    "state": "TX",
+    "tickers": [
+     "CIFR"
+    ],
+    "status": {
+     "now": "operating",
+     "prev": "construction"
+    },
+    "mw_operating": {
+     "now": 168,
+     "prev": null
+    },
+    "mw_planned": {
+     "now": 207,
+     "prev": 207
+    },
+    "capex_usd_bn": {
+     "now": 6.36,
+     "prev": null
+    },
+    "flags": {
+     "now": [],
+     "prev": []
+    },
+    "basis": "estimate_reached",
+    "url": "https://www.sec.gov/Archives/edgar/data/1819989/000095010325015073/dp237633_ex9901.htm"
+   },
+   {
+    "id": "us-ut-eagle-mountain-qts-eagle-mountain",
+    "name": "QTS Eagle Mountain",
+    "state": "UT",
+    "tickers": [
+     "META"
+    ],
+    "status": {
+     "now": "operating",
+     "prev": "construction"
+    },
+    "mw_operating": {
+     "now": 203,
+     "prev": null
+    },
+    "mw_planned": {
+     "now": 304,
+     "prev": 304
+    },
+    "capex_usd_bn": {
+     "now": 7.69,
+     "prev": null
+    },
+    "flags": {
+     "now": [],
+     "prev": []
+    },
+    "basis": "estimate_reached",
+    "url": "https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application%2Fpdf"
+   }
+  ]
+ },
+ "texas": {
+  "new": [
+   {
+    "number": "TABS2027008887",
+    "registered": "2026-12-24",
+    "project": "Anchor Twin Sisters VIII",
+    "building": "ATS3-1-XL",
+    "owner": "Hockley Land LLC",
+    "occupant": null,
+    "city": "Hockley",
+    "county": "Harris",
+    "usd": 157021950,
+    "sqft": 1046813,
+    "usd_per_sqft": 150,
+    "mw": null,
+    "start": "2027-12-01",
+    "finish": "2028-09-30",
+    "status": "Project Registered",
+    "designer": null,
+    "known_by": "scope",
+    "cost_problem": null,
+    "site": null,
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027008887",
+    "late": false
+   },
+   {
+    "number": "TABS2027008853",
+    "registered": "2026-12-23",
+    "project": "Buildings 3 and 5",
+    "building": "Prime Datacenter AUS-01",
+    "owner": "Lockhart Property LLC",
+    "occupant": null,
+    "city": "Lockhart",
+    "county": "Caldwell",
+    "usd": 400000000,
+    "sqft": 760000,
+    "usd_per_sqft": 526,
+    "mw": null,
+    "start": "2027-02-10",
+    "finish": "2028-08-31",
+    "status": "Project Registered",
+    "designer": null,
+    "known_by": "name",
+    "cost_problem": null,
+    "site": null,
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027008853",
+    "late": false
+   }
+  ],
+  "revised": [
+   {
+    "number": "TABS2027005763",
+    "project": "Core Scientific - Hunt",
+    "city": "Quinlan",
+    "field": "occupant",
+    "prev": null,
+    "next": "TensorWave TEX2, LLC",
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027005763"
+   },
+   {
+    "number": "TABS2027002499",
+    "project": "Project Hyper - Spur Building 2",
+    "city": "Jayton",
+    "field": "occupant",
+    "prev": null,
+    "next": "Spur DC Owner 1 LLC",
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027002499"
+   },
+   {
+    "number": "TABS2021019686",
+    "project": "SAT14 - Phase 4",
+    "city": "San Antonio",
+    "field": "status",
+    "prev": "Inspection Complete",
+    "next": "Project Closed",
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2021019686"
+   }
+  ],
+  "watch": [
+   {
+    "number": "TABS2027009094",
+    "registered": "2026-12-30",
+    "project": "Project Temple North",
+    "building": "Temple North",
+    "owner": "VELOCIS TEMPLE SPE LP",
+    "city": "Temple",
+    "county": "Bell",
+    "usd": 384000000,
+    "sqft": 100000,
+    "scope": "New construction project in Bell County",
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027009094"
+   },
+   {
+    "number": "TABS2027009076",
+    "registered": "2026-12-30",
+    "project": "Project Hood",
+    "building": "Hood",
+    "owner": null,
+    "city": "Granbury",
+    "county": "Hood",
+    "usd": 384000000,
+    "sqft": 100000,
+    "scope": "New construction project in Hood County",
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027009076"
+   },
+   {
+    "number": "TABS2027009075",
+    "registered": "2026-12-30",
+    "project": "Project Beechnut",
+    "building": "Beechnut",
+    "owner": "13700 DATA LLC",
+    "city": "Houston",
+    "county": "Harris",
+    "usd": 384000000,
+    "sqft": 100000,
+    "scope": "New construction project in Harris County",
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027009075"
+   },
+   {
+    "number": "TABS2027009074",
+    "registered": "2026-12-30",
+    "project": "Project Alliance",
+    "building": "Alliance",
+    "owner": null,
+    "city": "Fort Worth",
+    "county": "Tarrant",
+    "usd": 384000000,
+    "sqft": 100000,
+    "scope": "New construction project in Tarrant County",
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027009074"
+   },
+   {
+    "number": "TABS2027009073",
+    "registered": "2026-12-30",
+    "project": "Project Cherokee",
+    "building": "Cherokee",
+    "owner": null,
+    "city": "Jacksonville",
+    "county": "Cherokee",
+    "usd": 384000000,
+    "sqft": 100000,
+    "scope": "New construction project in Cherokee County",
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027009073"
+   },
+   {
+    "number": "TABS2027009072",
+    "registered": "2026-12-30",
+    "project": "Project Briscoe",
+    "building": "Briscoe 2",
+    "owner": null,
+    "city": "Silverton",
+    "county": "Briscoe",
+    "usd": 192000000,
+    "sqft": 100000,
+    "scope": "New construction project in Briscoe County",
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027009072"
+   },
+   {
+    "number": "TABS2027009071",
+    "registered": "2026-12-30",
+    "project": "Project Briscoe",
+    "building": "Briscoe 1",
+    "owner": null,
+    "city": "Silverton",
+    "county": "Briscoe",
+    "usd": 192000000,
+    "sqft": 100000,
+    "scope": "New construction project in Briscoe County",
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027009071"
+   },
+   {
+    "number": "TABS2027009070",
+    "registered": "2026-12-30",
+    "project": "Project Sendera",
+    "building": "Sendera 2",
+    "owner": "Black Mountain Power LLC",
+    "city": "Haslet",
+    "county": "Denton",
+    "usd": 192000000,
+    "sqft": 100000,
+    "scope": "New construction project in Denton County",
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027009070"
+   },
+   {
+    "number": "TABS2027009069",
+    "registered": "2026-12-30",
+    "project": "Project Sendera",
+    "building": "Sendera 1",
+    "owner": "Black Mountain Power LLC",
+    "city": "Haslet",
+    "county": "Denton",
+    "usd": 192000000,
+    "sqft": 100000,
+    "scope": "New construction project in Denton County",
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027009069"
+   },
+   {
+    "number": "TABS2027009068",
+    "registered": "2026-12-30",
+    "project": "Project Hill",
+    "building": "Hill",
+    "owner": null,
+    "city": "Itasca",
+    "county": "Hill",
+    "usd": 384000000,
+    "sqft": 100000,
+    "scope": "New construction project in Hill County",
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027009068"
+   },
+   {
+    "number": "TABS2027009055",
+    "registered": "2026-12-29",
+    "project": "Project Sandpiper",
+    "building": "Sandpiper 1",
+    "owner": "BLACK MOUNTAIN POWER LLC",
+    "city": "Texarkana",
+    "county": "Bowie",
+    "usd": 288000000,
+    "sqft": 100000,
+    "scope": "New construction project in Bowie County",
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027009055"
+   },
+   {
+    "number": "TABS2027008942",
+    "registered": "2026-12-29",
+    "project": "Project Bexar",
+    "building": "Bexar",
+    "owner": "Black Mountain Power LLC",
+    "city": "San Antonio",
+    "county": "Bexar",
+    "usd": 384000000,
+    "sqft": 100000,
+    "scope": "New construction project in Bexar County",
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027008942"
+   }
+  ],
+  "weeks": [
+   {
+    "start": "2026-01-05",
+    "count": 1,
+    "usd": 325000000
+   },
+   {
+    "start": "2026-01-12",
+    "count": 0,
+    "usd": 0
+   },
+   {
+    "start": "2026-01-19",
+    "count": 1,
+    "usd": 262526958
+   },
+   {
+    "start": "2026-01-26",
+    "count": 2,
+    "usd": 1000000000
+   },
+   {
+    "start": "2026-02-02",
+    "count": 1,
+    "usd": 400000000
+   },
+   {
+    "start": "2026-02-09",
+    "count": 1,
+    "usd": 448000000
+   },
+   {
+    "start": "2026-02-16",
+    "count": 2,
+    "usd": 580000000
+   },
+   {
+    "start": "2026-02-23",
+    "count": 0,
+    "usd": 0
+   },
+   {
+    "start": "2026-03-02",
+    "count": 1,
+    "usd": 140000000
+   },
+   {
+    "start": "2026-03-09",
+    "count": 7,
+    "usd": 4352000000
+   },
+   {
+    "start": "2026-03-16",
+    "count": 1,
+    "usd": 301000000
+   },
+   {
+    "start": "2026-03-23",
+    "count": 2,
+    "usd": 165000000
+   },
+   {
+    "start": "2026-03-30",
+    "count": 2,
+    "usd": 387590278
+   },
+   {
+    "start": "2026-04-06",
+    "count": 0,
+    "usd": 0
+   },
+   {
+    "start": "2026-04-13",
+    "count": 2,
+    "usd": 470000000
+   },
+   {
+    "start": "2026-04-20",
+    "count": 2,
+    "usd": 332823340
+   },
+   {
+    "start": "2026-04-27",
+    "count": 0,
+    "usd": 0
+   },
+   {
+    "start": "2026-05-04",
+    "count": 3,
+    "usd": 3300000000
+   },
+   {
+    "start": "2026-05-11",
+    "count": 2,
+    "usd": 700000000
+   },
+   {
+    "start": "2026-05-18",
+    "count": 0,
+    "usd": 0
+   },
+   {
+    "start": "2026-05-25",
+    "count": 2,
+    "usd": 1400000000
+   },
+   {
+    "start": "2026-06-01",
+    "count": 0,
+    "usd": 0
+   },
+   {
+    "start": "2026-06-08",
+    "count": 1,
+    "usd": 400000000
+   },
+   {
+    "start": "2026-06-15",
+    "count": 1,
+    "usd": 300000000
+   },
+   {
+    "start": "2026-06-22",
+    "count": 6,
+    "usd": 2309000000
+   },
+   {
+    "start": "2026-06-29",
+    "count": 11,
+    "usd": 10566000000
+   },
+   {
+    "start": "2026-07-06",
+    "count": 1,
+    "usd": 500000000
+   },
+   {
+    "start": "2026-07-13",
+    "count": 2,
+    "usd": 1000000000
+   },
+   {
+    "start": "2026-07-20",
+    "count": 7,
+    "usd": 3580000000
+   },
+   {
+    "start": "2026-07-27",
+    "count": 0,
+    "usd": 0
+   },
+   {
+    "start": "2026-08-03",
+    "count": 15,
+    "usd": 3900000000
+   },
+   {
+    "start": "2026-08-10",
+    "count": 1,
+    "usd": 325000000
+   },
+   {
+    "start": "2026-08-17",
+    "count": 3,
+    "usd": 2100000000
+   },
+   {
+    "start": "2026-08-24",
+    "count": 1,
+    "usd": 700000000
+   },
+   {
+    "start": "2026-08-31",
+    "count": 2,
+    "usd": 480000000
+   },
+   {
+    "start": "2026-09-07",
+    "count": 7,
+    "usd": 8923985153
+   },
+   {
+    "start": "2026-09-14",
+    "count": 2,
+    "usd": 900000000
+   },
+   {
+    "start": "2026-09-21",
+    "count": 5,
+    "usd": 587109000
+   },
+   {
+    "start": "2026-09-28",
+    "count": 4,
+    "usd": 5433000000
+   },
+   {
+    "start": "2026-10-05",
+    "count": 4,
+    "usd": 1553800000
+   },
+   {
+    "start": "2026-10-12",
+    "count": 0,
+    "usd": 0
+   },
+   {
+    "start": "2026-10-19",
+    "count": 0,
+    "usd": 0
+   },
+   {
+    "start": "2026-10-26",
+    "count": 1,
+    "usd": 0
+   },
+   {
+    "start": "2026-11-02",
+    "count": 0,
+    "usd": 0
+   },
+   {
+    "start": "2026-11-09",
+    "count": 4,
+    "usd": 1976000000
+   },
+   {
+    "start": "2026-11-16",
+    "count": 2,
+    "usd": 800000000
+   },
+   {
+    "start": "2026-11-23",
+    "count": 1,
+    "usd": 1300000000
+   },
+   {
+    "start": "2026-11-30",
+    "count": 4,
+    "usd": 3800000000
+   },
+   {
+    "start": "2026-12-07",
+    "count": 3,
+    "usd": 501000000
+   },
+   {
+    "start": "2026-12-14",
+    "count": 3,
+    "usd": 1725000000
+   },
+   {
+    "start": "2026-12-21",
+    "count": 2,
+    "usd": 557021950
+   },
+   {
+    "start": "2026-12-28",
+    "count": 0,
+    "usd": 0
+   }
+  ],
+  "median_week": {
+   "count": 2,
+   "usd": 500000000
+  }
+ },
+ "register": {
+  "new": [
+   {
+    "registration": "DC602074",
+    "name": "DFW 45",
+    "effective": "2026-12-18",
+    "large_project": false,
+    "owners": [
+     "Digital Garland 2C, L.P."
+    ],
+    "occupants": [
+     "Digital Garland 2C, L.P."
+    ],
+    "operators": [
+     "Digital Garland 2C, L.P.",
+     "Digital Realty Trust, L.P."
+    ]
+   },
+   {
+    "registration": "DC999080",
+    "name": "AMD Met Center",
+    "effective": "2026-12-14",
+    "large_project": false,
+    "owners": [],
+    "occupants": [
+     "Advanced Micro Devices, Inc."
+    ],
+    "operators": [
+     "Advanced Micro Devices, Inc."
+    ]
+   },
+   {
+    "registration": "LD055834",
+    "name": "Project Marquez",
+    "effective": "2026-12-04",
+    "large_project": true,
+    "owners": [
+     "Marquez PWR LLC",
+     "Marquez DC Owner 2 LLC"
+    ],
+    "occupants": [
+     "Marquez DC Owner 2, LLC"
+    ],
+    "operators": [
+     "Marquez PWR LLC",
+     "Marquez DC Owner 2 LLC"
+    ]
+   },
+   {
+    "registration": "LD396799",
+    "name": "Flamingo 2",
+    "effective": "2026-12-16",
+    "large_project": true,
+    "owners": [
+     "Amazon Data Services, Inc."
+    ],
+    "occupants": [
+     "Amazon Data Services, Inc."
+    ],
+    "operators": [
+     "Amazon Data Services, Inc."
+    ]
+   },
+   {
+    "registration": "LD397218",
+    "name": "Project Peninsula",
+    "effective": "2026-12-04",
+    "large_project": true,
+    "owners": [
+     "Haskell DC Owner, LLC",
+     "Haskell DC Owner 1 LLC",
+     "Haskell DC Owner 2 LLC"
+    ],
+    "occupants": [
+     "Haskell DC Owner, LLC"
+    ],
+    "operators": [
+     "Haskell DC Owner, LLC",
+     "Haskell DC Owner 1 LLC",
+     "Haskell DC Owner 2 LLC"
+    ]
+   },
+   {
+    "registration": "LD803470",
+    "name": "Project Nebula",
+    "effective": "2026-12-04",
+    "large_project": true,
+    "owners": [
+     "Spur PWR LLC",
+     "Spur DC Owner 1 LLC",
+     "Spur DC Owner 2 LLC"
+    ],
+    "occupants": [
+     "Spur DC Owner 1 LLC"
+    ],
+    "operators": [
+     "Spur DC Owner 1 LLC",
+     "Spur DC Owner 2 LLC",
+     "Spur PWR LLC"
+    ]
+   }
+  ],
+  "removed": [],
+  "changed": [
+   {
+    "registration": "LD291044",
+    "name": "Cottonwood Data Center",
+    "field": "occupants",
+    "prev": [
+     "Core Scientific Inc."
+    ],
+    "next": [
+     "TensorWave TEX2, LLC"
+    ]
+   },
+   {
+    "registration": "LD357799",
+    "name": "Cutten Data Center",
+    "field": "owners",
+    "prev": [
+     "SF HOUC, LLC"
+    ],
+    "next": [
+     "SF HOUC, LLC",
+     "SF CTX1, LLC"
+    ]
+   }
+  ]
+ },
+ "sec": {
+  "filings": [],
+  "restated": []
+ },
+ "power": {
+  "changed": [],
+  "added": [],
+  "removed": []
+ },
+ "companies": [
+  {
+   "ticker": "AMZN",
+   "campuses": 5,
+   "mw_operating": {
+    "now": 1870,
+    "prev": 1870
+   },
+   "mw_planned": {
+    "now": 3955,
+    "prev": 3955
+   },
+   "capex": {
+    "period_end": "2026-09-30",
+    "usd_bn": 77.259,
+    "prev_quarter_bn": 54.208,
+    "year_ago_bn": 35.095,
+    "known_on": "2026-10-30"
+   }
+  },
+  {
+   "ticker": "APLD",
+   "campuses": 0,
+   "mw_operating": {
+    "now": 0,
+    "prev": 0
+   },
+   "mw_planned": {
+    "now": 0,
+    "prev": 0
+   },
+   "capex": {
+    "period_end": "2026-08-31",
+    "usd_bn": 2.075,
+    "prev_quarter_bn": 1.289,
+    "year_ago_bn": 0.249,
+    "known_on": "2026-10-07"
+   }
+  },
+  {
+   "ticker": "CIFR",
+   "campuses": 1,
+   "mw_operating": {
+    "now": 168,
+    "prev": 0
+   },
+   "mw_planned": {
+    "now": 207,
+    "prev": 207
+   },
+   "capex": {
+    "period_end": "2026-09-30",
+    "usd_bn": 1.553,
+    "prev_quarter_bn": 0.41,
+    "year_ago_bn": 0.206,
+    "known_on": "2026-11-02"
+   }
+  },
+  {
+   "ticker": "CORZ",
+   "campuses": 0,
+   "mw_operating": {
+    "now": 0,
+    "prev": 0
+   },
+   "mw_planned": {
+    "now": 0,
+    "prev": 0
+   },
+   "capex": {
+    "period_end": "2026-09-30",
+    "usd_bn": 0.541,
+    "prev_quarter_bn": 0.565,
+    "year_ago_bn": 0.244,
+    "known_on": "2026-11-05"
+   }
+  },
+  {
+   "ticker": "CRWV",
+   "campuses": 8,
+   "mw_operating": {
+    "now": 727,
+    "prev": 637
+   },
+   "mw_planned": {
+    "now": 1661,
+    "prev": 1661
+   },
+   "capex": {
+    "period_end": "2026-09-30",
+    "usd_bn": 9.441,
+    "prev_quarter_bn": 6.422,
+    "year_ago_bn": 2.389,
+    "known_on": "2026-11-12"
+   }
+  },
+  {
+   "ticker": "EQIX",
+   "campuses": 0,
+   "mw_operating": {
+    "now": 0,
+    "prev": 0
+   },
+   "mw_planned": {
+    "now": 0,
+    "prev": 0
+   },
+   "capex": {
+    "period_end": "2026-09-30",
+    "usd_bn": 1.558,
+    "prev_quarter_bn": 1.578,
+    "year_ago_bn": 1.136,
+    "known_on": "2026-10-28"
+   }
+  },
+  {
+   "ticker": "GOOGL",
+   "campuses": 19,
+   "mw_operating": {
+    "now": 3486,
+    "prev": 3341
+   },
+   "mw_planned": {
+    "now": 6141,
+    "prev": 6141
+   },
+   "capex": {
+    "period_end": "2026-09-30",
+    "usd_bn": 51.355,
+    "prev_quarter_bn": 44.924,
+    "year_ago_bn": 23.953,
+    "known_on": "2026-10-29"
+   }
+  },
+  {
+   "ticker": "IREN",
+   "campuses": 0,
+   "mw_operating": {
+    "now": 0,
+    "prev": 0
+   },
+   "mw_planned": {
+    "now": 0,
+    "prev": 0
+   },
+   "capex": {
+    "period_end": "2026-09-30",
+    "usd_bn": 2.131,
+    "prev_quarter_bn": 1.329,
+    "year_ago_bn": 0.18,
+    "known_on": "2026-11-05"
+   }
+  },
+  {
+   "ticker": "META",
+   "campuses": 18,
+   "mw_operating": {
+    "now": 3348,
+    "prev": 2697
+   },
+   "mw_planned": {
+    "now": 7568,
+    "prev": 7568
+   },
+   "capex": {
+    "period_end": "2026-09-30",
+    "usd_bn": 33.942,
+    "prev_quarter_bn": 30.116,
+    "year_ago_bn": 18.829,
+    "known_on": "2026-10-22"
+   }
+  },
+  {
+   "ticker": "MSFT",
+   "campuses": 8,
+   "mw_operating": {
+    "now": 1569,
+    "prev": 1569
+   },
+   "mw_planned": {
+    "now": 4219,
+    "prev": 4219
+   },
+   "capex": {
+    "period_end": "2026-09-30",
+    "usd_bn": 39.367,
+    "prev_quarter_bn": 35.802,
+    "year_ago_bn": 19.394,
+    "known_on": "2026-10-28"
+   }
+  },
+  {
+   "ticker": "NBIS",
+   "campuses": 1,
+   "mw_operating": {
+    "now": 50,
+    "prev": 50
+   },
+   "mw_planned": {
+    "now": 50,
+    "prev": 50
+   },
+   "capex": null
+  },
+  {
+   "ticker": "ORCL",
+   "campuses": 5,
+   "mw_operating": {
+    "now": 824,
+    "prev": 824
+   },
+   "mw_planned": {
+    "now": 5864,
+    "prev": 5864
+   },
+   "capex": {
+    "period_end": "2026-11-30",
+    "usd_bn": 30.825,
+    "prev_quarter_bn": 28.499,
+    "year_ago_bn": 12.033,
+    "known_on": "2026-12-15"
+   }
+  },
+  {
+   "ticker": "SPCX",
+   "campuses": 4,
+   "mw_operating": {
+    "now": 1603,
+    "prev": 1603
+   },
+   "mw_planned": {
+    "now": 2708,
+    "prev": 2133
+   },
+   "capex": null
+  },
+  {
+   "ticker": "WULF",
+   "campuses": 1,
+   "mw_operating": {
+    "now": 210,
+    "prev": 210
+   },
+   "mw_planned": {
+    "now": 378,
+    "prev": 378
+   },
+   "capex": {
+    "period_end": "2026-09-30",
+    "usd_bn": 0.852,
+    "prev_quarter_bn": 0.856,
+    "year_ago_bn": 0.232,
+    "known_on": "2026-11-06"
+   }
+  }
+ ],
+ "calendar": [
+  {
+   "date": "2027-01-07",
+   "what": "APLD filing for the quarter to 30 Nov 2026",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001144879",
+   "kind": "expected"
+  },
+  {
+   "date": "2027-01-25",
+   "what": "Census construction spending",
+   "url": "https://www.census.gov/construction/c30/c30index.html",
+   "kind": "official"
+  },
+  {
+   "date": "2027-01-27",
+   "what": "MSFT filing for the quarter to 31 Dec 2026",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000789019",
+   "kind": "expected"
+  },
+  {
+   "date": "2027-01-28",
+   "what": "META filing for the quarter to 31 Dec 2026",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001326801",
+   "kind": "expected"
+  },
+  {
+   "date": "2027-02-04",
+   "what": "GOOGL filing for the quarter to 31 Dec 2026",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001652044",
+   "kind": "expected"
+  },
+  {
+   "date": "2027-02-04",
+   "what": "IREN filing for the quarter to 31 Dec 2026",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001878848",
+   "kind": "expected"
+  },
+  {
+   "date": "2027-02-05",
+   "what": "AMZN filing for the quarter to 31 Dec 2026",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001018724",
+   "kind": "expected"
+  },
+  {
+   "date": "2027-02-10",
+   "what": "EQIX filing for the quarter to 31 Dec 2026",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001101239",
+   "kind": "expected"
+  }
+ ]
+}
