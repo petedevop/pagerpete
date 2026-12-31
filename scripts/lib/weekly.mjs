@@ -78,7 +78,7 @@ function liveLine(issue) {
 	if (!rise) return `Live power unchanged at ${gw(now)}.`;
 	const move = `Live power ${rise > 0 ? "up" : "down"} from ${gw(prev)} to ${gw(now)}.`;
 	if (rise > 0 && calendar >= rise)
-		return `${move} All of the rise is estimated dates arriving. Nobody reported a building switching on.`;
+		return `${move} All of the rise was already in Epoch AI's schedule at the last issue.`;
 	if (rise > 0 && calendar > 0)
 		return `${move} ${num(calendar)} MW of the rise is estimated dates arriving.`;
 	return move;

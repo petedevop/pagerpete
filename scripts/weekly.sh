@@ -69,6 +69,8 @@ if git status --porcelain | grep -q '^.[^ ]'; then
 fi
 NUMBER="$(node -p "require('./content/weekly/issues/$ID.json').number")"
 git commit -m "Weekly report: issue $NUMBER, $ID"
+# CI scans every commit for private details, so find out now and not after the push.
+bash scripts/scan-history.sh || die "issue $NUMBER is committed but fails the history scan; don't push it"
 
 say "OK: issue $NUMBER is committed, not pushed"
 notify "Issue $NUMBER is ready to read"

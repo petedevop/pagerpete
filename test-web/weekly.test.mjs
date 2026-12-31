@@ -61,7 +61,7 @@ describe("the weekly report", () => {
 		assert.match(all, /2 new Texas data centre filings, worth \$557M/);
 		assert.match(all, /12 .*\$3\.7B.*not counted/i);
 		assert.match(all, /13\.6 GW to 14\.8 GW/);
-		assert.match(all, /All of the rise is estimated dates arriving/);
+		assert.match(all, /All of the rise was already in Epoch AI's schedule/);
 		assert.match(all, /1 campus added: Starbase/);
 		assert.match(all, /6 new names on the Texas tax register/);
 		assert.match(all, /Nothing new from .*SEC filings/);

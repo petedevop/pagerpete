@@ -163,6 +163,9 @@ describe("scan-history reporting", () => {
 		const ok = scan("content/capex/data.json");
 		assert.equal(ok.status, 0, ok.stderr || ok.stdout);
 
+		const saved = scan("content/weekly/state/2026-01-05/campuses.csv");
+		assert.equal(saved.status, 0, saved.stderr || saved.stdout);
+
 		const elsewhere = scan("notes/data.json");
 		assert.notEqual(elsewhere.status, 0);
 		assert.match(

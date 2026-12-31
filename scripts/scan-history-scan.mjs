@@ -84,7 +84,12 @@ const DATASET_SAMPLE_DIRS = [
 const isDatasetSample = (f) => DATASET_SAMPLE_DIRS.some((d) => f.startsWith(d));
 
 /** Capex case-study data cites public source URLs, some with UUIDs in the path (council video IDs). */
-const SOURCE_URL_DIRS = ["capex/", "content/capex/", "public/case-studies/"];
+const SOURCE_URL_DIRS = [
+	"capex/",
+	"content/capex/",
+	"content/weekly/state/", // weekly copies of the content/capex tables
+	"public/case-studies/",
+];
 const isSourceUrlData = (f) => SOURCE_URL_DIRS.some((d) => f.startsWith(d));
 
 /**
