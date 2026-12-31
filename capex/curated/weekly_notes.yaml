@@ -1,5 +1,12 @@
-# Pete's words for an issue, keyed by issue id. Both keys are optional.
-# "2026-12-31":
-#   headline: One line.
-#   note: A short paragraph.
-{}
+# Pete's own words for an issue, by issue id. Optional: an issue without an entry has no note.
+# headline: one line in Title Case. note: two to five plain sentences. Write it, then cut the issue
+# again with `python -m capex weekly --id <id>`.
+"2026-12-31":
+  headline: Twelve Texas Filings With the Same Fingerprint
+  note: >-
+    This is the first one, so a word on how to read it. Live power is up 1.2 GW since 22 December,
+    and I'd be careful with that number: every megawatt of it is an estimated date arriving, and
+    nobody has reported a building switching on. The part I'd look at is Texas. Twelve codenamed
+    projects were registered in two days, all of them 100,000 square feet, all at one of three round
+    prices. They could be data centres. They could be batteries. They're on the watch list, and out
+    of every total, until something proves it.

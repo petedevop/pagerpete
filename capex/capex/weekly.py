@@ -151,13 +151,14 @@ def _campuses(prev: dict, now: dict) -> dict:
     }
 
 
-def watch_list(read: list[dict], proven: set[str], after: str) -> list[dict]:
-    """Big new buildings that look like a data centre and can't be proved one. Never totalled."""
+def watch_list(read: list[dict], known: set[str], since: str) -> list[dict]:
+    """Big new buildings that look like a data centre and can't be proved one. Never totalled.
+    `since` is included: filings can arrive later on the day of the last issue."""
     rows = [
         {name: rec.get(name) for name, _, _ in WATCH}
         for rec in read
-        if rec["number"] not in proven
-        and (rec["registered"] or "") > after
+        if rec["number"] not in known
+        and (rec["registered"] or "") >= since
         and rec["work"] == "New Construction"
         and (rec["usd"] or 0) >= WATCH_USD
         and (rec["project"].startswith("Project ") or is_code(_building_id(rec)))
@@ -182,7 +183,7 @@ def _texas(prev: dict, now: dict) -> dict:
     old = _by(prev["tables"]["texas_filings"], "number")
     rows = now["tables"]["texas_filings"]
     new = [
-        {**r, "late": (r["registered"] or "") <= prev["id"]}
+        {**r, "late": (r["registered"] or "") < prev["id"]}
         for r in rows
         if (r["number"],) not in old
     ]
@@ -199,7 +200,11 @@ def _texas(prev: dict, now: dict) -> dict:
     return {
         "new": sorted(new, key=lambda r: (r["registered"] or "", r["number"]), reverse=True),
         "revised": revised,
-        "watch": watch_list(now["filings_read"], {r["number"] for r in rows}, prev["id"]),
+        "watch": watch_list(
+            now["filings_read"],
+            {r["number"] for r in rows + prev["watch"]},
+            prev["id"],
+        ),
         "weeks": all_weeks,
         "median_week": {
             "count": median(w["count"] for w in complete),
@@ -449,6 +454,7 @@ def load_saved(content: Path, state_id: str) -> dict:
     return json.loads((folder / "meta.json").read_text(encoding="utf-8")) | {
         "tables": _read_tables(folder),
         "timelines": read_csv(folder / "timelines.csv", TIMELINE),
+        "watch": read_csv(folder / "watch.csv", WATCH),
     }
 
 

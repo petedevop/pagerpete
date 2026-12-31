@@ -167,13 +167,23 @@ def test_the_watch_list_never_touches_a_total():
         filing("TABS3", work="Renovation/Alteration", scope="s"),
         filing("TABS4", work="New Construction", usd=99_000_000, scope="s"),
         filing("TABS5", work="New Construction", project="Plain", building="DFW20", scope="s"),
-        filing("TABS6", work="New Construction", registered=PREV, scope="s"),
+        filing("TABS6", work="New Construction", registered="2026-12-21", scope="s"),
         filing("TABS1", work="New Construction", scope="s"),
     ]
     out = issue(state(PREV), state(NOW, texas=[filing()], filings_read=read))
     assert sorted(w["number"] for w in out["texas"]["watch"]) == ["TABS2", "TABS5"]
     assert out["totals"]["texas_filings"] == {"now": 1, "prev": 0}
     assert out["totals"]["texas_usd_bn"] == {"now": 0.2, "prev": 0.0}
+
+
+def test_a_filing_made_later_on_the_day_of_the_last_issue_is_watched_once():
+    same_day = [
+        filing("TABS7", work="New Construction", registered=PREV, scope="s"),
+        filing("TABS8", work="New Construction", registered=PREV, scope="s"),
+    ]
+    old = state(PREV, watch=[same_day[0]])
+    out = issue(old, state(NOW, filings_read=same_day))
+    assert [w["number"] for w in out["texas"]["watch"]] == ["TABS8"]
 
 
 def test_new_and_revised_texas_filings():
