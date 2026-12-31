@@ -160,6 +160,18 @@ Do not treat a single-network 500 as a site outage without step 1.
 4. If triggers missing: redeploy with deploy config after `make predeploy` (**mutating**).
 5. Local: `make dev` and hit scheduled endpoint for probe job (read-only local).
 
+## Weekly report (AI Data Centre Weekly)
+
+`make install-weekly` runs `scripts/weekly.sh` on Mondays at 06:00 Mexico City. It needs a clean `main`, fetches every source, cuts the issue, runs `make check` and commits. **It never pushes.** Read the issue (`public/weekly/<id>/`), then push.
+
+- Run it by hand: `make weekly-issue`. Stop the schedule: `make uninstall-weekly`.
+- Log: `~/Library/Logs/pagerpete-weekly.log`. A notification says it is ready or that it stopped.
+- macOS may ask once for access to the external drive. If the log stays empty or says `Operation not permitted`, allow `/bin/bash` under Privacy and Security, then run `launchctl kickstart gui/$(id -u)/com.pagerpete.weekly`.
+- **Unreviewed evidence match:** add a verdict in `capex/curated/evidence_review.yaml`, then run it again.
+- **Failed part way:** the tree is left as it was. Look, then commit or restore the files yourself; the job won't start on a dirty tree.
+- A headline or note for an issue goes in `capex/curated/weekly_notes.yaml` under its id. To add one after the cut, edit the issue JSON's `headline` and `note`, then `make weekly` and `make weekly-assets ID=<id>`.
+- Only the newest issue can be cut again.
+
 ## Blocking a spammer
 
 1. Read the IP from the Telegram “Lead blocked” / “Lead rate-limited” note.

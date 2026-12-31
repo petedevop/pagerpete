@@ -1,5 +1,15 @@
 // @ts-check
+import { readFileSync } from "node:fs";
 import { expect, test } from "../lib/fixtures.mjs";
+
+/** The weekly refresh changes row counts, so read them from the data. */
+const { resources } = JSON.parse(
+	readFileSync(
+		new URL("../../content/capex/tables/datapackage.json", import.meta.url),
+		"utf8",
+	),
+);
+const CAMPUSES = resources.find((r) => r.name === "campuses").rows;
 
 const ROOM = "/case-studies/ai-datacentres/data-room/";
 
@@ -7,7 +17,7 @@ test.describe("data room", () => {
 	test("tables open, sort, search and show more @gate", async ({ page }) => {
 		await page.goto(ROOM);
 		const count = page.locator("[data-room-count]");
-		await expect(count).toContainText("of 79 rows");
+		await expect(count).toContainText(`of ${CAMPUSES} rows`);
 		await page.locator('[data-table="generators"]').click();
 		await expect(count).toContainText("Showing 100 of");
 		await page.locator("button.room-more").click();

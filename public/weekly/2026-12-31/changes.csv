@@ -1,0 +1,47 @@
+section,name,field,before,after,basis,source
+campuses,Starbase,added,,575,,https://boards.greenhouse.io/spacex/jobs/8805414002?gh_jid=8805414002
+campuses,QTS Cedar Rapids,status,construction,operating,estimate_reached,https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf
+campuses,QTS Cedar Rapids,mw_operating,,448,estimate_reached,https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf
+campuses,QTS Cedar Rapids,capex_usd_bn,,16.97,estimate_reached,https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf
+campuses,Google Cedar Rapids,status,construction,operating,estimate_reached,https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf
+campuses,Google Cedar Rapids,mw_operating,,145,estimate_reached,https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf
+campuses,Google Cedar Rapids,capex_usd_bn,,5.49,estimate_reached,https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf
+campuses,CoreWeave Ellendale ND,mw_operating,68,88,estimate_reached,https://ir.applieddigital.com/news-events/press-releases/detail/123/applied-digital-announces-250mw-ai-data-center-lease-with
+campuses,CoreWeave Ellendale ND,capex_usd_bn,2.58,3.33,estimate_reached,https://ir.applieddigital.com/news-events/press-releases/detail/123/applied-digital-announces-250mw-ai-data-center-lease-with
+campuses,CoreWeave Muskogee OK,status,construction,operating,estimate_reached,https://applications.deq.ok.gov/permitspublic/storedpermits/9138.pdf
+campuses,CoreWeave Muskogee OK,mw_operating,,70,estimate_reached,https://applications.deq.ok.gov/permitspublic/storedpermits/9138.pdf
+campuses,CoreWeave Muskogee OK,capex_usd_bn,,2.65,estimate_reached,https://applications.deq.ok.gov/permitspublic/storedpermits/9138.pdf
+campuses,Anthropic Abernathy,status,construction,operating,estimate_reached,https://www.sec.gov/Archives/edgar/data/1083301/000108330126000031/wulf-20251231.htm
+campuses,Anthropic Abernathy,mw_operating,,168,estimate_reached,https://www.sec.gov/Archives/edgar/data/1083301/000108330126000031/wulf-20251231.htm
+campuses,Anthropic Abernathy,capex_usd_bn,,6.36,estimate_reached,https://www.sec.gov/Archives/edgar/data/1083301/000108330126000031/wulf-20251231.htm
+campuses,Anthropic Barber Lake,status,construction,operating,estimate_reached,https://www.sec.gov/Archives/edgar/data/1819989/000095010325015073/dp237633_ex9901.htm
+campuses,Anthropic Barber Lake,mw_operating,,168,estimate_reached,https://www.sec.gov/Archives/edgar/data/1819989/000095010325015073/dp237633_ex9901.htm
+campuses,Anthropic Barber Lake,capex_usd_bn,,6.36,estimate_reached,https://www.sec.gov/Archives/edgar/data/1819989/000095010325015073/dp237633_ex9901.htm
+campuses,QTS Eagle Mountain,status,construction,operating,estimate_reached,https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application%2Fpdf
+campuses,QTS Eagle Mountain,mw_operating,,203,estimate_reached,https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application%2Fpdf
+campuses,QTS Eagle Mountain,capex_usd_bn,,7.69,estimate_reached,https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application%2Fpdf
+texas,TABS2027008887 Anchor Twin Sisters VIII,"new, usd",,157021950,,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027008887
+texas,TABS2027008853 Buildings 3 and 5,"new, usd",,400000000,,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027008853
+texas,TABS2027005763 Core Scientific - Hunt,occupant,,"TensorWave TEX2, LLC",,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027005763
+texas,TABS2027002499 Project Hyper - Spur Building 2,occupant,,Spur DC Owner 1 LLC,,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027002499
+texas,TABS2021019686 SAT14 - Phase 4,status,Inspection Complete,Project Closed,,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2021019686
+watch list,TABS2027009094 Project Temple North,"new, usd",,384000000,not counted,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027009094
+watch list,TABS2027009076 Project Hood,"new, usd",,384000000,not counted,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027009076
+watch list,TABS2027009075 Project Beechnut,"new, usd",,384000000,not counted,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027009075
+watch list,TABS2027009074 Project Alliance,"new, usd",,384000000,not counted,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027009074
+watch list,TABS2027009073 Project Cherokee,"new, usd",,384000000,not counted,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027009073
+watch list,TABS2027009072 Project Briscoe,"new, usd",,192000000,not counted,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027009072
+watch list,TABS2027009071 Project Briscoe,"new, usd",,192000000,not counted,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027009071
+watch list,TABS2027009070 Project Sendera,"new, usd",,192000000,not counted,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027009070
+watch list,TABS2027009069 Project Sendera,"new, usd",,192000000,not counted,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027009069
+watch list,TABS2027009068 Project Hill,"new, usd",,384000000,not counted,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027009068
+watch list,TABS2027009055 Project Sandpiper,"new, usd",,288000000,not counted,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027009055
+watch list,TABS2027008942 Project Bexar,"new, usd",,384000000,not counted,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027008942
+tax register,DFW 45,added,,DC602074,,https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php
+tax register,AMD Met Center,added,,DC999080,,https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php
+tax register,Project Marquez,added,,LD055834,,https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php
+tax register,Flamingo 2,added,,LD396799,,https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php
+tax register,Project Peninsula,added,,LD397218,,https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php
+tax register,Project Nebula,added,,LD803470,,https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php
+tax register,Cottonwood Data Center,occupants,Core Scientific Inc.,"TensorWave TEX2, LLC",,https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php
+tax register,Cutten Data Center,owners,"SF HOUC, LLC","SF HOUC, LLC; SF CTX1, LLC",,https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php

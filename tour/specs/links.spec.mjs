@@ -5,6 +5,7 @@
  * formed, nav clicks land below the sticky header, and (@external) outside
  * links are not dead.
  */
+import { readdirSync } from "node:fs";
 import { request as pwRequest } from "@playwright/test";
 import { expect, test } from "../lib/fixtures.mjs";
 import { ROUTES, settleScroll, stickyHeaderBottom } from "../lib/site.mjs";
@@ -146,6 +147,11 @@ test.describe("links", () => {
 			);
 			if (!robots?.includes("noindex")) indexable.push(route);
 		}
+		// One permanent page per weekly issue, which ROUTES can't list by hand.
+		for (const f of readdirSync(
+			new URL("../../content/weekly/issues/", import.meta.url),
+		))
+			indexable.push(`/weekly/${f.replace(".json", "")}/`);
 		expect([...locs].sort()).toEqual([...indexable].sort());
 		const robotsTxt = await (await page.request.get("/robots.txt")).text();
 		expect(robotsTxt).toContain("Sitemap: https://pagerpete.com/sitemap.xml");

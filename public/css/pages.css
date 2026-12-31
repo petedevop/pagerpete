@@ -121,8 +121,23 @@
     white-space: nowrap;
   }
 
+  .page-map .site-header nav {
+    gap: var(--space-1);
+  }
+
+  .page-map .site-header nav a {
+    padding-inline: var(--space-1);
+  }
+
   .page-map .site-header nav a[href="/"],
   .page-map .site-header nav a[href="/case-studies/ai-datacentres/"] {
+    display: none;
+  }
+}
+
+/* The smallest phones: pricing is one tap away from the homepage. */
+@media (max-width: 374px) {
+  .page-map .site-header nav a[href="/#pricing"] {
     display: none;
   }
 }

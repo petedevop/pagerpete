@@ -110,7 +110,14 @@ describe("live-posture.mjs", () => {
 	});
 
 	/** @param {number} healthStatus */
-	async function fixtureReport(healthStatus, { tls12Accepted = false } = {}) {
+	async function fixtureReport(
+		healthStatus,
+		{ tls12Accepted = false, issueDays = 3 } = {},
+	) {
+		const now = new Date("2027-01-15T12:00:00Z");
+		const issued = new Date(now.getTime() - issueDays * 86_400_000)
+			.toISOString()
+			.slice(0, 10);
 		const expected = parseRootHeadersBlock(HEADERS_TEXT);
 		const headerObj = Object.fromEntries(expected);
 		/** @type {Record<string, Partial<Response>>} */
@@ -137,6 +144,10 @@ describe("live-posture.mjs", () => {
 				body: "Contact:",
 			},
 			"https://pagerpete.com/api/health": { status: healthStatus, body: "{}" },
+			"https://pagerpete.com/weekly/latest.json": {
+				status: 200,
+				body: JSON.stringify({ id: issued }),
+			},
 		};
 
 		const fetchImpl = async (url) => {
@@ -181,6 +192,7 @@ describe("live-posture.mjs", () => {
 			traceProbe,
 			dnsQuery,
 			headersText: HEADERS_TEXT,
+			now,
 		});
 	}
 
@@ -188,6 +200,15 @@ describe("live-posture.mjs", () => {
 		const report = await fixtureReport(200);
 		assert.equal(report.siteOk, true);
 		assert.equal(report.healthStatus, 200);
+	});
+
+	it("raises the alarm when a week is missed", async () => {
+		const fresh = await fixtureReport(200, { issueDays: 9 });
+		assert.equal(fresh.siteOk, true);
+		const stale = await fixtureReport(200, { issueDays: 11 });
+		assert.deepEqual(failedCheckLines(stale), [
+			"weekly-issue: latest issue is 11 days old",
+		]);
 	});
 
 	it("runLivePosture fails when TLS 1.2 is accepted (floor is 1.3)", async () => {
@@ -254,6 +275,10 @@ describe("live-posture.mjs", () => {
 				});
 			}
 			if (u.includes("/api/health")) return new Response("{}", { status: 200 });
+			if (u.endsWith("/weekly/latest.json")) {
+				const id = new Date().toISOString().slice(0, 10);
+				return new Response(JSON.stringify({ id }), { status: 200 });
+			}
 			if (u.includes("security.txt"))
 				return new Response("Contact:", { status: 200 });
 			return new Response("<!doctype html><html></html>", {

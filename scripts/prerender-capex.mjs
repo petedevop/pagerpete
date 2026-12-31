@@ -9,11 +9,13 @@ import { fileURLToPath } from "node:url";
 import {
 	asOfHtml,
 	changesHtml,
+	computeHeadlineTiles,
 	constructionChartSvg,
 	contextCards,
 	domainArchitectureHtml,
 	downloadsHtml,
 	findingsHtml,
+	formatGw,
 	funnelHtml,
 	globeTrimData,
 	headlineTiles,
@@ -27,6 +29,7 @@ import {
 	tickerExposureHtml,
 	top10Html,
 } from "../public/js/capex-render.js";
+import { escapeHtml } from "../public/js/escape.js";
 import { ROOM_SECTIONS } from "./lib/capex-data-room.mjs";
 import {
 	homeMapData,
@@ -96,6 +99,31 @@ export function bakeHome(html, data, sections = HOME_SECTIONS) {
 	return bake(html, data, sections);
 }
 
+/**
+ * The case study's share and search descriptions carry headline figures too.
+ * @param {string} html
+ * @param {import("../public/js/capex-render.js").CapexMapData} data
+ */
+export function bakeMeta(html, data) {
+	const t = computeHeadlineTiles(data);
+	const figures = `${formatGw(t.operatingMw)} live of ${formatGw(t.plannedMw)} planned`;
+	const spent = `$${Math.round(t.totalCapexBn)}bn spent so far`;
+	const short = `${data.sites.length} US campuses, ${figures} and ${spent}, with sources on every row.`;
+	const texts = [
+		[
+			'name="description"',
+			`US AI data centres on one map: ${data.sites.length} campuses, ${figures}, and ${spent}. Every row has its sources, and the data is free to download.`,
+		],
+		['property="og:description"', short],
+		['name="twitter:description"', short],
+	];
+	return texts.reduce((out, [attr, text]) => {
+		const rx = new RegExp(`(<meta ${attr} content=")[^"]*(">)`);
+		if (!rx.test(out)) throw new Error(`prerender-capex: no meta ${attr}`);
+		return out.replace(rx, (_m, a, b) => `${a}${escapeHtml(text)}${b}`);
+	}, html);
+}
+
 /** @param {string} html */
 export function bakeRoom(html) {
 	const tables = path.join(SRC_DIR, "tables");
@@ -145,7 +173,7 @@ export function syncDataFiles(data) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	const data = JSON.parse(readFileSync(DATA_JSON, "utf8"));
 	const html = readFileSync(PAGE, "utf8");
-	const baked = bake(html, data);
+	const baked = bakeMeta(bake(html, data), data);
 	const homes = HOMES.map(({ file, keys }) => {
 		const now = readFileSync(file, "utf8");
 		const sections = HOME_SECTIONS.filter(([key]) => keys.includes(key));

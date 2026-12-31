@@ -1,0 +1,385 @@
+/* AI Data Centre Weekly: a printed fund note that happens to be on screen. */
+
+.wk-mast {
+  border-block-start: 3px solid var(--text);
+  padding-block-start: var(--space-2);
+}
+
+.wk-mast h1 {
+  margin: 0 0 var(--space-1_5);
+  font-size: var(--text-xxl);
+  line-height: var(--leading-tight);
+}
+
+.wk-kicker {
+  margin: 0;
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+}
+
+.wk-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-0_5) var(--space-2);
+  margin: 0;
+  padding-block: var(--space-1);
+  border-block: var(--border-w) solid var(--hairline-strong);
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-meta);
+}
+
+.wk-headline {
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-display);
+  font-size: var(--text-l);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.wk-section .wk-headline {
+  margin: 0 0 var(--space-1);
+}
+
+.wk-lede {
+  color: var(--text-muted);
+}
+
+.wk-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-2);
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+}
+
+.wk-downloads a,
+.wk-kicker a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+}
+
+.wk-section {
+  margin-block-start: var(--space-4);
+  border-block-start: var(--border-w) solid var(--hairline-strong);
+}
+
+.content-page .wk-section h2 {
+  margin: var(--space-1_5) 0 var(--space-1_5);
+  font-size: var(--text-l);
+}
+
+.wk-section h3 {
+  margin: var(--space-3) 0 var(--space-1);
+  font-family: var(--font-meta);
+  font-size: var(--text-compact);
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.wk-short {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: line;
+}
+
+.wk-short li {
+  display: grid;
+  grid-template-columns: var(--space-3) minmax(0, 1fr);
+  padding-block: var(--space-1);
+  border-block-end: var(--border-w) solid var(--hairline);
+  counter-increment: line;
+}
+
+.wk-short li::before {
+  content: counter(line);
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  line-height: 2;
+  color: var(--accent);
+}
+
+.wk-letter {
+  margin: 0;
+  padding-inline-start: var(--space-2);
+  border-inline-start: 2px solid var(--accent);
+}
+
+.page-weekly .capex-table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.wk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-meta);
+  font-size: var(--text-compact);
+  font-variant-numeric: tabular-nums;
+}
+
+.wk-table th,
+.wk-table td {
+  padding: var(--space-1) 0 var(--space-1) var(--space-1_5);
+  border-block-end: var(--border-w) solid var(--hairline);
+  font-weight: var(--weight);
+  text-align: start;
+  vertical-align: top;
+}
+
+.wk-table tr > :first-child {
+  padding-inline-start: 0;
+}
+
+.wk-table thead th {
+  border-block-end-color: var(--hairline-strong);
+  font-size: var(--text-tiny);
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  vertical-align: bottom;
+}
+
+.wk-table .num {
+  text-align: end;
+}
+
+.wk-table td.num {
+  white-space: nowrap;
+}
+
+.wk-table tbody th {
+  overflow-wrap: anywhere;
+}
+
+.wk-sub {
+  display: block;
+  font-size: var(--text-tiny);
+  color: var(--text-muted);
+  white-space: normal;
+}
+
+.wk-note,
+.wk-quiet,
+.wk-method,
+.page-weekly .room-notice {
+  color: var(--text-muted);
+}
+
+.wk-note,
+.wk-method,
+.page-weekly .room-notice {
+  font-size: var(--text-compact);
+}
+
+.wk-method {
+  padding-inline-start: var(--space-2);
+}
+
+.wk-flag {
+  padding: var(--space-1_5);
+  border: var(--border-w) dashed var(--hairline-strong);
+  font-size: var(--text-compact);
+}
+
+.wk-flag strong {
+  font-family: var(--font-meta);
+  font-weight: var(--weight);
+  color: var(--accent);
+}
+
+.wk-chart {
+  margin: var(--space-3) 0;
+}
+
+.wk-chart figcaption {
+  font-family: var(--font-meta);
+  font-size: var(--text-compact);
+}
+
+.wk-axis {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: var(--space-1) 0 var(--space-0_5);
+  font-family: var(--font-meta);
+  font-size: var(--text-tiny);
+  color: var(--text-muted);
+}
+
+.wk-bars {
+  display: block;
+  width: 100%;
+  height: 9rem;
+  border-block-end: var(--border-w) solid var(--hairline-strong);
+  overflow: visible;
+}
+
+.wk-bars rect {
+  fill: var(--text-muted);
+}
+
+.wk-bars rect.is-new {
+  fill: var(--accent-dark);
+}
+
+.wk-bars path {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  opacity: 0.6;
+}
+
+.wk-dates {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wk-dates li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) auto;
+  gap: var(--space-1_5);
+  padding-block: var(--space-1);
+  border-block-end: var(--border-w) solid var(--hairline);
+  font-size: var(--text-compact);
+}
+
+.wk-dates time,
+.wk-dates em {
+  font-family: var(--font-meta);
+  font-style: normal;
+  color: var(--text-muted);
+}
+
+.wk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.wk-pitch {
+  margin-block-start: var(--space-4);
+  padding: var(--space-3);
+  border: var(--border-w) solid var(--hairline);
+  background: var(--accent-soft);
+}
+
+.wk-pitch p {
+  margin: 0;
+}
+
+.wk-pitch .wk-actions {
+  margin-block-start: var(--space-2);
+}
+
+/* White paper, black text, A4. */
+@page {
+  size: A4;
+  margin: 14mm 14mm 16mm;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: var(--n-0);
+    --surface: var(--n-100);
+    --text: var(--n-1000);
+    --text-muted: var(--n-600);
+    --hairline: rgba(0, 0, 0, 0.12);
+    --hairline-strong: rgba(0, 0, 0, 0.35);
+    --accent: var(--accent-light);
+    --accent-soft: transparent;
+  }
+
+  html,
+  body {
+    background: var(--bg);
+    font-size: 10pt;
+    min-height: 0;
+  }
+
+  .skip-link,
+  .site-header,
+  .site-footer,
+  .wk-kicker,
+  .wk-downloads,
+  .wk-actions,
+  .visually-hidden {
+    display: none;
+  }
+
+  .page-weekly .content-page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .wk-mast h1 {
+    font-size: 30pt;
+  }
+
+  .wk-section {
+    margin-block-start: 10pt;
+  }
+
+  .wk-table th,
+  .wk-table td,
+  .wk-dates li,
+  .wk-short li {
+    padding-block: 2.5pt;
+  }
+
+  .wk-note,
+  .wk-method,
+  .page-weekly .room-notice,
+  .wk-flag {
+    font-size: 8pt;
+  }
+
+  .page-weekly .capex-table-scroll {
+    overflow: visible;
+  }
+
+  .wk-table,
+  .wk-dates li,
+  .wk-short li,
+  .wk-table .wk-sub {
+    font-size: 8.5pt;
+  }
+
+  h2,
+  h3,
+  p:has(+ .capex-table-scroll),
+  figcaption,
+  .wk-flag {
+    break-after: avoid;
+  }
+
+  tr,
+  li,
+  .wk-chart,
+  .wk-pitch {
+    break-inside: avoid;
+  }
+
+  .wk-chart {
+    print-color-adjust: exact;
+  }
+
+  .wk-bars {
+    height: 30mm;
+  }
+
+  a,
+  .content-page a:not(.btn) {
+    color: var(--text);
+    text-decoration: none;
+  }
+}

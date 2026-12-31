@@ -10,6 +10,7 @@ export const ROUTES = [
 	"/case-studies/ai-datacentres/",
 	"/case-studies/ai-datacentres/data-room/",
 	"/startups/",
+	"/weekly/",
 ];
 
 export const LIVE = process.env.TOUR_LIVE === "1";

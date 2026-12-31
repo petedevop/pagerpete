@@ -211,6 +211,7 @@ export function defaultTlsV11RefusedProbe(host) {
  * @param {string} opts.headersText
  * @param {boolean} [opts.expectMtaSts]
  * @param {string} [opts.host]
+ * @param {Date} [opts.now]
  */
 export async function runLivePosture(opts) {
 	const host = opts.host ?? DEFAULT_HOST;
@@ -388,6 +389,26 @@ export async function runLivePosture(opts) {
 		}
 	} catch (e) {
 		fail("tls-probes", e instanceof Error ? e.message : "tls error");
+	}
+
+	// A missed week looks worse than no report (scripts/weekly.sh).
+	try {
+		const res = await opts.fetchImpl(`${base}/weekly/latest.json`, {
+			method: "GET",
+		});
+		if (res.status !== 200) {
+			fail("weekly-issue", `expected 200 got ${res.status}`);
+		} else {
+			const { id } = await res.json();
+			const days = Math.floor(
+				((opts.now ?? new Date()).getTime() - Date.parse(`${id}T00:00:00Z`)) /
+					86_400_000,
+			);
+			if (days <= 10) pass("weekly-issue", `${days} days old`);
+			else fail("weekly-issue", `latest issue is ${days} days old`);
+		}
+	} catch (e) {
+		fail("weekly-issue", e instanceof Error ? e.message : "fetch error");
 	}
 
 	for (const provider of ["cloudflare", "google"]) {

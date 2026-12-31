@@ -2,6 +2,12 @@
 
 Notable public-facing changes for [pagerpete.com](https://pagerpete.com). Format inspired by Keep a Changelog.
 
+## 2026-12-30 — AI Data Centre Weekly
+
+- New free report at `/weekly/`: Texas building filings and a watch list, the state tax register, campuses, company filings, power and a company table, compared with the week before. Each issue also comes as a PDF, CSV and JSON, with an Atom feed.
+- The case study, data room, homepage and FDE map now use data to 31 December: 80 campuses, 14.8 GW live of 35.6 GW planned.
+- Page budget for research pages raised from 59 KB to 60 KB. The case study had under 100 bytes spare before it gained this week's summary. Weekly issues count as research pages.
+
 ## 2026-12-30 — The FDE page, shorter and clearer
 
 - `/fde/` now lists what I can do for a business: data collection, databases, reports, private AI, apps and websites, and security. It says plainly that I can work in-house as well as with a client's customers.

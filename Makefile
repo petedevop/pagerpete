@@ -5,7 +5,7 @@ BASE ?= main
 # Vitest target that `check` runs; CI passes VITEST_GATE=coverage so one run does both.
 VITEST_GATE ?= test
 
-.PHONY: help install lint format format-check typecheck wrangler-types test test-web test-scripts coverage schema site dist dryrun check predeploy dev seed migrate-local verify-upstreams scan-history cv cv-pdf cv-widows-update cv-widows-record og favicon scan-docs size-report gates hooks test-hooks tour-prep tour tour-gate tour-gate-full slow tour-ui tour-ux tour-chaos tour-report tour-shots-update tour-clean tour-findings tour-copy tour-coverage tour-live lint-workflows live-posture stamp preview promote release d1-export leads lead-blocks leads-backup install-leads-backup traffic events testimonials incidents capex capex-import capex-map-image capex-poster capex-install capex-fetch capex-build capex-check leads-install leads-check leads-fetch-sample
+.PHONY: help install lint format format-check typecheck wrangler-types test test-web test-scripts coverage schema site dist dryrun check predeploy dev seed migrate-local verify-upstreams scan-history cv cv-pdf cv-widows-update cv-widows-record og favicon scan-docs size-report gates hooks test-hooks tour-prep tour tour-gate tour-gate-full slow tour-ui tour-ux tour-chaos tour-report tour-shots-update tour-clean tour-findings tour-copy tour-coverage tour-live lint-workflows live-posture stamp preview promote release d1-export leads lead-blocks leads-backup install-leads-backup traffic events testimonials incidents capex capex-import weekly weekly-assets weekly-issue install-weekly uninstall-weekly capex-map-image capex-poster capex-install capex-fetch capex-build capex-check leads-install leads-check leads-fetch-sample
 
 help:
 	@echo "pagerpete.com targets (more: GATE.md, docs/deploy.md, tour/README.md)"
@@ -98,6 +98,13 @@ help:
 	@echo "  make capex-map-image      rebuild the night-lights map texture (downloads imagery)"
 	@echo "  make capex-poster         screenshot the map poster and homepage map stills (needs make dev)"
 	@echo ""
+	@echo "Weekly report (docs/runbook.md)"
+	@echo "  make weekly               rebuild /weekly/ from content/weekly/issues"
+	@echo "  make weekly-assets ID=..  share card and PDF for one issue (Playwright)"
+	@echo "  make weekly-issue         fetch, cut and commit this week's issue (never pushes)"
+	@echo "  make install-weekly       Monday 06:00 launchd job (macOS)"
+	@echo "  make uninstall-weekly     stop that job"
+	@echo ""
 	@echo "Recruiting leads tool (leads/, Python)"
 	@echo "  make leads-install        create leads/.venv and install"
 	@echo "  make leads-check          ruff and pytest (needs leads-install)"
@@ -156,6 +163,28 @@ capex-import:
 	node scripts/bundle-capex-globe.mjs
 	node scripts/stamp-assets.mjs
 
+weekly:
+	node scripts/prerender-weekly.mjs
+
+weekly-assets:
+	node scripts/generate-weekly-assets.mjs $(ID)
+
+weekly-issue:
+	bash scripts/weekly.sh
+
+WEEKLY_PLIST = $(HOME)/Library/LaunchAgents/com.pagerpete.weekly.plist
+install-weekly:
+	@mkdir -p "$$HOME/Library/LaunchAgents"
+	@sed -e "s|__HOME__|$$HOME|g" -e "s|__REPO__|$(CURDIR)|g" ops/launchd/com.pagerpete.weekly.plist > "$(WEEKLY_PLIST)"
+	@launchctl bootout "gui/$$(id -u)/com.pagerpete.weekly" 2>/dev/null || true
+	@launchctl bootstrap "gui/$$(id -u)" "$(WEEKLY_PLIST)"
+	@echo "installed com.pagerpete.weekly (Monday 06:00 local)"
+
+uninstall-weekly:
+	@launchctl bootout "gui/$$(id -u)/com.pagerpete.weekly" 2>/dev/null || true
+	@rm -f "$(WEEKLY_PLIST)"
+	@echo "removed com.pagerpete.weekly"
+
 capex-map-image:
 	node scripts/build-capex-usmap.mjs
 
@@ -167,6 +196,7 @@ site:
 	node scripts/prerender-testimonials.mjs --check
 	node scripts/prerender-incidents.mjs --check
 	node scripts/prerender-capex.mjs --check
+	node scripts/prerender-weekly.mjs --check
 	node scripts/check-site.mjs
 
 dist:

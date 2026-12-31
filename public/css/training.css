@@ -904,6 +904,23 @@
   color: var(--text);
 }
 
+.home-proof-actions .home-proof-weekly {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  color: var(--accent);
+}
+
+/* Phones: the text link takes its own line under the main button. */
+@media (max-width: 599px) {
+  .home-proof-actions .home-proof-weekly {
+    flex-basis: 100%;
+    justify-content: center;
+  }
+}
+
 .home-proof-actions {
   display: flex;
   flex-wrap: wrap;

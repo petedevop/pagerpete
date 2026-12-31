@@ -197,6 +197,20 @@ export function applyHtmlStamps(html, stamps) {
 	return out;
 }
 
+/** The weekly index and one page per issue, so a CSS change restamps them all. */
+async function weeklyPages(publicDir) {
+	try {
+		const entries = await readdir(path.join(publicDir, "weekly"), {
+			recursive: true,
+		});
+		return entries
+			.filter((f) => f.endsWith("index.html"))
+			.map((f) => `weekly/${f.replaceAll("\\", "/")}`);
+	} catch {
+		return [];
+	}
+}
+
 /**
  * @param {{ publicDir?: string }} [opts]
  * @returns {Promise<{ stamps: Map<string, string>, files: Map<string, string> }>}
@@ -236,6 +250,7 @@ export async function buildStampedFiles(opts = {}) {
 		"sre/index.html",
 		"fde/index.html",
 		"dev/template.html",
+		...(await weeklyPages(publicDir)),
 	];
 	for (const rel of htmlTargets) {
 		const raw = (await readFile(path.join(publicDir, rel))).toString("utf8");

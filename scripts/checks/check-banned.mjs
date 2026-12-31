@@ -22,6 +22,18 @@ import {
 const stripHexIds = (s) =>
 	s.replace(/(?<![0-9a-f])(?=[0-9a-f]*[a-f])[0-9a-f]{12,}(?![0-9a-f])/gi, "");
 
+/**
+ * Public record numbers and dollar figures that are long digit runs: Texas
+ * filing numbers, SEC accession numbers and company ids, and money in JSON.
+ * The weekly report also links to sources whose addresses carry long ids.
+ * @param {string} s
+ */
+const stripRecordNumbers = (s, rel) =>
+	(rel.startsWith("weekly/") ? s.replace(/https?:\/\/[^\s"'<>]+/g, "") : s)
+		.replace(/TABS\d{10}/g, "")
+		.replace(/\d{10}-\d{2}-\d{6}|(?<=\/)\d{18}(?=\/)|(?<=CIK=)\d{10}/g, "")
+		.replace(/"(usd|now|prev|before|after)": ?\d+/g, "");
+
 /** @param {ReturnType<import("./common.mjs").createCheckContext>} ctx */
 export async function checkPhoneNumbers(ctx) {
 	let sectionFailed = false;
@@ -37,7 +49,7 @@ export async function checkPhoneNumbers(ctx) {
 		if (!/\.(html|txt|js|json|css|svg)$/i.test(f)) continue;
 		const content = await readFile(f, "utf8");
 		const DATES = /\d{4}-\d{2}-\d{2}(T[\d:.]+Z)?/g;
-		let scrubbed = content.replace(DATES, "");
+		let scrubbed = stripRecordNumbers(content, rel).replace(DATES, "");
 		// Content-hash ?v= stamps are hex and can be all digits by chance.
 		scrubbed = stripHexIds(scrubbed.replace(/\?v=[a-f0-9]+/gi, ""));
 		for (const _seq of scrubbed.match(TEN_DIGITS_RE) || []) {
@@ -46,7 +58,9 @@ export async function checkPhoneNumbers(ctx) {
 			break;
 		}
 		if (/\.html$/i.test(f)) {
-			const vis = stripHexIds(visibleText(content).replace(DATES, ""));
+			const vis = stripHexIds(
+				stripRecordNumbers(visibleText(content), rel).replace(DATES, ""),
+			);
 			for (const p of vis.match(PHONE_RE) || []) {
 				ctx.fail(
 					`phone-like text in ${path.relative(PUBLIC, f)}: ${p.slice(0, 12)}…`,

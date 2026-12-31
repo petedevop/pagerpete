@@ -26,10 +26,17 @@ export const HOME_LAYOUT_PAGES = new Set([
 	"fde/index.html",
 ]);
 
+/**
+ * A weekly issue is a research page: fonts and CSS take about 41 KB, which left
+ * too little of the standard 45 KB for a week's tables.
+ */
+const WEEKLY_ISSUE_PAGE = /^weekly\/\d{4}-\d{2}-\d{2}\/index\.html$/;
+
 /** @param {string} pageRel */
 export function pageGzipBudget(pageRel) {
 	if (HOME_LAYOUT_PAGES.has(pageRel)) return HOME_PAGE_GZIP_BUDGET;
-	if (RESEARCH_LAYOUT_PAGES.has(pageRel)) return RESEARCH_PAGE_GZIP_BUDGET;
+	if (RESEARCH_LAYOUT_PAGES.has(pageRel) || WEEKLY_ISSUE_PAGE.test(pageRel))
+		return RESEARCH_PAGE_GZIP_BUDGET;
 	return PAGE_GZIP_BUDGET;
 }
 /**
@@ -37,8 +44,12 @@ export function pageGzipBudget(pageRel) {
  * Raised from 40 KB on 2026-12-22 for the data room viewer, which only its own page loads.
  */
 export const JS_GZIP_BUDGET = 42.5 * 1024;
-/** Prerendered research pages (full campus index + SEC tables for SR access). */
-export const RESEARCH_PAGE_GZIP_BUDGET = 59 * 1024;
+/**
+ * Prerendered research pages (full campus index + SEC tables for SR access).
+ * Raised from 59 KB on 2026-12-30: the case study had under 100 B spare before it
+ * gained the weekly report's short version.
+ */
+export const RESEARCH_PAGE_GZIP_BUDGET = 60 * 1024;
 export const RESEARCH_LAYOUT_PAGES = new Set([
 	"case-studies/ai-datacentres/index.html",
 	"case-studies/ai-datacentres/data-room/index.html",

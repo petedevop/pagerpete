@@ -41,6 +41,10 @@
   Content-Type: text/plain; charset=utf-8
   Expires: 2027-05-01T00:00:00Z
 
+/weekly/feed.xml
+  Content-Type: application/atom+xml; charset=utf-8
+  Cache-Control: public, max-age=3600
+
 /ai/sample/*.jsonl
   Content-Type: application/jsonl; charset=utf-8
   Cache-Control: public, max-age=3600

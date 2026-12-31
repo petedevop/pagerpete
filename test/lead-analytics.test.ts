@@ -349,6 +349,9 @@ describe("page-view analytics", () => {
 		expect(countedPath("/")).toBe("/");
 		expect(countedPath("/sre")).toBe("/sre/");
 		expect(countedPath("/sre/")).toBe("/sre/");
+		expect(countedPath("/weekly")).toBe("/weekly/");
+		expect(countedPath("/weekly/2026-12-31/")).toBe("/weekly/");
+		expect(countedPath("/weekly/2026-12-31/x.pdf")).toBeNull();
 		expect(countedPath("/ai/")).toBeNull();
 		expect(countedPath("/status")).toBeNull();
 		expect(countedPath("/recruiters")).toBe("/recruiters/");

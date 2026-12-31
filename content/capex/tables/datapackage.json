@@ -2,7 +2,7 @@
  "profile": "tabular-data-package",
  "name": "us-ai-data-centres",
  "title": "US AI Data Centres",
- "created": "2026-12-22",
+ "created": "2026-12-31",
  "resources": [
   {
    "name": "campuses",
@@ -14,9 +14,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "rows": 79,
-   "bytes": 16310,
-   "hash": "sha256:46967b5db97a56c85bd1493254a57c59ebbb623438bc66372247401eda24be8c",
+   "rows": 80,
+   "bytes": 16503,
+   "hash": "sha256:fdd8c65431eb424645993acce8b56cca6fb281a44f51f4464f9305abe29618c6",
    "sources": [
     {
      "title": "Epoch AI, Frontier Data Centers",
@@ -111,9 +111,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "rows": 283,
-   "bytes": 71533,
-   "hash": "sha256:ebc6fd1f008d2aa30348a6422722155a32e8357bff2eb46936a35f71ec1fc866",
+   "rows": 285,
+   "bytes": 72040,
+   "hash": "sha256:319a712a55881112b772c170dad885d9c0f641adcba61e57b28da40d38d7b949",
    "sources": [
     {
      "title": "Texas Department of Licensing and Regulation, building projects",
@@ -242,9 +242,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "rows": 235,
-   "bytes": 33000,
-   "hash": "sha256:a9362bdc645cdd702f692b142738191eaaf76aedc06e85813e5a44ed8be543f0",
+   "rows": 241,
+   "bytes": 33919,
+   "hash": "sha256:c4a4cd34fa32ab6e411fdcf21e96cce581a3a16734b6199d3f6effbab98b690b",
    "sources": [
     {
      "title": "Texas Comptroller, registered data centers",
@@ -310,8 +310,8 @@
    "mediatype": "text/csv",
    "encoding": "utf-8",
    "rows": 2396,
-   "bytes": 539738,
-   "hash": "sha256:cca9bc1236a472dbab3453780900c37deb31bf0b2ea3ce7d9bf618659c083621",
+   "bytes": 539556,
+   "hash": "sha256:a0b791b300827e1351dc0e9afe8ed9c22e49a8b05385b9417593fb92818f8720",
    "sources": [
     {
      "title": "EIA-860M, generator inventory",
@@ -541,8 +541,8 @@
    "mediatype": "text/csv",
    "encoding": "utf-8",
    "rows": 231,
-   "bytes": 36774,
-   "hash": "sha256:b5ac35de83cf2d76b9ce45a122f9178ff6be0927f56c5f4fe1a5a4d12b18e3d1",
+   "bytes": 36783,
+   "hash": "sha256:1ae081766a48bd415700b0492f6d2f94d3cc9788a7957b5878b26f49971e8e4c",
    "sources": [
     {
      "title": "Epoch AI, Frontier Data Centers",
@@ -612,9 +612,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "rows": 108,
-   "bytes": 9080,
-   "hash": "sha256:20315efd91659c280cacad41eb1dbeb65e24d968dbdcadd0e7a725748108a326",
+   "rows": 129,
+   "bytes": 10896,
+   "hash": "sha256:aede1bcfbc505ba3aa29a8518f295e206724f733668b38cf419191b17a1ade13",
    "sources": [
     {
      "title": "Epoch AI, Frontier Data Centers",

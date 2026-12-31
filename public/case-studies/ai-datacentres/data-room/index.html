@@ -22,7 +22,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/tokens.css?v=bd4def54ecf7">
   <link rel="stylesheet" href="/css/site.css?v=9d8ad6275057">
-  <link rel="stylesheet" href="/css/pages.css?v=c36c6a0b657d">
+  <link rel="stylesheet" href="/css/pages.css?v=5a59a53deb04">
   <link rel="stylesheet" href="/css/data-room.css?v=621bb1a31e43">
 </head>
 <body class="page-docs page-shell page-room page-map">
@@ -43,21 +43,21 @@
     <div data-room>
       <!-- CAPEX:ROOM_TABS -->
 <nav class="room-tabs" aria-label="Tables">
-<a href="#campuses" data-table="campuses" aria-current="true"><span class="room-tab-name">Campuses</span> <span class="room-tab-rows">79</span></a>
-<a href="#texas_filings" data-table="texas_filings"><span class="room-tab-name">Texas Building Filings</span> <span class="room-tab-rows">283</span></a>
-<a href="#texas_exemptions" data-table="texas_exemptions"><span class="room-tab-name">Texas Tax Register</span> <span class="room-tab-rows">235</span></a>
+<a href="#campuses" data-table="campuses" aria-current="true"><span class="room-tab-name">Campuses</span> <span class="room-tab-rows">80</span></a>
+<a href="#texas_filings" data-table="texas_filings"><span class="room-tab-name">Texas Building Filings</span> <span class="room-tab-rows">285</span></a>
+<a href="#texas_exemptions" data-table="texas_exemptions"><span class="room-tab-name">Texas Tax Register</span> <span class="room-tab-rows">241</span></a>
 <a href="#generators" data-table="generators"><span class="room-tab-name">New Power Plants</span> <span class="room-tab-rows">2,396</span></a>
 <a href="#company_facts" data-table="company_facts"><span class="room-tab-name">Company Filings</span> <span class="room-tab-rows">1,486</span></a>
 <a href="#construction_spend" data-table="construction_spend"><span class="room-tab-name">Construction Spending</span> <span class="room-tab-rows">58</span></a>
 <a href="#documents" data-table="documents"><span class="room-tab-name">Crawled Documents</span> <span class="room-tab-rows">231</span></a>
-<a href="#changes" data-table="changes"><span class="room-tab-name">Change History</span> <span class="room-tab-rows">108</span></a>
+<a href="#changes" data-table="changes"><span class="room-tab-name">Change History</span> <span class="room-tab-rows">129</span></a>
 </nav>
 <!-- /CAPEX:ROOM_TABS -->
       <!-- CAPEX:ROOM_ABOUT -->
 <section class="room-about is-open" id="campuses" aria-labelledby="campuses-h">
 <h2 id="campuses-h">Campuses</h2>
 <p>Every US campus Epoch tracks, placed, cleaned and tied to listed companies. One row per AI data centre campus. From <a href="https://epoch.ai/data/data-centers">Epoch AI, Frontier Data Centers</a>.</p>
-<div class="room-files"><a href="/case-studies/ai-datacentres/data/tables/campuses.csv" download>CSV, 16 KB</a> <a href="/case-studies/ai-datacentres/data/tables/campuses.parquet" download>Parquet</a> <a href="/case-studies/ai-datacentres/data/tables/datapackage.json" download>Schema</a>
+<div class="room-files"><a href="/case-studies/ai-datacentres/data/tables/campuses.csv" download>CSV, 17 KB</a> <a href="/case-studies/ai-datacentres/data/tables/campuses.parquet" download>Parquet</a> <a href="/case-studies/ai-datacentres/data/tables/datapackage.json" download>Schema</a>
 <details class="room-query"><summary>Query It</summary><pre><code>select state, sum(mw_operating) as live, sum(mw_planned) as planned
 from &#39;campuses.parquet&#39; group by state order by planned desc</code></pre></details>
 </div>
@@ -75,7 +75,7 @@ group by occupant order by usd_bn desc</code></pre></details>
 <section class="room-about" id="texas_exemptions" aria-labelledby="texas_exemptions-h">
 <h2 id="texas_exemptions-h">Texas Tax Register</h2>
 <p>Who owns, occupies and operates each site exempt from Texas sales tax. One row per registered data centre. From <a href="https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php">Texas Comptroller, registered data centers</a>.</p>
-<div class="room-files"><a href="/case-studies/ai-datacentres/data/tables/texas_exemptions.csv" download>CSV, 33 KB</a> <a href="/case-studies/ai-datacentres/data/tables/texas_exemptions.parquet" download>Parquet</a> <a href="/case-studies/ai-datacentres/data/tables/datapackage.json" download>Schema</a>
+<div class="room-files"><a href="/case-studies/ai-datacentres/data/tables/texas_exemptions.csv" download>CSV, 34 KB</a> <a href="/case-studies/ai-datacentres/data/tables/texas_exemptions.parquet" download>Parquet</a> <a href="/case-studies/ai-datacentres/data/tables/datapackage.json" download>Schema</a>
 <details class="room-query"><summary>Query It</summary><pre><code>select occupants, count(*) as sites from &#39;texas_exemptions.parquet&#39;
 group by occupants order by sites desc</code></pre></details>
 </div>
@@ -119,7 +119,7 @@ group by outcome order by documents desc</code></pre></details>
 <section class="room-about" id="changes" aria-labelledby="changes-h">
 <h2 id="changes-h">Change History</h2>
 <p>Every campus field that moved from one published run to the next. One row per changed field. From <a href="https://epoch.ai/data/data-centers">Epoch AI, Frontier Data Centers</a>.</p>
-<div class="room-files"><a href="/case-studies/ai-datacentres/data/tables/changes.csv" download>CSV, 9 KB</a> <a href="/case-studies/ai-datacentres/data/tables/changes.parquet" download>Parquet</a> <a href="/case-studies/ai-datacentres/data/tables/datapackage.json" download>Schema</a>
+<div class="room-files"><a href="/case-studies/ai-datacentres/data/tables/changes.csv" download>CSV, 11 KB</a> <a href="/case-studies/ai-datacentres/data/tables/changes.parquet" download>Parquet</a> <a href="/case-studies/ai-datacentres/data/tables/datapackage.json" download>Schema</a>
 <details class="room-query"><summary>Query It</summary><pre><code>select field, count(*) as changes from &#39;changes.parquet&#39;
 group by field order by changes desc</code></pre></details>
 </div>
@@ -138,13 +138,13 @@ group by field order by changes desc</code></pre></details>
 <tr><td>Google Mesa</td><td>us-az-az-google-mesa</td><td>Google</td><td></td><td>GOOGL</td><td>AZ</td><td>operating</td><td class="num">183</td><td class="num">183</td><td class="num">6.93</td><td>2025-07</td><td class="num">33.35</td><td class="num">-111.67</td><td><a href="https://datacenters.google/efficiency">Open</a></td></tr>
 <tr><td>Stream Phoenix</td><td>us-az-az-stream-phoenix</td><td></td><td></td><td></td><td>AZ</td><td>operating</td><td class="num">64</td><td class="num">220</td><td class="num">2.42</td><td>2026-05</td><td class="num">33.42</td><td class="num">-112.36</td><td><a href="https://www.streamdatacenters.com/locations/phoenix">Open</a></td></tr>
 <tr><td>Microsoft Goodyear</td><td>us-az-goodyear-microsoft-goodyear</td><td>Microsoft</td><td>OpenAI; Microsoft</td><td>MSFT</td><td>AZ</td><td>operating</td><td class="num">202</td><td class="num">202</td><td class="num">7.65</td><td>2023-04</td><td class="num">33.41</td><td class="num">-112.36</td><td><a href="https://edms.maricopa.gov/aq/api/Document/AQizTh7Ek3Odb1UYnAFQc%C3%81Z0k59aCsu4%C3%890gw6xcPqnhTfYtG7scD%C3%89BewWyX4qdzXFk%C3%81xL9%C3%89VthN71ODAxZuKKeU%3D">Open</a></td></tr>
-<tr><td>xAI QTS Atlanta</td><td>us-ga-atlanta-xai-qts-atlanta</td><td>SpaceXAI</td><td>SpaceXAI</td><td>SPCX</td><td>GA</td><td>operating</td><td class="num">17</td><td class="num">17</td><td class="num">0.66</td><td>2025-02</td><td class="num">33.78</td><td class="num">-84.42</td><td><a href="https://fortune.com/2025/01/24/elon-musk-xai-sharing-x-equipment-gpus-datacenter-georgia-tax-breaks-documents">Open</a></td></tr>
+<tr><td>xAI QTS Atlanta</td><td>us-ga-atlanta-xai-qts-atlanta</td><td>SpaceXSI</td><td>SpaceXSI</td><td>SPCX</td><td>GA</td><td>operating</td><td class="num">17</td><td class="num">17</td><td class="num">0.66</td><td>2025-02</td><td class="num">33.78</td><td class="num">-84.42</td><td><a href="https://fortune.com/2025/01/24/elon-musk-xai-sharing-x-equipment-gpus-datacenter-georgia-tax-breaks-documents">Open</a></td></tr>
 <tr><td>CoreWeave Dalton 1 &amp; 2</td><td>us-ga-dalton-coreweave-dalton-1-2</td><td>CoreWeave</td><td>OpenAI</td><td>CRWV</td><td>GA</td><td>operating</td><td class="num">28</td><td class="num">28</td><td class="num">1.06</td><td>2026-02</td><td class="num">34.71</td><td class="num">-84.95</td><td><a href="https://www.sec.gov/Archives/edgar/data/1839341/000162828024027821/corescientificinvestorda.htm">Open</a></td></tr>
 <tr><td>Microsoft Fairwater Atlanta</td><td>us-ga-fayetteville-microsoft-fairwater-atlanta</td><td>Microsoft</td><td>OpenAI; Microsoft</td><td>MSFT</td><td>GA</td><td>operating</td><td class="num">636</td><td class="num">636</td><td class="num">24.09</td><td>2025-10</td><td class="num">33.45</td><td class="num">-84.53</td><td><a href="https://www.bloomberg.com/news/features/2024-12-08/georgia-s-blackstone-backed-qts-data-center-hits-resistance-over-ai-power-needs">Open</a></td></tr>
 <tr><td>Google Council Bluffs (East)</td><td>us-ia-council-bluffs-google-council-bluffs-east</td><td>Google</td><td>Google DeepMind</td><td>GOOGL</td><td>IA</td><td>operating</td><td class="num">237</td><td class="num">237</td><td class="num">8.98</td><td>2024-11</td><td class="num">41.17</td><td class="num">-95.8</td><td><a href="https://programs.iowadnr.gov/easyair/Public/EnSuite/Shared/Pages/Util/ServerRptViewer.aspx?sr=%2FIDNR%2FReports%2FEASY%2FRPT_Construction_Application_A_GEN&amp;SUBMISSION_RID=67330&amp;SUB_FORM_RID=148293">Open</a></td></tr>
 <tr><td>Microsoft Project Osmium</td><td>us-ia-cumming-microsoft-project-osmium</td><td>Microsoft</td><td>OpenAI</td><td>MSFT</td><td>IA</td><td>operating</td><td class="num">190</td><td class="num">190</td><td class="num">7.2</td><td>2021-01</td><td class="num">41.48</td><td class="num">-93.76</td><td><a href="https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf">Open</a></td></tr>
-<tr><td>QTS Cedar Rapids</td><td>us-ia-fairfax-qts-cedar-rapids</td><td>Meta</td><td>Meta</td><td>META</td><td>IA</td><td>construction</td><td class="num"></td><td class="num">1,133</td><td class="num"></td><td>2026-12</td><td class="num">41.91</td><td class="num">-91.75</td><td><a href="https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf">Open</a></td></tr>
-<tr><td>Google Cedar Rapids</td><td>us-ia-ia-google-cedar-rapids</td><td>Google</td><td>Google DeepMind</td><td>GOOGL</td><td>IA</td><td>construction</td><td class="num"></td><td class="num">582</td><td class="num"></td><td>2026-12</td><td class="num">41.92</td><td class="num">-91.72</td><td><a href="https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf">Open</a></td></tr></tbody></table>
+<tr><td>QTS Cedar Rapids</td><td>us-ia-fairfax-qts-cedar-rapids</td><td>Meta</td><td>Meta</td><td>META</td><td>IA</td><td>operating</td><td class="num">448</td><td class="num">1,133</td><td class="num">16.97</td><td>2026-12</td><td class="num">41.91</td><td class="num">-91.75</td><td><a href="https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf">Open</a></td></tr>
+<tr><td>Google Cedar Rapids</td><td>us-ia-ia-google-cedar-rapids</td><td>Google</td><td>Google DeepMind</td><td>GOOGL</td><td>IA</td><td>operating</td><td class="num">145</td><td class="num">582</td><td class="num">5.49</td><td>2026-12</td><td class="num">41.92</td><td class="num">-91.72</td><td><a href="https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf">Open</a></td></tr></tbody></table>
 <!-- /CAPEX:ROOM_SHEET -->
       </div>
       <button type="button" class="btn room-more" data-room-more hidden>Show More Rows</button>
@@ -176,7 +176,7 @@ group by field order by changes desc</code></pre></details>
 </tbody></table></div>
 <!-- /CAPEX:ROOM_SOURCES -->
       <!-- CAPEX:ROOM_NOTICE -->
-<p class="room-notice">Texas records were copied from the Texas Department of Licensing and Regulation (www.tdlr.texas.gov) and the Texas Comptroller of Public Accounts (comptroller.texas.gov) on 2026-12-23. Neither this site nor the information on it is endorsed by the State of Texas or any state agency.</p>
+<p class="room-notice">Texas records were copied from the Texas Department of Licensing and Regulation (www.tdlr.texas.gov) and the Texas Comptroller of Public Accounts (comptroller.texas.gov) on 2026-12-31. Neither this site nor the information on it is endorsed by the State of Texas or any state agency.</p>
 <!-- /CAPEX:ROOM_NOTICE -->
     </section>
     <div class="room-pitch">

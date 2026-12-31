@@ -13,6 +13,7 @@ const COUNTED_PATHS = new Set([
 	"/startups/",
 	"/sre/",
 	"/fde/",
+	"/weekly/",
 	"/case-studies/ai-datacentres/",
 	"/case-studies/ai-datacentres/data-room/",
 ]);
@@ -94,7 +95,9 @@ export function sourceBucket(referer: string | null, siteHost: string): string {
 
 /** Normalise a request path to a counted page, or null to skip. */
 export function countedPath(pathname: string): string | null {
-	const p = pathname.endsWith("/") ? pathname : `${pathname}/`;
+	const full = pathname.endsWith("/") ? pathname : `${pathname}/`;
+	// Every weekly issue counts as the report: one row, however many issues.
+	const p = full.replace(/^\/weekly\/\d{4}-\d{2}-\d{2}\/$/, "/weekly/");
 	if (pathname === "/" || pathname === "/index.html") return "/";
 	return COUNTED_PATHS.has(p) ? p : null;
 }

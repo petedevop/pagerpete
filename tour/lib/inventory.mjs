@@ -37,7 +37,7 @@ export async function collectInventory(page) {
 		))
 			add("field", el);
 		for (const el of document.querySelectorAll(
-			"[role=tooltip], [aria-describedby], [title]",
+			"[role=tooltip], [aria-describedby], [title]:not(link)",
 		))
 			add("tooltip", el);
 		for (const el of document.querySelectorAll("[role=dialog], dialog"))

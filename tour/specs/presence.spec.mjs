@@ -14,6 +14,10 @@ import { onlyDesktopChromium, ROUTES } from "../lib/site.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MANIFEST_PATH = path.join(HERE, "..", "manifest.json");
+/** The weekly share card moves with each issue. */
+const { id: LATEST } = JSON.parse(
+	readFileSync(path.join(HERE, "../../public/weekly/latest.json"), "utf8"),
+);
 /** @type {{ routes: Record<string, { title: string, noindex?: boolean, required: string[], inventory: Record<string, string> }> }} */
 const MANIFEST = JSON.parse(readFileSync(MANIFEST_PATH, "utf8"));
 
@@ -50,7 +54,10 @@ for (const route of ROUTES) {
 		expect(head.canonical).toBe(`https://pagerpete.com${route}`);
 		expect(head.ogUrl ?? head.canonical).toBe(head.canonical);
 		expect(head.ogTitle).toBeTruthy();
-		const wantOg = spec.ogImage ?? "https://pagerpete.com/og.png";
+		const wantOg = (spec.ogImage ?? "https://pagerpete.com/og.png").replace(
+			"{latest}",
+			LATEST,
+		);
 		expect(head.ogImage).toBe(wantOg);
 		expect(head.viewport).toContain("width=device-width");
 		expect(head.h1).toBe(1);

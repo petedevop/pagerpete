@@ -66,7 +66,7 @@ TZ=America/Mexico_City make test test-web test-scripts
 node scripts/check-site.mjs --strict
 ```
 
-**Proves:** Stricter copy rules, asset budgets (page gzip ≤ **46,080 B**, home ≤ **84,992 B**, research layout ≤ **60,416 B**, JS total ≤ **40,960 B** — see `scripts/site-weight.mjs`), link/script checks, legacy trail absent, keyframe policy.
+**Proves:** Stricter copy rules, asset budgets (page gzip ≤ **46,080 B**, home ≤ **84,992 B**, research layout and weekly issues ≤ **61,440 B**, JS total ≤ **40,960 B** — see `scripts/site-weight.mjs`), link/script checks, legacy trail absent, keyframe policy.
 
 **Pass:** Exit 0; no `FAIL:` output.
 

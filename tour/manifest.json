@@ -78,6 +78,12 @@
 				"details details.room-query": "data-room.spec.mjs"
 			}
 		},
+		"/weekly/": {
+			"title": "AI Data Centre Weekly",
+			"ogImage": "https://pagerpete.com/weekly/{latest}/og.png",
+			"required": [".wk-short li", ".wk-bars", "a[href='/weekly/feed.xml']"],
+			"inventory": {}
+		},
 		"/security/": {
 			"title": "Security",
 			"required": ["[data-copy-email]", "a[href='/.well-known/security.txt']"],
