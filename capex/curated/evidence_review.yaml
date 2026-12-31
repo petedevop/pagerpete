@@ -12,7 +12,9 @@ us-la-st-francisville-anthropic-river-bend: {verdict: accept}
 us-pa-lancaster-coreweave-lancaster-greenfield-site: {verdict: accept}
 us-ia-ia-google-cedar-rapids: {verdict: accept}
 us-mi-mi-openai-stargate-michigan: {verdict: accept}
+us-ok-muskogee-coreweave-muskogee-ok: {verdict: accept}
 us-ia-cumming-microsoft-project-osmium: {verdict: reject, why: The figure is for Project Ginger West}
 us-ga-dalton-coreweave-dalton-1-2: {verdict: reject, why: "The figure is for Auburn, Alabama"}
 us-tx-tx-anthropic-barber-lake: {verdict: reject, why: The figure is for a site in Cotulla}
 us-tx-abilene-openai-stargate-shackelford: {verdict: reject, why: The figure covers two other sites}
+us-ia-fairfax-qts-cedar-rapids: {verdict: reject, why: The figure is for Microsoft Project Ginger East}

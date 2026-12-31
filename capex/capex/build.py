@@ -4,7 +4,7 @@ import csv
 import json
 import subprocess
 from collections import Counter
-from datetime import UTC, date, datetime
+from datetime import UTC, datetime
 from pathlib import Path
 
 from capex.aqueduct_join import attach_water_stress
@@ -25,7 +25,7 @@ from capex.eia_parse import parse_generators, planned_generators
 from capex.epoch_map import epoch_to_sites
 from capex.evidence import build_evidence, read_pages
 from capex.fetch.census_c30 import load_construction_spend
-from capex.fetch.common import latest_cached_file
+from capex.fetch.common import latest_cached_file, today_stamp
 from capex.fetch.pages import load_log
 from capex.fetch.tdlr import load_filings
 from capex.fetch.texas_exempt import load as load_exemptions
@@ -86,7 +86,7 @@ def _as_of(payload_parts: list) -> str:
                         v = row.get(k)
                         if v and isinstance(v, str) and len(v) >= 7:
                             dates.append(v[:10])
-    return max(dates) if dates else date.today().isoformat()
+    return max(dates) if dates else today_stamp()
 
 
 def _cache_date(source: str, default: str) -> str:
@@ -97,7 +97,7 @@ def _cache_date(source: str, default: str) -> str:
 
 
 def run_build() -> Path:
-    run_date = date.today().isoformat()
+    run_date = today_stamp()
     now = datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
     epoch_csv = latest_cached_file("epoch", "data_centers.csv")

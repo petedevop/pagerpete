@@ -105,6 +105,13 @@ def _row_mw(row: dict | None) -> int | None:
     return int(mw) or None if live else None
 
 
+def _row_capex(row: dict) -> float | None:
+    try:
+        return round(float(row.get("Total capital cost (2025 USD billions)") or 0), 2) or None
+    except ValueError:
+        return None
+
+
 def load_timelines(path: Path) -> dict[str, list[dict]]:
     by_name: dict[str, list[dict]] = {}
     with path.open(encoding="utf-8", newline="") as f:
@@ -178,6 +185,9 @@ def epoch_to_sites(
                 sources.append(link.rstrip(".,)"))
             # No timeline: fall back to Epoch's own "current power" column.
             mw_operating = _row_mw(latest) if tl else (int(current) if current else None)
+            if tl:
+                # Same dated row as the power, so money and megawatts can't disagree by a day.
+                capex = _row_capex(latest) if mw_operating else None
             status = _map_status(
                 mw_operating, latest.get("Construction status") if latest else None
             )

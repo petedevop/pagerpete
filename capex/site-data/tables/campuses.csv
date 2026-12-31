@@ -4,13 +4,13 @@ Meta Huntsville,us-al-toney-meta-huntsville,Meta,Meta,META,AL,operating,146,146,
 Google Mesa,us-az-az-google-mesa,Google,,GOOGL,AZ,operating,183,183,6.93,2025-07,33.35,-111.67,https://datacenters.google/efficiency
 Stream Phoenix,us-az-az-stream-phoenix,,,,AZ,operating,64,220,2.42,2026-05,33.42,-112.36,https://www.streamdatacenters.com/locations/phoenix
 Microsoft Goodyear,us-az-goodyear-microsoft-goodyear,Microsoft,OpenAI; Microsoft,MSFT,AZ,operating,202,202,7.65,2023-04,33.41,-112.36,https://edms.maricopa.gov/aq/api/Document/AQizTh7Ek3Odb1UYnAFQc%C3%81Z0k59aCsu4%C3%890gw6xcPqnhTfYtG7scD%C3%89BewWyX4qdzXFk%C3%81xL9%C3%89VthN71ODAxZuKKeU%3D
-xAI QTS Atlanta,us-ga-atlanta-xai-qts-atlanta,SpaceXAI,SpaceXAI,SPCX,GA,operating,17,17,0.66,2025-02,33.78,-84.42,https://fortune.com/2025/01/24/elon-musk-xai-sharing-x-equipment-gpus-datacenter-georgia-tax-breaks-documents
+xAI QTS Atlanta,us-ga-atlanta-xai-qts-atlanta,SpaceXSI,SpaceXSI,SPCX,GA,operating,17,17,0.66,2025-02,33.78,-84.42,https://fortune.com/2025/01/24/elon-musk-xai-sharing-x-equipment-gpus-datacenter-georgia-tax-breaks-documents
 CoreWeave Dalton 1 & 2,us-ga-dalton-coreweave-dalton-1-2,CoreWeave,OpenAI,CRWV,GA,operating,28,28,1.06,2026-02,34.71,-84.95,https://www.sec.gov/Archives/edgar/data/1839341/000162828024027821/corescientificinvestorda.htm
 Microsoft Fairwater Atlanta,us-ga-fayetteville-microsoft-fairwater-atlanta,Microsoft,OpenAI; Microsoft,MSFT,GA,operating,636,636,24.09,2025-10,33.45,-84.53,https://www.bloomberg.com/news/features/2024-12-08/georgia-s-blackstone-backed-qts-data-center-hits-resistance-over-ai-power-needs
 Google Council Bluffs (East),us-ia-council-bluffs-google-council-bluffs-east,Google,Google DeepMind,GOOGL,IA,operating,237,237,8.98,2024-11,41.17,-95.8,https://programs.iowadnr.gov/easyair/Public/EnSuite/Shared/Pages/Util/ServerRptViewer.aspx?sr=%2FIDNR%2FReports%2FEASY%2FRPT_Construction_Application_A_GEN&SUBMISSION_RID=67330&SUB_FORM_RID=148293
 Microsoft Project Osmium,us-ia-cumming-microsoft-project-osmium,Microsoft,OpenAI,MSFT,IA,operating,190,190,7.2,2021-01,41.48,-93.76,https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf
-QTS Cedar Rapids,us-ia-fairfax-qts-cedar-rapids,Meta,Meta,META,IA,construction,,1133,,2026-12,41.91,-91.75,https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf
-Google Cedar Rapids,us-ia-ia-google-cedar-rapids,Google,Google DeepMind,GOOGL,IA,construction,,582,,2026-12,41.92,-91.72,https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf
+QTS Cedar Rapids,us-ia-fairfax-qts-cedar-rapids,Meta,Meta,META,IA,operating,448,1133,16.97,2026-12,41.91,-91.75,https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf
+Google Cedar Rapids,us-ia-ia-google-cedar-rapids,Google,Google DeepMind,GOOGL,IA,operating,145,582,5.49,2026-12,41.92,-91.72,https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf
 Meta Kuna,us-id-id-meta-kuna,Meta,Meta,META,ID,operating,152,152,5.76,2026-06,43.49,-116.42,https://lf-puc.idaho.gov/WebLink/DocView.aspx?dbid=0&id=135751
 Google Fort Wayne,us-in-fort-wayne-google-fort-wayne,Google,Google DeepMind,GOOGL,IN,operating,173,863,6.55,2026-12,41.03,-85.05,https://citycouncildocuments.acfw.net/documents/download/2023-12-19/R-23-12-02.pdf
 Meta Jeffersonville,us-in-jeffersonville-meta-jeffersonville,Meta,Meta,META,IN,operating,178,178,6.74,2026-06,38.28,-85.74,https://drive.google.com/file/d/1RpOCS_z32qaWskhhAJL8_QjU9VSz5Eqh/view
@@ -23,7 +23,7 @@ Google Kansas City East,us-mo-mo-google-kansas-city-east,Google,,GOOGL,MO,operat
 Amazon Madison Mega Site,us-ms-ms-amazon-madison-mega-site,Amazon,Anthropic,AMZN,MS,operating,284,683,10.76,2025-06,32.57,-90.08,https://drive.google.com/file/d/1lhSF8TBA7fNWsN4Onj-nfL7X_-BN573r/view
 Amazon Ridgeland,us-ms-ms-amazon-ridgeland,Amazon,Anthropic,AMZN,MS,operating,228,840,8.64,2026-05,32.4,-90.2,https://drive.google.com/file/d/1dQ5Pxl7rQAHLvHoTYrpOX32WAolo46d7/view
 CoreWeave Marble NC,us-nc-marble-coreweave-marble-nc,CoreWeave,OpenAI,CRWV,NC,operating,65,65,2.46,2026-03,35.18,-83.91,https://www.sec.gov/Archives/edgar/data/1839341/000162828024027821/corescientificinvestorda.htm
-CoreWeave Ellendale ND,us-nd-ellendale-coreweave,CoreWeave,OpenAI,CRWV,ND,operating,68,400,2.58,2025-10,46.02,-98.57,https://ir.applieddigital.com/news-events/press-releases/detail/123/applied-digital-announces-250mw-ai-data-center-lease-with
+CoreWeave Ellendale ND,us-nd-ellendale-coreweave,CoreWeave,OpenAI,CRWV,ND,operating,88,400,3.33,2025-10,46.02,-98.57,https://ir.applieddigital.com/news-events/press-releases/detail/123/applied-digital-announces-250mw-ai-data-center-lease-with
 Google Lincoln,us-ne-lincoln-google-lincoln,Google,,GOOGL,NE,operating,141,283,5.34,2026-05,40.91,-96.65,https://lnklan.granicus.com/DocumentViewer.php?file=lnklan_bfe1e3023d49404348f26355e113cb22.pdf&view=1
 Google Papillion,us-ne-ne-google-papillion,Google,Google DeepMind,GOOGL,NE,operating,237,237,8.98,2023-01,41.13,-96.11,https://drive.google.com/file/d/1nONzuLnpMPST0bOINDKXmSZ0ANlynYY0/view
 Google Omaha,us-ne-omaha-google-omaha,Google,Google DeepMind,GOOGL,NE,operating,237,395,8.98,2024-04,41.34,-96.05,https://drive.google.com/file/d/1KN7o-wQOyt1UEud8wpM8PymXJF479r0n/view
@@ -41,7 +41,7 @@ Google New Albany,us-oh-new-albany-google-new-albany,Google,Google DeepMind,GOOG
 Meta Prometheus,us-oh-new-albany-prometheus,Meta,Meta,META,OH,operating,833,1421,31.56,2025-07,40.08,-82.81,https://drive.google.com/file/d/1OMbFbdNGPmfSkwVWqOAK-5pOufiKQBu1/view
 AWS New Albany,us-oh-oh-aws-new-albany,Amazon,,AMZN,OH,operating,213,338,8.07,2024-12,40.1,-82.75,https://newalbanyohio.org/community-development/project-updates
 OpenAI Stargate Lordstown,us-oh-warren-openai-stargate-lordstown,Softbank,OpenAI,,OH,construction,,214,,2027-03,41.24,-80.82,https://drive.google.com/file/d/1VfWvb9unUXZs3u4zwBjZjQwtsu91y8i9/view
-CoreWeave Muskogee OK,us-ok-muskogee-coreweave-muskogee-ok,CoreWeave,OpenAI,CRWV,OK,construction,,153,,2026-12,35.75,-95.37,https://applications.deq.ok.gov/permitspublic/storedpermits/9138.pdf
+CoreWeave Muskogee OK,us-ok-muskogee-coreweave-muskogee-ok,CoreWeave,OpenAI,CRWV,OK,operating,70,153,2.65,2026-12,35.75,-95.37,https://applications.deq.ok.gov/permitspublic/storedpermits/9138.pdf
 Google Pryor (North),us-ok-pryor-google-pryor-north,Google,Google DeepMind,GOOGL,OK,operating,368,368,13.94,2024-07,36.24,-95.33,https://blog.google/inside-google/company-announcements/google-american-innovation-oklahoma
 Meta-QTS Hillsboro 2,us-or-hillsboro-meta-qts-hillsboro-2,Meta,Meta,META,OR,operating,180,180,6.82,2023-08,45.56,-122.93,https://q.com/data-centers/hillsboro-2
 Google The Dalles,us-or-the-dalles-google-the-dalles,Google,,GOOGL,OR,operating,154,154,5.83,2025-03,45.63,-121.2,https://datacenters.google/efficiency
@@ -49,9 +49,9 @@ AWS Berwick,us-pa-berwick-aws-berwick,Amazon,Anthropic,AMZN,PA,operating,108,169
 CoreWeave Lancaster Greenfield site,us-pa-lancaster-coreweave-lancaster-greenfield-site,CoreWeave,OpenAI,CRWV,PA,construction,,92,,2027-06,40.05,-76.26,https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Multi-Billion-Dollar-Commitment-to-AI-Infrastructure-in-Pennsylvania/default.aspx
 Meta Aiken,us-sc-trenton-meta-aiken,Meta,Meta,META,SC,operating,129,129,4.89,2026-08,33.74,-81.84,https://datacenters.atmeta.com/2024/08/hello-south-carolina
 Meta Gallatin,us-tn-gallatin-meta-gallatin,Meta,Meta,META,TN,operating,87,87,3.3,2026-08,36.39,-86.45,https://www.gallatingetsit.com/newsroom/meta-approved-for-another-data-center-on-gallatin-campus
-Colossus 1,us-tn-memphis-colossus-1,SpaceXAI,Anthropic,SPCX,TN,operating,340,340,12.88,2024-08,35.07,-90.09,https://drive.google.com/file/d/17WAFThn95X85ebzA_e19R1zYycwFzAl2/view
-Colossus 2,us-tn-memphis-colossus-2,SpaceXAI,Anthropic; Cursor; SpaceXAI; Reflection,SPCX,TN,operating,1246,1776,47.2,2025-10,35.0,-90.03,https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm
-Anthropic Abernathy,us-tx-abernathy-anthropic-abernathy,AI XPV Platform,Anthropic,,TX,construction,,168,,2026-12,33.83,-101.84,https://www.sec.gov/Archives/edgar/data/1083301/000108330126000031/wulf-20251231.htm
+Colossus 1,us-tn-memphis-colossus-1,SpaceXSI,Anthropic,SPCX,TN,operating,340,340,12.88,2024-08,35.07,-90.09,https://drive.google.com/file/d/17WAFThn95X85ebzA_e19R1zYycwFzAl2/view
+Colossus 2,us-tn-memphis-colossus-2,SpaceXSI,Anthropic; Cursor; SpaceXSI; Reflection,SPCX,TN,operating,1246,1776,47.2,2025-10,35.0,-90.03,https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm
+Anthropic Abernathy,us-tx-abernathy-anthropic-abernathy,AI XPV Platform,Anthropic,,TX,operating,168,168,6.36,2026-12,33.83,-101.84,https://www.sec.gov/Archives/edgar/data/1083301/000108330126000031/wulf-20251231.htm
 Crusoe Abilene Expansion,us-tx-abilene-crusoe-abilene-expansion,Crusoe,Microsoft,MSFT,TX,construction,,672,,2027-09,32.49,-99.8,https://www.tceq.texas.gov/assets/public/permitting/air/reports/applications/400428-ac.pdf
 OpenAI Stargate Shackelford,us-tx-abilene-openai-stargate-shackelford,Oracle,OpenAI,ORCL,TX,construction,,1400,,2027-08,32.74,-99.35,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026024094
 OpenAI Stargate Abilene,us-tx-abilene-stargate,Oracle,OpenAI,ORCL,TX,operating,824,824,31.21,2025-09,32.49,-99.8,https://epoch.ai/data/data-centers
@@ -63,11 +63,12 @@ Google Red Oak,us-tx-red-oak-google-red-oak,Google,,GOOGL,TX,operating,154,154,5
 Microsoft SAT14,us-tx-san-antonio-microsoft-sat14,Microsoft,,MSFT,TX,operating,47,47,1.78,2024-07,29.48,-98.69,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2021019142
 Microsoft SAT40,us-tx-san-antonio-microsoft-sat40,Microsoft,,MSFT,TX,operating,75,75,2.84,2024-05,29.42,-98.5,https://www.tdlr.texas.gov/TABS/Search/Project/EABPRJB8824650
 Vantage TX1,us-tx-san-antonio-vantage-tx1,Vantage Data Centers,,,TX,operating,32,128,1.21,2026-02,29.42,-98.79,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2024007561
+Starbase,us-tx-starbase-starbase,SpaceXSI,SpaceXSI,SPCX,TX,construction,,575,,2027-03,25.96,-97.27,https://boards.greenhouse.io/spacex/jobs/8805414002?gh_jid=8805414002
 Meta Temple,us-tx-temple-meta-temple,Meta,Meta,META,TX,operating,178,178,6.74,2025-12,31.13,-97.36,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2022017728
-Anthropic Barber Lake,us-tx-tx-anthropic-barber-lake,Cipher Mining,Anthropic,CIFR,TX,construction,,207,,2026-12,32.39,-100.86,https://www.sec.gov/Archives/edgar/data/1819989/000095010325015073/dp237633_ex9901.htm
+Anthropic Barber Lake,us-tx-tx-anthropic-barber-lake,Cipher Mining,Anthropic,CIFR,TX,operating,168,207,6.36,2026-12,32.39,-100.86,https://www.sec.gov/Archives/edgar/data/1819989/000095010325015073/dp237633_ex9901.htm
 OpenAI Stargate Milam,us-tx-tx-openai-stargate-milam,Softbank,OpenAI,,TX,construction,,857,,2028-12,30.79,-96.98,https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026017746
 Meta Eagle Mountain,us-ut-eagle-mountain-meta-eagle-mountain,Meta,Meta,META,UT,operating,133,133,5.04,2025-12,40.31,-112.01,https://ukozvhzgrcnkcatjqfoo.supabase.co/storage/v1/object/public/03-00-air-construction/2026.02.05_Eagle%20Mountain%20Power%20Plant_Application_32a5238b.pdf
-QTS Eagle Mountain,us-ut-eagle-mountain-qts-eagle-mountain,Meta,Meta,META,UT,construction,,304,,2026-12,40.27,-112.03,https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application%2Fpdf
+QTS Eagle Mountain,us-ut-eagle-mountain-qts-eagle-mountain,Meta,Meta,META,UT,operating,203,304,7.69,2026-12,40.27,-112.03,https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application%2Fpdf
 Google Bristow,us-va-bristow-google-bristow,Google,Google DeepMind,GOOGL,VA,operating,238,238,9.02,2024-04,38.73,-77.55,https://sustainability.google/reports/google-2026-environmental-report
 CoreWeave Chester VA,us-va-chester-coreweave-chester-va,CoreWeave,OpenAI,CRWV,VA,operating,82,113,3.11,2024-01,37.35,-77.44,https://www.datacenterdynamics.com/en/news/blue-owl-led-jv-secures-750m-to-build-out-data-centers-for-coreweave
 STACK Infrastructure NVA02,us-va-manassas-stack-infrastructure-nva02,STACK Infrastructure,,,VA,operating,85,348,3.22,2024-10,38.75,-77.54,https://www.deq.virginia.gov/home/showpublisheddocument/25966/638633868679100000

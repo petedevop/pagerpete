@@ -41,7 +41,7 @@
 
 - id: us-tn-memphis-colossus-2
   name: Colossus 2
-  operator: SpaceXAI
+  operator: SpaceXSI
   power: [grid, gas_onsite]
   financing: [balance_sheet, vendor]
 

@@ -1,35 +1,35 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-23T06:15:45Z",
-  "as_of": "2026-12-22",
+  "generated_at": "2026-12-31T05:35:32Z",
+  "as_of": "2026-12-31",
   "sources": [
     {
       "id": "epoch",
       "name": "Epoch AI Frontier Data Centers",
       "url": "https://epoch.ai/data/data-centers",
       "licence": "CC-BY 4.0",
-      "retrieved": "2026-12-22"
+      "retrieved": "2026-12-31"
     },
     {
       "id": "eia860m",
       "name": "EIA-860M Preliminary Monthly Electric Generator Inventory",
       "url": "https://www.eia.gov/electricity/data/eia860m/",
       "licence": "public domain",
-      "retrieved": "2026-12-22"
+      "retrieved": "2026-12-31"
     },
     {
       "id": "census_c30",
       "name": "Census C30 Private Construction Spending (privsatime.xlsx)",
       "url": "https://www.census.gov/construction/c30/xlsx/privsatime.xlsx",
       "licence": "public domain",
-      "retrieved": "2026-12-22"
+      "retrieved": "2026-12-31"
     },
     {
       "id": "sec_xbrl",
       "name": "SEC XBRL company facts API",
       "url": "https://www.sec.gov/edgar/sec-api-documentation",
       "licence": "public domain",
-      "retrieved": "2026-12-19"
+      "retrieved": "2026-12-31"
     },
     {
       "id": "wri_aqueduct40",
@@ -224,9 +224,9 @@
       "state": "GA",
       "lat": 33.78,
       "lon": -84.42,
-      "operator": "SpaceXAI",
+      "operator": "SpaceXSI",
       "tenants": [
-        "SpaceXAI"
+        "SpaceXSI"
       ],
       "tickers": [
         "SPCX"
@@ -419,11 +419,11 @@
       "tickers": [
         "META"
       ],
-      "status": "construction",
+      "status": "operating",
       "mw_planned": 1133,
-      "mw_operating": null,
+      "mw_operating": 448,
       "mw_basis": "it",
-      "capex_usd_bn": null,
+      "capex_usd_bn": 16.97,
       "capex_scope": "full_stack_it",
       "first_power": "2026-12",
       "announced": "2024-12",
@@ -458,11 +458,11 @@
       "tickers": [
         "GOOGL"
       ],
-      "status": "construction",
+      "status": "operating",
       "mw_planned": 582,
-      "mw_operating": null,
+      "mw_operating": 145,
       "mw_basis": "it",
-      "capex_usd_bn": null,
+      "capex_usd_bn": 5.49,
       "capex_scope": "full_stack_it",
       "first_power": "2026-12",
       "announced": "2024-05",
@@ -947,9 +947,9 @@
       ],
       "status": "operating",
       "mw_planned": 400,
-      "mw_operating": 68,
+      "mw_operating": 88,
       "mw_basis": "it",
-      "capex_usd_bn": 2.58,
+      "capex_usd_bn": 3.33,
       "capex_scope": "full_stack_it",
       "first_power": "2025-10",
       "announced": "2023-10",
@@ -1616,11 +1616,11 @@
       "tickers": [
         "CRWV"
       ],
-      "status": "construction",
+      "status": "operating",
       "mw_planned": 153,
-      "mw_operating": null,
+      "mw_operating": 70,
       "mw_basis": "it",
-      "capex_usd_bn": null,
+      "capex_usd_bn": 2.65,
       "capex_scope": "full_stack_it",
       "first_power": "2026-12",
       "announced": "2024-11",
@@ -1898,7 +1898,7 @@
       "state": "TN",
       "lat": 35.07,
       "lon": -90.09,
-      "operator": "SpaceXAI",
+      "operator": "SpaceXSI",
       "tenants": [
         "Anthropic"
       ],
@@ -1937,11 +1937,11 @@
       "state": "TN",
       "lat": 35.0,
       "lon": -90.03,
-      "operator": "SpaceXAI",
+      "operator": "SpaceXSI",
       "tenants": [
         "Anthropic",
         "Cursor",
-        "SpaceXAI",
+        "SpaceXSI",
         "Reflection"
       ],
       "tickers": [
@@ -1984,11 +1984,11 @@
         "Anthropic"
       ],
       "tickers": [],
-      "status": "construction",
+      "status": "operating",
       "mw_planned": 168,
-      "mw_operating": null,
+      "mw_operating": 168,
       "mw_basis": "it",
-      "capex_usd_bn": null,
+      "capex_usd_bn": 6.36,
       "capex_scope": "full_stack_it",
       "first_power": "2026-12",
       "announced": "2025-12",
@@ -2411,6 +2411,46 @@
       "first_seen": "2026-12-16"
     },
     {
+      "id": "us-tx-starbase-starbase",
+      "name": "Starbase",
+      "state": "TX",
+      "lat": 25.96,
+      "lon": -97.27,
+      "operator": "SpaceXSI",
+      "tenants": [
+        "SpaceXSI"
+      ],
+      "tickers": [
+        "SPCX"
+      ],
+      "status": "construction",
+      "mw_planned": 575,
+      "mw_operating": null,
+      "mw_basis": "it",
+      "capex_usd_bn": null,
+      "capex_scope": "full_stack_it",
+      "first_power": "2027-03",
+      "announced": "2026-08",
+      "power": [
+        "grid"
+      ],
+      "water_stress": "extremely_high",
+      "financing": [
+        "unknown"
+      ],
+      "flags": [],
+      "sources": [
+        "epoch",
+        "https://boards.greenhouse.io/spacex/jobs/8805414002?gh_jid=8805414002",
+        "https://cdn.prod.website-files.com/67fcab04e05680343de9ea4e/6aee00848f7bbe0cdee604da_6aee005cf2854ef8fc7713ed_Public_Hearing_Notice_Tax_Abatement_Dec9_2026.pdf",
+        "https://newsletter.semianalysis.com/p/elon-is-doing-it-again-spacex-will",
+        "https://www.newsfromthestates.com/article/spacex-fund-220m-brownsville-water-projects-exchange-land",
+        "https://www.spacex.com/updates",
+        "https://www.the956report.com/post/35-gas-turbines-one-data-processing-code-inside-spacex-s-filing-for-a-power-plant-at-the-port-of-b"
+      ],
+      "first_seen": "2026-12-31"
+    },
+    {
       "id": "us-tx-temple-meta-temple",
       "name": "Meta Temple",
       "state": "TX",
@@ -2460,11 +2500,11 @@
       "tickers": [
         "CIFR"
       ],
-      "status": "construction",
+      "status": "operating",
       "mw_planned": 207,
-      "mw_operating": null,
+      "mw_operating": 168,
       "mw_basis": "it",
-      "capex_usd_bn": null,
+      "capex_usd_bn": 6.36,
       "capex_scope": "full_stack_it",
       "first_power": "2026-12",
       "announced": "2025-09",
@@ -2571,11 +2611,11 @@
       "tickers": [
         "META"
       ],
-      "status": "construction",
+      "status": "operating",
       "mw_planned": 304,
-      "mw_operating": null,
+      "mw_operating": 203,
       "mw_basis": "it",
-      "capex_usd_bn": null,
+      "capex_usd_bn": 7.69,
       "capex_scope": "full_stack_it",
       "first_power": "2026-12",
       "announced": "2024-04",
@@ -2965,6 +3005,237 @@
     }
   ],
   "changes": [
+    {
+      "site": "us-tx-starbase-starbase",
+      "field": "site",
+      "prev": null,
+      "next": "added",
+      "from": null,
+      "to": "added",
+      "as_of_date": "2026-12-31",
+      "known_at": "2026-12-31T05:35:32Z",
+      "source_url": "https://boards.greenhouse.io/spacex/jobs/8805414002?gh_jid=8805414002"
+    },
+    {
+      "site": "us-ia-fairfax-qts-cedar-rapids",
+      "field": "status",
+      "prev": "construction",
+      "next": "operating",
+      "from": "construction",
+      "to": "operating",
+      "as_of_date": "2026-12-31",
+      "known_at": "2026-12-31T05:35:32Z",
+      "source_url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
+    },
+    {
+      "site": "us-ia-fairfax-qts-cedar-rapids",
+      "field": "mw_operating",
+      "prev": null,
+      "next": 448,
+      "from": null,
+      "to": 448,
+      "as_of_date": "2026-12-31",
+      "known_at": "2026-12-31T05:35:32Z",
+      "source_url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
+    },
+    {
+      "site": "us-ia-fairfax-qts-cedar-rapids",
+      "field": "capex_usd_bn",
+      "prev": null,
+      "next": 16.97,
+      "from": null,
+      "to": 16.97,
+      "as_of_date": "2026-12-31",
+      "known_at": "2026-12-31T05:35:32Z",
+      "source_url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
+    },
+    {
+      "site": "us-ia-ia-google-cedar-rapids",
+      "field": "status",
+      "prev": "construction",
+      "next": "operating",
+      "from": "construction",
+      "to": "operating",
+      "as_of_date": "2026-12-31",
+      "known_at": "2026-12-31T05:35:32Z",
+      "source_url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
+    },
+    {
+      "site": "us-ia-ia-google-cedar-rapids",
+      "field": "mw_operating",
+      "prev": null,
+      "next": 145,
+      "from": null,
+      "to": 145,
+      "as_of_date": "2026-12-31",
+      "known_at": "2026-12-31T05:35:32Z",
+      "source_url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
+    },
+    {
+      "site": "us-ia-ia-google-cedar-rapids",
+      "field": "capex_usd_bn",
+      "prev": null,
+      "next": 5.49,
+      "from": null,
+      "to": 5.49,
+      "as_of_date": "2026-12-31",
+      "known_at": "2026-12-31T05:35:32Z",
+      "source_url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
+    },
+    {
+      "site": "us-nd-ellendale-coreweave",
+      "field": "mw_operating",
+      "prev": 68,
+      "next": 88,
+      "from": 68,
+      "to": 88,
+      "as_of_date": "2026-12-31",
+      "known_at": "2026-12-31T05:35:32Z",
+      "source_url": "https://ir.applieddigital.com/news-events/press-releases/detail/123/applied-digital-announces-250mw-ai-data-center-lease-with"
+    },
+    {
+      "site": "us-nd-ellendale-coreweave",
+      "field": "capex_usd_bn",
+      "prev": 2.58,
+      "next": 3.33,
+      "from": 2.58,
+      "to": 3.33,
+      "as_of_date": "2026-12-31",
+      "known_at": "2026-12-31T05:35:32Z",
+      "source_url": "https://ir.applieddigital.com/news-events/press-releases/detail/123/applied-digital-announces-250mw-ai-data-center-lease-with"
+    },
+    {
+      "site": "us-ok-muskogee-coreweave-muskogee-ok",
+      "field": "status",
+      "prev": "construction",
+      "next": "operating",
+      "from": "construction",
+      "to": "operating",
+      "as_of_date": "2026-12-31",
+      "known_at": "2026-12-31T05:35:32Z",
+      "source_url": "https://applications.deq.ok.gov/permitspublic/storedpermits/9138.pdf"
+    },
+    {
+      "site": "us-ok-muskogee-coreweave-muskogee-ok",
+      "field": "mw_operating",
+      "prev": null,
+      "next": 70,
+      "from": null,
+      "to": 70,
+      "as_of_date": "2026-12-31",
+      "known_at": "2026-12-31T05:35:32Z",
+      "source_url": "https://applications.deq.ok.gov/permitspublic/storedpermits/9138.pdf"
+    },
+    {
+      "site": "us-ok-muskogee-coreweave-muskogee-ok",
+      "field": "capex_usd_bn",
+      "prev": null,
+      "next": 2.65,
+      "from": null,
+      "to": 2.65,
+      "as_of_date": "2026-12-31",
+      "known_at": "2026-12-31T05:35:32Z",
+      "source_url": "https://applications.deq.ok.gov/permitspublic/storedpermits/9138.pdf"
+    },
+    {
+      "site": "us-tx-abernathy-anthropic-abernathy",
+      "field": "status",
+      "prev": "construction",
+      "next": "operating",
+      "from": "construction",
+      "to": "operating",
+      "as_of_date": "2026-12-31",
+      "known_at": "2026-12-31T05:35:32Z",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1083301/000108330126000031/wulf-20251231.htm"
+    },
+    {
+      "site": "us-tx-abernathy-anthropic-abernathy",
+      "field": "mw_operating",
+      "prev": null,
+      "next": 168,
+      "from": null,
+      "to": 168,
+      "as_of_date": "2026-12-31",
+      "known_at": "2026-12-31T05:35:32Z",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1083301/000108330126000031/wulf-20251231.htm"
+    },
+    {
+      "site": "us-tx-abernathy-anthropic-abernathy",
+      "field": "capex_usd_bn",
+      "prev": null,
+      "next": 6.36,
+      "from": null,
+      "to": 6.36,
+      "as_of_date": "2026-12-31",
+      "known_at": "2026-12-31T05:35:32Z",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1083301/000108330126000031/wulf-20251231.htm"
+    },
+    {
+      "site": "us-tx-tx-anthropic-barber-lake",
+      "field": "status",
+      "prev": "construction",
+      "next": "operating",
+      "from": "construction",
+      "to": "operating",
+      "as_of_date": "2026-12-31",
+      "known_at": "2026-12-31T05:35:32Z",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1819989/000095010325015073/dp237633_ex9901.htm"
+    },
+    {
+      "site": "us-tx-tx-anthropic-barber-lake",
+      "field": "mw_operating",
+      "prev": null,
+      "next": 168,
+      "from": null,
+      "to": 168,
+      "as_of_date": "2026-12-31",
+      "known_at": "2026-12-31T05:35:32Z",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1819989/000095010325015073/dp237633_ex9901.htm"
+    },
+    {
+      "site": "us-tx-tx-anthropic-barber-lake",
+      "field": "capex_usd_bn",
+      "prev": null,
+      "next": 6.36,
+      "from": null,
+      "to": 6.36,
+      "as_of_date": "2026-12-31",
+      "known_at": "2026-12-31T05:35:32Z",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1819989/000095010325015073/dp237633_ex9901.htm"
+    },
+    {
+      "site": "us-ut-eagle-mountain-qts-eagle-mountain",
+      "field": "status",
+      "prev": "construction",
+      "next": "operating",
+      "from": "construction",
+      "to": "operating",
+      "as_of_date": "2026-12-31",
+      "known_at": "2026-12-31T05:35:32Z",
+      "source_url": "https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application%2Fpdf"
+    },
+    {
+      "site": "us-ut-eagle-mountain-qts-eagle-mountain",
+      "field": "mw_operating",
+      "prev": null,
+      "next": 203,
+      "from": null,
+      "to": 203,
+      "as_of_date": "2026-12-31",
+      "known_at": "2026-12-31T05:35:32Z",
+      "source_url": "https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application%2Fpdf"
+    },
+    {
+      "site": "us-ut-eagle-mountain-qts-eagle-mountain",
+      "field": "capex_usd_bn",
+      "prev": null,
+      "next": 7.69,
+      "from": null,
+      "to": 7.69,
+      "as_of_date": "2026-12-31",
+      "known_at": "2026-12-31T05:35:32Z",
+      "source_url": "https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application%2Fpdf"
+    },
     {
       "site": "us-al-montgomery-meta-montgomery",
       "field": "site",
@@ -6376,20 +6647,20 @@
     {
       "id": "epoch-sites-covered",
       "label": "AI data centres Epoch tracks worldwide",
-      "value": 101,
+      "value": 102,
       "unit": "sites",
       "group": "grid",
-      "date": "2026-12-22",
+      "date": "2026-12-31",
       "url": "https://epoch.ai/data/data-centers",
       "confidence": "primary"
     },
     {
       "id": "epoch-it-power",
       "label": "IT power live at those sites worldwide",
-      "value": 16.5,
+      "value": 18.0,
       "unit": "GW",
       "group": "grid",
-      "date": "2026-12-22",
+      "date": "2026-12-31",
       "url": "https://epoch.ai/data/data-centers",
       "confidence": "primary"
     },
@@ -6399,7 +6670,7 @@
       "label": "New gas generation within 50 km of a mapped campus (EIA-860M)",
       "value": 28.02,
       "unit": "GW",
-      "date": "2026-12-22",
+      "date": "2026-12-31",
       "url": "https://www.eia.gov/electricity/data/eia860m/",
       "confidence": "primary",
       "body": "2.54 GW under construction, 25.48 GW planned. Plants of 100 MW or more."
@@ -7623,7 +7894,7 @@
   ],
   "quant_estate": {
     "label": "modelled",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-31",
     "note": "Illustrative eight-pod systematic desk. Public list prices cited; pod shares, utilisation, message count and Sharpe figures are assumptions.",
     "benchmarks": [
       {
@@ -7705,10 +7976,10 @@
       "nasdaq_mbp10_usd_per_gb": 0.4
     },
     "supply": {
-      "campus_count": 79,
-      "it_mw_planned": 35022,
-      "it_mw_operating": 13552,
-      "operating_share": 0.387,
+      "campus_count": 80,
+      "it_mw_planned": 35597,
+      "it_mw_operating": 14774,
+      "operating_share": 0.415,
       "troubled_sites": 1,
       "median_usd_m_per_it_mw": 37.9,
       "research_kw_modelled": 22.4

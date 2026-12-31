@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import hashlib
-from datetime import date
+from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
@@ -11,7 +11,8 @@ RAW = ROOT / "data" / "raw"
 
 
 def today_stamp() -> str:
-    return date.today().isoformat()
+    """UTC, like the sources: Epoch rolls its "current" figures over at midnight UTC."""
+    return datetime.now(UTC).date().isoformat()
 
 
 def cache_dir(source: str, stamp: str | None = None) -> Path:
