@@ -41,10 +41,14 @@ const ROOM = path.join(
 	ROOT,
 	"public/case-studies/ai-datacentres/data-room/index.html",
 );
-/** Pages that carry the spinning map block. */
-const HOMES = ["public/index.html", "public/fde/index.html"].map((p) =>
-	path.join(ROOT, p),
-);
+/** Pages that carry the spinning map block. The FDE page shows the record card without the totals. */
+const HOMES = [
+	{
+		file: path.join(ROOT, "public/index.html"),
+		keys: ["HOME_RECORD", "HOME_STATS"],
+	},
+	{ file: path.join(ROOT, "public/fde/index.html"), keys: ["HOME_RECORD"] },
+];
 const DOTS_JSON = path.join(ROOT, "content/capex-dots.json");
 const SRC_DIR = path.join(ROOT, "content/capex");
 const DATA_JSON = path.join(SRC_DIR, "capex-map.json");
@@ -88,8 +92,8 @@ const HOME_SECTIONS = [
  * @param {string} html
  * @param {import("../public/js/capex-render.js").CapexMapData} data
  */
-export function bakeHome(html, data) {
-	return bake(html, data, HOME_SECTIONS);
+export function bakeHome(html, data, sections = HOME_SECTIONS) {
+	return bake(html, data, sections);
 }
 
 /** @param {string} html */
@@ -142,9 +146,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	const data = JSON.parse(readFileSync(DATA_JSON, "utf8"));
 	const html = readFileSync(PAGE, "utf8");
 	const baked = bake(html, data);
-	const homes = HOMES.map((file) => {
+	const homes = HOMES.map(({ file, keys }) => {
 		const now = readFileSync(file, "utf8");
-		return { file, now, baked: bakeHome(now, data) };
+		const sections = HOME_SECTIONS.filter(([key]) => keys.includes(key));
+		return { file, now, baked: bakeHome(now, data, sections) };
 	});
 	const room = readFileSync(ROOM, "utf8");
 	const bakedRoom = bakeRoom(room);

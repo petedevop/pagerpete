@@ -2,6 +2,11 @@
 
 Notable public-facing changes for [pagerpete.com](https://pagerpete.com). Format inspired by Keep a Changelog.
 
+## 2026-12-30 — The FDE page, shorter and clearer
+
+- `/fde/` now lists what I can do for a business: websites, APIs, AI, trading tools, databases, security and keeping it all running. It says plainly that I can work in-house as well as with a client's customers.
+- Shorter throughout: four past problems instead of five, a simpler map section, the weekly routine as one FAQ answer, and less space between sections.
+
 ## 2026-12-28 — A page for forward deployed engineer roles
 
 - New page at `/fde/`: why one engineer can do the whole job, how I consult and sell with clients, five client problems with what I did and what changed, the spinning data centre map, and how a week runs. It takes the warm hero and career proof from the SRE page and the layout from the homepage.

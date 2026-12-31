@@ -31,7 +31,7 @@ const CARDS = [
 	{
 		file: "fde/og.png",
 		body: `<img class="face" src="${portrait}" alt="">
-<div class="line">From First Meeting<br>to Production</div>
+<div class="line">From Discussion<br>to Production</div>
 <div class="role">Peter Gilham<br>Forward Deployed Engineer</div>
 <div class="foot"><span class="dot"></span>pagerpete.com/fde</div>`,
 	},

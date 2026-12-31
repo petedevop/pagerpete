@@ -140,9 +140,8 @@
 			"ogImage": "https://pagerpete.com/fde/og.png",
 			"required": [
 				"#hero-title",
-				"#clients",
+				"#how",
 				"#work",
-				"#week",
 				"#build",
 				"#case-study",
 				"#faq",

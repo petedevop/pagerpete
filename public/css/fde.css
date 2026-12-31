@@ -1,16 +1,16 @@
-/* /fde/: client traits and the work ledger, on top of home.css and training.css.
+/* /fde/: services grid, how I work and the work ledger, on top of home.css and training.css.
  * The hero keeps the SRE page's warm glow; everything below uses the data page's calm panels. */
 
 /* ---- Page tokens: every gap, column and light level below comes from here or tokens.css ---- */
 .page-fde {
   /* Vertical rhythm: section edge to divider, title to lede, header to content. */
+  --td-rhythm: clamp(var(--space-4), 1.4rem + 2.1vw, 4.75rem);
   --fde-section: var(--td-rhythm);
   --fde-title-gap: var(--space-1_5);
-  --fde-body-gap: var(--space-4);
+  --fde-body-gap: var(--space-3);
   /* Ledger columns: the problem, the work, the result. */
   --fde-col-need: 17rem;
   --fde-col-result: 11.5rem;
-  --fde-step-measure: 24ch;
   --fde-btn-min: 11rem;
   --fde-glow: 0.5;
   --fde-beam: 0.9;
@@ -78,7 +78,7 @@
 }
 
 /* ---- Section rhythm: the same air either side of every divider ---- */
-.page-fde :is(#clients, #work, #week, #case-study, #faq, .td-cta) {
+.page-fde :is(#how, #work, #case-study, #faq, .td-cta) {
   margin-top: var(--fde-section);
   border-top: var(--border-w) solid var(--hairline);
 }
@@ -100,11 +100,44 @@
 }
 
 /* The last block in a section adds nothing below itself. */
-.page-fde :is(.td-flow, .home-proof-actions) {
-  margin-block: 0;
+.page-fde .home-proof-actions {
+  margin-block: var(--space-3) 0;
 }
 
-/* ---- Good with clients: open text in three columns, no boxes ---- */
+/* ---- Services: six short cells, two across on tablets and three on desktop ---- */
+.page-fde .td-feature {
+  padding: var(--space-2) var(--space-3);
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .page-fde .td-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .page-fde .td-feature:nth-child(2) {
+    border-top: 0;
+  }
+
+  .page-fde .td-feature:nth-child(even) {
+    border-left: var(--border-w) solid var(--hairline);
+  }
+}
+
+@media (min-width: 900px) {
+  .page-fde .td-feature {
+    padding: var(--space-3);
+  }
+
+  .page-fde .td-feature:nth-child(n + 4) {
+    border-top: var(--border-w) solid var(--hairline);
+  }
+
+  .page-fde .td-feature:nth-child(3n + 1) {
+    border-left: 0;
+  }
+}
+
+/* ---- How I work: open text in three columns, no boxes ---- */
 .page-fde .fde-traits {
   display: grid;
   gap: var(--space-3_5) var(--space-5);
@@ -127,15 +160,15 @@
 
 /* ---- The ledger: what they needed, what I built, what changed ---- */
 .page-fde .fde-ledger {
-  margin: 0;
+  margin: var(--fde-body-gap) 0 0;
   padding: 0;
   list-style: none;
 }
 
 .page-fde .fde-row {
   display: grid;
-  gap: var(--space-1_5);
-  padding-block: var(--space-3);
+  gap: var(--space-1);
+  padding-block: var(--space-2);
   border-top: var(--border-w) solid var(--hairline-strong);
 }
 
@@ -150,7 +183,7 @@
 }
 
 .page-fde .fde-client {
-  margin: var(--space-1) 0 0;
+  margin: var(--space-0_5) 0 0;
   color: var(--text-muted);
 }
 
@@ -199,22 +232,6 @@
   margin-top: var(--space-3);
 }
 
-/* ---- A week: one plain sentence per stop on the rail ---- */
-.page-fde .fde-step-text {
-  max-width: var(--fde-step-measure);
-  margin: var(--space-0_5) 0 0;
-  font-size: var(--type-text);
-  line-height: var(--leading-body);
-  text-wrap: balance;
-  color: var(--td-copy);
-}
-
-@media (max-width: 767px) {
-  .page-fde .fde-step-text {
-    max-width: none;
-  }
-}
-
 .page-fde :is(.faq-a, .proof-refs) {
   text-wrap: balance;
 }
@@ -244,9 +261,9 @@
   }
 }
 
-/* Phones: "Message Pete" needs the room, and Clients is a short scroll away. */
+/* Phones: "Message Pete" needs the room, and Services is a short scroll away. */
 @media (max-width: 429px) {
-  .page-fde .site-header nav a[href="#clients"] {
+  .page-fde .site-header nav a[href="#build"] {
     display: none;
   }
 }
