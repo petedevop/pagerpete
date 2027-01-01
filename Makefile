@@ -17,7 +17,7 @@ help:
 	@echo "Set up and run"
 	@echo "  make install              npm ci"
 	@echo "  make hooks                set this clone's core.hooksPath to .githooks"
-	@echo "  make dev                  wrangler dev (http://127.0.0.1:8787)"
+	@echo "  make dev                  wrangler dev (http://127.0.0.1:8788)"
 	@echo "  make migrate-local        apply D1 migrations to the local database"
 	@echo "  make seed                 seed local D1 (runs scripts/seed-local.mjs)"
 	@echo "  make d1-export            export local D1 SQL to .d1-export/ (git-ignored)"

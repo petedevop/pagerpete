@@ -22,7 +22,7 @@ Requires Node 26 (`.nvmrc`).
 make install
 make migrate-local
 make seed
-make dev            # http://localhost:8787
+make dev            # http://localhost:8788
 ```
 
 `?fixtures=1` on `/sre/` loads canned data (localhost only).

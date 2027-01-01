@@ -12,7 +12,7 @@ import { chromium } from "playwright";
 
 const sharp = createRequire(import.meta.url)("sharp");
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const URL_ = process.env.CAPEX_HOME_URL || "http://127.0.0.1:8787/";
+const URL_ = process.env.CAPEX_HOME_URL || "http://127.0.0.1:8788/";
 const MAX = 20 * 1024;
 
 const browser = await chromium.launch();

@@ -147,7 +147,7 @@ make lint-workflows
 
 | Command | When |
 |---------|------|
-| `bash scripts/smoke.sh --local http://127.0.0.1:8787` | With `make dev` |
+| `bash scripts/smoke.sh --local http://127.0.0.1:8788` | With `make dev` |
 | `make tour` | Full Playwright click-through across the device matrix. See `tour/README.md` |
 | `make predeploy` | Manual releases only (`make preview`, `make release`): git gate, `make check`, strict site, git gate again. Not part of CI or `make gates`; the git gate is skipped when `CI=true` |
 | `make tour-findings` | Runs the tests that guard known site bugs (`docs/verification/tour-findings.md`) for real: a pass means a fix closed one |
