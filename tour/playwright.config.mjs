@@ -1,7 +1,7 @@
 // @ts-check
 /**
  * `make tour` — Playwright Test click-through of the whole site.
- * Guide: tour/README.md. Artifacts: .browser-verify/tour/ (gitignored;
+ * Guide: tour/README.md. Artifacts: CONTENT_SCREENSHOTS_ROOT/pagerpete/tour (Ext;
  * tour/rotate.mjs keeps only runs/latest and runs/previous).
  *
  * Local runs use https (wrangler --local-protocol https): the CSP's
