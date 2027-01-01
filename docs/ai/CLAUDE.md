@@ -12,4 +12,4 @@ Read-only unless Pete asks for a patch. Rank findings with `file:line`; say so i
 
 ## Model delegation
 
-Haiku searches, Sonnet builds from a clear brief, Opus plans and reviews. Builds outside Claude go to a Cursor agent on **Composer**.
+Haiku searches, Sonnet builds from a clear brief, Opus plans and reviews. Builds outside Claude go to **Composer** in Grok Build.
