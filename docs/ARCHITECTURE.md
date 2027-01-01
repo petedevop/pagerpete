@@ -127,8 +127,8 @@ Production hostnames block `/dev/*` with Worker-generated `404` plain text. Loca
 
 ```sh
 make migrate-local && make seed   # optional --scenario=
-make dev                          # :8787
-curl "http://localhost:8787/__scheduled?cron=*%2F1+*+*+*+*"
+make dev                          # :8788
+curl "http://localhost:8788/__scheduled?cron=*%2F1+*+*+*+*"
 ```
 
 Vitest uses `@cloudflare/vitest-plugin` with `wrangler.jsonc` and `test/fixtures/schema.ts` bootstrap SQL. `test/setup-network.ts` makes any unmocked outbound request fail, so tests never reach Telegram or an RPC provider.

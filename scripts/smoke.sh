@@ -8,7 +8,7 @@ BASE="https://pagerpete.com"
 
 if [[ "${1:-}" == "--local" ]]; then
 	LOCAL=1
-	BASE="${2:-http://localhost:8787}"
+	BASE="${2:-http://localhost:8788}"
 	shift 2 || true
 elif [[ "${1:-}" == "--skip-health" ]]; then
 	SKIP_HEALTH=1

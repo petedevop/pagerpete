@@ -14,7 +14,7 @@ const OUT_DIR =
 	);
 const BASE =
 	process.env.CAPEX_POSTER_URL ||
-	"http://127.0.0.1:8787/case-studies/ai-datacentres/";
+	"http://127.0.0.1:8788/case-studies/ai-datacentres/";
 
 const SHOTS = [
 	{ file: "top10.png", selector: "#capex-top10-h" },

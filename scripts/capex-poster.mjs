@@ -14,7 +14,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "public/img/capex/globe-poster.webp");
 const BASE =
 	process.env.CAPEX_POSTER_URL ||
-	"http://127.0.0.1:8787/case-studies/ai-datacentres/";
+	"http://127.0.0.1:8788/case-studies/ai-datacentres/";
 
 async function main() {
 	mkdirSync(path.dirname(OUT), { recursive: true });

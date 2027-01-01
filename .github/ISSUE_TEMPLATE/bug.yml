@@ -20,7 +20,7 @@ body:
     attributes:
       label: Environment
       description: Production https://pagerpete.com or local `make dev`
-      placeholder: e.g. production, wrangler dev :8787, commit SHA if local
+      placeholder: e.g. production, wrangler dev :8788, commit SHA if local
     validations:
       required: false
   - type: checkboxes

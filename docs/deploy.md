@@ -46,7 +46,7 @@ Use this only for something CI cannot do: DNS-adjacent work, a D1 migration that
 |------|------|
 | `make install` | read-only local |
 | `make migrate-local` + `make seed` + manual UI check with `make dev` | read-only local |
-| Optional: `bash scripts/smoke.sh --local http://localhost:8787` | read-only local |
+| Optional: `bash scripts/smoke.sh --local http://localhost:8788` | read-only local |
 | `make scan-history` | read-only git |
 | **`make predeploy`** | read-only gates: **git gate first and last** (`scripts/deploy-git-check.mjs` — clean tree incl. untracked, on `main`, `HEAD == origin/main`; deploy ships what's on disk), then lint, tests, schema, site `--strict`, **`make dist`**, dry-run on **`dist/`** |
 | Copy CV PDF to `public/cv/Peter-Gilham-CV.pdf` | local file |

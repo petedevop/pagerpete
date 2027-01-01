@@ -17,7 +17,7 @@ Node **26** (see `.nvmrc`). From the repo root:
 make install
 make migrate-local   # optional
 make seed            # optional
-make dev             # http://localhost:8787
+make dev             # http://localhost:8788
 ```
 
 ## Quality bar
