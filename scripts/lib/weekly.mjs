@@ -640,7 +640,7 @@ ${meta("name", "twitter:image:alt", imageAlt)}
       <a href="/data/" aria-label="Alternative data for funds">Data for Funds</a>
       <a href="/case-studies/ai-datacentres/">CapEx Map</a>
       <a href="/weekly/"${path === "/weekly/" ? ' aria-current="page"' : ""}>Weekly</a>
-      <a href="/data/#pricing" aria-label="Monthly plans and pricing">Pricing</a>
+      <a href="/data/#pricing" aria-label="Ways to work with Pete">Plans</a>
       <a href="/data/#page" aria-label="Message Pete — send me a message">Message Pete</a>
     </nav>
   </header>

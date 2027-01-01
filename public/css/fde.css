@@ -160,7 +160,7 @@
   margin-top: var(--space-4);
 }
 
-.page-fde :is(#how, #work, #case-study, #faq, .td-cta) {
+.page-fde :is(#how, #ways, #work, #case-study, #faq, .td-cta) {
   margin-top: var(--fde-section);
   border-top: var(--border-w) solid var(--hairline);
 }

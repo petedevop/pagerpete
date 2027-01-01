@@ -50,6 +50,16 @@ describe("FDE homepage", () => {
 		assert.match(html, /We talk as often as the work needs/);
 	});
 
+	it("offers one day, two days or five, without fees", () => {
+		assert.match(html, /Ways to Work Together/);
+		assert.match(html, /One Day a Week/);
+		assert.match(html, /Two Days a Week/);
+		assert.match(html, /Five Days a Week/);
+		assert.match(html, /available when the work needs/);
+		assert.match(html, /Fractional or full-time/);
+		assert.doesNotMatch(html, /\$3,950|\$7,950|\$19,500|>Pricing</);
+	});
+
 	it("puts map controls in the record head", () => {
 		assert.match(html, /class="home-proof-head"/);
 		assert.match(

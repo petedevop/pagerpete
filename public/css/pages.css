@@ -135,7 +135,7 @@
   }
 }
 
-/* The smallest phones: pricing is one tap away from the homepage. */
+/* The smallest phones: the plans link is one tap away from Data for Funds. */
 @media (max-width: 374px) {
   .page-map .site-header nav a[href="/data/#pricing"] {
     display: none;

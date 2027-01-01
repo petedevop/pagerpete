@@ -2,6 +2,11 @@
 
 Notable public-facing changes for [pagerpete.com](https://pagerpete.com). Format inspired by Keep a Changelog.
 
+## 2026-12-31 — Ways to work, and no published fees
+
+- The Forward Deployed homepage now says how a week can be bought: one day, two days, or five, fractional or full-time.
+- Data for Funds keeps the same day shapes. Published monthly fees are gone from the pages, the meta descriptions and the structured data.
+
 ## 2026-12-31 — FDE is the homepage
 
 - `/` is now the forward deployed engineer page. Data for Funds moved to `/data/`. `/fde/`, `/ai/` and `/training-data/` still reach the right page.

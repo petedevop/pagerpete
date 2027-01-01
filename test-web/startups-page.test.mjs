@@ -23,9 +23,11 @@ describe("startups page", () => {
 		assert.doesNotMatch(html, /\sstyle="/i);
 	});
 
-	it("quotes the same starting plan as the home page", () => {
-		assert.match(html, /From \$3,950 a month/);
-		assert.match(read("data/index.html"), /Feed is \$3,950 a month/);
+	it("points at the same day shapes as the data page, with no fees", () => {
+		assert.match(html, /One day a week, two days, or a full week/);
+		assert.doesNotMatch(html, /\$3,950|\$7,950|\$19,500|>Pricing</);
+		assert.match(read("data/index.html"), /One Day a Week/);
+		assert.doesNotMatch(read("data/index.html"), /\$3,950|\$7,950|\$19,500/);
 	});
 
 	it("offers on-call cover and a call", () => {

@@ -181,12 +181,17 @@ describe("training-data page", () => {
 		assert.doesNotMatch(sitemap, /https:\/\/pagerpete\.com\/ai\//);
 	});
 
-	it("has no inline styles and publishes the three monthly plans", () => {
+	it("has no inline styles and keeps the three day shapes without fees", () => {
 		assert.doesNotMatch(html, /\sstyle="/i);
-		assert.match(html, />\$3,950 <span class="td-price-unit">/);
-		assert.match(html, />\$7,950 <span class="td-price-unit">/);
-		assert.match(html, /prices are negotiable/i);
-		assert.match(html, /\$19,500 <span class="td-price-unit">/);
+		assert.match(html, /One Day a Week/);
+		assert.match(html, /Two Days a Week/);
+		assert.match(html, /Five Days a Week/);
+		assert.doesNotMatch(html, /\$3,950|\$7,950|\$19,500/);
+		assert.doesNotMatch(
+			html,
+			/"price":\s*3950|"price":\s*7950|"price":\s*19500/,
+		);
+		assert.doesNotMatch(html, /<a href="#pricing"[^>]*>Pricing<\/a>/);
 		assert.doesNotMatch(
 			html,
 			/\bpilot\b|free trial|\bhours? a (week|month)\b/i,
@@ -197,7 +202,7 @@ describe("training-data page", () => {
 	it("links the case study in nav and shows the proof band before pricing", () => {
 		assert.match(
 			html,
-			/<h2 id="pricing-title" class="services-subtitle">One Contract · Three Monthly Plans<\/h2>/,
+			/<h2 id="pricing-title" class="services-subtitle">Ways to Work Together<\/h2>/,
 		);
 		assert.match(
 			html,
