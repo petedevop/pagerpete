@@ -110,9 +110,9 @@ export function homeRecordHtml(data) {
 	return `            <div class="home-proof-head">
             <h3>${escapeHtml(first.name)}</h3>
             <div class="home-proof-controls" role="group" aria-label="Browse campuses">
-              <button type="button" class="home-proof-btn" aria-label="Previous campus">‹</button>
-              <button type="button" class="home-proof-btn" aria-label="Pause">Pause</button>
-              <button type="button" class="home-proof-btn" aria-label="Next campus">›</button>
+              <button type="button" class="home-proof-btn" aria-label="Previous campus"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+              <button type="button" class="home-proof-btn home-proof-play" aria-label="Pause"><svg class="home-proof-icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="6" width="3.4" height="12" rx="0.7"/><rect x="13.6" y="6" width="3.4" height="12" rx="0.7"/></svg><svg class="home-proof-icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 6.4v11.2L18 12z"/></svg></button>
+              <button type="button" class="home-proof-btn" aria-label="Next campus"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 6 15.5 12l-6 6"/></svg></button>
             </div>
             </div>
             <p class="home-proof-power"><strong>${escapeHtml(first.power[0])}</strong> <span>${escapeHtml(first.power[1])}</span></p>

@@ -6,6 +6,7 @@ Notable public-facing changes for [pagerpete.com](https://pagerpete.com). Format
 
 - `/` is now the forward deployed engineer page. Data for Funds moved to `/data/`. `/fde/`, `/ai/` and `/training-data/` still reach the right page.
 - The FDE hero is tighter, the offers lead with private AI and apps, and past work opens from one control. The map controls sit in the campus card, and next and previous keep the tour playing.
+- On a wide screen the Message Pete card now lines up with the headline and the pills. The campus controls are one square icon group.
 - The case study leads with money, live power and the top campuses. Flags, the desk lens and What Changed are gone. Money versus concrete is two bars.
 
 ## 2026-12-30 — AI Data Centre Weekly

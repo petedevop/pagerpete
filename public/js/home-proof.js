@@ -57,7 +57,7 @@ async function start(root) {
 	}
 	function play(/** @type {boolean} */ on) {
 		playing = on;
-		pause.textContent = on ? "Pause" : "Play";
+		pause.setAttribute("aria-label", on ? "Pause" : "Play");
 		clearInterval(timer);
 		if (on) timer = setInterval(() => document.hidden || show((at + 1) % TOUR_STOPS, false), TOUR_MS);
 		map.setMoving(on);

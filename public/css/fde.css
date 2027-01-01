@@ -21,7 +21,12 @@
 .page-fde .scene-hero {
   min-height: 0;
   justify-content: flex-start;
-  padding-block: var(--space-2) var(--space-3);
+  padding-block: var(--space-1_5) var(--space-2);
+}
+
+/* Name and role sit above the headline: two meta lines, their gap, then the eyebrow margin. */
+.page-fde {
+  --fde-card-drop: calc(2 * var(--text-meta) * 1.5 + 0.15 * var(--text-meta) + var(--space-2));
 }
 
 .page-fde .hero-head {
@@ -34,9 +39,43 @@
 
 @media (min-width: 1200px) {
   .page-fde .scene-hero {
+    grid-template-areas:
+      "head page"
+      "meta page";
     align-content: start;
     align-items: start;
-    padding-block: var(--space-2) var(--space-3);
+    padding-block: var(--space-1_5) var(--space-2);
+  }
+
+  /* Card top meets the headline; card bottom meets the pills. */
+  .page-fde .hero-compose {
+    align-self: stretch;
+    margin-top: var(--fde-card-drop);
+  }
+
+  .page-fde .hero-compose .compose-form {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+  }
+
+  .page-fde .hero-compose .compose-field:first-of-type {
+    display: flex;
+    flex: 1 1 auto;
+  }
+
+  .page-fde .hero-compose {
+    padding-bottom: var(--space-3);
+  }
+
+  .page-fde .hero-compose #compose-need {
+    flex: 1 1 auto;
+    min-height: 6.5rem;
+  }
+
+  .page-fde .hero-meta {
+    align-self: end;
+    margin-top: 0;
   }
 
   .page-fde .hero-copy,
@@ -117,6 +156,10 @@
 }
 
 /* ---- Section rhythm: the same air either side of every divider ---- */
+.page-fde #build .services-subtitle {
+  margin-top: var(--space-4);
+}
+
 .page-fde :is(#how, #work, #case-study, #faq, .td-cta) {
   margin-top: var(--fde-section);
   border-top: var(--border-w) solid var(--hairline);
@@ -362,7 +405,7 @@
 /* Stacked hero: the message card ends clear of the first divider. */
 @media (max-width: 767px) {
   .page-fde #screen-hero {
-    padding-bottom: var(--fde-section);
+    padding-bottom: var(--space-4);
   }
 }
 

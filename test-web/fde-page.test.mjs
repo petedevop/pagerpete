@@ -56,5 +56,10 @@ describe("FDE homepage", () => {
 			html,
 			/class="home-proof-controls"[\s\S]*aria-label="Previous campus"/,
 		);
+		assert.match(
+			html,
+			/class="home-proof-btn home-proof-play" aria-label="Pause"/,
+		);
+		assert.doesNotMatch(html, />Pause</);
 	});
 });

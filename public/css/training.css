@@ -851,10 +851,15 @@
 
 .home-proof-controls {
   display: grid;
-  grid-template-columns: 2.75rem minmax(2.75rem, auto) 2.75rem;
-  gap: var(--space-0_5);
+  grid-template-columns: repeat(3, 3.25rem);
+  gap: 0;
   flex: 0 0 auto;
   margin: 0;
+  padding: var(--space-0_5);
+  border: var(--border-w) solid var(--hairline-strong);
+  border-radius: var(--radius-m);
+  background: linear-gradient(var(--surface-raised), var(--surface));
+  box-shadow: 0 1px 0 var(--hairline) inset, 0 2px 0 var(--hairline-strong);
 }
 
 /* Space is held for the controls, so nothing jumps when the map arrives. */
@@ -863,31 +868,59 @@
 }
 
 .home-proof-btn {
-  min-width: 2.75rem;
-  height: 2.75rem;
-  min-height: 2.75rem;
-  padding: 0 var(--space-1);
-  border: var(--border-w) solid var(--hairline-strong);
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  min-width: 3.25rem;
+  min-height: 3.25rem;
+  padding: 0;
+  border: 0;
   border-radius: var(--radius-s);
-  background: linear-gradient(var(--surface-raised), var(--surface));
-  box-shadow: 0 1px 0 var(--hairline) inset, 0 2px 0 var(--hairline-strong);
+  background: transparent;
   color: var(--text);
-  font-family: var(--font-meta);
-  font-size: var(--text-meta);
-  line-height: 1;
   cursor: pointer;
-  transition: transform var(--dur-fast) var(--ease-emphasis), box-shadow var(--dur-fast) var(--ease-emphasis), border-color var(--dur-fast);
+  transition: transform var(--dur-fast) var(--ease-emphasis), color var(--dur-fast), background var(--dur-fast);
+}
+
+.home-proof-btn + .home-proof-btn {
+  border-inline-start: var(--border-w) solid var(--hairline);
+}
+
+.home-proof-btn svg {
+  display: block;
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.home-proof-play .home-proof-icon-play,
+.home-proof-play[aria-label="Play"] .home-proof-icon-pause {
+  display: none;
+}
+
+.home-proof-play[aria-label="Play"] .home-proof-icon-play {
+  display: block;
+}
+
+.home-proof-play .home-proof-icon-pause,
+.home-proof-play .home-proof-icon-play {
+  fill: currentColor;
+  stroke: none;
 }
 
 .home-proof-btn:hover {
-  border-color: var(--accent);
   color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
 /* A real key: it goes down when pressed. */
 .home-proof-btn:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--hairline) inset;
+  transform: translateY(1px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -951,7 +984,7 @@
 
 @media (min-width: 1024px) {
   .page-home .services-chapter > .home-proof-stage {
-    grid-template-columns: minmax(0, 1fr) 24rem;
+    grid-template-columns: minmax(0, 1fr) 26rem;
     gap: var(--space-4);
   }
 }

@@ -30,9 +30,9 @@ test.describe("home case study map", () => {
 		await expect(page.locator(READY)).toBeAttached({ timeout: 15_000 });
 		const name = page.locator(".home-proof-record h3");
 		const [prev, pause, next] = await page.locator(".home-proof-btn").all();
-		await expect(pause).toHaveText("Pause");
+		await expect(pause).toHaveAttribute("aria-label", "Pause");
 		await pause.click();
-		await expect(pause).toHaveText("Play");
+		await expect(pause).toHaveAttribute("aria-label", "Play");
 		const first = String(await name.textContent());
 		await next.click();
 		await expect(name).not.toHaveText(first);
@@ -44,7 +44,7 @@ test.describe("home case study map", () => {
 
 		if (isMobile) return;
 		await pause.click();
-		await expect(pause).toHaveText("Pause");
+		await expect(pause).toHaveAttribute("aria-label", "Pause");
 		const box = await page.locator(".home-proof-canvas").boundingBox();
 		if (!box) throw new Error("no map canvas");
 		await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
@@ -53,7 +53,7 @@ test.describe("home case study map", () => {
 			steps: 6,
 		});
 		await page.mouse.up();
-		await expect(pause).toHaveText("Play");
+		await expect(pause).toHaveAttribute("aria-label", "Play");
 	});
 
 	test("reduced motion holds still and hides pause @gate", async ({ page }) => {
