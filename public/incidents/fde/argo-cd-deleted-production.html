@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="The day a Kubernetes upgrade made Argo CD delete production: incident write-up by Peter Gilham.">
+<link rel="canonical" href="https://pagerpete.com/#fde-incident-argo">
+<meta property="og:title" content="The day a Kubernetes upgrade made Argo CD delete production">
+<meta property="og:image" content="https://pagerpete.com/fde/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>The day a Kubernetes upgrade made Argo CD delete production</title>
+</head>
+<body>
+<div class="incident-body">
+<p class="incident-full-title">The day a Kubernetes upgrade made Argo CD delete production</p>
+<p class="incident-meta meta">Gnosis Builders · Sep 2021 to Jun 2023</p>
+<p>I started a Kubernetes 1.21 to 1.22 upgrade at 10am. A few minutes later, services began disappearing. Nothing was crashing: pods were being stopped on purpose, and nobody had merged anything to Git.</p>
+<p>The Helm-driven upgrade had wiped the labels on Argo CD's cluster Secret. The cluster generator then matched zero clusters, Argo deleted the Applications, and the finalizers took every Deployment, Service, ConfigMap and Ingress with them. Kubernetes was healthy, Argo was healthy and Git was correct. A few labels in between were wrong.</p>
+<p>Rolling back was the wrong call. We froze Argo, put the labels back, and synced in waves: core platform, then stateful services, then the rest. The PVCs survived, so stateful services reattached cleanly. By 2pm every Application was Synced and Healthy.</p>
+<p>Afterwards, ApplicationSets no longer delete on their own, the cluster Secret's labels live in Git, and the upgrade runbook snapshots those Secrets before the upgrade and diffs them after each step.</p>
+</div>
+</body>
+</html>

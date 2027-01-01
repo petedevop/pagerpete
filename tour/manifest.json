@@ -1,6 +1,33 @@
 {
 	"routes": {
 		"/": {
+			"title": "Forward Deployed Engineer",
+			"ogImage": "https://pagerpete.com/fde/og.png",
+			"required": [
+				"#hero-title",
+				"#how",
+				"#work",
+				"#build",
+				"#case-study",
+				"#faq",
+				"#compose-form",
+				"a[data-book]"
+			],
+			"inventory": {
+				"button button.home-proof-btn": "home-capex.spec.mjs",
+				"button button#compose-send": "messages.spec.mjs",
+				"button button#prev-tip-btn": "tooltips.spec.mjs",
+				"button button[data-copy-email]": "gestures.spec.mjs",
+				"details details.faq-item": "disclosure.spec.mjs",
+				"field input#compose-contact": "messages.spec.mjs",
+				"field input#compose-website": "messages.spec.mjs",
+				"field textarea#compose-need": "messages.spec.mjs",
+				"form form#compose-form": "messages.spec.mjs",
+				"tooltip button#prev-tip-btn": "tooltips.spec.mjs",
+				"tooltip span#prev-tip": "tooltips.spec.mjs"
+			}
+		},
+		"/data/": {
 			"title": "Alternative Data for Funds",
 			"required": [
 				"a[href='#main']",
@@ -139,33 +166,6 @@
 				"tooltip span.race-card-title": "tooltips.spec.mjs",
 				"tooltip span.race-card-v": "tooltips.spec.mjs",
 				"tooltip span.race-lane-form-tip": "tooltips.spec.mjs"
-			}
-		},
-		"/fde/": {
-			"title": "Forward Deployed Engineer",
-			"ogImage": "https://pagerpete.com/fde/og.png",
-			"required": [
-				"#hero-title",
-				"#how",
-				"#work",
-				"#build",
-				"#case-study",
-				"#faq",
-				"#compose-form",
-				"a[data-book]"
-			],
-			"inventory": {
-				"button button.home-proof-btn": "home-capex.spec.mjs",
-				"button button#compose-send": "messages.spec.mjs",
-				"button button#prev-tip-btn": "tooltips.spec.mjs",
-				"button button[data-copy-email]": "gestures.spec.mjs",
-				"details details.faq-item": "disclosure.spec.mjs",
-				"field input#compose-contact": "messages.spec.mjs",
-				"field input#compose-website": "messages.spec.mjs",
-				"field textarea#compose-need": "messages.spec.mjs",
-				"form form#compose-form": "messages.spec.mjs",
-				"tooltip button#prev-tip-btn": "tooltips.spec.mjs",
-				"tooltip span#prev-tip": "tooltips.spec.mjs"
 			}
 		},
 		"/startups/": {

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="The fast path that quietly wasn't: incident write-up by Peter Gilham.">
+<link rel="canonical" href="https://pagerpete.com/#fde-incident-fast-path">
+<meta property="og:title" content="The fast path that quietly wasn't">
+<meta property="og:image" content="https://pagerpete.com/fde/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>The fast path that quietly wasn't</title>
+</head>
+<body>
+<div class="incident-body">
+<p class="incident-full-title">The fast path that quietly wasn't</p>
+<p class="incident-meta meta">Paradigm · Blink · Jun 2023 to Oct 2026</p>
+<p>This one wasn't a single outage. P99 latency started creeping up on the arbitrage path. Nothing errored, nothing crashed, and no alert fired. It just got slower, and the obvious suspect was the network.</p>
+<p>The bot talked to our CockroachDB mempool over AWS EFA, which bypasses the kernel TCP stack. EFA had silently fallen back to TCP. The traffic still flowed, just through the stack we'd built the setup to avoid.</p>
+<p>We built custom Datadog integrations to scrape the EFA hardware counters. Once those were on a dashboard, the fallback was obvious: EFA traffic dropped and TCP traffic rose at the same moment the P99 moved. We then pinned cores, used huge pages, and moved noisy processes off the latency-critical machine.</p>
+<p>EFA counters now go into Datadog, we alert when EFA traffic drops while TCP rises, and the fast-path provider is pinned so a fallback fails loudly instead of quietly.</p>
+</div>
+</body>
+</html>

@@ -68,7 +68,7 @@ export function homeMapData(data, dots) {
 				siteCapexBn(b) - siteCapexBn(a) || sitePlannedMw(b) - sitePlannedMw(a),
 		)
 		.map((s) => ({
-			name: s.name,
+			name: shortCampusName(s.name),
 			lat: s.lat,
 			lon: s.lon,
 			mw: sitePlannedMw(s),
@@ -97,10 +97,24 @@ export function homeStatsHtml(data) {
 		.join("\n");
 }
 
+/** Keep the record title on one line beside the map controls. @param {string} name */
+export function shortCampusName(name) {
+	return String(name)
+		.replace(/ Greenfield site$/i, "")
+		.replace(/^Anthropic-Amazon /, "Anthropic ");
+}
+
 /** @param {any} data */
 export function homeRecordHtml(data) {
 	const first = homeMapData(data, null).sites[0];
-	return `            <h3>${escapeHtml(first.name)}</h3>
+	return `            <div class="home-proof-head">
+            <h3>${escapeHtml(first.name)}</h3>
+            <div class="home-proof-controls" role="group" aria-label="Browse campuses">
+              <button type="button" class="home-proof-btn" aria-label="Previous campus">‹</button>
+              <button type="button" class="home-proof-btn" aria-label="Pause">Pause</button>
+              <button type="button" class="home-proof-btn" aria-label="Next campus">›</button>
+            </div>
+            </div>
             <p class="home-proof-power"><strong>${escapeHtml(first.power[0])}</strong> <span>${escapeHtml(first.power[1])}</span></p>
             <progress class="home-proof-meter" max="${first.mw}" value="${first.live}" aria-label="Live share of full build-out"></progress>
             <dl>

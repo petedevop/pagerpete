@@ -5,6 +5,7 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { computeHeadlineTiles } from "../public/js/capex-compute.js";
 import { globeTrimData } from "../public/js/capex-render.js";
+import { homeRecordHtml, homeStatsHtml } from "../scripts/lib/capex-home.mjs";
 import {
 	bake,
 	bakeHome,
@@ -45,8 +46,9 @@ describe("capex case study page", () => {
 		assert.match(html, /class="capex-table-scroll"[^>]*tabindex="0"/);
 		assert.match(html, /capex-sites-index/);
 		assert.match(html, /class="capex-funnel"[^>]*role="group"/);
-		assert.match(html, /id="capex-desk-h"/);
-		assert.match(html, /The Desk Lens/);
+		assert.match(html, /id="capex-spend-h"/);
+		assert.match(html, /Money vs Concrete/);
+		assert.doesNotMatch(html, /The Desk Lens|Flags and Notices|What Changed/);
 	});
 
 	it("prerender bake fills markers", () => {
@@ -90,8 +92,19 @@ describe("capex case study page", () => {
 	});
 
 	it("homepage figures, record and map file are current", () => {
-		const home = readFileSync(path.join(ROOT, "public/index.html"), "utf8");
-		assert.equal(bakeHome(home, data), home);
+		const fde = readFileSync(path.join(ROOT, "public/index.html"), "utf8");
+		assert.equal(bakeHome(fde, data, [["HOME_RECORD", homeRecordHtml]]), fde);
+		const dataPage = readFileSync(
+			path.join(ROOT, "public/data/index.html"),
+			"utf8",
+		);
+		assert.equal(
+			bakeHome(dataPage, data, [
+				["HOME_RECORD", homeRecordHtml],
+				["HOME_STATS", homeStatsHtml],
+			]),
+			dataPage,
+		);
 		const map = path.join(
 			ROOT,
 			"public/case-studies/ai-datacentres/data/home-map.json",

@@ -8,7 +8,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
 	asOfHtml,
-	changesHtml,
 	computeHeadlineTiles,
 	constructionChartSvg,
 	contextCards,
@@ -20,12 +19,10 @@ import {
 	globeTrimData,
 	headlineTiles,
 	methodologyHtml,
-	quantEstateHtml,
 	secCapexHtml,
 	sitesIndexHtml,
 	spotlightsHtml,
 	stateLeaderboardHtml,
-	stressEventsHtml,
 	tickerExposureHtml,
 	top10Html,
 } from "../public/js/capex-render.js";
@@ -46,11 +43,11 @@ const ROOM = path.join(
 );
 /** Pages that carry the spinning map block. The FDE page shows the record card without the totals. */
 const HOMES = [
+	{ file: path.join(ROOT, "public/index.html"), keys: ["HOME_RECORD"] },
 	{
-		file: path.join(ROOT, "public/index.html"),
+		file: path.join(ROOT, "public/data/index.html"),
 		keys: ["HOME_RECORD", "HOME_STATS"],
 	},
-	{ file: path.join(ROOT, "public/fde/index.html"), keys: ["HOME_RECORD"] },
 ];
 const DOTS_JSON = path.join(ROOT, "content/capex-dots.json");
 const SRC_DIR = path.join(ROOT, "content/capex");
@@ -61,7 +58,6 @@ const OUT_DATA = path.join(ROOT, "public/case-studies/ai-datacentres/data");
 /** @type {[string, (data: import("../public/js/capex-render.js").CapexMapData) => string][]} */
 const SECTIONS = [
 	["HEADLINE_TILES", headlineTiles],
-	["QUANT_ESTATE", quantEstateHtml],
 	["CONTEXT_MONEY", (d) => contextCards(d, "money")],
 	["SEC_CAPEX", secCapexHtml],
 	["CONTEXT_GRID", (d) => contextCards(d, "grid")],
@@ -72,8 +68,6 @@ const SECTIONS = [
 	["TICKER_EXPOSURE", tickerExposureHtml],
 	["STATE_LEADERBOARD", stateLeaderboardHtml],
 	["SPOTLIGHTS", spotlightsHtml],
-	["STRESS_EVENTS", stressEventsHtml],
-	["CHANGES", changesHtml],
 	["CONSTRUCTION_CHART", constructionChartSvg],
 	["FINDINGS", findingsHtml],
 	["DOWNLOADS", downloadsHtml],

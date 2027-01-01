@@ -637,11 +637,11 @@ ${meta("name", "twitter:image:alt", imageAlt)}
   <header class="site-header" aria-label="Pager Pete">
     <a href="/" class="site-brand" aria-label="Pager Pete, home">Pager Pete</a>
     <nav aria-label="Primary">
-      <a href="/" aria-label="Alternative data for funds — home">Data for Funds</a>
+      <a href="/data/" aria-label="Alternative data for funds">Data for Funds</a>
       <a href="/case-studies/ai-datacentres/">CapEx Map</a>
       <a href="/weekly/"${path === "/weekly/" ? ' aria-current="page"' : ""}>Weekly</a>
-      <a href="/#pricing" aria-label="Monthly plans and pricing">Pricing</a>
-      <a href="/#page" aria-label="Message Pete — send me a message">Message Pete</a>
+      <a href="/data/#pricing" aria-label="Monthly plans and pricing">Pricing</a>
+      <a href="/data/#page" aria-label="Message Pete — send me a message">Message Pete</a>
     </nav>
   </header>
   <main id="main" class="content-page">
@@ -657,7 +657,7 @@ ${body}
 
 const pitch = `<aside class="wk-pitch">
 <p><strong>I build these for funds.</strong> Your sources, your companies, delivered to you every week. You own the data and the code.</p>
-<p class="wk-actions"><a class="btn btn-primary" href="/#page">Message Pete</a> <a class="btn" href="/#pricing">See Plans</a></p>
+<p class="wk-actions"><a class="btn btn-primary" href="/data/#page">Message Pete</a> <a class="btn" href="/data/#pricing">See Plans</a></p>
 </aside>`;
 
 const ogImage = (issue) => `${SITE}${issuePath(issue)}og.png`;

@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { computeStamps } from "../scripts/stamp-assets.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const html = readFileSync(path.join(ROOT, "public/index.html"), "utf8");
+const html = readFileSync(path.join(ROOT, "public/data/index.html"), "utf8");
 const sitemap = readFileSync(path.join(ROOT, "public/sitemap.xml"), "utf8");
 
 describe("training-data page", () => {
@@ -173,10 +173,10 @@ describe("training-data page", () => {
 	it("is indexable, canonical and in sitemap.xml", () => {
 		assert.match(
 			html,
-			/<link rel="canonical" href="https:\/\/pagerpete\.com\/">/,
+			/<link rel="canonical" href="https:\/\/pagerpete\.com\/data\/">/,
 		);
 		assert.doesNotMatch(html, /name="robots" content="noindex/);
-		assert.match(sitemap, /https:\/\/pagerpete\.com\/</);
+		assert.match(sitemap, /https:\/\/pagerpete\.com\/data\//);
 		assert.match(sitemap, /https:\/\/pagerpete\.com\/sre\//);
 		assert.doesNotMatch(sitemap, /https:\/\/pagerpete\.com\/ai\//);
 	});

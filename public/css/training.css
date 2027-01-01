@@ -799,8 +799,17 @@
   background: var(--accent);
 }
 
+.home-proof-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
 .home-proof-record h3 {
   margin: 0 0 var(--space-1_5);
+  min-width: 0;
+  flex: 1 1 auto;
   font-family: var(--font-display);
   font-size: var(--type-title);
   font-weight: var(--weight);
@@ -841,9 +850,11 @@
 }
 
 .home-proof-controls {
-  display: flex;
-  gap: var(--space-1);
-  margin-top: var(--space-1_5);
+  display: grid;
+  grid-template-columns: 2.75rem minmax(2.75rem, auto) 2.75rem;
+  gap: var(--space-0_5);
+  flex: 0 0 auto;
+  margin: 0;
 }
 
 /* Space is held for the controls, so nothing jumps when the map arrives. */
@@ -852,9 +863,10 @@
 }
 
 .home-proof-btn {
-  flex: 1;
-  min-height: var(--tap-min);
-  padding: var(--space-0_5) var(--space-1);
+  min-width: 2.75rem;
+  height: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 var(--space-1);
   border: var(--border-w) solid var(--hairline-strong);
   border-radius: var(--radius-s);
   background: linear-gradient(var(--surface-raised), var(--surface));
@@ -862,6 +874,7 @@
   color: var(--text);
   font-family: var(--font-meta);
   font-size: var(--text-meta);
+  line-height: 1;
   cursor: pointer;
   transition: transform var(--dur-fast) var(--ease-emphasis), box-shadow var(--dur-fast) var(--ease-emphasis), border-color var(--dur-fast);
 }
@@ -938,7 +951,7 @@
 
 @media (min-width: 1024px) {
   .page-home .services-chapter > .home-proof-stage {
-    grid-template-columns: minmax(0, 1fr) 20rem;
+    grid-template-columns: minmax(0, 1fr) 24rem;
     gap: var(--space-4);
   }
 }

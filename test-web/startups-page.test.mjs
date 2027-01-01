@@ -25,7 +25,7 @@ describe("startups page", () => {
 
 	it("quotes the same starting plan as the home page", () => {
 		assert.match(html, /From \$3,950 a month/);
-		assert.match(read("index.html"), /Feed is \$3,950 a month/);
+		assert.match(read("data/index.html"), /Feed is \$3,950 a month/);
 	});
 
 	it("offers on-call cover and a call", () => {

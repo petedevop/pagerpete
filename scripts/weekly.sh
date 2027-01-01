@@ -62,7 +62,7 @@ node scripts/stamp-assets.mjs
 make check
 
 git add -- content/weekly content/capex capex/site-data public/weekly \
-  public/case-studies/ai-datacentres public/index.html public/fde/index.html public/sitemap.xml
+  public/case-studies/ai-datacentres public/index.html public/data/index.html public/sitemap.xml
 if git status --porcelain | grep -q '^.[^ ]'; then
   git status --short
   die "files changed outside the weekly paths"

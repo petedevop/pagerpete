@@ -2,7 +2,7 @@
 // Capex page HTML: stress, filings, water, chart and methodology sections.
 
 import { computeFindings } from "./capex-compute.js?v=ef60910373ec";
-import { formatBn, formatDate, formatMonth, heightScale, siteIsTroubled, TROUBLE_KINDS, tableScrollWrap } from "./capex-model.js?v=6b82ae48dd3b";
+import { formatBn, formatDate, siteIsTroubled, TROUBLE_KINDS, tableScrollWrap } from "./capex-model.js?v=6b82ae48dd3b";
 import { escapeHtml } from "./escape.js?v=83de26f862d2";
 
 /** @typedef {import("./capex-model.js").CapexSite} CapexSite */
@@ -128,8 +128,11 @@ export function secCapexHtml(data) {
 ${tableRows.map((r) => `    <tr><td>${escapeHtml(r.ticker)}</td><td>${escapeHtml(r.period_end || "")}</td><td>${escapeHtml(r.filed || "")}</td><td>${escapeHtml(formatBn(r.usd_bn))}</td></tr>`).join("\n")}
   </tbody>
 </table>`;
-	return `<p class="capex-section-intro">${rows.length} quarters of cash capex from SEC filings, each dated by the filing that first reported it. Below is the latest quarter per company.</p>
-${tableScrollWrap(table, "Latest quarterly cash CapEx by ticker")}`;
+	return `<p class="capex-section-intro">${rows.length} quarters of cash capex from SEC filings, each dated by the filing that first reported it.</p>
+<details class="capex-fold">
+<summary>Latest Quarter by Company</summary>
+${tableScrollWrap(table, "Latest quarterly cash CapEx by ticker")}
+</details>`;
 }
 
 export function domainArchitectureHtml() {
@@ -161,36 +164,61 @@ ${rows
 </div>`;
 }
 
+/** @param {string} iso YYYY-MM or YYYY-MM-DD */
+function quarterKey(iso) {
+	const y = iso.slice(0, 4);
+	const m = Number(iso.slice(5, 7));
+	return `${y}-Q${Math.ceil(m / 3)}`;
+}
+
 /** @param {CapexMapData} data */
 export function constructionChartSvg(data) {
-	const rows = data.construction_spend || [];
-	if (!rows.length) return `<p class="capex-empty">No construction spend series.</p>`;
+	const spend = data.construction_spend || [];
+	const capex = data.capex || [];
+	if (!spend.length && !capex.length) return `<p class="capex-empty">No construction spend series.</p>`;
+	/** @type {Map<string, { money: number, concrete: number }>} */
+	const byQ = new Map();
+	for (const r of capex) {
+		const q = quarterKey(r.period_end || "");
+		if (!q.includes("Q")) continue;
+		const row = byQ.get(q) || { money: 0, concrete: 0 };
+		row.money += r.usd_bn || 0;
+		byQ.set(q, row);
+	}
+	for (const r of spend) {
+		const q = quarterKey(r.month || "");
+		const row = byQ.get(q) || { money: 0, concrete: 0 };
+		row.concrete = r.usd_bn || 0;
+		byQ.set(q, row);
+	}
+	const rows = [...byQ.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 	const w = 480;
-	const h = 140;
+	const h = 160;
 	const pad = 8;
-	const scale = heightScale(
-		rows.map((r) => r.usd_bn),
-		h - pad * 2,
-	);
+	const moneyMax = Math.max(1, ...rows.map(([, v]) => v.money));
+	const concreteMax = Math.max(1, ...rows.map(([, v]) => v.concrete));
 	const step = (w - pad * 2) / Math.max(1, rows.length);
 	const bars = rows
-		.map((r, i) => {
-			const bh = scale(r.usd_bn);
+		.map(([q, v], i) => {
 			const x = pad + i * step;
-			const y = h - pad - bh;
-			return `<rect class="capex-spend-bar" x="${x.toFixed(1)}" y="${y}" width="${Math.max(2, step - 1).toFixed(1)}" height="${bh}" data-month="${escapeHtml(r.month)}"><title>${escapeHtml(formatMonth(r.month))}: ${escapeHtml(formatBn(r.usd_bn))}</title></rect>`;
+			const gap = Math.max(1, step * 0.12);
+			const bw = Math.max(2, (step - gap * 2) / 2);
+			const mh = ((h - pad * 2) * v.money) / moneyMax;
+			const ch = ((h - pad * 2) * v.concrete) / concreteMax;
+			return `<rect class="capex-spend-bar is-money" x="${x.toFixed(1)}" y="${(h - pad - mh).toFixed(1)}" width="${bw.toFixed(1)}" height="${mh.toFixed(1)}" data-quarter="${escapeHtml(q)}"><title>${escapeHtml(q)} money: ${escapeHtml(formatBn(v.money))}</title></rect><rect class="capex-spend-bar is-concrete" x="${(x + bw + gap).toFixed(1)}" y="${(h - pad - ch).toFixed(1)}" width="${bw.toFixed(1)}" height="${ch.toFixed(1)}" data-quarter="${escapeHtml(q)}"><title>${escapeHtml(q)} concrete: ${escapeHtml(formatBn(v.concrete))} annual rate</title></rect>`;
 		})
 		.join("");
 	const latest = rows.slice(-1)[0];
 	const srTable = `<table class="visually-hidden">
-  <caption>US private data centre construction put in place, monthly SAAR ($bn)</caption>
-  <thead><tr><th scope="col">Month</th><th scope="col">$bn SAAR</th></tr></thead>
+  <caption>Company cash capex against US private data centre construction, by quarter</caption>
+  <thead><tr><th scope="col">Quarter</th><th scope="col">Money, $bn</th><th scope="col">Concrete, $bn annual rate</th></tr></thead>
   <tbody>
-${rows.map((r) => `    <tr><th scope="row">${escapeHtml(formatMonth(r.month))}</th><td>${escapeHtml(formatBn(r.usd_bn))}</td></tr>`).join("\n")}
+${rows.map(([q, v]) => `    <tr><th scope="row">${escapeHtml(q)}</th><td>${escapeHtml(formatBn(v.money))}</td><td>${escapeHtml(formatBn(v.concrete))}</td></tr>`).join("\n")}
   </tbody>
 </table>`;
 	return `<figure class="capex-spend-figure">
-<svg class="capex-spend-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Monthly US private data centre construction spend, latest ${escapeHtml(formatMonth(latest?.month || ""))} at ${escapeHtml(formatBn(latest?.usd_bn || 0))}">
+<p class="capex-spend-legend"><span class="is-money">Money</span> <span class="is-concrete">Concrete</span></p>
+<svg class="capex-spend-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Company cash capex against US data centre construction, latest ${escapeHtml(latest?.[0] || "")}">
 ${bars}
 </svg>
 ${srTable}
@@ -290,7 +318,7 @@ export function methodologyHtml(data) {
 	return `<div class="capex-methodology">
   <p>Point-in-time map as of ${escapeHtml(asOf)}. Power is IT load, the part that reaches the servers. Live power is what Epoch AI judges to be running, mostly from satellite images and filings. Full build-out is its forecast for every building it tracks. Money spent is its cost model applied to live power, not a figure the companies published. Campus points are town level where the street address isn't public.</p>
   <ul>${sources.map((s) => `<li><a href="${escapeHtml(s.url)}">${escapeHtml(s.name)}</a> (${escapeHtml(s.licence)}) · retrieved ${escapeHtml(s.retrieved)}</li>`).join("")}</ul>
-  <p>Campus list, power and cost: Epoch AI Frontier Data Centers (CC-BY 4.0). Gas and nuclear layer: EIA-860M plants of 100 MW or more, planned and under construction (EIA status and plant_id kept). Construction spend: Census C30 private data-centre series (SAAR). Quarterly issuer CapEx: SEC XBRL company facts. Baseline water stress: WRI Aqueduct 4.0 (max bws_score among watersheds in the site's US state). Curated pauses, nuclear deals and headline context stats are hand-entered with source URLs and confidence tags. The desk lens is a modelled eight-pod overlay: public list prices for GPU hours, NY4 colo, CME connectivity and CTA SIP, with labelled assumptions for utilisation, message count and pod shares.</p>
+  <p>Campus list, power and cost: Epoch AI Frontier Data Centers (CC-BY 4.0). Gas and nuclear layer: EIA-860M plants of 100 MW or more, planned and under construction (EIA status and plant_id kept). Construction spend: Census C30 private data-centre series (SAAR). Quarterly issuer CapEx: SEC XBRL company facts. Baseline water stress: WRI Aqueduct 4.0 (max bws_score among watersheds in the site's US state). Curated pauses, nuclear deals and headline context stats are hand-entered with source URLs and confidence tags.</p>
   <p class="capex-micro">Generated ${escapeHtml(formatDate(generated))}. Analysis, not investment advice. Map imagery: NASA Black Marble night lights (NASA GIBS); state outlines from the US Census.</p>
 </div>`;
 }

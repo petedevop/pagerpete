@@ -575,9 +575,45 @@
   height: auto;
 }
 
+.capex-spend-legend {
+  display: flex;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  color: var(--text-muted);
+}
+
+.capex-spend-legend .is-money::before,
+.capex-spend-legend .is-concrete::before {
+  content: "";
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-inline-end: var(--space-0_5);
+  vertical-align: -0.1em;
+  border-radius: 2px;
+}
+
+.capex-spend-legend .is-money::before {
+  background: var(--accent);
+}
+
+.capex-spend-legend .is-concrete::before {
+  background: color-mix(in srgb, var(--n-1000) 35%, var(--accent));
+}
+
 .capex-spend-bar {
   fill: color-mix(in srgb, var(--accent) 65%, var(--n-1000));
   transition: fill 120ms ease;
+}
+
+.capex-spend-bar.is-money {
+  fill: var(--accent);
+}
+
+.capex-spend-bar.is-concrete {
+  fill: color-mix(in srgb, var(--n-1000) 25%, var(--accent));
 }
 
 .capex-spend-bar:hover {

@@ -33,7 +33,7 @@ const CARDS = [
 		body: `<img class="face" src="${portrait}" alt="">
 <div class="line">From Discussion<br>to Production</div>
 <div class="role">Peter Gilham<br>Forward Deployed Engineer</div>
-<div class="foot"><span class="dot"></span>pagerpete.com/fde</div>`,
+<div class="foot"><span class="dot"></span>pagerpete.com</div>`,
 	},
 ];
 

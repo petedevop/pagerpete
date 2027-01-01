@@ -98,10 +98,12 @@ test.describe("@local message form → local D1", () => {
 		});
 	}
 
-	test("sends from / tagged as AI training data @gate", async ({ page }) => {
+	test("sends from /data/ tagged as AI training data @gate", async ({
+		page,
+	}) => {
 		const tag = nonce("training");
 		mine.push(tag);
-		await openForm(page, "/");
+		await openForm(page, "/data/");
 		await fill(
 			page,
 			`Need 10B legal tokens ${tag}`,

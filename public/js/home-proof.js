@@ -66,10 +66,15 @@ async function start(root) {
 		if (playing) play(false);
 		show(i, true);
 	};
+	/** Next and previous keep the tour running; picking a beam still pauses. */
+	const step = (/** @type {number} */ i) => {
+		show(i, true);
+		if (playing) play(true);
+	};
 
 	const map = createProofMap(canvas, data, { still, onPick: byHand, onGrab: () => playing && play(false) });
-	prev.addEventListener("click", () => byHand(at - 1));
-	next.addEventListener("click", () => byHand(at + 1));
+	prev.addEventListener("click", () => step(at - 1));
+	next.addEventListener("click", () => step(at + 1));
 	pause.addEventListener("click", () => play(!playing));
 	// Reduced motion: nothing moves unless dragged, so there is nothing to pause.
 	pause.hidden = still;

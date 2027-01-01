@@ -17,6 +17,7 @@ const HTML_ENTRY_SCRIPTS = [
 	"/js/home-cv.js",
 	"/js/tap.js",
 	"/js/training.js",
+	"/js/fde.js",
 ];
 
 function listJsFiles() {
@@ -73,7 +74,7 @@ function htmlEntrypoints() {
 		"recruiters/index.html",
 		"startups/index.html",
 		"sre/index.html",
-		"fde/index.html",
+		"data/index.html",
 	];
 	const found = new Set();
 	for (const rel of htmlFiles) {

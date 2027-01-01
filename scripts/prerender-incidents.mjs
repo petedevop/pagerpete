@@ -9,6 +9,7 @@
  * Usage: node scripts/prerender-incidents.mjs [--check]
  */
 import {
+	lstatSync,
 	mkdirSync,
 	readdirSync,
 	readFileSync,
@@ -109,9 +110,12 @@ function syncFragments(check) {
 		}
 	}
 	for (const name of have) {
+		const p = path.join(FRAG_DIR, name);
+		// FDE write-ups live in public/incidents/fde/; leave that folder alone.
+		if (lstatSync(p).isDirectory()) continue;
 		if (!want.has(name)) {
 			stale = true;
-			if (!check) rmSync(path.join(FRAG_DIR, name));
+			if (!check) rmSync(p);
 		}
 	}
 	return stale;

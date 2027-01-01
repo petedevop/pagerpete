@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="The day resizing our pods knocked us out of sync: incident write-up by Peter Gilham.">
+<link rel="canonical" href="https://pagerpete.com/#fde-incident-resize">
+<meta property="og:title" content="The day resizing our pods knocked us out of sync">
+<meta property="og:image" content="https://pagerpete.com/fde/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>The day resizing our pods knocked us out of sync</title>
+</head>
+<body>
+<div class="incident-body">
+<p class="incident-full-title">The day resizing our pods knocked us out of sync</p>
+<p class="incident-meta meta">Paradigm · Blink · Jun 2023 to Oct 2026</p>
+<p>We'd just moved the pods that serve live blockchain data onto new Kubernetes infrastructure. Afterwards they ran hotter on CPU than we liked, and resizing them turned into about 2.5 hours out of sync.</p>
+<p>I scaled the pods vertically and lowered the replica count at the same time. Lowering the replica count stopped about half the pods. Those pods had live sessions streaming blockchain data, and a recent code change meant the sessions weren't handed off. Clients reconnected all at once, gateway memory spiked, and the data we served fell further out of sync.</p>
+<p>We stood up new gateways in parallel, replayed the backlog in batches, and kept going until the data caught up with the chain. We were back in sync within about 2.5 hours.</p>
+<p>Resizing is now a proper blue-green or rolling handoff. Pods drain their sessions before they exit, and clients reconnect with jitter so a mass disconnect doesn't come back as one wave.</p>
+</div>
+</body>
+</html>

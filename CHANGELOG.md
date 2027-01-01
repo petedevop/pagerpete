@@ -2,6 +2,12 @@
 
 Notable public-facing changes for [pagerpete.com](https://pagerpete.com). Format inspired by Keep a Changelog.
 
+## 2026-12-31 — FDE is the homepage
+
+- `/` is now the forward deployed engineer page. Data for Funds moved to `/data/`. `/fde/`, `/ai/` and `/training-data/` still reach the right page.
+- The FDE hero is tighter, the offers lead with private AI and apps, and past work opens from one control. The map controls sit in the campus card, and next and previous keep the tour playing.
+- The case study leads with money, live power and the top campuses. Flags, the desk lens and What Changed are gone. Money versus concrete is two bars.
+
 ## 2026-12-30 — AI Data Centre Weekly
 
 - New free report at `/weekly/`: Texas building filings and a watch list, the state tax register, campuses, company filings, power and a company table, compared with the week before. Each issue also comes as a PDF, CSV and JSON, with an Atom feed.

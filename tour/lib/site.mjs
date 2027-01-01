@@ -6,7 +6,7 @@ export const ROUTES = [
 	"/",
 	"/security/",
 	"/sre/",
-	"/fde/",
+	"/data/",
 	"/case-studies/ai-datacentres/",
 	"/case-studies/ai-datacentres/data-room/",
 	"/startups/",

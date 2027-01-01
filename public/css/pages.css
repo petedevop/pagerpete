@@ -137,7 +137,7 @@
 
 /* The smallest phones: pricing is one tap away from the homepage. */
 @media (max-width: 374px) {
-  .page-map .site-header nav a[href="/#pricing"] {
+  .page-map .site-header nav a[href="/data/#pricing"] {
     display: none;
   }
 }
@@ -160,7 +160,7 @@
   color: var(--accent);
 }
 
-.page-map .site-header nav a[href="/#page"] {
+.page-map .site-header nav a[href="/data/#page"] {
   padding: var(--space-0_5) var(--space-2);
   border-radius: var(--radius-pill);
   background: var(--accent);

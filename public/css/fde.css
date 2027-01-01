@@ -17,6 +17,45 @@
   --fde-beam-turn: 9s;
 }
 
+/* Tight hero: no full-screen spacer. Portrait sits with the headline. */
+.page-fde .scene-hero {
+  min-height: 0;
+  justify-content: flex-start;
+  padding-block: var(--space-2) var(--space-3);
+}
+
+.page-fde .hero-head {
+  align-items: flex-start;
+}
+
+.page-fde .hero-media {
+  align-self: flex-start;
+}
+
+@media (min-width: 1200px) {
+  .page-fde .scene-hero {
+    align-content: start;
+    align-items: start;
+    padding-block: var(--space-2) var(--space-3);
+  }
+
+  .page-fde .hero-copy,
+  .page-fde .hero-eyebrow {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .page-fde .hero-title,
+  .page-fde .hero-lede {
+    text-align: left;
+    margin-inline: 0;
+  }
+
+  .page-fde .hero-book-stack .hero-cta {
+    justify-content: flex-start;
+  }
+}
+
 /* ---- Hero: warm light and the turning beam, which training.css turns down ---- */
 .page-fde .hero-backdrop {
   opacity: var(--fde-glow);
@@ -225,6 +264,72 @@
     grid-template-columns: minmax(0, var(--fde-col-need)) minmax(0, 1fr) var(--fde-col-result);
     gap: var(--space-5);
     align-items: start;
+  }
+}
+
+.page-fde .fde-fold-wrap {
+  margin: 0;
+}
+
+.page-fde .fde-fold-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap-min);
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-w) solid var(--accent-a70);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: var(--type-button);
+  letter-spacing: var(--tracking-meta);
+  cursor: pointer;
+}
+
+.page-fde .fde-fold-arrow {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-0.1em);
+}
+
+.page-fde .fde-fold-btn.is-open .fde-fold-arrow {
+  transform: rotate(225deg) translateY(-0.05em);
+}
+
+.page-fde .fde-incidents-title {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-l);
+}
+
+.page-fde .fde-incident {
+  border-top: var(--border-w) solid var(--hairline);
+}
+
+.page-fde .fde-incident-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  align-items: baseline;
+  min-height: var(--tap-min);
+  padding-block: var(--space-2);
+  cursor: pointer;
+}
+
+.page-fde .fde-incident .incident-body {
+  padding-bottom: var(--space-3);
+  color: var(--td-copy);
+}
+
+@media (scripting: none) {
+  .page-fde .fde-fold-wrap {
+    display: none;
+  }
+
+  .page-fde #work-fold[hidden] {
+    display: block;
   }
 }
 

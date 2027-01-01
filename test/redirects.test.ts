@@ -10,9 +10,10 @@ const LEGACY: { from: string; to: string }[] = [
 	{ from: "/status", to: "/sre/" },
 	{ from: "/runbook", to: "/sre/" },
 	{ from: "/postmortems", to: "/sre/" },
-	{ from: "/ai", to: "/" },
+	{ from: "/ai", to: "/data/" },
+	{ from: "/fde", to: "/" },
 	{ from: "/SRE", to: "/sre/" },
-	{ from: "/training-data", to: "/" },
+	{ from: "/training-data", to: "/data/" },
 ];
 
 describe("lookupLegacyRedirect", () => {
@@ -39,6 +40,17 @@ describe("lookupLegacyRedirect", () => {
 		expect(lookupLegacyRedirect("/sre", "HEAD")).toBe("/sre/");
 		expect(lookupLegacyRedirect("/sre/", "GET")).toBeNull();
 		expect(lookupLegacyRedirect("/sre/index.html", "GET")).toBeNull();
+	});
+
+	it("normalises bare /data to /data/ without looping on the live page", () => {
+		expect(lookupLegacyRedirect("/data", "GET")).toBe("/data/");
+		expect(lookupLegacyRedirect("/data", "HEAD")).toBe("/data/");
+		expect(lookupLegacyRedirect("/data/", "GET")).toBeNull();
+		expect(lookupLegacyRedirect("/data/index.html", "GET")).toBeNull();
+	});
+
+	it("keeps the FDE share card reachable", () => {
+		expect(lookupLegacyRedirect("/fde/og.png", "GET")).toBeNull();
 	});
 
 	for (const { from, to } of LEGACY) {
@@ -77,5 +89,13 @@ describe("worker legacy redirects", () => {
 		});
 		expect(res.status).toBe(301);
 		expect(res.headers.get("location")).toBe("https://pagerpete.com/sre/");
+	});
+
+	it("301 GET /data → /data/", async () => {
+		const res = await exports.default.fetch("https://pagerpete.com/data", {
+			redirect: "manual",
+		});
+		expect(res.status).toBe(301);
+		expect(res.headers.get("location")).toBe("https://pagerpete.com/data/");
 	});
 });

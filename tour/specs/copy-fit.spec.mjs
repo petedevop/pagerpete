@@ -269,13 +269,13 @@ test.describe("copy fit /sre/", () => {
 	});
 });
 
-test.describe("copy fit /", () => {
+test.describe("copy fit /data/", () => {
 	test.beforeEach(async ({ page }) => {
 		// Line breaks depend on the OS text stack: the stub rules and baselines
 		// are tuned on macOS Chromium. CI runs these in the macOS `line-breaks`
 		// job; Linux wraps a few words differently, so it skips them.
 		test.skip(process.platform !== "darwin", "line-break checks run on macOS");
-		await page.goto("/");
+		await page.goto("/data/");
 		await page.waitForLoadState("networkidle");
 		await page.evaluate(() => document.fonts.ready);
 	});

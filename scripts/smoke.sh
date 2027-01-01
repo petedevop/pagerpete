@@ -83,18 +83,18 @@ for page in / /sre/ /security/; do
 	echo "ok: ${page} 200 h1"
 done
 
-# Data for Funds used to live at /ai/; marketing page is now /.
+# Data for Funds used to live at /ai/; marketing page is now /data/.
 ai_code="$(curl -sS -o /dev/null -w '%{http_code}' -I "${BASE}/ai/")"
 ai_loc="$(curl -sS -I "${BASE}/ai/" | tr -d '\r' | grep -i '^location:' | head -1 || true)"
 if [[ "$ai_code" != "301" ]]; then
 	echo "FAIL: /ai/ expected 301 got $ai_code" >&2
 	exit 1
 fi
-if ! grep -qi 'location:.*pagerpete\.com/$' <<<"$ai_loc"; then
-	echo "FAIL: /ai/ location not /: $ai_loc" >&2
+if ! grep -qi 'location:.*pagerpete\.com/data/' <<<"$ai_loc"; then
+	echo "FAIL: /ai/ location not /data/: $ai_loc" >&2
 	exit 1
 fi
-echo "ok: /ai/ 301 → /"
+echo "ok: /ai/ 301 → /data/"
 
 # Sample assets stay under /ai/sample/ (not redirected).
 sample_code="$(curl -sS -o /dev/null -w '%{http_code}' "${BASE}/ai/sample/kubernetes-concepts-sample.jsonl")"

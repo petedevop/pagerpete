@@ -60,7 +60,7 @@ sequenceDiagram
 | GET, HEAD | `/`, `/index.html` | `ASSETS` | Static HTML; `_headers` on asset responses |
 | GET, HEAD | `/security/` | `ASSETS` | Static HTML; `_headers` on asset responses |
 | GET, HEAD | `/css/*`, `/js/*`, `/img/*`, `/fonts/*` | Asset binding (Worker skipped) | Content-hash `?v=` stamps |
-| GET, HEAD | Legacy paths (`/cv`, `/status`, `/runbook`, `/postmortems`, `/ai`, `/SRE`) | `lookupLegacyRedirect` | 301 to `/sre/#cv`, `/sre/`, or `/` |
+| GET, HEAD | Legacy paths (`/cv`, `/status`, `/runbook`, `/postmortems`, `/ai`, `/fde`, `/SRE`) | `lookupLegacyRedirect` | 301 to `/sre/#cv`, `/sre/`, `/data/`, or `/` |
 | GET, HEAD | `mta-sts.pagerpete.com/.well-known/mta-sts.txt` | `handleMtaStsRequest` | Plain policy; not on apex |
 | * | Other methods | `methodNotAllowed` | `405` `Allow: GET, HEAD` (`Allow: POST` on the two POST routes) |
 
@@ -91,7 +91,8 @@ Production hostnames block `/dev/*` with Worker-generated `404` plain text. Loca
 | Page-specific CSS | `public/css/recruiters.css`, `dev.css` | `/recruiters/` and `/startups/` only (self-contained, does not load `pages.css`); `/dev/template.html` only |
 | Weekly report (build) | `capex/capex/weekly.py`, `content/weekly/`, `scripts/lib/weekly.mjs`, `public/css/weekly.css` | `weekly.py` compares this week's tables with the state the last issue saved and writes `content/weekly/issues/<id>.json`. `scripts/prerender-weekly.mjs` bakes `/weekly/`, each issue, the feed, `latest.json`, `changes.csv`, the case study's "This Week" block and the sitemap entries. `scripts/generate-weekly-assets.mjs <id>` draws the share card and PDF. No browser JS |
 | Weekly report (job) | `scripts/weekly.sh`, `ops/launchd/com.pagerpete.weekly.plist` | Monday 06:00 on the owner's Mac: fetch, build, cut, check, commit. Never pushes. `scripts/live-posture.mjs` fails if the live issue is over 10 days old |
-| Forward deployed engineer page | `public/fde/index.html`, `public/css/fde.css` | Built on `home.css` and `training.css`; `fde.css` adds the services grid, how I work and the work ledger. Its map figures are baked by `scripts/prerender-capex.mjs`, like the homepage. |
+| Forward deployed engineer page | `public/index.html`, `public/css/fde.css`, `public/js/fde.js` | The homepage. Built on `home.css` and `training.css`; `fde.css` adds the services grid, how I work and the work ledger. `/fde/` 301s here. Map figures are baked by `scripts/prerender-capex.mjs`. |
+| Data for Funds | `public/data/index.html` | Moved from `/`. `/ai/` and `/training-data/` 301 to `/data/`. |
 | CV | `public/cv/cv.json` → `scripts/prerender-cv.mjs` (+ `scripts/lib/cv-render.mjs`) → `public/sre/index.html`; PDF via `scripts/gen-cv-pdf.mjs` | Baked at build (`make cv`); browser only runs `cv-nav.js` for `#cv-role-N` links. A test fails if `sre/index.html` drifts from `cv.json` |
 | Config | `config/upstreams.json` | Probed RPC list (max 12 keyless) |
 | Migrations | `migrations/*.sql` | Forward-only D1 schema |

@@ -22,7 +22,7 @@ async function insideViewport(loc, page) {
 	return bad.join(", ");
 }
 
-for (const route of ["/", "/sre/"]) {
+for (const route of ["/data/", "/sre/"]) {
 	test.describe(`pay tip on ${route}`, () => {
 		test.beforeEach(async ({ page }) => {
 			await page.goto(route);
@@ -116,9 +116,9 @@ for (const route of ["/", "/sre/"]) {
 	});
 }
 
-test.describe("any-data tip on /", () => {
+test.describe("any-data tip on /data/", () => {
 	test.beforeEach(async ({ page }) => {
-		await page.goto("/");
+		await page.goto("/data/");
 		await jumpTo(page, "#any-data-tip-btn");
 	});
 
@@ -180,9 +180,9 @@ test.describe("any-data tip on /", () => {
 	});
 });
 
-test.describe("delivered-your-way tip on /", () => {
+test.describe("delivered-your-way tip on /data/", () => {
 	test.beforeEach(async ({ page }) => {
-		await page.goto("/");
+		await page.goto("/data/");
 		await jumpTo(page, "#delivery-tip-btn");
 	});
 
@@ -225,7 +225,7 @@ test.describe("delivered-your-way tip on /", () => {
 
 test("pay pill never glows (hover, focus, tap)", async ({ page, isMobile }) => {
 	test.skip(isMobile, "pay tip glow check is pointer/hover desktop");
-	await page.goto("/");
+	await page.goto("/data/");
 	await jumpTo(page, "#pay-tip-btn");
 	const reset = () =>
 		page.evaluate(() => {

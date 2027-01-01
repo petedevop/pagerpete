@@ -23,7 +23,7 @@ export const HOME_PAGE_GZIP_BUDGET = 83 * 1024;
 export const HOME_LAYOUT_PAGES = new Set([
 	"index.html",
 	"sre/index.html",
-	"fde/index.html",
+	"data/index.html",
 ]);
 
 /**

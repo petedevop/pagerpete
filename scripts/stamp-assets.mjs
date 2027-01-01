@@ -248,7 +248,7 @@ export async function buildStampedFiles(opts = {}) {
 		"recruiters/index.html",
 		"startups/index.html",
 		"sre/index.html",
-		"fde/index.html",
+		"data/index.html",
 		"dev/template.html",
 		...(await weeklyPages(publicDir)),
 	];

@@ -220,7 +220,7 @@ describe("home structure", () => {
 		);
 		assert.match(
 			indexHtml,
-			/id="hero-book"[\s\S]*?<a class="btn" href="\/">Data for Funds<\/a>/,
+			/id="hero-book"[\s\S]*?<a class="btn" href="\/data\/">Data for Funds<\/a>/,
 		);
 		assert.doesNotMatch(indexHtml, /recruiters/);
 		assert.doesNotMatch(

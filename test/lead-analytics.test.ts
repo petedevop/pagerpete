@@ -347,6 +347,8 @@ describe("page-view analytics", () => {
 
 	it("counts only known pages", () => {
 		expect(countedPath("/")).toBe("/");
+		expect(countedPath("/data")).toBe("/data/");
+		expect(countedPath("/data/")).toBe("/data/");
 		expect(countedPath("/sre")).toBe("/sre/");
 		expect(countedPath("/sre/")).toBe("/sre/");
 		expect(countedPath("/weekly")).toBe("/weekly/");
