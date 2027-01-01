@@ -16,7 +16,9 @@ import { fileURLToPath } from "node:url";
 import { defineConfig, devices } from "@playwright/test";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = path.join(ROOT, ".browser-verify", "tour");
+const SCREENSHOTS_ROOT =
+	process.env.CONTENT_SCREENSHOTS_ROOT || "/Volumes/Ext/content/screenshots";
+const OUT = path.join(SCREENSHOTS_ROOT, "pagerpete", "tour");
 const PORT = 8798;
 const LIVE = process.env.TOUR_LIVE === "1";
 const BASE =

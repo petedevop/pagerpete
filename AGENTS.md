@@ -6,6 +6,7 @@ Pete's personal site and portfolio: a Cloudflare Worker with a D1 database. This
 - **Gate:** `make check` ([`GATE.md`](GATE.md)); `make slow` adds the Mac-only checks. Setup: `make install`; secrets go in `.dev.vars`.
 - **Find docs:** [`docs/README.md`](docs/README.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/ai/INDEX.md`](docs/ai/INDEX.md). Contribution rules: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 - Read Pete's private voice guide before writing site copy, CV text or case studies. Never copy it here.
+- **Playwright tour** artifacts: `tour/playwright.config.mjs` writes under `/Volumes/Ext/content/screenshots/pagerpete/tour/` (`CONTENT_SCREENSHOTS_ROOT` to override). Not in git.
 
 <!-- shared-rules:start (edit in the agents repo) -->
 ## Pete's rules
