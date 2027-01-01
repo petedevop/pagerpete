@@ -8,7 +8,7 @@ Pete's personal site and portfolio: a Cloudflare Worker with a D1 database. This
 - Read Pete's private voice guide before writing site copy, CV text or case studies. Never copy it here.
 - **Playwright tour** artifacts: `tour/playwright.config.mjs` writes under `/Volumes/Ext/repos/content/screenshots/pagerpete/tour/` (`CONTENT_SCREENSHOTS_ROOT` to override). Not in git.
 
-<!-- shared-rules:start (edit in the agents repo) -->
+<!-- shared-rules:start (edit in the coordination repo) -->
 ## Pete's rules
 
 - Result first, plain British English, under 120 words unless he asks for more. He dictates, so read through garbled words.
