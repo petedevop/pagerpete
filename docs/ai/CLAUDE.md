@@ -4,7 +4,7 @@ Claude is secondary here. Entry rules are in [`../../AGENTS.md`](../../AGENTS.md
 
 ## Plan
 
-When Pete asks or the work spans several areas, write `docs/ai/plans/p-<name>.md` with one paste-able entry point for the Cursor app, and add it to [`plans/README.md`](plans/README.md). Plans are git-ignored (the repo is public), so don't put anything in them that you'd regret leaking.
+When Pete asks or the work spans several areas, write `docs/ai/plans/p-<name>.md` with one paste-able entry point for Grok Build, and add it to [`plans/README.md`](plans/README.md). Plans are git-ignored (the repo is public), so don't put anything in them that you'd regret leaking.
 
 ## Review and diagnose
 
