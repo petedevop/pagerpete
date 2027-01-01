@@ -17,7 +17,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SCREENSHOTS_ROOT =
-	process.env.CONTENT_SCREENSHOTS_ROOT || "/Volumes/Ext/content/screenshots";
+	process.env.CONTENT_SCREENSHOTS_ROOT || "/Volumes/Ext/repos/content/screenshots";
 const OUT = path.join(SCREENSHOTS_ROOT, "pagerpete", "tour");
 const PORT = 8798;
 const LIVE = process.env.TOUR_LIVE === "1";
